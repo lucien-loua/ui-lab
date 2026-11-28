@@ -5,6 +5,7 @@ import { selectCode } from "@/lab/experiments/select/select.code";
 const select: Experiment = {
   id: "select",
   name: "Select",
+  confirm: "Changes the role",
   controls: [
     { key: "disabled", label: "disabled", description: "Can't be focused or changed." },
     { key: "readOnly", label: "readOnly", description: "Keeps its value and refuses changes." },

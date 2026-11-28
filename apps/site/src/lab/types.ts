@@ -13,6 +13,8 @@ type BenchProps = {
 type Experiment = {
   id: string;
   name: string;
+  // What `data-agent-confirm` says an agent step on the bench would do.
+  confirm: string;
   controls: Control[];
   examples: Example[];
   // The component as an app would write it with these settings.

@@ -27,6 +27,7 @@ import {
   ComboboxEmpty as ComboboxEmptyPrimitive,
   ComboboxStatus as ComboboxStatusPrimitive,
 } from "@ui-sdk/react/combobox";
+import { cn } from "cn";
 import { cx } from "@/lib/cx";
 
 function ComboboxLabel({
@@ -51,7 +52,7 @@ function ComboboxInput({
   return (
     <ComboboxInputPrimitive
       className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 in-data-[slot=combobox-field]:h-7 in-data-[slot=combobox-field]:mt-px in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:bg-transparent in-data-[slot=combobox-field]:px-1.5 in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:dark:bg-transparent in-data-[slot=combobox-field]:focus-visible:ring-0",
         className,
       )}
       {...props}
@@ -69,7 +70,7 @@ function ComboboxTrigger({
         props.render
           ? className
           : cx(
-              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              "in-data-[slot=combobox-field]:mt-0.75 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none select-none hover:bg-muted hover:text-foreground aria-expanded:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
               className,
             )
       }
@@ -92,7 +93,7 @@ function ComboboxClear({
   return (
     <ComboboxClearPrimitive
       className={cx(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "in-data-[slot=combobox-field]:mt-0.75 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none select-none hover:bg-muted hover:text-foreground aria-expanded:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
         className,
       )}
       {...props}
@@ -107,7 +108,7 @@ function ComboboxChips({
   return (
     <ComboboxChipsPrimitive
       className={cx(
-        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-input px-1 py-0.5 text-sm focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 [&_input]:h-6 [&_input]:w-auto [&_input]:flex-1 [&_input]:border-0 [&_input]:bg-transparent [&_input]:ring-0",
+        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-input px-1 py-0.5 text-sm focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 [&_input]:h-6 [&_input]:w-auto [&_input]:flex-1 [&_input]:min-w-32 [&_input]:border-0 [&_input]:bg-transparent [&_input]:ring-0 in-data-[slot=combobox-field]:min-h-0 in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:px-0 in-data-[slot=combobox-field]:py-0.75 in-data-[slot=combobox-field]:[&_input]:h-6! in-data-[slot=combobox-field]:[&_input]:mt-0! in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:focus-within:ring-0",
         className,
       )}
       {...props}
@@ -325,6 +326,21 @@ function ComboboxContent({
   );
 }
 
+// One field: it draws the border and focus ring, with the clear and open buttons inside.
+// Pass it to ComboboxContent as `anchor`, so the list takes its width.
+function ComboboxField({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="combobox-field"
+      className={cn(
+        "flex min-h-8 w-full items-start gap-0.5 rounded-lg border border-input bg-transparent px-0.5 transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input:disabled]:opacity-50 dark:bg-input/30",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
 export {
   ComboboxLabel,
   ComboboxInput,
@@ -352,4 +368,5 @@ export {
   Combobox,
   ComboboxItems,
   ComboboxValue,
+  ComboboxField,
 };
