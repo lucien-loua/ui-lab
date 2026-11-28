@@ -1,0 +1,48 @@
+import { XIcon } from "@phosphor-icons/react";
+import {
+  Input as InputPrimitive,
+  InputGroup as InputGroupPrimitive,
+  InputClear as InputClearPrimitive,
+} from "@ui-sdk/react/input";
+import { cx } from "@/lib/cx";
+
+function Input({ className, ...props }: React.ComponentProps<typeof InputPrimitive>) {
+  return (
+    <InputPrimitive
+      className={cx(
+        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function InputGroup({ className, ...props }: React.ComponentProps<typeof InputGroupPrimitive>) {
+  return (
+    <InputGroupPrimitive
+      className={cx("relative flex w-full items-center gap-1", className)}
+      {...props}
+    />
+  );
+}
+
+function InputClear({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof InputClearPrimitive>) {
+  return (
+    <InputClearPrimitive
+      className={cx(
+        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        className,
+      )}
+      {...props}
+    >
+      {children ?? <XIcon aria-hidden />}
+    </InputClearPrimitive>
+  );
+}
+
+export { Input, InputGroup, InputClear };

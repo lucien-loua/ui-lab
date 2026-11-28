@@ -1,0 +1,135 @@
+import {
+  Drawer as DrawerPrimitive,
+  DrawerTrigger as DrawerTriggerPrimitive,
+  DrawerBackdrop as DrawerBackdropPrimitive,
+  DrawerContent as DrawerContentPrimitive,
+  DrawerHandle as DrawerHandlePrimitive,
+  DrawerOutlet as DrawerOutletPrimitive,
+  DrawerTitle as DrawerTitlePrimitive,
+  DrawerDescription as DrawerDescriptionPrimitive,
+  DrawerClose as DrawerClosePrimitive,
+  DrawerShortcut as DrawerShortcutPrimitive,
+} from "@ui-sdk/react/drawer";
+import { cx } from "@/lib/cx";
+
+function DrawerTrigger({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerTriggerPrimitive>) {
+  return (
+    <DrawerTriggerPrimitive
+      className={
+        props.render
+          ? className
+          : cx(
+              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              className,
+            )
+      }
+      {...props}
+    />
+  );
+}
+
+function DrawerBackdrop({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerBackdropPrimitive>) {
+  return (
+    <DrawerBackdropPrimitive className={cx("fixed inset-0 bg-black/30", className)} {...props} />
+  );
+}
+
+function DrawerContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerContentPrimitive>) {
+  return (
+    <DrawerContentPrimitive
+      className={cx(
+        "flex flex-col gap-4 overflow-y-auto p-4 border-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:w-full data-[side=bottom]:rounded-t-xl data-[side=top]:max-h-[85dvh] data-[side=top]:w-full data-[side=top]:rounded-b-xl data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:max-w-sm data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:max-w-sm",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function DrawerHandle({ className, ...props }: React.ComponentProps<typeof DrawerHandlePrimitive>) {
+  return (
+    <DrawerHandlePrimitive
+      className={cx("mx-auto h-1 w-24 shrink-0 cursor-grab rounded-full bg-muted", className)}
+      {...props}
+    />
+  );
+}
+
+function DrawerOutlet({ className, ...props }: React.ComponentProps<typeof DrawerOutletPrimitive>) {
+  return <DrawerOutletPrimitive className={cx("", className)} {...props} />;
+}
+
+function DrawerTitle({ className, ...props }: React.ComponentProps<typeof DrawerTitlePrimitive>) {
+  return (
+    <DrawerTitlePrimitive
+      className={cx("text-base leading-none font-medium", className)}
+      {...props}
+    />
+  );
+}
+
+function DrawerDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerDescriptionPrimitive>) {
+  return (
+    <DrawerDescriptionPrimitive
+      className={cx("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function DrawerClose({ className, ...props }: React.ComponentProps<typeof DrawerClosePrimitive>) {
+  return (
+    <DrawerClosePrimitive
+      className={
+        props.render
+          ? className
+          : cx(
+              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              className,
+            )
+      }
+      {...props}
+    />
+  );
+}
+
+function DrawerShortcut({
+  className,
+  ...props
+}: React.ComponentProps<typeof DrawerShortcutPrimitive>) {
+  return (
+    <DrawerShortcutPrimitive
+      className={cx("ms-auto ps-4 text-xs tracking-widest text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function Drawer(props: React.ComponentProps<typeof DrawerPrimitive>) {
+  return <DrawerPrimitive {...props} />;
+}
+
+export {
+  DrawerTrigger,
+  DrawerBackdrop,
+  DrawerContent,
+  DrawerHandle,
+  DrawerOutlet,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerClose,
+  DrawerShortcut,
+  Drawer,
+};

@@ -1,0 +1,59 @@
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
+import {
+  Checkbox as CheckboxPrimitive,
+  CheckboxGroup as CheckboxGroupPrimitive,
+  CheckboxIndicator as CheckboxIndicatorPrimitive,
+} from "@ui-sdk/react/checkbox";
+import { cx } from "@/lib/cx";
+
+function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive>) {
+  return (
+    <CheckboxPrimitive
+      className={cx(
+        "peer inline-flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius)-6px)] border border-input transition-colors data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground dark:bg-input/30 dark:data-checked:bg-primary dark:data-indeterminate:bg-primary outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function CheckboxGroup({
+  className,
+  ...props
+}: React.ComponentProps<typeof CheckboxGroupPrimitive>) {
+  return <CheckboxGroupPrimitive className={cx("flex flex-col gap-2", className)} {...props} />;
+}
+
+function CheckboxIndicator({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof CheckboxIndicatorPrimitive>) {
+  return (
+    <CheckboxIndicatorPrimitive
+      className={cx(
+        "group/checkbox-indicator flex items-center justify-center [&_svg]:size-3.5",
+        className,
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          <CheckIcon
+            aria-hidden
+            weight="bold"
+            className="group-data-indeterminate/checkbox-indicator:hidden"
+          />
+          <MinusIcon
+            aria-hidden
+            weight="bold"
+            className="hidden group-data-indeterminate/checkbox-indicator:block"
+          />
+        </>
+      )}
+    </CheckboxIndicatorPrimitive>
+  );
+}
+
+export { Checkbox, CheckboxGroup, CheckboxIndicator };

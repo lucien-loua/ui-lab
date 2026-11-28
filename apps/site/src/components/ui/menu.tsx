@@ -1,0 +1,240 @@
+import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react";
+import {
+  MenuContent as MenuContentPrimitive,
+  Menu as MenuPrimitive,
+  MenuItems as MenuItemsPrimitive,
+  MenuSub as MenuSubPrimitive,
+  MenuTrigger as MenuTriggerPrimitive,
+  MenuContextTrigger as MenuContextTriggerPrimitive,
+  MenuSubContent as MenuSubContentPrimitive,
+  MenuItem as MenuItemPrimitive,
+  MenuCheckboxItem as MenuCheckboxItemPrimitive,
+  MenuRadioGroup as MenuRadioGroupPrimitive,
+  MenuRadioItem as MenuRadioItemPrimitive,
+  MenuItemIndicator as MenuItemIndicatorPrimitive,
+  MenuItemIcon as MenuItemIconPrimitive,
+  MenuSubTrigger as MenuSubTriggerPrimitive,
+  MenuShortcut as MenuShortcutPrimitive,
+  MenuGroup as MenuGroupPrimitive,
+  MenuGroupLabel as MenuGroupLabelPrimitive,
+  MenuSeparator as MenuSeparatorPrimitive,
+} from "@ui-sdk/react/menu";
+import { cx } from "@/lib/cx";
+
+function MenuTrigger({ className, ...props }: React.ComponentProps<typeof MenuTriggerPrimitive>) {
+  return (
+    <MenuTriggerPrimitive
+      className={
+        props.render
+          ? className
+          : cx(
+              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              className,
+            )
+      }
+      {...props}
+    />
+  );
+}
+
+function MenuContextTrigger({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuContextTriggerPrimitive>) {
+  return (
+    <MenuContextTriggerPrimitive
+      className={cx(
+        "flex min-h-32 items-center justify-center rounded-lg border border-dashed text-sm select-none outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function MenuSubContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuSubContentPrimitive>) {
+  return (
+    <MenuSubContentPrimitive
+      className={cx(
+        "origin-(--transform-origin) rounded-lg border-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-32 overflow-y-auto p-1",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function MenuItem({ className, ...props }: React.ComponentProps<typeof MenuItemPrimitive>) {
+  return (
+    <MenuItemPrimitive
+      className={cx(
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:text-destructive data-[variant=destructive]:data-highlighted:bg-destructive/10",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function MenuCheckboxItem({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuCheckboxItemPrimitive>) {
+  return (
+    <MenuCheckboxItemPrimitive
+      className={cx(
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function MenuRadioGroup({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuRadioGroupPrimitive>) {
+  return <MenuRadioGroupPrimitive className={cx("", className)} {...props} />;
+}
+
+function MenuRadioItem({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuRadioItemPrimitive>) {
+  return (
+    <MenuRadioItemPrimitive
+      className={cx(
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function MenuItemIndicator({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuItemIndicatorPrimitive>) {
+  return (
+    <MenuItemIndicatorPrimitive
+      className={cx("absolute end-2 flex size-4 items-center justify-center", className)}
+      {...props}
+    >
+      {children ?? <CheckIcon aria-hidden />}
+    </MenuItemIndicatorPrimitive>
+  );
+}
+
+function MenuItemIcon({ className, ...props }: React.ComponentProps<typeof MenuItemIconPrimitive>) {
+  return <MenuItemIconPrimitive className={cx("text-muted-foreground", className)} {...props} />;
+}
+
+function MenuSubTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuSubTriggerPrimitive>) {
+  return (
+    <MenuSubTriggerPrimitive
+      className={cx(
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-open:bg-accent",
+        className,
+      )}
+      {...props}
+    >
+      {typeof children === "function" ? (
+        children
+      ) : (
+        <>
+          {children}
+          <CaretRightIcon aria-hidden className="ms-auto rtl:rotate-180" />
+        </>
+      )}
+    </MenuSubTriggerPrimitive>
+  );
+}
+
+function MenuShortcut({ className, ...props }: React.ComponentProps<typeof MenuShortcutPrimitive>) {
+  return (
+    <MenuShortcutPrimitive
+      className={cx("ms-auto ps-4 text-xs tracking-widest text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function MenuGroup({ className, ...props }: React.ComponentProps<typeof MenuGroupPrimitive>) {
+  return <MenuGroupPrimitive className={cx("", className)} {...props} />;
+}
+
+function MenuGroupLabel({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuGroupLabelPrimitive>) {
+  return (
+    <MenuGroupLabelPrimitive
+      className={cx("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function MenuSeparator({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuSeparatorPrimitive>) {
+  return (
+    <MenuSeparatorPrimitive className={cx("-mx-1 my-1 h-px bg-border", className)} {...props} />
+  );
+}
+
+function Menu(props: React.ComponentProps<typeof MenuPrimitive>) {
+  return <MenuPrimitive {...props} />;
+}
+
+function MenuItems(props: React.ComponentProps<typeof MenuItemsPrimitive>) {
+  return <MenuItemsPrimitive {...props} />;
+}
+
+function MenuSub(props: React.ComponentProps<typeof MenuSubPrimitive>) {
+  return <MenuSubPrimitive {...props} />;
+}
+
+function MenuContent({ className, ...props }: React.ComponentProps<typeof MenuContentPrimitive>) {
+  return (
+    <MenuContentPrimitive
+      className={cx(
+        "origin-(--transform-origin) rounded-lg border-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-32 overflow-y-auto p-1",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export {
+  MenuTrigger,
+  MenuContextTrigger,
+  MenuSubContent,
+  MenuItem,
+  MenuCheckboxItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuItemIndicator,
+  MenuItemIcon,
+  MenuSubTrigger,
+  MenuShortcut,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuSeparator,
+  MenuContent,
+  Menu,
+  MenuItems,
+  MenuSub,
+};
