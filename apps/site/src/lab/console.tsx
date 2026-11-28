@@ -15,6 +15,14 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
 import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { History } from "@/lab/history";
 import { useRuns, type Example, type Mode, type Query, type Run } from "@/lab/runs";
 import type { Experiment } from "@/lab/types";
@@ -47,6 +55,46 @@ function Status({ run, running }: { run: Run | null; running: boolean }) {
       </p>
       {run.error && <p className="w-full text-destructive">{run.error}</p>}
     </>
+  );
+}
+
+// Fills the editor. It reads "Custom" once the text matches no example.
+function ExamplePicker({
+  examples,
+  source,
+  onPick,
+}: {
+  examples: Example[];
+  source: string;
+  onPick: (example: Example) => void;
+}) {
+  const current = examples.find((example) => format(example) === source);
+  return (
+    <Select
+      items={examples.map(({ label }) => ({ value: label, label }))}
+      value={current?.label ?? null}
+      onValueChange={(label) => {
+        const example = examples.find((item) => item.label === label);
+        if (example) onPick(example);
+      }}
+      placeholder="Custom"
+    >
+      <SelectTrigger aria-label="Example" className="max-w-full min-w-0">
+        <span className="text-muted-foreground">Example</span>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent className="w-72">
+        {examples.map((example) => (
+          <SelectItem key={example.label} value={example.label} label={example.label}>
+            <span className="flex min-w-0 flex-col">
+              <span>{example.label}</span>
+              <span className="text-xs text-muted-foreground">{example.description}</span>
+            </span>
+            <SelectItemIndicator />
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -162,19 +210,12 @@ function AgentConsole({
             query()
           </SegmentedControlItem>
         </SegmentedControl>
-        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
-          {examples
-            .filter((example) => modeOf(example) === mode)
-            .map((example) => (
-              <Button
-                key={example.label}
-                variant={source === format(example) ? "secondary" : "ghost"}
-                aria-pressed={source === format(example)}
-                onClick={() => edit(mode, format(example))}
-              >
-                {example.label}
-              </Button>
-            ))}
+        <div className="flex min-w-0 flex-1">
+          <ExamplePicker
+            examples={examples.filter((example) => modeOf(example) === mode)}
+            source={source}
+            onPick={(example) => edit(mode, format(example))}
+          />
         </div>
         <Hint label={mode === "act" ? "Run the steps" : "Run the query"} shortcut="mod+enter">
           <Button disabled={running} focusableWhenDisabled onClick={() => void run(mode, source)}>

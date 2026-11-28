@@ -6,7 +6,7 @@ type Query = Parameters<ReturnType<typeof getAgent>["query"]>[0];
 
 type Mode = "act" | "query";
 
-type Example = { label: string } & ({ steps: AgentStep[] } | { query: Query });
+type Example = { label: string; description: string } & ({ steps: AgentStep[] } | { query: Query });
 
 type Run = {
   id: string;
