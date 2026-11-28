@@ -4,7 +4,6 @@ import {
   SlidersHorizontalIcon,
   RobotIcon,
   CodeIcon,
-  FileTextIcon,
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -32,7 +31,6 @@ import {
 import { SettingsPanel } from "@/lab/settings-panel";
 import { BottomPanel } from "@/lab/bottom-panel";
 import { experiments } from "@/lab/experiments";
-import { Notes } from "@/lab/notes";
 import { AgentView } from "@/lab/observation";
 import type { Experiment, Settings } from "@/lab/types";
 import { useBridge } from "@/lab/use-bridge";
@@ -42,7 +40,6 @@ const inspectorTabs = [
   { value: "settings", label: "Settings", Icon: SlidersHorizontalIcon },
   { value: "agent", label: "Agent view", Icon: RobotIcon },
   { value: "code", label: "Code", Icon: CodeIcon },
-  { value: "findings", label: "Findings", Icon: FileTextIcon },
 ];
 
 function Lab({
@@ -246,9 +243,6 @@ function Lab({
                 <CopyButton text={code} label="Copy the component code" />
               </PaneToolbar>
               <CodeBlock code={code} lang="tsx" aria-label="Component code" />
-            </TabsPanel>
-            <TabsPanel value="findings" className="flex min-h-0 flex-col">
-              <Notes id={experiment.id} />
             </TabsPanel>
           </SidebarContent>
         </Tabs>

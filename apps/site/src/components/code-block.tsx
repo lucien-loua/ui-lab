@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { highlighter } from "@/lib/highlight";
 
-type Language = "json" | "markdown" | "tsx";
+type Language = "json" | "tsx";
 
 // Tokens become React elements, so no HTML string is injected.
 function Tokens({ code, lang }: { code: string; lang: Language }) {
