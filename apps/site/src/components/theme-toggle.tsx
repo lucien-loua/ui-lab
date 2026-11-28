@@ -16,8 +16,13 @@ function ThemeToggle() {
   useShortcut("mod+alt+t", () => change(!dark), { description: "Toggle dark mode" });
   return (
     <Hint label="Dark mode" shortcut="mod+alt+t">
-      <Toggle aria-label="Dark mode" pressed={dark} onPressedChange={change}>
-        <MoonIcon aria-hidden />
+      <Toggle
+        aria-label="Dark mode"
+        pressed={dark}
+        onPressedChange={change}
+        className="size-8 min-w-8 px-0 data-pressed:bg-transparent data-pressed:hover:bg-muted dark:hover:bg-muted/50 dark:data-pressed:hover:bg-muted/50"
+      >
+        <MoonIcon aria-hidden weight={dark ? "fill" : "regular"} />
       </Toggle>
     </Hint>
   );

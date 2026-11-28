@@ -17,7 +17,12 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
   );
 }
 
-function TabsList({ className, ...props }: React.ComponentProps<typeof TabsListPrimitive>) {
+// The list draws the indicator itself: without it, the selected tab has no background.
+function TabsList({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof TabsListPrimitive>) {
   return (
     <TabsListPrimitive
       className={cx(
@@ -25,7 +30,16 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsListP
         className,
       )}
       {...props}
-    />
+    >
+      {typeof children === "function" ? (
+        children
+      ) : (
+        <>
+          <TabsIndicator />
+          {children}
+        </>
+      )}
+    </TabsListPrimitive>
   );
 }
 
@@ -64,4 +78,4 @@ function TabsPanel({ className, ...props }: React.ComponentProps<typeof TabsPane
   return <TabsPanelPrimitive className={cx("flex-1 text-sm outline-none", className)} {...props} />;
 }
 
-export { Tabs, TabsList, TabsIndicator, TabsTab, TabsTabIcon, TabsPanel };
+export { Tabs, TabsList, TabsTab, TabsTabIcon, TabsPanel };
