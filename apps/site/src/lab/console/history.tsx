@@ -1,7 +1,7 @@
-import { Hint } from "@/components/hint";
+import { Hint } from "@/components/layout/hint";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
-import type { Run } from "@/lab/runs";
+import type { Run } from "@/lab/console/runs";
 
 // One line that tells runs apart: what was asked of which component.
 function describe({ mode, source }: Run) {

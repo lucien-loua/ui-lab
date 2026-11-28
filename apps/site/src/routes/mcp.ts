@@ -2,9 +2,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createFileRoute } from "@tanstack/react-router";
 import z from "zod";
 
-import { handleMcpRequest } from "@/utils/mcp-handler";
+import { handleMcpRequest } from "@/server/mcp-handler";
 
-import { addTodo } from "@/mcp-todos";
+import { addTodo } from "@/server/mcp-todos";
 
 const server = new McpServer({
   name: "start-server",

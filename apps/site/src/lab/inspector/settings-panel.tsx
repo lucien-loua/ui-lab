@@ -1,6 +1,7 @@
+import { useLab } from "@/lab/context";
 import { useEffect, useId, useState } from "react";
-import { Hint } from "@/components/hint";
-import { PaneToolbar } from "@/components/pane-toolbar";
+import { Hint } from "@/components/layout/hint";
+import { PaneToolbar } from "@/components/layout/pane-toolbar";
 import {
   Accordion,
   AccordionHeader,
@@ -22,9 +23,9 @@ import {
   NumberInputIncrement,
 } from "@/components/ui/number-input";
 import { Switch, SwitchThumb } from "@/components/ui/switch";
-import type { Control, Settings } from "@/lab/types";
-import type { Policy } from "@/lab/use-bridge";
-import { widthLimits } from "@/lab/width";
+import type { Control } from "@/lab/types";
+import type { Policy } from "@/lab/agent/use-bridge";
+import { widthLimits } from "@/lab/inspector/width";
 
 const guards: Control[] = [
   {
@@ -205,21 +206,10 @@ function Section({
   );
 }
 
-function SettingsPanel({
-  controls,
-  settings,
-  width,
-  onSetupChange,
-  policy,
-  onPolicyChange,
-}: {
-  controls: Control[];
-  settings: Settings;
-  width: number | null;
-  onSetupChange: (settings: Settings, width: number | null) => void;
-  policy: Policy;
-  onPolicyChange: (policy: Policy) => void;
-}) {
+function SettingsPanel() {
+  const { state, actions, meta } = useLab();
+  const { settings, width, policy } = state;
+  const { controls } = meta.experiment;
   const [open, setOpen] = useState(["component", "environment", "agent"]);
 
   useEffect(() => {
@@ -234,7 +224,8 @@ function SettingsPanel({
   const count = (items: { key: string }[]) => items.filter((item) => settings[item.key]).length;
   const environment = Number(settings.rtl ?? false) + Number(width !== null);
   const active = count([...controls, ...guards]) + environment;
-  const set = (key: string, on: boolean) => onSetupChange({ ...settings, [key]: on }, width);
+  const set = (key: string, on: boolean) =>
+    actions.setSetup({ settings: { ...settings, [key]: on }, width });
   const rows = (items: Control[]) =>
     items.map((control) => (
       <SwitchRow
@@ -253,7 +244,7 @@ function SettingsPanel({
             variant="ghost"
             className="aria-disabled:opacity-50"
             aria-disabled={active === 0 || undefined}
-            onClick={() => onSetupChange({}, null)}
+            onClick={actions.resetSetup}
           >
             Reset
           </Button>
@@ -287,14 +278,17 @@ function SettingsPanel({
               ]}
               onValueChange={(value) => set("rtl", value === "rtl")}
             />
-            <WidthRow width={width} onWidthChange={(next) => onSetupChange(settings, next)} />
+            <WidthRow
+              width={width}
+              onWidthChange={(next) => actions.setSetup({ settings, width: next })}
+            />
           </Section>
           <Section value="agent" title="Agent" active={count(guards)}>
             <ChoiceRow
               label="Agent steps"
               value={policy}
               options={policies}
-              onValueChange={(value) => onPolicyChange(value as Policy)}
+              onValueChange={(value) => actions.setPolicy(value as Policy)}
             />
             {rows(guards)}
           </Section>

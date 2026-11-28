@@ -1,11 +1,12 @@
-import { Hint } from "@/components/hint";
+import { useLab } from "@/lab/context";
+import { Hint } from "@/components/layout/hint";
 import { PlayIcon, BracketsCurlyIcon, ClockIcon } from "@phosphor-icons/react";
 import type { AgentStep } from "@ui-sdk/react/agent";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRef, useState } from "react";
-import { CodeBlock } from "@/components/code-block";
-import { CodeEditor } from "@/components/code-editor";
-import { CopyButton } from "@/components/copy-button";
+import { CodeBlock } from "@/components/code/code-block";
+import { CodeEditor } from "@/components/code/code-editor";
+import { CopyButton } from "@/components/code/copy-button";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
@@ -23,10 +24,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { History } from "@/lab/history";
-import { useRuns, type Example, type Mode, type Query, type Run } from "@/lab/runs";
-import type { Experiment } from "@/lab/types";
-import type { Bridge } from "@/lab/use-bridge";
+import { History } from "@/lab/console/history";
+import { useRuns, type Example, type Mode, type Query, type Run } from "@/lab/console/runs";
 import { useWide } from "@/lib/use-wide";
 
 const format = (example: Example) =>
@@ -98,15 +97,9 @@ function ExamplePicker({
   );
 }
 
-function AgentConsole({
-  experiment,
-  act,
-  query,
-}: {
-  experiment: Experiment;
-  act: Bridge["act"];
-  query: Bridge["query"];
-}) {
+function AgentConsole() {
+  const { actions, meta } = useLab();
+  const { experiment } = meta;
   const { examples } = experiment;
   const wide = useWide();
   const history = useRuns(experiment.id);
@@ -131,7 +124,7 @@ function AgentConsole({
 
   const send = async (kind: Mode, input: unknown) => {
     if (kind === "act") {
-      const result = await act(input as AgentStep[]);
+      const result = await actions.act(input as AgentStep[]);
       const sent = Array.isArray(input) ? input.length : 0;
       return {
         ok: result.ok,
@@ -140,7 +133,7 @@ function AgentConsole({
         result,
       };
     }
-    const result = await query(input as Query);
+    const result = await actions.query(input as Query);
     const failed = "error" in result;
     return {
       ok: !failed,

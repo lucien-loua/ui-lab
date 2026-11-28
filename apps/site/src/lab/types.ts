@@ -1,4 +1,4 @@
-import type { Example } from "@/lab/runs";
+import type { Example } from "@/lab/console/runs";
 
 type Settings = Record<string, boolean>;
 

@@ -2,6 +2,22 @@
 
 One experiment per ui-sdk component, at `/lab/<id>`.
 
+## Folders
+
+| Folder         | Holds                                             |
+| -------------- | ------------------------------------------------- |
+| `agent/`       | The bridge, its permissions and what it reports   |
+| `console/`     | `act()` and `query()`, their examples and history |
+| `inspector/`   | The right sidebar: settings, snapshot and code    |
+| `panel/`       | The bottom panel and its journal                  |
+| `experiments/` | One file per component                            |
+
+The page itself is `lab.tsx`, with the left sidebar, header and bench beside it.
+
+`context.tsx` holds the lab's state. `LabProvider` is the only place that knows where it
+comes from (the URL, the bridge); every part reads `state`, `actions` and `meta` with
+`useLab()` instead of receiving them as props.
+
 ## Add an experiment
 
 1. Create `experiments/<id>.tsx` and export an `Experiment` (see `types.ts`):
@@ -39,4 +55,4 @@ Run from `apps/site`:
 | `mod+alt+r` | Turns every switch off    |
 
 Every action button shows its tooltip, with its keys when it has some: wrap it in `Hint`
-(`components/hint.tsx`) and bind the keys with `useShortcut`.
+(`components/layout/hint.tsx`) and bind the keys with `useShortcut`.

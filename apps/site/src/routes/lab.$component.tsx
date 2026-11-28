@@ -1,7 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { experiments } from "@/lab/experiments";
+import { LabProvider } from "@/lab/context";
 import { Lab } from "@/lab/lab";
-import { readWidth } from "@/lab/width";
+import { readWidth } from "@/lab/inspector/width";
 import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/lab/$component")({
@@ -27,12 +28,12 @@ function Experiment() {
   if (!experiment) return null;
   const settings = Object.fromEntries((on?.split(",") ?? []).map((key) => [key, true]));
   return (
-    <Lab
+    <LabProvider
       key={experiment.id}
       experiment={experiment}
       settings={settings}
       width={width ?? null}
-      onSetupChange={(next, nextWidth) => {
+      onSetupChange={({ settings: next, width: nextWidth }) => {
         const enabled = Object.keys(next).filter((key) => next[key]);
         void navigate({
           search: {
@@ -43,6 +44,8 @@ function Experiment() {
           resetScroll: false,
         });
       }}
-    />
+    >
+      <Lab />
+    </LabProvider>
   );
 }

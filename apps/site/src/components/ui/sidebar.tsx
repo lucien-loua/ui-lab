@@ -1,4 +1,4 @@
-import { Hint } from "@/components/hint";
+import { Hint } from "@/components/layout/hint";
 import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { createContext, use, useEffect, useState } from "react";

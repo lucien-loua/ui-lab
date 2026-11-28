@@ -1,6 +1,6 @@
 import type { AgentStep } from "@ui-sdk/react/agent";
 import { useEffect, useState } from "react";
-import type { getAgent } from "@/lab/agent";
+import type { getAgent } from "@/lab/agent/agent";
 
 type Query = Parameters<ReturnType<typeof getAgent>["query"]>[0];
 

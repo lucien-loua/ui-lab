@@ -1,0 +1,59 @@
+import { useLab } from "@/lab/context";
+import { Button } from "@/components/ui/button";
+
+// The component under test, alone, with the agent's question over it when one is waiting.
+function BenchView() {
+  const { state, actions, meta } = useLab();
+  const { settings, width, pending } = state;
+  const { Bench } = meta.experiment;
+  return (
+    <main aria-label="Bench" className="relative h-full">
+      <div className="flex h-full overflow-auto p-6">
+        {/* m-auto centres the component and still lets a tall one scroll. */}
+        <div className="m-auto">
+          <div
+            dir={settings.rtl ? "rtl" : "ltr"}
+            data-sized={width ? "" : undefined}
+            // A width of your choosing, outlined so its edges show.
+            style={width ? { width } : undefined}
+            className="outline-offset-4 data-sized:outline-1 data-sized:outline-border data-sized:outline-dashed"
+            data-agent-confirm={settings.confirm ? "Changes the role" : undefined}
+            data-agent-secret={settings.secret ? "" : undefined}
+          >
+            <Bench
+              settings={settings}
+              onChange={(details) => {
+                if (!settings.cancel || details.source !== "agent") return true;
+                details.cancel();
+                actions.log("app", "Cancelled the agent's change in onValueChange");
+                return false;
+              }}
+            />
+          </div>
+        </div>
+      </div>
+      {pending && (
+        <div
+          data-agent-hidden
+          role="alert"
+          className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ring bg-muted p-4 text-sm"
+        >
+          <p>
+            The agent wants to run <code>{pending.step.action}</code> on{" "}
+            <strong>{pending.step.label ?? pending.step.ref}</strong>
+            {pending.step.args.length > 0 && <> with {JSON.stringify(pending.step.args)}</>}.
+            {pending.step.confirm && <> {pending.step.confirm}.</>}
+          </p>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => pending?.answer(false)}>
+              Refuse
+            </Button>
+            <Button onClick={() => pending?.answer(true)}>Allow</Button>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
+
+export { BenchView };

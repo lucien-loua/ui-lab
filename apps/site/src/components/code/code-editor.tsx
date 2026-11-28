@@ -1,4 +1,4 @@
-import { Tokens, type Language } from "@/components/code-block";
+import { Tokens, type Language } from "@/components/code/code-block";
 import { Textarea } from "@/components/ui/textarea";
 
 // Both layers need the same metrics, or the colors drift away from the caret.

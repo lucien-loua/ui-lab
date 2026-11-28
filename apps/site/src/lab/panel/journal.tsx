@@ -1,13 +1,14 @@
+import { useLab } from "@/lab/context";
 import { useState } from "react";
-import { CopyButton } from "@/components/copy-button";
-import { Hint } from "@/components/hint";
+import { CopyButton } from "@/components/code/copy-button";
+import { Hint } from "@/components/layout/hint";
 import { Button } from "@/components/ui/button";
 import {
   SegmentedControl,
   SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
-import type { Entry } from "@/lab/use-bridge";
+import type { Entry } from "@/lab/agent/use-bridge";
 
 const filters = [
   { value: "all", label: "All" },
@@ -63,7 +64,9 @@ function Row({ entry }: { entry: Entry }) {
   );
 }
 
-function Journal({ journal, onClear }: { journal: Entry[]; onClear: () => void }) {
+function Journal() {
+  const { state, actions } = useLab();
+  const { journal } = state;
   const [filter, setFilter] = useState("all");
   const shown = journal.filter((entry) => filter === "all" || actor(entry.source) === filter);
 
@@ -89,7 +92,7 @@ function Journal({ journal, onClear }: { journal: Entry[]; onClear: () => void }
               variant="ghost"
               className="aria-disabled:opacity-50"
               aria-disabled={journal.length === 0 || undefined}
-              onClick={onClear}
+              onClick={actions.clearJournal}
             >
               Clear
             </Button>
