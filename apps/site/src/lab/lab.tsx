@@ -3,7 +3,9 @@ import { TerminalWindowIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
+import { CodeBlock } from "@/components/code-block";
 import { CopyButton } from "@/components/copy-button";
+import { PaneToolbar } from "@/components/pane-toolbar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -245,8 +247,8 @@ function Lab({
               <TabsTab value="findings">Findings</TabsTab>
             </TabsList>
           </SidebarHeader>
-          <SidebarContent>
-            <TabsPanel value="settings" className="flex flex-col gap-5">
+          <SidebarContent className="gap-0 p-0">
+            <TabsPanel value="settings" className="flex flex-col gap-5 p-3">
               <Hint label="Turn every switch off" shortcut="mod+alt+r">
                 <Button
                   size="xs"
@@ -289,16 +291,16 @@ function Lab({
                 </SegmentedControl>
               </div>
             </TabsPanel>
-            <TabsPanel value="agent">
+            <TabsPanel value="agent" className="flex min-h-0 flex-col">
               <AgentView snapshot={bridge.snapshot} onRefresh={bridge.refresh} />
             </TabsPanel>
-            <TabsPanel value="code" className="flex flex-col gap-2">
-              <div className="flex justify-end">
+            <TabsPanel value="code" className="flex min-h-0 flex-col">
+              <PaneToolbar title={`${experiment.id}.tsx`}>
                 <CopyButton text={code} label="Copy the component code" />
-              </div>
-              <pre className="overflow-auto rounded-lg bg-muted p-3 font-mono text-xs">{code}</pre>
+              </PaneToolbar>
+              <CodeBlock code={code} lang="tsx" aria-label="Component code" />
             </TabsPanel>
-            <TabsPanel value="findings">
+            <TabsPanel value="findings" className="flex min-h-0 flex-col">
               <Notes id={experiment.id} />
             </TabsPanel>
           </SidebarContent>

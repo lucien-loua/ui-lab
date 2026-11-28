@@ -3,6 +3,8 @@ import { PlayIcon } from "@phosphor-icons/react";
 import type { AgentStep } from "@ui-sdk/react/agent";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRef, useState } from "react";
+import { CodeBlock } from "@/components/code-block";
+import { CodeEditor } from "@/components/code-editor";
 import { CopyButton } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -13,7 +15,6 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import { History } from "@/lab/history";
 import { useRuns, type Example, type Mode, type Query, type Run } from "@/lab/runs";
 import type { Experiment } from "@/lab/types";
@@ -198,11 +199,10 @@ function AgentConsole({
             <FieldLabel className="sr-only">
               {mode === "act" ? "Steps for act()" : "Input for query()"}
             </FieldLabel>
-            <Textarea
+            <CodeEditor
+              lang="json"
               value={source}
               onValueChange={(text) => setDrafts((all) => ({ ...all, [mode]: text }))}
-              spellCheck={false}
-              variant="editor"
             />
             {problem && <FieldError className="border-t px-3 py-1.5">{problem}</FieldError>}
           </Field>
@@ -237,16 +237,19 @@ function AgentConsole({
                   </span>
                 )}
               </div>
-              <pre
-                data-slot="console-result"
-                tabIndex={0}
-                aria-label="Result"
-                className="min-h-0 flex-1 overflow-auto p-3 font-mono text-xs whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
-              >
-                {shown
-                  ? JSON.stringify(shown.result, null, 2)
-                  : "Run a step or a query to see what the agent gets back."}
-              </pre>
+              {shown ? (
+                <CodeBlock
+                  code={JSON.stringify(shown.result, null, 2)}
+                  lang="json"
+                  aria-label="Result"
+                  data-slot="console-result"
+                  className="whitespace-pre-wrap"
+                />
+              ) : (
+                <p data-slot="console-result" className="p-3 font-mono text-xs">
+                  Run a step or a query to see what the agent gets back.
+                </p>
+              )}
             </TabsPanel>
             <TabsPanel value="history" className="min-h-0 overflow-auto border-t">
               <History

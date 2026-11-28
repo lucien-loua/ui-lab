@@ -9,9 +9,9 @@ const textareaVariants = cva(
     variants: {
       variant: {
         default: "field-sizing-content h-auto min-h-16 py-2",
-        // Fills a flex column, like a code editor in a panel.
-        editor:
-          "field-sizing-fixed min-h-0 flex-1 resize-none rounded-none border-0 p-3 font-mono text-xs focus-visible:ring-inset md:text-xs dark:bg-transparent",
+        // Sits over highlighted code: only the caret and the selection show.
+        overlay:
+          "field-sizing-fixed h-full resize-none overflow-hidden rounded-none border-0 text-transparent caret-foreground selection:bg-primary/15 selection:text-transparent focus-visible:ring-1 focus-visible:ring-inset md:text-xs dark:bg-transparent",
       },
     },
   },
