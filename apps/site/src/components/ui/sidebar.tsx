@@ -11,7 +11,6 @@ import {
   ResizablePanel,
   createResizableController,
 } from "@/components/ui/resizable";
-import { headerAction } from "@/lib/header-action";
 import { useWide } from "@/lib/use-wide";
 
 // ui-sdk ships no sidebar: resizable columns on wide screens, its Drawer on narrow ones.
@@ -175,9 +174,8 @@ function SidebarTrigger({
   return (
     <Hint label={label} shortcut={side === "left" ? "mod+b" : "mod+alt+b"}>
       <Button
-        variant="ghost"
+        variant="toolbar"
         size="icon"
-        className={headerAction}
         aria-label={label}
         aria-expanded={desktop ? open[side] : drawer === side}
         aria-controls={desktop ? panelId(side) : undefined}

@@ -33,7 +33,6 @@ import { Notes } from "@/lab/notes";
 import { AgentView } from "@/lab/observation";
 import type { Experiment, Settings } from "@/lab/types";
 import { useBridge, type Policy } from "@/lab/use-bridge";
-import { headerAction } from "@/lib/header-action";
 import { site } from "@/lib/site";
 
 const environment = [
@@ -151,9 +150,8 @@ function Lab({
             <ThemeToggle />
             <Hint label="Toggle panel" shortcut="mod+j">
               <Button
-                variant="ghost"
+                variant="toolbar"
                 size="icon"
-                className={headerAction}
                 aria-label="Toggle panel"
                 aria-expanded={panelOpen}
                 onClick={togglePanel}

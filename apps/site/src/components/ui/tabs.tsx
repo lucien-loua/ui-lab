@@ -6,6 +6,7 @@ import {
   TabsTabIcon as TabsTabIconPrimitive,
   TabsPanel as TabsPanelPrimitive,
 } from "@ui-sdk/react/tabs";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cx } from "@/lib/cx";
 
 function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive>) {
@@ -17,18 +18,27 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
   );
 }
 
+const tabsListVariants = cva(
+  "relative isolate inline-flex w-fit items-center rounded-lg bg-muted p-[3px] text-muted-foreground data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col",
+  {
+    defaultVariants: { size: "default" },
+    variants: {
+      size: { default: "h-8", sm: "h-7" },
+    },
+  },
+);
+
 // The list draws the indicator itself: without it, the selected tab has no background.
 function TabsList({
   className,
   children,
+  size = "default",
   ...props
-}: React.ComponentProps<typeof TabsListPrimitive>) {
+}: React.ComponentProps<typeof TabsListPrimitive> & VariantProps<typeof tabsListVariants>) {
   return (
     <TabsListPrimitive
-      className={cx(
-        "relative isolate inline-flex h-8 w-fit items-center rounded-lg bg-muted p-[3px] text-muted-foreground data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col",
-        className,
-      )}
+      data-size={size}
+      className={cx(tabsListVariants({ size }), className)}
       {...props}
     >
       {typeof children === "function" ? (
@@ -62,7 +72,7 @@ function TabsTab({ className, ...props }: React.ComponentProps<typeof TabsTabPri
   return (
     <TabsTabPrimitive
       className={cx(
-        "inline-flex h-full items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap hover:text-foreground data-selected:text-foreground data-[orientation=vertical]:w-full outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex h-full items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm in-data-[size=sm]:text-xs font-medium whitespace-nowrap hover:text-foreground data-selected:text-foreground data-[orientation=vertical]:w-full outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -78,4 +88,4 @@ function TabsPanel({ className, ...props }: React.ComponentProps<typeof TabsPane
   return <TabsPanelPrimitive className={cx("flex-1 text-sm outline-none", className)} {...props} />;
 }
 
-export { Tabs, TabsList, TabsTab, TabsTabIcon, TabsPanel };
+export { Tabs, TabsList, TabsTab, TabsTabIcon, TabsPanel, tabsListVariants };

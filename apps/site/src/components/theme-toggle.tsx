@@ -20,7 +20,8 @@ function ThemeToggle() {
         aria-label="Dark mode"
         pressed={dark}
         onPressedChange={change}
-        className="size-8 min-w-8 px-0 data-pressed:bg-transparent data-pressed:hover:bg-muted dark:hover:bg-muted/50 dark:data-pressed:hover:bg-muted/50"
+        variant="ghost"
+        size="icon"
       >
         <MoonIcon aria-hidden weight={dark ? "fill" : "regular"} />
       </Toggle>

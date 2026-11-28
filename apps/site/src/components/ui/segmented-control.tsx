@@ -3,18 +3,29 @@ import {
   SegmentedControlIndicator as SegmentedControlIndicatorPrimitive,
   SegmentedControlItem as SegmentedControlItemPrimitive,
 } from "@ui-sdk/react/segmented-control";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cx } from "@/lib/cx";
+
+const segmentedControlVariants = cva(
+  "relative isolate inline-flex w-fit items-center rounded-lg bg-muted p-[3px] data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col",
+  {
+    defaultVariants: { size: "default" },
+    variants: {
+      size: { default: "h-8", sm: "h-7" },
+    },
+  },
+);
 
 function SegmentedControl({
   className,
+  size = "default",
   ...props
-}: React.ComponentProps<typeof SegmentedControlPrimitive>) {
+}: React.ComponentProps<typeof SegmentedControlPrimitive> &
+  VariantProps<typeof segmentedControlVariants>) {
   return (
     <SegmentedControlPrimitive
-      className={cx(
-        "relative isolate inline-flex h-8 w-fit items-center rounded-lg bg-muted p-[3px] data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col",
-        className,
-      )}
+      data-size={size}
+      className={cx(segmentedControlVariants({ size }), className)}
       {...props}
     />
   );
@@ -42,7 +53,7 @@ function SegmentedControlItem({
   return (
     <SegmentedControlItemPrimitive
       className={cx(
-        "inline-flex h-full items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium text-muted-foreground data-checked:text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex h-full items-center justify-center gap-1.5 rounded-md px-2 text-sm in-data-[size=sm]:text-xs font-medium text-muted-foreground data-checked:text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -50,4 +61,9 @@ function SegmentedControlItem({
   );
 }
 
-export { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem };
+export {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+  segmentedControlVariants,
+};

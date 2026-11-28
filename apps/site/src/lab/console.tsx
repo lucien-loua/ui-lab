@@ -144,7 +144,8 @@ function AgentConsole({
       <div className="flex shrink-0 items-center gap-3 border-b px-3 py-1.5">
         <SegmentedControl
           aria-label="Bridge method"
-          className="h-7 shrink-0"
+          size="sm"
+          className="shrink-0"
           value={mode}
           onValueChange={(value) => {
             if (!value) return;
@@ -153,10 +154,10 @@ function AgentConsole({
           }}
         >
           <SegmentedControlIndicator />
-          <SegmentedControlItem value="act" className="font-mono text-xs">
+          <SegmentedControlItem value="act" className="font-mono">
             act()
           </SegmentedControlItem>
-          <SegmentedControlItem value="query" className="font-mono text-xs">
+          <SegmentedControlItem value="query" className="font-mono">
             query()
           </SegmentedControlItem>
         </SegmentedControl>
@@ -201,7 +202,7 @@ function AgentConsole({
               value={source}
               onValueChange={(text) => setDrafts((all) => ({ ...all, [mode]: text }))}
               spellCheck={false}
-              className="field-sizing-fixed min-h-0 flex-1 resize-none rounded-none border-0 p-3 font-mono text-xs focus-visible:ring-inset md:text-xs dark:bg-transparent"
+              variant="editor"
             />
             {problem && <FieldError className="border-t px-3 py-1.5">{problem}</FieldError>}
           </Field>
@@ -213,13 +214,9 @@ function AgentConsole({
             onValueChange={(value) => value && setView(value)}
             className="h-full gap-0"
           >
-            <TabsList aria-label="Output" className="m-1 h-7 shrink-0">
-              <TabsTab value="result" className="text-xs">
-                Result
-              </TabsTab>
-              <TabsTab value="history" className="text-xs">
-                History ({history.runs.length})
-              </TabsTab>
+            <TabsList aria-label="Output" size="sm" className="m-1 shrink-0">
+              <TabsTab value="result">Result</TabsTab>
+              <TabsTab value="history">History ({history.runs.length})</TabsTab>
             </TabsList>
             <TabsPanel
               value="result"

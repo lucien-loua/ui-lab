@@ -3,17 +3,38 @@ import {
   ToggleGroup as ToggleGroupPrimitive,
   ToggleIcon as ToggleIconPrimitive,
 } from "@ui-sdk/react/toggle";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cx } from "@/lib/cx";
 
-function Toggle({ className, ...props }: React.ComponentProps<typeof TogglePrimitive>) {
+const toggleVariants = cva(
+  "inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    defaultVariants: {
+      size: "default",
+      variant: "default",
+    },
+    variants: {
+      size: {
+        default: "h-8 min-w-8 px-2.5",
+        icon: "size-8",
+      },
+      variant: {
+        default: "hover:bg-muted data-pressed:bg-muted",
+        // No background once pressed: the icon or label has to show the state.
+        ghost: "hover:bg-muted dark:hover:bg-muted/50",
+      },
+    },
+  },
+);
+
+function Toggle({
+  className,
+  variant,
+  size,
+  ...props
+}: React.ComponentProps<typeof TogglePrimitive> & VariantProps<typeof toggleVariants>) {
   return (
-    <TogglePrimitive
-      className={cx(
-        "inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-lg px-2.5 text-sm font-medium transition-all hover:bg-muted data-pressed:bg-muted outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    />
+    <TogglePrimitive className={cx(toggleVariants({ size, variant }), className)} {...props} />
   );
 }
 
@@ -33,4 +54,4 @@ function ToggleIcon({ className, ...props }: React.ComponentProps<typeof ToggleI
   return <ToggleIconPrimitive className={cx("", className)} {...props} />;
 }
 
-export { Toggle, ToggleGroup, ToggleIcon };
+export { Toggle, ToggleGroup, ToggleIcon, toggleVariants };
