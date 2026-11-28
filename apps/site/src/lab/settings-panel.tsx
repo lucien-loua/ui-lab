@@ -100,7 +100,6 @@ function ChoiceRow({
     <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5">
       <span className="text-xs">{label}</span>
       <SegmentedControl
-        size="sm"
         aria-label={label}
         value={value}
         onValueChange={(next) => next && onValueChange(next)}
@@ -194,7 +193,7 @@ function Section({
         <AccordionTrigger variant="section">
           <span className="flex-1">{title}</span>
           {active > 0 && (
-            <span className="rounded-full bg-primary px-1.5 text-primary-foreground tabular-nums">
+            <span className="rounded-full bg-primary px-1 text-primary-foreground tabular-nums">
               {active}
               <span className="sr-only"> active</span>
             </span>
@@ -251,7 +250,6 @@ function SettingsPanel({
       <PaneToolbar title={`${active} active`}>
         <Hint label="Turn every setting off" shortcut="mod+alt+r">
           <Button
-            size="xs"
             variant="ghost"
             className="aria-disabled:opacity-50"
             aria-disabled={active === 0 || undefined}
@@ -261,7 +259,8 @@ function SettingsPanel({
           </Button>
         </Hint>
       </PaneToolbar>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      {/* relative: the switches' hidden inputs are absolute, and must scroll with this list. */}
+      <div className="relative min-h-0 flex-1 overflow-y-auto">
         <Accordion
           multiple
           aria-label="Settings"

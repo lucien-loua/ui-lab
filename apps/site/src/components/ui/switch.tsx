@@ -8,7 +8,7 @@ function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimi
   return (
     <SwitchPrimitive
       className={cx(
-        "peer group/switch inline-flex h-[18px] w-8 shrink-0 items-center rounded-full border border-transparent transition-all data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        "peer group/switch relative inline-flex h-4.5 w-8 shrink-0 items-center rounded-full border border-transparent transition-all data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}

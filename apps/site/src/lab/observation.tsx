@@ -12,7 +12,7 @@ function AgentView({ snapshot, onRefresh }: { snapshot: AgentComponent[]; onRefr
       <PaneToolbar title="snapshot()">
         <CopyButton text={json} label="Copy the snapshot" />
         <Hint label="Take a new snapshot()">
-          <Button size="xs" variant="ghost" onClick={onRefresh}>
+          <Button variant="ghost" onClick={onRefresh}>
             Read again
           </Button>
         </Hint>

@@ -212,14 +212,14 @@ function Lab({
       <Sidebar data-agent-hidden side="right" title="Inspector">
         <Tabs defaultValue="settings" className="min-h-0 flex-1 gap-0">
           <SidebarHeader className="@container px-3">
-            <TabsList aria-label="Inspector" size="sm">
+            <TabsList aria-label="Inspector">
               {inspectorTabs.map(({ value, label, Icon }) => (
                 <TabsTab key={value} value={value} className="group/tab">
                   <TabsTabIcon>
                     <Icon weight="fill" />
                   </TabsTabIcon>
                   {/* A narrow sidebar names only the selected tab; the others keep their name unseen. */}
-                  <span className="@max-[20rem]:group-not-data-selected/tab:sr-only">{label}</span>
+                  <span className="@max-xs:group-not-data-selected/tab:sr-only">{label}</span>
                 </TabsTab>
               ))}
             </TabsList>

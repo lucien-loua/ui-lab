@@ -15,7 +15,6 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <Hint label={state === "copied" ? "Copied" : label} closeOnPress={false}>
       <Button
-        size="xs"
         variant="ghost"
         aria-label={label}
         onClick={() =>

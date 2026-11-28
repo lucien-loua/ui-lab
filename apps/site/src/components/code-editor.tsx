@@ -15,7 +15,7 @@ function CodeEditor({
   lang: Language;
 }) {
   return (
-    <div className="min-h-0 flex-1 overflow-auto">
+    <div className="min-h-0 flex-1 overflow-auto no-scrollbar scroll-fade">
       <div className="grid min-h-full grid-cols-1">
         <pre aria-hidden data-slot="code-editor-highlight" className={metrics}>
           {/* The space gives a final empty line its height. */}

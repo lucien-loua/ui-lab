@@ -145,7 +145,7 @@ function AgentConsole({
       <div className="flex shrink-0 items-center gap-3 border-b px-3 py-1.5">
         <SegmentedControl
           aria-label="Bridge method"
-          size="sm"
+
           className="shrink-0"
           value={mode}
           onValueChange={(value) => {
@@ -168,7 +168,6 @@ function AgentConsole({
             .map((example) => (
               <Button
                 key={example.label}
-                size="xs"
                 variant={source === format(example) ? "secondary" : "ghost"}
                 aria-pressed={source === format(example)}
                 onClick={() => edit(mode, format(example))}
@@ -178,12 +177,7 @@ function AgentConsole({
             ))}
         </div>
         <Hint label={mode === "act" ? "Run the steps" : "Run the query"} shortcut="mod+enter">
-          <Button
-            size="sm"
-            disabled={running}
-            focusableWhenDisabled
-            onClick={() => void run(mode, source)}
-          >
+          <Button disabled={running} focusableWhenDisabled onClick={() => void run(mode, source)}>
             <PlayIcon aria-hidden weight="fill" data-icon="inline-start" />
             Run
           </Button>
@@ -214,7 +208,7 @@ function AgentConsole({
             onValueChange={(value) => value && setView(value)}
             className="h-full gap-0"
           >
-            <TabsList aria-label="Output" size="sm" className="m-1 shrink-0">
+            <TabsList aria-label="Output" className="m-1 shrink-0">
               <TabsTab value="result">
                 <TabsTabIcon>
                   <BracketsCurlyIcon weight="fill" />

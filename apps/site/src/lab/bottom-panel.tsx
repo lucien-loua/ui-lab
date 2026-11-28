@@ -24,7 +24,7 @@ function BottomPanel({
 }) {
   return (
     <Tabs defaultValue="console" data-agent-hidden className="h-full gap-0">
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b px-3 py-1">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b px-3 py-1.5">
         <TabsList aria-label="Panel">
           <TabsTab value="console">
             <TabsTabIcon>
@@ -40,7 +40,7 @@ function BottomPanel({
           </TabsTab>
         </TabsList>
         <Hint label="Close panel" shortcut="mod+j">
-          <Button size="icon-sm" variant="ghost" aria-label="Close panel" onClick={onClose}>
+          <Button size="icon" variant="ghost" aria-label="Close panel" onClick={onClose}>
             <XIcon aria-hidden />
           </Button>
         </Hint>
@@ -49,7 +49,7 @@ function BottomPanel({
       <TabsPanel value="console" keepMounted className="min-h-0 overflow-hidden">
         <AgentConsole experiment={experiment} act={act} query={query} />
       </TabsPanel>
-      <TabsPanel value="journal" className="min-h-0 overflow-auto p-3">
+      <TabsPanel value="journal" className="min-h-0 overflow-hidden">
         <Journal journal={journal} onClear={onClear} />
       </TabsPanel>
     </Tabs>

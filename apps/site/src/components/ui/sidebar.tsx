@@ -71,7 +71,7 @@ function SidebarProvider({
         autoSaveId="sidebar-columns"
         onLayoutCommit={read}
         data-slot="sidebar-provider"
-        className={cn("h-svh rounded-none border-0", className as string)}
+        className={cn("relative h-svh rounded-none border-0", className as string)}
         {...props}
       />
     </SidebarContext>
@@ -147,7 +147,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
-      className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3", className)}
+      className={cn("relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3", className)}
       {...props}
     />
   );

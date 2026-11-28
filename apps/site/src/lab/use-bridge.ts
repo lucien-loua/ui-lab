@@ -10,7 +10,16 @@ import type { Query } from "@/lab/runs";
 
 type Policy = "allow" | "ask" | "refuse";
 
-type Entry = { id: number; time: string; source: string; text: string };
+type Change = {
+  component: string;
+  key: string;
+  previous: string;
+  value: string;
+  reason: string;
+};
+
+// A component's change, or a message about what the agent was allowed or failed to do.
+type Entry = { id: number; time: string; source: string; text?: string; change?: Change };
 
 type Pending = { step: AgentAction; answer: (yes: boolean) => void };
 
@@ -24,10 +33,12 @@ function useBridge(version: string) {
   const [webmcp, setWebmcp] = useState<boolean | null>(null);
   const nextId = useRef(0);
 
-  const log = useCallback((source: string, text: string) => {
-    const entry = { id: nextId.current++, time: new Date().toLocaleTimeString(), source, text };
+  const add = useCallback((source: string, content: Pick<Entry, "text" | "change">) => {
+    const time = new Date().toLocaleTimeString();
+    const entry = { id: nextId.current++, time, source, ...content };
     setJournal((entries) => [entry, ...entries].slice(0, 100));
   }, []);
+  const log = useCallback((source: string, text: string) => add(source, { text }), [add]);
 
   const refresh = useCallback(() => {
     setSnapshot(
@@ -64,10 +75,15 @@ function useBridge(version: string) {
     // The bridge's own allow already asks the person, so WebMCP doesn't ask twice.
     const unregister = registerTools(agent, { allow: () => true });
     const unsubscribe = agent.subscribe((change) => {
-      log(
-        change.source,
-        `${change.label ?? change.component} ${change.key}: ${show(change.previous)} → ${show(change.value)} (${change.reason})`,
-      );
+      add(change.source, {
+        change: {
+          component: change.label ?? change.component,
+          key: change.key,
+          previous: show(change.previous),
+          value: show(change.value),
+          reason: change.reason,
+        },
+      });
       // The listener runs before the component has rendered the change.
       setTimeout(refresh);
     });
@@ -75,7 +91,7 @@ function useBridge(version: string) {
       unsubscribe();
       unregister();
     };
-  }, [log, refresh]);
+  }, [add, refresh]);
 
   useEffect(() => {
     const timer = setTimeout(refresh, 50);

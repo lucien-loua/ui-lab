@@ -33,7 +33,7 @@ function History({
   return (
     <div className="flex flex-col">
       <Hint label="Forget every past run">
-        <Button size="xs" variant="ghost" className="m-1 self-end" onClick={onClear}>
+        <Button variant="ghost" className="m-1 self-end" onClick={onClear}>
           Clear history
         </Button>
       </Hint>
@@ -61,7 +61,7 @@ function History({
               </button>
               <Hint label="Run it again">
                 <Button
-                  size="icon-xs"
+                  size="icon"
                   variant="ghost"
                   className="aria-disabled:opacity-50"
                   aria-disabled={disabled || undefined}
