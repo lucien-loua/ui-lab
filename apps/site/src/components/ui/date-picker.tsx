@@ -7,7 +7,6 @@ import {
   DatePickerContent as DatePickerContentPrimitive,
   DatePickerPreset as DatePickerPresetPrimitive,
 } from "@ui-sdk/react/date-picker";
-// Unwrapped: the root finds this part by its type. Styled in styles.css.
 import {
   CalendarDay,
   CalendarGrid,

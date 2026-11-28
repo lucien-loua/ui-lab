@@ -4,7 +4,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 
 import { highlightCss } from "@/lib/highlight";
 import { themeScript } from "@/lib/theme";
-import appCss from "../styles.css?url";
+import appCss from "@/styles/global.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
