@@ -251,7 +251,7 @@ function SettingsPanel() {
         </Hint>
       </PaneToolbar>
       {/* relative: the switches' hidden inputs are absolute, and must scroll with this list. */}
-      <div className="relative min-h-0 flex-1 overflow-y-auto">
+      <div className="relative min-h-0 flex-1 overflow-y-auto scrollbar-none scroll-fade-y">
         <Accordion
           multiple
           aria-label="Settings"
