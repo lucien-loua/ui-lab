@@ -16,12 +16,19 @@ function NumberInput({ className, ...props }: React.ComponentProps<typeof Number
   );
 }
 
+// One field: the group draws the border and focus ring, with the step buttons inside.
 function NumberInputGroup({
   className,
   ...props
 }: React.ComponentProps<typeof NumberInputGroupPrimitive>) {
   return (
-    <NumberInputGroupPrimitive className={cx("flex items-center gap-1", className)} {...props} />
+    <NumberInputGroupPrimitive
+      className={cx(
+        "flex h-8 w-full items-center gap-0.5 rounded-lg border border-input bg-transparent px-0.5 transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input:disabled]:opacity-50 dark:bg-input/30",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -32,7 +39,7 @@ function NumberInputControl({
   return (
     <NumberInputControlPrimitive
       className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 text-center tabular-nums",
+        "h-full w-full min-w-0 flex-1 border-0 bg-transparent px-1 text-center text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm",
         className,
       )}
       {...props}
@@ -48,7 +55,7 @@ function NumberInputDecrement({
   return (
     <NumberInputDecrementPrimitive
       className={cx(
-        "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
+        "inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
         className,
       )}
       {...props}
@@ -66,7 +73,7 @@ function NumberInputIncrement({
   return (
     <NumberInputIncrementPrimitive
       className={cx(
-        "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
+        "inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
         className,
       )}
       {...props}

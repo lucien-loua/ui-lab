@@ -2,6 +2,8 @@ import type { Example } from "@/lab/runs";
 
 type Settings = Record<string, boolean>;
 
+type Control = { key: string; label: string; description: string };
+
 type BenchProps = {
   settings: Settings;
   // Returns false once the app has cancelled the change.
@@ -11,11 +13,11 @@ type BenchProps = {
 type Experiment = {
   id: string;
   name: string;
-  controls: { key: string; label: string }[];
+  controls: Control[];
   examples: Example[];
   // The component as an app would write it with these settings.
   code: (settings: Settings) => string;
   Bench: (props: BenchProps) => React.ReactNode;
 };
 
-export type { BenchProps, Experiment, Settings };
+export type { BenchProps, Control, Experiment, Settings };

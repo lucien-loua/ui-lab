@@ -1,7 +1,7 @@
 import { Hint } from "@/components/hint";
-import { XIcon } from "@phosphor-icons/react";
+import { XIcon, TerminalWindowIcon, ListBulletsIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui/tabs";
 import { AgentConsole } from "@/lab/console";
 import { Journal } from "@/lab/journal";
 import type { Experiment } from "@/lab/types";
@@ -26,8 +26,18 @@ function BottomPanel({
     <Tabs defaultValue="console" data-agent-hidden className="h-full gap-0">
       <div className="flex shrink-0 items-center justify-between gap-2 border-b px-3 py-1">
         <TabsList aria-label="Panel">
-          <TabsTab value="console">Console</TabsTab>
-          <TabsTab value="journal">Journal ({journal.length})</TabsTab>
+          <TabsTab value="console">
+            <TabsTabIcon>
+              <TerminalWindowIcon weight="fill" />
+            </TabsTabIcon>
+            Console
+          </TabsTab>
+          <TabsTab value="journal">
+            <TabsTabIcon>
+              <ListBulletsIcon weight="fill" />
+            </TabsTabIcon>
+            Journal ({journal.length})
+          </TabsTab>
         </TabsList>
         <Hint label="Close panel" shortcut="mod+j">
           <Button size="icon-sm" variant="ghost" aria-label="Close panel" onClick={onClose}>

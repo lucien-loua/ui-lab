@@ -1,5 +1,5 @@
 import { Hint } from "@/components/hint";
-import { PlayIcon } from "@phosphor-icons/react";
+import { PlayIcon, BracketsCurlyIcon, ClockIcon } from "@phosphor-icons/react";
 import type { AgentStep } from "@ui-sdk/react/agent";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRef, useState } from "react";
@@ -14,7 +14,7 @@ import {
   SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui/tabs";
 import { History } from "@/lab/history";
 import { useRuns, type Example, type Mode, type Query, type Run } from "@/lab/runs";
 import type { Experiment } from "@/lab/types";
@@ -215,8 +215,18 @@ function AgentConsole({
             className="h-full gap-0"
           >
             <TabsList aria-label="Output" size="sm" className="m-1 shrink-0">
-              <TabsTab value="result">Result</TabsTab>
-              <TabsTab value="history">History ({history.runs.length})</TabsTab>
+              <TabsTab value="result">
+                <TabsTabIcon>
+                  <BracketsCurlyIcon weight="fill" />
+                </TabsTabIcon>
+                Result
+              </TabsTab>
+              <TabsTab value="history">
+                <TabsTabIcon>
+                  <ClockIcon weight="fill" />
+                </TabsTabIcon>
+                History ({history.runs.length})
+              </TabsTab>
             </TabsList>
             <TabsPanel
               value="result"

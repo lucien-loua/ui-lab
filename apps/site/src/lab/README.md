@@ -6,7 +6,7 @@ One experiment per ui-sdk component, at `/lab/<id>`.
 
 1. Create `experiments/<id>.tsx` and export an `Experiment` (see `types.ts`):
    - `Bench` renders the component. Call `onChange(details)` from its change callback.
-   - `controls` lists the switches, which arrive as `settings`.
+   - `controls` lists the switches, each with a one-line `description`. They arrive as `settings`.
    - `examples` fills the console, with `steps` for `act()` or `query` for `query()`.
    - `code(settings)` returns the component as an app would write it.
 2. Add it to `experiments/index.ts`.

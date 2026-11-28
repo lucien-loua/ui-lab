@@ -31,7 +31,7 @@ function SelectBench({ settings, onChange }: BenchProps) {
   const parts = (
     <>
       <SelectLabel>Role</SelectLabel>
-      <SelectTrigger className="min-w-52">
+      <SelectTrigger className="w-full min-w-52 in-data-sized:min-w-0">
         <SelectValue />
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={settings.align}>
@@ -45,7 +45,7 @@ function SelectBench({ settings, onChange }: BenchProps) {
     </>
   );
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex flex-col items-stretch gap-2">
       {settings.multiple ? (
         <Select key="multiple" multiple {...shared}>
           {parts}
@@ -136,12 +136,20 @@ const select: Experiment = {
   id: "select",
   name: "Select",
   controls: [
-    { key: "disabled", label: "disabled" },
-    { key: "readOnly", label: "readOnly" },
-    { key: "required", label: "required" },
-    { key: "multiple", label: "multiple" },
-    { key: "items", label: "items as data" },
-    { key: "align", label: "alignItemWithTrigger" },
+    { key: "disabled", label: "disabled", description: "Can't be focused or changed." },
+    { key: "readOnly", label: "readOnly", description: "Keeps its value and refuses changes." },
+    { key: "required", label: "required", description: "The form needs a value." },
+    { key: "multiple", label: "multiple", description: "The value becomes a list." },
+    {
+      key: "items",
+      label: "items as data",
+      description: "The root knows the options while closed.",
+    },
+    {
+      key: "align",
+      label: "alignItemWithTrigger",
+      description: "Opens with the selected item on the trigger.",
+    },
   ],
   examples: [
     { label: "Choose Admin", steps: [{ ref: "Role", action: "setValue", args: ["Admin"] }] },

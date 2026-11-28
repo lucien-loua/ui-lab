@@ -1,12 +1,16 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { experiments } from "@/lab/experiments";
 import { Lab } from "@/lab/lab";
+import { readWidth } from "@/lab/width";
 import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/lab/$component")({
-  // The switches that are on, so a reload or a shared link opens the same setup.
-  validateSearch: (search: Record<string, unknown>): { on?: string } =>
-    typeof search.on === "string" && search.on ? { on: search.on } : {},
+  // The switches that are on and the width, so a reload or a shared link opens the same setup.
+  validateSearch: (search: Record<string, unknown>): { on?: string; width?: number } => {
+    const on = typeof search.on === "string" && search.on ? search.on : undefined;
+    const width = readWidth(search.width) ?? undefined;
+    return { ...(on && { on }), ...(width && { width }) };
+  },
   loader: ({ params }) => {
     if (!experiments.some((item) => item.id === params.component)) throw notFound();
   },
@@ -17,7 +21,7 @@ export const Route = createFileRoute("/lab/$component")({
 
 function Experiment() {
   const { component } = Route.useParams();
-  const { on } = Route.useSearch();
+  const { on, width } = Route.useSearch();
   const navigate = Route.useNavigate();
   const experiment = experiments.find((item) => item.id === component);
   if (!experiment) return null;
@@ -27,10 +31,14 @@ function Experiment() {
       key={experiment.id}
       experiment={experiment}
       settings={settings}
-      onSettingsChange={(next) => {
+      width={width ?? null}
+      onSetupChange={(next, nextWidth) => {
         const enabled = Object.keys(next).filter((key) => next[key]);
         void navigate({
-          search: enabled.length ? { on: enabled.join(",") } : {},
+          search: {
+            ...(enabled.length > 0 && { on: enabled.join(",") }),
+            ...(nextWidth && { width: nextWidth }),
+          },
           replace: true,
           resetScroll: false,
         });

@@ -1,5 +1,11 @@
 import { Hint } from "@/components/hint";
-import { TerminalWindowIcon } from "@phosphor-icons/react";
+import {
+  TerminalWindowIcon,
+  SlidersHorizontalIcon,
+  RobotIcon,
+  CodeIcon,
+  FileTextIcon,
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
@@ -7,7 +13,7 @@ import { CodeBlock } from "@/components/code-block";
 import { CopyButton } from "@/components/copy-button";
 import { PaneToolbar } from "@/components/pane-toolbar";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import {
   Sidebar,
@@ -18,81 +24,39 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import {
-  SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
-} from "@/components/ui/segmented-control";
-import { Switch, SwitchThumb } from "@/components/ui/switch";
-import {
   Resizable,
   ResizableHandle,
   ResizablePanel,
   createResizableController,
 } from "@/components/ui/resizable";
+import { SettingsPanel } from "@/lab/settings-panel";
 import { BottomPanel } from "@/lab/bottom-panel";
 import { experiments } from "@/lab/experiments";
 import { Notes } from "@/lab/notes";
 import { AgentView } from "@/lab/observation";
 import type { Experiment, Settings } from "@/lab/types";
-import { useBridge, type Policy } from "@/lab/use-bridge";
-import { site } from "@/lib/site";
+import { useBridge } from "@/lab/use-bridge";
+import { UiSdkLogo } from "@/components/ui-sdk-logo";
 
-const environment = [
-  { key: "rtl", label: "right to left" },
-  { key: "narrow", label: "narrow (240px)" },
+const inspectorTabs = [
+  { value: "settings", label: "Settings", Icon: SlidersHorizontalIcon },
+  { value: "agent", label: "Agent view", Icon: RobotIcon },
+  { value: "code", label: "Code", Icon: CodeIcon },
+  { value: "findings", label: "Findings", Icon: FileTextIcon },
 ];
-
-const guards = [
-  { key: "confirm", label: "data-agent-confirm" },
-  { key: "secret", label: "data-agent-secret" },
-  { key: "cancel", label: "app cancels agent changes" },
-];
-
-const policies: { value: Policy; label: string }[] = [
-  { value: "allow", label: "Allow" },
-  { value: "ask", label: "Ask me" },
-  { value: "refuse", label: "Refuse" },
-];
-
-function Switches({
-  title,
-  controls,
-  settings,
-  onToggle,
-}: {
-  title: string;
-  controls: { key: string; label: string }[];
-  settings: Settings;
-  onToggle: (key: string, on: boolean) => void;
-}) {
-  return (
-    <fieldset className="flex min-w-0 flex-col gap-2">
-      <legend className="mb-2 text-xs font-medium text-muted-foreground">{title}</legend>
-      {controls.map((control) => (
-        <label key={control.key} className="flex items-center gap-2 font-mono text-xs">
-          <Switch
-            checked={settings[control.key] ?? false}
-            onCheckedChange={(on) => onToggle(control.key, on)}
-          >
-            <SwitchThumb />
-          </Switch>
-          {control.label}
-        </label>
-      ))}
-    </fieldset>
-  );
-}
 
 function Lab({
   experiment,
   settings,
-  onSettingsChange,
+  width,
+  onSetupChange,
 }: {
   experiment: Experiment;
   settings: Settings;
-  onSettingsChange: (settings: Settings) => void;
+  width: number | null;
+  onSetupChange: (settings: Settings, width: number | null) => void;
 }) {
-  const bridge = useBridge(JSON.stringify(settings));
+  const bridge = useBridge(JSON.stringify([settings, width]));
   const [rows] = useState(createResizableController);
   const [panelOpen, setPanelOpen] = useState(true);
   const togglePanel = () => {
@@ -104,16 +68,24 @@ function Lab({
     const frame = requestAnimationFrame(() => setPanelOpen(!rows.isCollapsed("lab-panel")));
     return () => cancelAnimationFrame(frame);
   }, [rows]);
-  const toggle = (key: string, on: boolean) => onSettingsChange({ ...settings, [key]: on });
+  useShortcut("mod+alt+r", () => onSetupChange({}, null), { description: "Reset settings" });
   useShortcut("mod+j", togglePanel, { description: "Toggle panel" });
-  useShortcut("mod+alt+r", () => onSettingsChange({}), { description: "Reset settings" });
   const code = experiment.code(settings);
   const { Bench } = experiment;
 
   return (
     <SidebarProvider>
       <Sidebar data-agent-hidden title="Experiments">
-        <SidebarHeader className="font-semibold">{site.name} lab</SidebarHeader>
+        <SidebarHeader>
+          <div className="flex items-baseline gap-2">
+            <UiSdkLogo className="h-4 w-auto shrink-0" />
+            <span aria-hidden className="text-[22px] leading-none font-light text-foreground/25">
+              /
+            </span>
+            {/* 22px gives "lab" the height of the 16px logo's letters. */}
+            <span className="text-[22px] leading-none font-semibold">lab</span>
+          </div>
+        </SidebarHeader>
         <SidebarContent>
           <nav aria-label="Experiments" className="flex flex-col gap-1">
             {experiments.map((item) => (
@@ -178,7 +150,10 @@ function Lab({
                 <div className="m-auto">
                   <div
                     dir={settings.rtl ? "rtl" : "ltr"}
-                    className={settings.narrow ? "w-60" : undefined}
+                    data-sized={width ? "" : undefined}
+                    // A width of your choosing, outlined so its edges show.
+                    style={width ? { width } : undefined}
+                    className="outline-offset-4 data-sized:outline-1 data-sized:outline-border data-sized:outline-dashed"
                     data-agent-confirm={settings.confirm ? "Changes the role" : undefined}
                     data-agent-secret={settings.secret ? "" : undefined}
                   >
@@ -239,57 +214,29 @@ function Lab({
       </SidebarInset>
       <Sidebar data-agent-hidden side="right" title="Inspector">
         <Tabs defaultValue="settings" className="min-h-0 flex-1 gap-0">
-          <SidebarHeader>
-            <TabsList aria-label="Inspector">
-              <TabsTab value="settings">Settings</TabsTab>
-              <TabsTab value="agent">Agent view</TabsTab>
-              <TabsTab value="code">Code</TabsTab>
-              <TabsTab value="findings">Findings</TabsTab>
+          <SidebarHeader className="@container px-3">
+            <TabsList aria-label="Inspector" size="sm">
+              {inspectorTabs.map(({ value, label, Icon }) => (
+                <TabsTab key={value} value={value} className="group/tab">
+                  <TabsTabIcon>
+                    <Icon weight="fill" />
+                  </TabsTabIcon>
+                  {/* A narrow sidebar names only the selected tab; the others keep their name unseen. */}
+                  <span className="@max-[20rem]:group-not-data-selected/tab:sr-only">{label}</span>
+                </TabsTab>
+              ))}
             </TabsList>
           </SidebarHeader>
           <SidebarContent className="gap-0 p-0">
-            <TabsPanel value="settings" className="flex flex-col gap-5 p-3">
-              <Hint label="Turn every switch off" shortcut="mod+alt+r">
-                <Button
-                  size="xs"
-                  variant="outline"
-                  className="self-end aria-disabled:opacity-50"
-                  aria-disabled={!Object.values(settings).some(Boolean) || undefined}
-                  onClick={() => onSettingsChange({})}
-                >
-                  Reset
-                </Button>
-              </Hint>
-              <div className="flex flex-col gap-5">
-                <Switches
-                  title="Component"
-                  controls={experiment.controls}
-                  settings={settings}
-                  onToggle={toggle}
-                />
-                <Switches
-                  title="Environment"
-                  controls={environment}
-                  settings={settings}
-                  onToggle={toggle}
-                />
-                <Switches title="Guards" controls={guards} settings={settings} onToggle={toggle} />
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-muted-foreground">Agent steps</span>
-                <SegmentedControl
-                  aria-label="Agent steps"
-                  value={bridge.policy}
-                  onValueChange={(value) => value && bridge.setPolicy(value as Policy)}
-                >
-                  <SegmentedControlIndicator />
-                  {policies.map((policy) => (
-                    <SegmentedControlItem key={policy.value} value={policy.value}>
-                      {policy.label}
-                    </SegmentedControlItem>
-                  ))}
-                </SegmentedControl>
-              </div>
+            <TabsPanel value="settings" className="flex min-h-0 flex-col">
+              <SettingsPanel
+                controls={experiment.controls}
+                settings={settings}
+                width={width}
+                onSetupChange={onSetupChange}
+                policy={bridge.policy}
+                onPolicyChange={bridge.setPolicy}
+              />
             </TabsPanel>
             <TabsPanel value="agent" className="flex min-h-0 flex-col">
               <AgentView snapshot={bridge.snapshot} onRefresh={bridge.refresh} />

@@ -6,6 +6,7 @@ import {
   AccordionTrigger as AccordionTriggerPrimitive,
   AccordionPanel as AccordionPanelPrimitive,
 } from "@ui-sdk/react/accordion";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cx } from "@/lib/cx";
 
 function Accordion({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive>) {
@@ -28,17 +29,30 @@ function AccordionHeader({
   return <AccordionHeaderPrimitive className={cx("flex", className)} {...props} />;
 }
 
+const accordionTriggerVariants = cva(
+  "group/accordion-trigger flex flex-1 items-center justify-between gap-4 border border-transparent text-start font-medium transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+  {
+    defaultVariants: { variant: "default" },
+    variants: {
+      variant: {
+        default: "rounded-lg py-2.5 text-sm hover:underline",
+        // A full-width heading, for a list of sections in a panel.
+        section: "px-3 py-2 text-xs hover:bg-muted focus-visible:ring-inset",
+      },
+    },
+  },
+);
+
 function AccordionTrigger({
   className,
   children,
+  variant,
   ...props
-}: React.ComponentProps<typeof AccordionTriggerPrimitive>) {
+}: React.ComponentProps<typeof AccordionTriggerPrimitive> &
+  VariantProps<typeof accordionTriggerVariants>) {
   return (
     <AccordionTriggerPrimitive
-      className={cx(
-        "group/accordion-trigger flex flex-1 items-center justify-between gap-4 rounded-lg border border-transparent py-2.5 text-start text-sm font-medium transition-all hover:underline outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
-        className,
-      )}
+      className={cx(accordionTriggerVariants({ variant }), className)}
       {...props}
     >
       {typeof children === "function" ? (
