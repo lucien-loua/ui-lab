@@ -10,7 +10,7 @@ One experiment per ui-sdk component, at `/lab/<id>`.
 | `console/`     | `act()` and `query()`, their examples and history |
 | `inspector/`   | The right sidebar: settings, snapshot and code    |
 | `panel/`       | The bottom panel and its journal                  |
-| `experiments/` | One file per component                            |
+| `experiments/` | One folder per component                          |
 
 The page itself is `lab.tsx`, with the left sidebar, header and bench beside it.
 
@@ -20,13 +20,19 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
 
 ## Add an experiment
 
-1. Create `experiments/<id>.tsx` and export an `Experiment` (see `types.ts`):
-   - `Bench` renders the component. Call `onChange(details)` from its change callback.
-   - `controls` lists the switches, each with a one-line `description`. They arrive as `settings`.
-   - `examples` fills the console menu: a `description`, with `steps` for `act()` or `query` for `query()`.
-   - `code(settings)` returns the component as an app would write it.
+1. Create `experiments/<id>/` with:
+   - `<id>.bench.tsx`: the component shown in the centre. Call `onChange(details)` from
+     its change callback.
+   - `<id>.code.ts`: a function of the settings that returns the component as an app would
+     write it.
+   - `index.tsx`: the `Experiment` (see `types.ts`), with its `controls`, which arrive as
+     `settings` and each take a one-line `description`, and its `examples` for the console
+     menu: a `description`, with `steps` for `act()` or `query` for `query()`.
+   - `<id>.test.tsx`: copy `experiments/select/select.test.tsx` and adapt it.
 2. Add it to `experiments/index.ts`.
-3. Copy `experiments/select.test.tsx` and adapt it.
+
+`.bench.tsx` is also the name Vitest gives to benchmarks. `bun run test` ignores these
+files; `vp test bench` would pick them up and find nothing to measure.
 
 The agent sees only the bench. Mark anything else you add to the page with `data-agent-hidden`.
 

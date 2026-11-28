@@ -1,0 +1,77 @@
+import type { Settings } from "@/lab/types";
+import { roles } from "@/lab/experiments/select/select.bench";
+
+const literal = (role: (typeof roles)[number]) =>
+  `  { value: "${role.value}", label: "${role.label}"${role.disabled ? ", disabled: true" : ""} },`;
+
+function selectCode(settings: Settings) {
+  const root = [
+    settings.multiple && "multiple",
+    settings.items && "items={roles}",
+    settings.disabled && "disabled",
+    settings.readOnly && "readOnly",
+    settings.required && "required",
+    'name="role"',
+    'placeholder="Select a role"',
+  ].filter(Boolean);
+  const content = settings.align ? " alignItemWithTrigger" : "";
+  const guards = [
+    settings.confirm && 'data-agent-confirm="Changes the role"',
+    settings.secret && "data-agent-secret",
+  ].filter(Boolean);
+  const cancel = settings.cancel
+    ? [
+        "onValueChange={(value, details) => {",
+        '  if (details.source === "agent") details.cancel();',
+        "}}",
+      ]
+    : [];
+
+  const select = `<Select
+${[...root, ...cancel].map((line) => `  ${line}`).join("\n")}
+>
+  <SelectLabel>Role</SelectLabel>
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent${content}>
+    {roles.map((role) => (
+      <SelectItem key={role.value} value={role.value} disabled={role.disabled}>
+        {role.label}
+        <SelectItemIndicator />
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>`;
+  const body =
+    guards.length || settings.rtl
+      ? `<div ${[settings.rtl && 'dir="rtl"', ...guards].filter(Boolean).join(" ")}>
+${select.replace(/^/gm, "  ")}
+</div>`
+      : select;
+
+  return `import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const roles = [
+${roles.map(literal).join("\n")}
+];
+
+function RoleSelect() {
+  return (
+${body.replace(/^/gm, "    ")}
+  );
+}
+
+export { RoleSelect };
+`;
+}
+
+export { selectCode };

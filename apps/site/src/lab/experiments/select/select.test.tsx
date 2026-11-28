@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { describe, expect, test } from "vite-plus/test";
-import { select, SelectBench } from "@/lab/experiments/select";
+import { select } from "@/lab/experiments/select";
+import { SelectBench } from "@/lab/experiments/select/select.bench";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
