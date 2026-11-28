@@ -1,0 +1,168 @@
+import type { BenchProps, Experiment, Settings } from "@/lab/types";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const roles = [
+  { value: "viewer", label: "Viewer" },
+  { value: "editor", label: "Editor" },
+  { value: "admin", label: "Admin" },
+  { value: "owner", label: "Owner", disabled: true },
+];
+
+function SelectBench({ settings, onChange }: BenchProps) {
+  const shared = {
+    items: settings.items ? roles : undefined,
+    disabled: settings.disabled,
+    readOnly: settings.readOnly,
+    required: settings.required,
+    placeholder: "Select a role",
+    name: "role",
+    onValueChange: (_: unknown, details: { source: string; cancel: () => void }) => {
+      onChange(details);
+    },
+  };
+  const parts = (
+    <>
+      <SelectLabel>Role</SelectLabel>
+      <SelectTrigger className="min-w-52">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent alignItemWithTrigger={settings.align}>
+        {roles.map((role) => (
+          <SelectItem key={role.value} value={role.value} disabled={role.disabled}>
+            {role.label}
+            <SelectItemIndicator />
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </>
+  );
+  return (
+    <div className="flex flex-col items-start gap-2">
+      {settings.multiple ? (
+        <Select key="multiple" multiple {...shared}>
+          {parts}
+        </Select>
+      ) : (
+        <Select key="single" {...shared}>
+          {parts}
+        </Select>
+      )}
+    </div>
+  );
+}
+
+const literal = (role: (typeof roles)[number]) =>
+  `  { value: "${role.value}", label: "${role.label}"${role.disabled ? ", disabled: true" : ""} },`;
+
+function code(settings: Settings) {
+  const root = [
+    settings.multiple && "multiple",
+    settings.items && "items={roles}",
+    settings.disabled && "disabled",
+    settings.readOnly && "readOnly",
+    settings.required && "required",
+    'name="role"',
+    'placeholder="Select a role"',
+  ].filter(Boolean);
+  const content = settings.align ? " alignItemWithTrigger" : "";
+  const guards = [
+    settings.confirm && 'data-agent-confirm="Changes the role"',
+    settings.secret && "data-agent-secret",
+  ].filter(Boolean);
+  const cancel = settings.cancel
+    ? [
+        "onValueChange={(value, details) => {",
+        '  if (details.source === "agent") details.cancel();',
+        "}}",
+      ]
+    : [];
+
+  const select = `<Select
+${[...root, ...cancel].map((line) => `  ${line}`).join("\n")}
+>
+  <SelectLabel>Role</SelectLabel>
+  <SelectTrigger>
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent${content}>
+    {roles.map((role) => (
+      <SelectItem key={role.value} value={role.value} disabled={role.disabled}>
+        {role.label}
+        <SelectItemIndicator />
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>`;
+  const body =
+    guards.length || settings.rtl
+      ? `<div ${[settings.rtl && 'dir="rtl"', ...guards].filter(Boolean).join(" ")}>
+${select.replace(/^/gm, "  ")}
+</div>`
+      : select;
+
+  return `import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const roles = [
+${roles.map(literal).join("\n")}
+];
+
+function RoleSelect() {
+  return (
+${body.replace(/^/gm, "    ")}
+  );
+}
+
+export { RoleSelect };
+`;
+}
+
+const select: Experiment = {
+  id: "select",
+  name: "Select",
+  controls: [
+    { key: "disabled", label: "disabled" },
+    { key: "readOnly", label: "readOnly" },
+    { key: "required", label: "required" },
+    { key: "multiple", label: "multiple" },
+    { key: "items", label: "items as data" },
+    { key: "align", label: "alignItemWithTrigger" },
+  ],
+  examples: [
+    { label: "Choose Admin", steps: [{ ref: "Role", action: "setValue", args: ["Admin"] }] },
+    { label: "Unknown option", steps: [{ ref: "Role", action: "setValue", args: ["Guest"] }] },
+    { label: "Disabled option", steps: [{ ref: "Role", action: "setValue", args: ["Owner"] }] },
+    { label: "Open the list", steps: [{ ref: "Role", action: "open" }] },
+    {
+      label: "Set, then check",
+      steps: [
+        { ref: "Role", action: "setValue", args: ["Editor"] },
+        { ref: "Role", action: "expect", args: ["Editor"] },
+      ],
+    },
+    { label: "Read the select", query: { text: "Role" } },
+    { label: "List its options", query: { within: "Role" } },
+    { label: "Search an option", query: { within: "Role", text: "ed" } },
+    { label: "By kind", query: { kind: "select" } },
+    { label: "Unknown name", query: { within: "Team" } },
+  ],
+  code,
+  Bench: SelectBench,
+};
+
+export { select, SelectBench };

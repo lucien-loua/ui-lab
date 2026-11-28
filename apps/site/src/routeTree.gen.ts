@@ -10,17 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as LabComponentRouteImport } from './routes/lab.$component'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ComponentsRoute = ComponentsRouteImport.update({
-  id: '/components',
-  path: '/components',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -28,35 +23,40 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LabComponentRoute = LabComponentRouteImport.update({
+  id: '/lab/$component',
+  path: '/lab/$component',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/components': typeof ComponentsRoute
   '/mcp': typeof McpRoute
+  '/lab/$component': typeof LabComponentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/components': typeof ComponentsRoute
   '/mcp': typeof McpRoute
+  '/lab/$component': typeof LabComponentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/components': typeof ComponentsRoute
   '/mcp': typeof McpRoute
+  '/lab/$component': typeof LabComponentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/components' | '/mcp'
+  fullPaths: '/' | '/mcp' | '/lab/$component'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/components' | '/mcp'
-  id: '__root__' | '/' | '/components' | '/mcp'
+  to: '/' | '/mcp' | '/lab/$component'
+  id: '__root__' | '/' | '/mcp' | '/lab/$component'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ComponentsRoute: typeof ComponentsRoute
   McpRoute: typeof McpRoute
+  LabComponentRoute: typeof LabComponentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,13 +68,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/components': {
-      id: '/components'
-      path: '/components'
-      fullPath: '/components'
-      preLoaderRoute: typeof ComponentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/mcp': {
       id: '/mcp'
       path: '/mcp'
@@ -82,13 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lab/$component': {
+      id: '/lab/$component'
+      path: '/lab/$component'
+      fullPath: '/lab/$component'
+      preLoaderRoute: typeof LabComponentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ComponentsRoute: ComponentsRoute,
   McpRoute: McpRoute,
+  LabComponentRoute: LabComponentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

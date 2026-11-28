@@ -1,4 +1,5 @@
 import {
+  createResizableController,
   Resizable as ResizablePrimitive,
   ResizablePanel as ResizablePanelPrimitive,
   ResizableHandle as ResizableHandlePrimitive,
@@ -31,4 +32,4 @@ function ResizableHandle({
   );
 }
 
-export { Resizable, ResizablePanel, ResizableHandle };
+export { Resizable, ResizablePanel, ResizableHandle, createResizableController };

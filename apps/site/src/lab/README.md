@@ -1,0 +1,42 @@
+# Lab
+
+One experiment per ui-sdk component, at `/lab/<id>`.
+
+## Add an experiment
+
+1. Create `experiments/<id>.tsx` and export an `Experiment` (see `types.ts`):
+   - `Bench` renders the component. Call `onChange(details)` from its change callback.
+   - `controls` lists the switches, which arrive as `settings`.
+   - `examples` fills the console, with `steps` for `act()` or `query` for `query()`.
+   - `code(settings)` returns the component as an app would write it.
+2. Add it to `experiments/index.ts`.
+3. Copy `experiments/select.test.tsx` and adapt it.
+
+The agent sees only the bench. Mark anything else you add to the page with `data-agent-hidden`.
+
+## Commands
+
+Run from `apps/site`:
+
+| Command             | Does                          |
+| ------------------- | ----------------------------- |
+| `bun run dev`       | Starts the app on port 4000   |
+| `bun run test`      | Runs the tests                |
+| `bun run typecheck` | Checks types                  |
+| `bun run check`     | Format, lint, types and tests |
+
+## Shortcuts
+
+`mod` is ⌘ on Apple platforms and Ctrl elsewhere.
+
+| Keys        | Does                      |
+| ----------- | ------------------------- |
+| `mod+b`     | Toggles the left sidebar  |
+| `mod+alt+b` | Toggles the right sidebar |
+| `mod+j`     | Toggles the bottom panel  |
+| `mod+enter` | Runs the console input    |
+| `mod+alt+t` | Toggles dark mode         |
+| `mod+alt+r` | Turns every switch off    |
+
+Every action button shows its tooltip, with its keys when it has some: wrap it in `Hint`
+(`components/hint.tsx`) and bind the keys with `useShortcut`.

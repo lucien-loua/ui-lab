@@ -6,6 +6,9 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vp test run",
+    "check": "vp check src && tsc --noEmit && vp test run",
     "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
@@ -34,11 +37,13 @@
     "@rolldown/plugin-babel": "^0.2.3",
     "@tanstack/devtools-event-client": "0.5.1",
     "@tanstack/devtools-vite": "0.8.7",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "jsdom": "^31.0.1",
     "typescript": "^7.0.2",
     "vite-plus": "catalog:",
     "wrangler": "^4.70.0"

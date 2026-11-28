@@ -1,0 +1,278 @@
+import { Hint } from "@/components/hint";
+import { PlayIcon } from "@phosphor-icons/react";
+import type { AgentStep } from "@ui-sdk/react/agent";
+import { useShortcut } from "@ui-sdk/react/shortcuts";
+import { useRef, useState } from "react";
+import { CopyButton } from "@/components/copy-button";
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { History } from "@/lab/history";
+import { useRuns, type Example, type Mode, type Query, type Run } from "@/lab/runs";
+import type { Experiment } from "@/lab/types";
+import type { Bridge } from "@/lab/use-bridge";
+import { useWide } from "@/lib/use-wide";
+
+const format = (example: Example) =>
+  JSON.stringify("steps" in example ? example.steps : example.query, null, 2);
+
+const modeOf = (example: Example): Mode => ("steps" in example ? "act" : "query");
+
+function firstSource(examples: Example[], mode: Mode) {
+  const example = examples.find((item) => modeOf(item) === mode);
+  return example ? format(example) : "";
+}
+
+function Status({ run, running }: { run: Run | null; running: boolean }) {
+  if (running) return <p className="text-muted-foreground">Running…</p>;
+  if (!run) return <p className="text-muted-foreground">No run yet</p>;
+  return (
+    <>
+      <p
+        data-ok={run.ok || undefined}
+        className="font-semibold text-destructive data-ok:text-foreground"
+      >
+        {run.ok ? "ok" : "failed"}
+      </p>
+      <p className="text-muted-foreground tabular-nums">
+        {run.mode} · {run.count} · {run.duration} ms
+      </p>
+      {run.error && <p className="w-full text-destructive">{run.error}</p>}
+    </>
+  );
+}
+
+function AgentConsole({
+  experiment,
+  act,
+  query,
+}: {
+  experiment: Experiment;
+  act: Bridge["act"];
+  query: Bridge["query"];
+}) {
+  const { examples } = experiment;
+  const wide = useWide();
+  const history = useRuns(experiment.id);
+  const [mode, setMode] = useState<Mode>("act");
+  // Each mode keeps its own draft.
+  const [drafts, setDrafts] = useState(() => ({
+    act: firstSource(examples, "act"),
+    query: firstSource(examples, "query"),
+  }));
+  const [shown, setShown] = useState<Run | null>(null);
+  const [view, setView] = useState("result");
+  const [problem, setProblem] = useState("");
+  const [running, setRunning] = useState(false);
+  const busy = useRef(false);
+  const source = drafts[mode];
+
+  const edit = (next: Mode, text: string) => {
+    setMode(next);
+    setDrafts((all) => ({ ...all, [next]: text }));
+    setProblem("");
+  };
+
+  const send = async (kind: Mode, input: unknown) => {
+    if (kind === "act") {
+      const result = await act(input as AgentStep[]);
+      const sent = Array.isArray(input) ? input.length : 0;
+      return {
+        ok: result.ok,
+        count: `${result.steps?.length ?? 0}/${sent} steps`,
+        error: result.error?.message,
+        result,
+      };
+    }
+    const result = await query(input as Query);
+    const failed = "error" in result;
+    return {
+      ok: !failed,
+      count: failed ? "no match" : `${result.length} found`,
+      error: failed ? result.error : undefined,
+      result,
+    };
+  };
+
+  const run = async (kind: Mode, text: string) => {
+    // The shortcut doesn't go through the button's disabled state.
+    if (busy.current) return;
+    setProblem("");
+    let input: unknown;
+    try {
+      input = JSON.parse(text);
+    } catch (error) {
+      setProblem(error instanceof Error ? error.message : "Not valid JSON.");
+      return;
+    }
+    busy.current = true;
+    setRunning(true);
+    setView("result");
+    const at = Date.now();
+    const start = performance.now();
+    try {
+      const outcome = await send(kind, input);
+      const done: Run = {
+        id: `${at}-${Math.random().toString(36).slice(2, 7)}`,
+        mode: kind,
+        source: text,
+        at,
+        duration: Math.round(performance.now() - start),
+        ...outcome,
+      };
+      setShown(done);
+      history.add(done);
+    } catch (error) {
+      setProblem(error instanceof Error ? error.message : "The bridge refused this input.");
+    } finally {
+      busy.current = false;
+      setRunning(false);
+    }
+  };
+
+  useShortcut("mod+enter", () => void run(mode, source), { description: "Run the console input" });
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex shrink-0 items-center gap-3 border-b px-3 py-1.5">
+        <SegmentedControl
+          aria-label="Bridge method"
+          className="h-7 shrink-0"
+          value={mode}
+          onValueChange={(value) => {
+            if (!value) return;
+            setMode(value as Mode);
+            setProblem("");
+          }}
+        >
+          <SegmentedControlIndicator />
+          <SegmentedControlItem value="act" className="font-mono text-xs">
+            act()
+          </SegmentedControlItem>
+          <SegmentedControlItem value="query" className="font-mono text-xs">
+            query()
+          </SegmentedControlItem>
+        </SegmentedControl>
+        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+          {examples
+            .filter((example) => modeOf(example) === mode)
+            .map((example) => (
+              <Button
+                key={example.label}
+                size="xs"
+                variant={source === format(example) ? "secondary" : "ghost"}
+                aria-pressed={source === format(example)}
+                onClick={() => edit(mode, format(example))}
+              >
+                {example.label}
+              </Button>
+            ))}
+        </div>
+        <Hint label={mode === "act" ? "Run the steps" : "Run the query"} shortcut="mod+enter">
+          <Button
+            size="sm"
+            disabled={running}
+            focusableWhenDisabled
+            onClick={() => void run(mode, source)}
+          >
+            <PlayIcon aria-hidden weight="fill" data-icon="inline-start" />
+            Run
+          </Button>
+        </Hint>
+      </div>
+      <Resizable
+        orientation={wide ? "horizontal" : "vertical"}
+        autoSaveId="lab-console"
+        className="min-h-0 flex-1 rounded-none border-0"
+      >
+        <ResizablePanel id="console-steps" defaultSize={45} minSize={20}>
+          <Field invalid={problem !== ""} className="h-full gap-0">
+            <FieldLabel className="sr-only">
+              {mode === "act" ? "Steps for act()" : "Input for query()"}
+            </FieldLabel>
+            <Textarea
+              value={source}
+              onValueChange={(text) => setDrafts((all) => ({ ...all, [mode]: text }))}
+              spellCheck={false}
+              className="field-sizing-fixed min-h-0 flex-1 resize-none rounded-none border-0 p-3 font-mono text-xs focus-visible:ring-inset md:text-xs dark:bg-transparent"
+            />
+            {problem && <FieldError className="border-t px-3 py-1.5">{problem}</FieldError>}
+          </Field>
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize result" />
+        <ResizablePanel id="console-result" minSize={20} className="overflow-hidden">
+          <Tabs
+            value={view}
+            onValueChange={(value) => value && setView(value)}
+            className="h-full gap-0"
+          >
+            <TabsList aria-label="Output" className="m-1 h-7 shrink-0">
+              <TabsTab value="result" className="text-xs">
+                Result
+              </TabsTab>
+              <TabsTab value="history" className="text-xs">
+                History ({history.runs.length})
+              </TabsTab>
+            </TabsList>
+            <TabsPanel
+              value="result"
+              keepMounted
+              className="flex min-h-0 flex-col not-data-selected:hidden"
+            >
+              <div
+                role="status"
+                className="flex shrink-0 flex-wrap items-center gap-x-3 border-y px-3 py-1.5 font-mono text-xs"
+              >
+                <Status run={shown} running={running} />
+                {shown && !running && (
+                  <span className="ms-auto">
+                    <CopyButton
+                      text={JSON.stringify(shown.result, null, 2)}
+                      label="Copy the result"
+                    />
+                  </span>
+                )}
+              </div>
+              <pre
+                data-slot="console-result"
+                tabIndex={0}
+                aria-label="Result"
+                className="min-h-0 flex-1 overflow-auto p-3 font-mono text-xs whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+              >
+                {shown
+                  ? JSON.stringify(shown.result, null, 2)
+                  : "Run a step or a query to see what the agent gets back."}
+              </pre>
+            </TabsPanel>
+            <TabsPanel value="history" className="min-h-0 overflow-auto border-t">
+              <History
+                runs={history.runs}
+                selected={shown?.id}
+                disabled={running}
+                onOpen={(past) => {
+                  edit(past.mode, past.source);
+                  setShown(past);
+                  setView("result");
+                }}
+                onReplay={(past) => {
+                  edit(past.mode, past.source);
+                  void run(past.mode, past.source);
+                }}
+                onClear={history.clear}
+              />
+            </TabsPanel>
+          </Tabs>
+        </ResizablePanel>
+      </Resizable>
+    </div>
+  );
+}
+
+export { AgentConsole };
