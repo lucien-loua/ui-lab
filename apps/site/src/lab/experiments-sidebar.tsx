@@ -18,7 +18,7 @@ const ExperimentsSidebar = () => {
           <Logo className="h-5 w-auto shrink-0" />
         </Link>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="scrollbar-none scroll-fade-y">
         <nav aria-label="Experiments" className="flex flex-col gap-1">
           {experiments.map((item) => (
             <Button
