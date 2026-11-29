@@ -10,6 +10,7 @@ import { field } from "@/lab/experiments/field";
 import { numberInput } from "@/lab/experiments/number-input";
 import { otpInput } from "@/lab/experiments/otp-input";
 import { select } from "@/lab/experiments/select";
+import { switchExperiment } from "@/lab/experiments/switch";
 import { tabs } from "@/lab/experiments/tabs";
 
 const experiments = [
@@ -26,6 +27,7 @@ const experiments = [
   input,
   accordion,
   checkbox,
+  switchExperiment,
 ].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
