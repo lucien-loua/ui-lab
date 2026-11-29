@@ -1,4 +1,5 @@
 import { CaretDownIcon } from "@phosphor-icons/react";
+import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
 import {
   NavigationMenu as NavigationMenuPrimitive,
   NavigationMenuList as NavigationMenuListPrimitive,
@@ -16,14 +17,20 @@ const NavigationMenu = ({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive>) => (
-  <NavigationMenuPrimitive className={cx("relative flex w-fit", className)} {...props} />
+  <NavigationMenuPrimitive className={cx("relative flex w-fit max-w-full", className)} {...props} />
 );
 
 const NavigationMenuList = ({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuListPrimitive>) => (
-  <NavigationMenuListPrimitive className={cx("flex items-center gap-1", className)} {...props} />
+  <NavigationMenuListPrimitive
+    className={cx(
+      "flex flex-wrap items-center justify-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:**:data-[slot=navigation-menu-trigger]:w-full data-[orientation=vertical]:**:data-[slot=navigation-menu-trigger]:justify-between",
+      className,
+    )}
+    {...props}
+  />
 );
 
 const NavigationMenuItem = ({
@@ -40,7 +47,7 @@ const NavigationMenuTrigger = ({
 }: React.ComponentProps<typeof NavigationMenuTriggerPrimitive>) => (
   <NavigationMenuTriggerPrimitive
     className={cx(
-      "group/nav-trigger inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium hover:bg-muted data-open:bg-muted outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+      "group/nav-trigger inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium hover:bg-muted data-open:bg-muted outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
       className,
     )}
     {...props}
@@ -72,16 +79,22 @@ const NavigationMenuContent = ({
   />
 );
 
+// Left alone, an agent sees none of these links. Wrapped in a ui-sdk `Button`, each one is listed and
+// can be pressed, and stays a link.
 const NavigationMenuLink = ({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuLinkPrimitive>) => (
-  <NavigationMenuLinkPrimitive
-    className={cx(
-      "flex items-center gap-2 rounded-md p-2 text-sm hover:bg-muted data-highlighted:bg-muted outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-      className,
-    )}
-    {...props}
+  <ButtonPrimitive
+    render={
+      <NavigationMenuLinkPrimitive
+        className={cx(
+          "flex items-center gap-2 rounded-md p-2 text-sm hover:bg-foreground/10 data-highlighted:bg-foreground/10 outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          className,
+        )}
+        {...props}
+      />
+    }
   />
 );
 
@@ -98,7 +111,7 @@ const NavigationMenuViewport = ({
 }: React.ComponentProps<typeof NavigationMenuViewportPrimitive>) => (
   <NavigationMenuViewportPrimitive
     className={cx(
-      "h-(--viewport-height) w-(--viewport-width) overflow-hidden rounded-lg border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none transition-[width,height,opacity] duration-200 data-starting-style:opacity-0 data-ending-style:opacity-0",
+      "h-(--viewport-height) w-(--viewport-width) overflow-hidden dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 transition-[width,height,opacity] duration-200 data-starting-style:opacity-0 data-ending-style:opacity-0",
       className,
     )}
     {...props}
