@@ -77,7 +77,7 @@ describe("Field, as an agent sees it", () => {
     expect(field?.text).toContain("Enter an email address like ada@example.com.");
   });
 
-  test.fails("lists its errors as text (ui-sdk gives the error parts' ids)", async () => {
+  test("lists its errors as text", async () => {
     bench({ required: true });
     await agent.act(press);
     const field = visible().find((entry) => entry.component === "field");

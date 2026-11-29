@@ -136,12 +136,7 @@ function Dialog({ onOpenChange, ...props }: React.ComponentProps<typeof DialogPr
 
   return (
     <triggerGuard.Triggers value={triggers}>
-      <DialogPrimitive
-        // "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
-        presentation={typeof matchMedia === "function" ? "auto" : undefined}
-        onOpenChange={guard(onOpenChange)}
-        {...props}
-      />
+      <DialogPrimitive presentation="auto" onOpenChange={guard(onOpenChange)} {...props} />
     </triggerGuard.Triggers>
   );
 }

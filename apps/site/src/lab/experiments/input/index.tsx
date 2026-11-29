@@ -36,7 +36,7 @@ const input: Experiment = {
     "The agent sees one component, the Input, named by the Field's label, with `setValue` and `clear`. The group, its text and the Clear button are not components of their own, so the agent can't press it: it empties the input with `clear`, and a `press` fails with `has nothing to press now`.",
     '`setValue` and `clear` reach `onValueChange` with `source: "agent"`, and the app can cancel them: the text stays as it was and the step fails. A `disabled` or `readOnly` input takes no action.',
     "`expect` reads the text back in the same call, and a wrong value fails the step with what the input holds.",
-    "The Clear button appears once the input goes from empty to filled, and empties it, returns focus and hides again. On an input that starts filled it appears a moment after the first render, not with it, so a test has to wait for it on 0.1.0-beta.19. Fixed upstream, not released yet (vercel-labs/ui#1535).",
+    "The Clear button shows while the input holds text, from the first render, and empties it, returns focus and hides again.",
   ],
   browserNotes: [
     "The prefix, the text and the Clear button sit in one field, 288 x 32 px like the other fields, in light and dark. The group draws the focus ring and the invalid edge.",

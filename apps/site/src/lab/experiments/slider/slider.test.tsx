@@ -88,6 +88,14 @@ describe("Slider, as an agent sees it", () => {
     },
   );
 
+  test("keeps an object from a single slider's app, though the step succeeds", async () => {
+    const sources: string[] = [];
+    bench({}, sources);
+    expect((await set("Volume", {})).ok).toBe(true);
+    expect(values()).toEqual(start);
+    expect(sources).toEqual([]);
+  });
+
   test.each(["disabled", "readOnly"])("takes no action while %s", async (setting) => {
     bench({ [setting]: true });
     expect((await set("Volume", 70)).error?.message).toContain("It takes: nothing.");

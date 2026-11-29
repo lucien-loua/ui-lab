@@ -8,23 +8,12 @@ import {
 } from "@ui-sdk/react/slider";
 import { cx } from "@/lib/cx";
 
-// ui-sdk lets `setValue`, which agents call, give a range text or the wrong number of values:
-// the step succeeds and the thumbs break: vercel-labs/ui#1539.
-function fits(next: number | number[], current: number | number[]) {
-  const values = [next].flat();
-  return (
-    Array.isArray(next) === Array.isArray(current) &&
-    values.length === [current].flat().length &&
-    values.every((value) => Number.isFinite(value))
-  );
-}
-
+// ui-sdk lets `setValue` hand a single slider's `onValueChange` NaN for an object.
 function Slider({
   className,
   onValueChange,
   ...props
 }: React.ComponentProps<typeof SliderPrimitive>) {
-  const shape = props.value ?? props.defaultValue ?? 0;
   return (
     <SliderPrimitive
       className={cx(
@@ -32,7 +21,7 @@ function Slider({
         className,
       )}
       onValueChange={(value, details) => {
-        if (details.reason === "imperative" && !fits(value, shape)) {
+        if (details.reason === "imperative" && ![value].flat().every(Number.isFinite)) {
           details.cancel();
           return;
         }

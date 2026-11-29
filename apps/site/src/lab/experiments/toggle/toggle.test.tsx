@@ -93,7 +93,7 @@ describe("Toggle, as an agent sees it", () => {
     expect(sources).toEqual([]);
   });
 
-  test.fails("fails the step of a refused toggle (ui-sdk reports success)", async () => {
+  test("fails the step of a refused toggle", async () => {
     bench();
     expect((await act("Formatting", "toggle", "strike")).ok).toBe(false);
   });

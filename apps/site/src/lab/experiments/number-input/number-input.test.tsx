@@ -99,12 +99,11 @@ describe("Number Input, as an agent sees it", () => {
     expect(shown()).toBe(value);
   });
 
-  test("an increment at the maximum succeeds and changes nothing", async () => {
+  test("fails an increment at the maximum", async () => {
     bench();
     await agent.act(set(20));
     const result = await agent.act(step("increment"));
-    expect(result.ok).toBe(true);
-    expect(result.steps[0].changes ?? []).toEqual([]);
+    expect(result.error?.message).toContain("changed nothing");
     expect(shown()).toBe("20");
   });
 

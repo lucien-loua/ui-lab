@@ -38,7 +38,7 @@ const numberInput: Experiment = {
     "`setValue` outside `min` and `max` fails and changes nothing, with a message giving the range.",
     'Text that starts with a number, like "9 days", sets that number. Grouped digits like "1,499.5" and text like "abc" fail with "takes a number", which names the component by its ref, not its label.',
     "A number between steps fails the step, but the value still moves to the nearest step and `onValueChange` runs. Steps count from `min`: with min 1 and step 5, 10 becomes 11.",
-    "`increment` at the maximum succeeds and changes nothing.",
+    "`increment` at the maximum fails with `changed nothing`.",
     "`setValue` with `null` empties it. Disabled or read-only, it takes no action.",
     "The scrub area, a drag with the pointer, isn't part of this experiment: an agent can't use it, so the lab hasn't tried it.",
   ],

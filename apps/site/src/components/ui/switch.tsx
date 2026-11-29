@@ -10,8 +10,8 @@ import { cx } from "@/lib/cx";
 
 type Source = Parameters<typeof withSource>[0];
 
-// With `onSave`, the new state shows once it resolves. The reason can't tell our own change
-// apart: an agent's is "imperative" too, so letting that reason through would never save it: vercel-labs/ui#1538.
+// With `onSave`, the new state shows once it resolves. A flag lets our own commit through: it
+// keeps the person's or agent's source, so neither the reason nor the source can tell it apart.
 function Switch({
   className,
   onSave,

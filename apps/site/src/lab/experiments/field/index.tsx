@@ -55,7 +55,7 @@ const field: Experiment = {
     "Before a submit, an invalid value is taken without an error: the step succeeds and nothing shows.",
     "A press on a submit button that the form refuses still succeeds. The result's `appeared` holds the field, with its error in `text`, next to the description.",
     "Once errors show, a new value updates them without a change in the step's result: read the field again with `query` or `snapshot`.",
-    "The field's `errors` holds the error parts' ids, not their text, on 0.1.0-beta.19. Fixed upstream, not released yet (vercel-labs/ui#1526).",
+    "The field's `errors` holds the messages it shows.",
   ],
   code: fieldCode,
   Bench: FieldBench,

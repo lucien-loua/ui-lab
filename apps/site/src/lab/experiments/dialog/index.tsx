@@ -70,7 +70,7 @@ const dialog: Experiment = {
   browserNotes: [
     "The `Dialog` presents as `auto`: centred on a desktop, a full-width bottom sheet on a small touch screen. The bench raises the sheet viewport over the lab panels, which an app has no need to do. Checked with touch emulation at 390 px.",
     "Modal, the default: the page behind is inert. The snapshot lists the field behind as `disabled` with no actions, and a later call on it fails with `Team (c16) is behind Edit profile (c18), which is open. Finish that or close it first.` jsdom has no `inert`, so the tests can't see this.",
-    "`act` resolves once the dialog is open, before the page behind it is inert. A step in that gap, in the same call or the next one, changes Team behind the modal. It shows when the open takes a moment, like the first open on this heavy page. Fixed upstream but not released yet, so still true on 0.1.0-beta.19 (vercel-labs/ui#1527).",
+    "A step after one that opens a modal dialog waits for the page behind to be inert, even when the app opens it after its own work, so it fails on a field behind.",
     'With `modal="trap-focus"` or `modal={false}`, the agent can change the field behind the open dialog.',
     "With `dismissible={false}`, Escape from a person leaves it open, and the agent's `setOpen(false)` closes it.",
     "`persistentElements` keeps parts of the page usable under the modal, and presses on them don't close it. The lab passes its own panels, so a person can answer the agent while the dialog is open.",

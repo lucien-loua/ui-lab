@@ -111,12 +111,7 @@ function Popover({ onOpenChange, ...props }: React.ComponentProps<typeof Popover
 
   return (
     <triggerGuard.Triggers value={triggers}>
-      <PopoverPrimitive
-        // "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
-        presentation={typeof matchMedia === "function" ? "auto" : undefined}
-        onOpenChange={guard(onOpenChange)}
-        {...props}
-      />
+      <PopoverPrimitive presentation="auto" onOpenChange={guard(onOpenChange)} {...props} />
     </triggerGuard.Triggers>
   );
 }

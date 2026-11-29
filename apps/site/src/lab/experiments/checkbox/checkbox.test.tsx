@@ -72,12 +72,18 @@ describe("Checkbox, as an agent sees it", () => {
     expect(boxes()).toEqual(["false", "false", "false", "false"]);
   });
 
-  test.each(["Push", "pigeon"])("refuses the unknown value %s", async (value) => {
+  test("refuses an unknown value", async () => {
     const sources: string[] = [];
     bench({}, sources);
-    expect((await act(group, "setValue", [value])).ok).toBe(false);
+    expect((await act(group, "setValue", ["pigeon"])).ok).toBe(false);
     expect(boxes()).toEqual(start);
     expect(sources).toEqual([]);
+  });
+
+  test("takes a box's label for its value", async () => {
+    bench();
+    expect((await act(group, "setValue", ["Push"])).ok).toBe(true);
+    expect(boxes()).toEqual(["mixed", "false", "true", "false"]);
   });
 
   test("refuses to check a disabled box through the group", async () => {
@@ -136,7 +142,7 @@ describe("Checkbox, as an agent sees it", () => {
       bench(example.settings);
       if (!("steps" in example)) return;
       const result = await agent.act({ steps: example.steps });
-      expect(result.ok).toBe(example.label !== "Labels for values");
+      expect(result.ok).toBe(example.label !== "Unknown value");
     },
   );
 });

@@ -43,7 +43,7 @@ const slider: Experiment = {
     },
     {
       label: "Half a range",
-      description: "One number for a range: the component refuses it.",
+      description: "One number for a range: refused.",
       settings: working,
       steps: [{ ref: "Budget", action: "setValue", args: [300] }],
     },
@@ -59,7 +59,7 @@ const slider: Experiment = {
     "`onValueCommit` runs once for an agent's change, so an app that saves on commit saves it. It runs just after the step: an `expect` on what the app saved, in the same call, comes too early. Read it in the next call.",
     "A number outside `min` and `max` is refused. One between steps moves to the nearest step and the step fails, saying where it is. Text that starts with a number is read as that number.",
     "Ends given in reverse are sorted. Ends closer than `minStepsBetweenThumbs` move apart, and the step fails with the value it holds.",
-    "Left alone, ui-sdk's range takes text, one value or three, succeeds and breaks the thumbs (vercel-labs/ui#1539). This `Slider` cancels those, so the step fails with nothing changed. On a single slider, `null` sets the minimum and a list sets its first value.",
+    "A range takes one number for each thumb: text, or a list of another length, fails the step. On a single slider, `null` sets the minimum and a list sets its first value. ui-sdk hands an object to `onValueChange` as `NaN`: this `Slider` keeps it from the app, though the step succeeds.",
     "There is no `increment`: send the number you want. A disabled or read-only slider takes no action.",
     "`data-agent-confirm` goes on the Field of the slider whose change needs a person.",
   ],

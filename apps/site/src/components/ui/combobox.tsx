@@ -298,12 +298,8 @@ function ComboboxStatus({
   );
 }
 
-// "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
 const Combobox = ((props: React.ComponentProps<typeof ComboboxPrimitive>) => (
-  <ComboboxPrimitive
-    presentation={typeof matchMedia === "function" ? "auto" : undefined}
-    {...props}
-  />
+  <ComboboxPrimitive presentation="auto" {...props} />
 )) as typeof ComboboxPrimitive;
 
 function ComboboxItems(props: React.ComponentProps<typeof ComboboxItemsPrimitive>) {

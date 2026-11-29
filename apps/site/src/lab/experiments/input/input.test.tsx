@@ -95,7 +95,7 @@ describe("Input, as an agent sees it", () => {
     expect(await screen.findByRole("button", { name: "Clear" })).toBeTruthy();
   });
 
-  test.fails("shows it with the first render (vercel-labs/ui#1535)", () => {
+  test("shows it with the first render", () => {
     bench();
     expect(screen.getByRole("button", { name: "Clear" })).toBeTruthy();
   });
