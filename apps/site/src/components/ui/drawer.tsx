@@ -10,6 +10,7 @@ import {
   DrawerClose as DrawerClosePrimitive,
   DrawerShortcut as DrawerShortcutPrimitive,
 } from "@ui-sdk/react/drawer";
+import { cn } from "cn";
 import { cx } from "@/lib/cx";
 
 function DrawerTrigger({
@@ -47,7 +48,7 @@ function DrawerContent({
   return (
     <DrawerContentPrimitive
       className={cx(
-        "flex flex-col gap-4 overflow-y-auto p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:w-full data-[side=bottom]:rounded-t-xl data-[side=top]:max-h-[85dvh] data-[side=top]:w-full data-[side=top]:rounded-b-xl data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:max-w-sm data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:max-w-sm",
+        "relative flex flex-col gap-4 overflow-y-auto p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:w-full data-[side=bottom]:rounded-t-xl data-[side=top]:max-h-[85dvh] data-[side=top]:w-full data-[side=top]:rounded-b-xl data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:max-w-sm data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:max-w-sm",
         className,
       )}
       {...props}
@@ -58,7 +59,10 @@ function DrawerContent({
 function DrawerHandle({ className, ...props }: React.ComponentProps<typeof DrawerHandlePrimitive>) {
   return (
     <DrawerHandlePrimitive
-      className={cx("mx-auto h-1 w-24 shrink-0 cursor-grab rounded-full bg-muted", className)}
+      className={cx(
+        "mx-auto h-1 w-24 shrink-0 cursor-grab rounded-full bg-muted in-data-[side=top]:order-last in-data-[side=left]:absolute in-data-[side=left]:inset-y-0 in-data-[side=left]:right-2 in-data-[side=left]:my-auto in-data-[side=left]:h-24 in-data-[side=left]:w-1 in-data-[side=right]:absolute in-data-[side=right]:inset-y-0 in-data-[side=right]:left-2 in-data-[side=right]:my-auto in-data-[side=right]:h-24 in-data-[side=right]:w-1",
+        className,
+      )}
       {...props}
     />
   );
@@ -105,6 +109,22 @@ function DrawerClose({ className, ...props }: React.ComponentProps<typeof Drawer
   );
 }
 
+function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="drawer-header" className={cn("flex flex-col gap-2", className)} {...props} />
+  );
+}
+
+function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="drawer-footer"
+      className={cn("mt-auto flex justify-end gap-2", className)}
+      {...props}
+    />
+  );
+}
+
 function DrawerShortcut({
   className,
   ...props
@@ -127,6 +147,8 @@ export {
   DrawerContent,
   DrawerHandle,
   DrawerOutlet,
+  DrawerHeader,
+  DrawerFooter,
   DrawerTitle,
   DrawerDescription,
   DrawerClose,
