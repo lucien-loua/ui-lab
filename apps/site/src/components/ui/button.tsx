@@ -25,7 +25,8 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
       },
       variant: {
-        default: "bg-primary text-primary-foreground not-data-disabled:hover:bg-primary/80",
+        default:
+          "bg-primary text-primary-foreground not-data-disabled:hover:bg-primary/80 focus-visible:inset-ring-2 focus-visible:inset-ring-background",
         destructive:
           "bg-destructive/10 not-data-disabled:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:inset-ring-destructive/40 dark:not-data-disabled:hover:bg-destructive/30",
         ghost:

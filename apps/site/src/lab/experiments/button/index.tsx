@@ -59,6 +59,7 @@ const button: Experiment = {
     "While a press runs, the spinner takes the icon's place and the button keeps its width (288 px in the bench) and its focus ring, in light and dark.",
     "A disabled Publish is reached by Tab, shows the focus ring at half opacity and is described by the hint under it. With `focusableWhenDisabled` off, Tab skips it.",
     "A disabled Publish keeps its color and place under the pointer, with the default cursor, in light and dark. A running one shows the progress cursor.",
+    "A focused primary button shows a 2 px line of the page color inside its fill, at 17.93:1 against the fill in light and 15.72:1 in dark.",
     "In right to left the icon moves to the end by itself. Text between curly quotes in a result reads mangled there, so the result has none.",
     "At 390 px the bench fits with no horizontal scroll.",
   ],
