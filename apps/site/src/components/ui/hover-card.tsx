@@ -13,7 +13,7 @@ function HoverCardTrigger({
   return (
     <HoverCardTriggerPrimitive
       className={cx(
-        "underline-offset-4 hover:underline outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "underline-offset-4 hover:underline outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

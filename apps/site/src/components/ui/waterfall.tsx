@@ -151,7 +151,7 @@ function WaterfallBar({ className, ...props }: React.ComponentProps<typeof Water
   return (
     <WaterfallBarPrimitive
       className={cx(
-        "relative mx-2 h-full flex-1 before:absolute before:inset-y-2.5 before:inset-s-(--waterfall-start) before:w-(--waterfall-size) before:min-w-px before:rounded-sm before:bg-primary outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative mx-2 h-full flex-1 before:absolute before:inset-y-2.5 before:inset-s-(--waterfall-start) before:w-(--waterfall-size) before:min-w-px before:rounded-sm before:bg-primary outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

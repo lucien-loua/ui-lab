@@ -32,7 +32,7 @@ function MeterValue({ className, ...props }: React.ComponentProps<typeof MeterVa
 function MeterTrack({ className, ...props }: React.ComponentProps<typeof MeterTrackPrimitive>) {
   return (
     <MeterTrackPrimitive
-      className={cx("relative h-1 w-full overflow-hidden rounded-full bg-muted", className)}
+      className={cx("relative h-1 w-full overflow-hidden rounded-none bg-muted", className)}
       {...props}
     />
   );

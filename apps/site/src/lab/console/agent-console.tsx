@@ -80,7 +80,7 @@ function ExamplePicker({
       placeholder="Custom"
     >
       <SelectTrigger aria-label="Example" className="max-w-full min-w-0">
-        <span className="text-muted-foreground">Example</span>
+        <span className="text-foreground/60">Example</span>
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="w-72">

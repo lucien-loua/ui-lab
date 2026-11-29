@@ -19,7 +19,7 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
 }
 
 const tabsListVariants = cva(
-  "relative isolate inline-flex w-fit items-center rounded-lg bg-muted p-[3px] text-muted-foreground data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col",
+  "relative isolate inline-flex w-fit items-center rounded-lg bg-muted p-[3px] text-foreground/60 data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col",
   {
     defaultVariants: { size: "default" },
     variants: {

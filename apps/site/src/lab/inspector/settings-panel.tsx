@@ -177,7 +177,7 @@ function Section({
         <AccordionTrigger variant="section">
           <span className="flex-1">{title}</span>
           {active > 0 && (
-            <span className="rounded-full bg-primary px-1 text-primary-foreground tabular-nums">
+            <span className="bg-primary px-1 text-primary-foreground tabular-nums">
               {active}
               <span className="sr-only"> active</span>
             </span>

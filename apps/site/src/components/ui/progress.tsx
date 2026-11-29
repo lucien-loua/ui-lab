@@ -41,7 +41,7 @@ function ProgressTrack({
 }: React.ComponentProps<typeof ProgressTrackPrimitive>) {
   return (
     <ProgressTrackPrimitive
-      className={cx("relative h-1 w-full overflow-hidden rounded-full bg-muted", className)}
+      className={cx("relative h-1 w-full overflow-hidden rounded-none bg-muted", className)}
       {...props}
     />
   );

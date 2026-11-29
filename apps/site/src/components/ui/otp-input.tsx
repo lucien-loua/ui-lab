@@ -29,7 +29,7 @@ function OTPInputSlot({ className, ...props }: React.ComponentProps<typeof OTPIn
   return (
     <OTPInputSlotPrimitive
       className={cx(
-        "relative flex size-8 items-center justify-center rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 text-sm data-active:z-10 data-active:inset-ring-ring data-active:ring-3 data-active:ring-ring/50 group-has-aria-invalid/otp-input:inset-ring-destructive group-has-aria-invalid/otp-input:data-active:ring-destructive/20 data-fake-caret:after:absolute data-fake-caret:after:h-4 data-fake-caret:after:w-px data-fake-caret:after:animate-pulse data-fake-caret:after:bg-foreground motion-reduce:data-fake-caret:after:animate-none",
+        "relative flex size-8 items-center justify-center rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 text-sm data-active:z-10 data-active:inset-ring-foreground/50 data-active:ring-3 data-active:ring-ring/50 group-has-aria-invalid/otp-input:inset-ring-destructive group-has-aria-invalid/otp-input:data-active:ring-destructive/20 data-fake-caret:after:absolute data-fake-caret:after:h-4 data-fake-caret:after:w-px data-fake-caret:after:animate-pulse data-fake-caret:after:bg-foreground motion-reduce:data-fake-caret:after:animate-none",
         className,
       )}
       {...props}

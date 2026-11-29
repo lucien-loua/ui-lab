@@ -48,7 +48,7 @@ function SliderTrack({ className, ...props }: React.ComponentProps<typeof Slider
   return (
     <SliderTrackPrimitive
       className={cx(
-        "relative h-1 w-full rounded-full bg-muted data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
+        "relative h-1 w-full rounded-none bg-muted data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
         className,
       )}
       {...props}
@@ -63,7 +63,7 @@ function SliderIndicator({
   return (
     <SliderIndicatorPrimitive
       className={cx(
-        "rounded-full bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
+        "rounded-none bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
         className,
       )}
       {...props}
@@ -75,7 +75,7 @@ function SliderThumb({ className, ...props }: React.ComponentProps<typeof Slider
   return (
     <SliderThumbPrimitive
       className={cx(
-        "size-3 rounded-full border border-transparent inset-ring bg-clip-padding inset-ring-ring bg-white ring-ring/50 transition-shadow hover:ring-3 has-focus-visible:ring-3 data-dragging:ring-3",
+        "size-3 rounded-none border border-transparent inset-ring bg-clip-padding inset-ring-foreground/50 bg-white ring-ring/50 transition-shadow hover:ring-3 has-focus-visible:ring-3 data-dragging:ring-3",
         className,
       )}
       {...props}

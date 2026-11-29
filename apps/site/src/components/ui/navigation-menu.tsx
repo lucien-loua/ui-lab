@@ -43,7 +43,7 @@ function NavigationMenuTrigger({
   return (
     <NavigationMenuTriggerPrimitive
       className={cx(
-        "group/nav-trigger inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium hover:bg-muted data-open:bg-muted outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        "group/nav-trigger inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-sm font-medium hover:bg-muted data-open:bg-muted outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}
@@ -85,7 +85,7 @@ function NavigationMenuLink({
   return (
     <NavigationMenuLinkPrimitive
       className={cx(
-        "flex items-center gap-2 rounded-md p-2 text-sm hover:bg-muted data-highlighted:bg-muted outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-2 rounded-md p-2 text-sm hover:bg-muted data-highlighted:bg-muted outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
