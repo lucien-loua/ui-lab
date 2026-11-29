@@ -61,6 +61,7 @@ import {
   TriggerMenuItem,
   TriggerMenuList,
 } from "@ui-sdk/react/trigger-menu";
+import { Toolbar, ToolbarInput, ToolbarLink } from "@ui-sdk/react/toolbar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -711,6 +712,24 @@ describe("not reported yet", () => {
     );
     await step("Claude", "setOpen", true);
     expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("an agent can write in a ToolbarInput", async () => {
+    render(
+      <Toolbar aria-label="Text">
+        <ToolbarInput aria-label="Find" />
+      </Toolbar>,
+    );
+    await expect(step("Find", "setValue", "title")).resolves.toBe(true);
+  });
+
+  it.fails("an agent can press a ToolbarLink", async () => {
+    render(
+      <Toolbar aria-label="Text">
+        <ToolbarLink href="#help">Help</ToolbarLink>
+      </Toolbar>,
+    );
+    await expect(step("Help", "press")).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
