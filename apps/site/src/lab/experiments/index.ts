@@ -28,6 +28,7 @@ import { tabs } from "@/lab/experiments/tabs";
 import { textarea } from "@/lab/experiments/textarea";
 import { tree } from "@/lab/experiments/tree";
 import { tooltip } from "@/lab/experiments/tooltip";
+import { timeInput } from "@/lab/experiments/time-input";
 import { toastExperiment } from "@/lab/experiments/toast";
 import { toggle } from "@/lab/experiments/toggle";
 
@@ -64,6 +65,7 @@ const experiments = [
   tooltip,
   menubar,
   dateInput,
+  timeInput,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
