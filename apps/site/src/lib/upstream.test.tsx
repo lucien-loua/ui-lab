@@ -13,6 +13,7 @@ import { Collapsible, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { Dialog, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Drawer, DrawerTrigger } from "@ui-sdk/react/drawer";
 import { Input } from "@ui-sdk/react/input";
+import { Listbox, ListboxItem } from "@ui-sdk/react/listbox";
 import {
   Menu,
   MenuContent,
@@ -290,6 +291,24 @@ describe("not reported yet", () => {
       </PasswordInput>,
     );
     await expect(step("Password", "setVisible", true)).resolves.toBe(true);
+  });
+
+  it.fails("a single Listbox refuses a list", async () => {
+    const changed = vi.fn<(value: unknown) => void>();
+    render(
+      <Listbox
+        aria-label="Topics"
+        defaultValue="a"
+        onValueChange={(value) => {
+          changed(value);
+        }}
+      >
+        <ListboxItem value="a">A</ListboxItem>
+        <ListboxItem value="b">B</ListboxItem>
+      </Listbox>,
+    );
+    await step("Topics", "setValue", ["B"]);
+    expect(changed).not.toHaveBeenCalled();
   });
 
   it.fails("Accordion fails a canceled open", async () => {

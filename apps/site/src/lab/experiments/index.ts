@@ -11,6 +11,7 @@ import { dialog } from "@/lab/experiments/dialog";
 import { drawer } from "@/lab/experiments/drawer";
 import { input } from "@/lab/experiments/input";
 import { field } from "@/lab/experiments/field";
+import { listbox } from "@/lab/experiments/listbox";
 import { menu } from "@/lab/experiments/menu";
 import { numberInput } from "@/lab/experiments/number-input";
 import { otpInput } from "@/lab/experiments/otp-input";
@@ -54,6 +55,7 @@ const experiments = [
   autocomplete,
   datePicker,
   passwordInput,
+  listbox,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
