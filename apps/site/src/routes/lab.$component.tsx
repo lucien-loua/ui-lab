@@ -3,7 +3,6 @@ import { experiments } from "@/lab/experiments";
 import { LabProvider } from "@/lab/context";
 import { Lab } from "@/lab/lab";
 import { readWidth } from "@/lab/inspector/width";
-import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/lab/$component")({
   // The switches that are on and the width, so a reload or a shared link opens the same setup.
@@ -15,7 +14,7 @@ export const Route = createFileRoute("/lab/$component")({
   loader: ({ params }) => {
     if (!experiments.some((item) => item.id === params.component)) throw notFound();
   },
-  head: ({ params }) => ({ meta: [{ title: `${params.component} · ${site.name} lab` }] }),
+  head: ({ params }) => ({ meta: [{ title: `${params.component} · UI Lab` }] }),
   component: Experiment,
   notFoundComponent: () => <p className="p-6 text-sm">No experiment by that name.</p>,
 });

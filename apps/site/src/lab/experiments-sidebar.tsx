@@ -1,6 +1,6 @@
 import { useLab } from "@/lab/context";
 import { Link } from "@tanstack/react-router";
-import { UiSdkLogo } from "@/components/layout/ui-sdk-logo";
+import { UiLabLogo } from "@/components/layout/ui-lab-logo";
 import { Button } from "@/components/ui/button";
 import { Sidebar, SidebarContent, SidebarHeader } from "@/components/ui/sidebar";
 import { experiments } from "@/lab/experiments";
@@ -10,14 +10,7 @@ function ExperimentsSidebar() {
   return (
     <Sidebar data-agent-hidden title="Experiments">
       <SidebarHeader>
-        <div className="flex items-baseline gap-2">
-          <UiSdkLogo className="h-4 w-auto shrink-0" />
-          <span aria-hidden className="text-[22px] leading-none font-light text-foreground/25">
-            /
-          </span>
-          {/* 22px gives "lab" the height of the 16px logo's letters. */}
-          <span className="text-[22px] leading-none font-semibold">lab</span>
-        </div>
+        <UiLabLogo className="h-5 w-auto shrink-0" />
       </SidebarHeader>
       <SidebarContent>
         <nav aria-label="Experiments" className="flex flex-col gap-1">
