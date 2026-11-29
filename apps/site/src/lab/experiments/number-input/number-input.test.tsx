@@ -14,17 +14,16 @@ const step = (action: string) => ({ steps: [{ ref: "Seats", action }] });
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? "Changes the seats" : undefined}>
-      <NumberInputBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <NumberInputBench
+      settings={settings}
+      confirm={settings.confirm ? "Changes the seats" : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 

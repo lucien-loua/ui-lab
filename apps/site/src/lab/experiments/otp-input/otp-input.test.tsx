@@ -16,17 +16,16 @@ const clear = { steps: [{ ref: "Verification code", action: "clear" }] };
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? "Changes the code" : undefined}>
-      <OtpInputBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <OtpInputBench
+      settings={settings}
+      confirm={settings.confirm ? "Changes the code" : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 

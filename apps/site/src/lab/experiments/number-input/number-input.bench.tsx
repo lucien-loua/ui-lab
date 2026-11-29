@@ -8,10 +8,10 @@ import {
   NumberInputIncrement,
 } from "@/components/ui/number-input";
 
-function NumberInputBench({ settings, onChange }: BenchProps) {
+function NumberInputBench({ settings, confirm, onChange }: BenchProps) {
   const bounds = settings.unbounded ? {} : { min: 1, max: 20 };
   return (
-    <Field className="w-48">
+    <Field className="w-48" data-agent-confirm={confirm}>
       <FieldLabel>Seats</FieldLabel>
       <NumberInput
         defaultValue={5}

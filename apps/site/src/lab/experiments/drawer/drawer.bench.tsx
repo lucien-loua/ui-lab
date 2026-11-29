@@ -36,7 +36,7 @@ function drawerProps(settings: Settings) {
   };
 }
 
-function DrawerBench({ settings, onChange }: BenchProps) {
+function DrawerBench({ settings, confirm, onChange }: BenchProps) {
   const [open, setOpen] = useState(false);
   const [price, setPrice] = useState("120");
   const [draft, setDraft] = useState(price);
@@ -63,7 +63,7 @@ function DrawerBench({ settings, onChange }: BenchProps) {
             setOpen(next);
           }}
         >
-          <DrawerTrigger>Filters</DrawerTrigger>
+          <DrawerTrigger data-agent-confirm={confirm}>Filters</DrawerTrigger>
           {/* The drawer covers the window: let presses reach the lab's panels under it. */}
           <DrawerBackdrop className="pointer-events-none" />
           <DrawerContent className={props.snapPoints ? snapSize : undefined}>
@@ -76,7 +76,10 @@ function DrawerBench({ settings, onChange }: BenchProps) {
               <FieldLabel>Max price</FieldLabel>
               <Input inputMode="numeric" value={draft} onValueChange={(value) => setDraft(value)} />
             </Field>
-            <DrawerFooter className={props.snapPoints ? liftedFooter : undefined}>
+            <DrawerFooter
+              data-agent-confirm={confirm}
+              className={props.snapPoints ? liftedFooter : undefined}
+            >
               <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
               <DrawerClose render={<Button />} value="apply">
                 Apply

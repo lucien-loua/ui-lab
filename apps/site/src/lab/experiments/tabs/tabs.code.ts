@@ -6,7 +6,6 @@ function tabsCode(settings: Settings) {
     settings.vertical && 'orientation="vertical"',
     settings.manual && 'activation="manual"',
     settings.rtl && 'dir="rtl"',
-    settings.confirm && 'data-agent-confirm="Changes the settings tab"',
     settings.secret && "data-agent-secret",
     ...(settings.cancel
       ? [
@@ -42,7 +41,7 @@ function SettingsTabs() {
     <Tabs
 ${root.map((line) => `      ${line}`).join("\n")}
     >
-      <TabsList aria-label="Settings">
+      <TabsList aria-label="Settings"${settings.confirm ? ' data-agent-confirm="Changes the settings tab"' : ""}>
         <TabsTab value="profile">Profile</TabsTab>
         <TabsTab value="notifications">Notifications</TabsTab>
         <TabsTab value="billing"${billing}>Billing</TabsTab>

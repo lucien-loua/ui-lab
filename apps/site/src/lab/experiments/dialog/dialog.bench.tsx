@@ -17,7 +17,7 @@ import {
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-function DialogBench({ settings, onChange }: BenchProps) {
+function DialogBench({ settings, confirm, onChange }: BenchProps) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("Ada Lovelace");
   const [draft, setDraft] = useState(name);
@@ -45,7 +45,7 @@ function DialogBench({ settings, onChange }: BenchProps) {
             setOpen(next);
           }}
         >
-          <DialogTrigger>Edit profile</DialogTrigger>
+          <DialogTrigger data-agent-confirm={confirm}>Edit profile</DialogTrigger>
           {/* The lab and the home page position the frame around a bench, to keep it there. */}
           {modal === true && <DialogBackdrop className="absolute" />}
           <DialogContent inline className="absolute">
@@ -57,7 +57,7 @@ function DialogBench({ settings, onChange }: BenchProps) {
               <FieldLabel>Display name</FieldLabel>
               <Input value={draft} onValueChange={(value) => setDraft(value)} />
             </Field>
-            <DialogFooter>
+            <DialogFooter data-agent-confirm={confirm}>
               <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
               <DialogClose render={<Button />} value="save">
                 Save

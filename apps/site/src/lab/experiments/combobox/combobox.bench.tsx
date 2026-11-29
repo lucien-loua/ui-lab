@@ -31,7 +31,7 @@ const frameworks = [
 const labelOf = (value: string) =>
   frameworks.find((framework) => framework.value === value)?.label ?? value;
 
-function ComboboxBench({ settings, onChange }: BenchProps) {
+function ComboboxBench({ settings, confirm, onChange }: BenchProps) {
   const [field, setField] = useState<HTMLDivElement | null>(null);
   const shared = {
     items: settings.items ? frameworks : undefined,
@@ -77,7 +77,10 @@ function ComboboxBench({ settings, onChange }: BenchProps) {
     </ComboboxContent>
   );
   return (
-    <div className="flex w-64 flex-col items-stretch gap-2 in-data-sized:w-full">
+    <div
+      className="flex w-64 flex-col items-stretch gap-2 in-data-sized:w-full"
+      data-agent-confirm={confirm}
+    >
       {settings.multiple ? (
         <Combobox key="multiple" multiple {...shared}>
           <ComboboxLabel>Framework</ComboboxLabel>

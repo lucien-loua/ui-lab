@@ -15,17 +15,16 @@ const choose = (value: string) => ({
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? "Changes the role" : undefined}>
-      <SelectBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <SelectBench
+      settings={settings}
+      confirm={settings.confirm ? "Changes the role" : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 

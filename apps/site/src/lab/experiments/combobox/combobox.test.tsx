@@ -15,17 +15,16 @@ const choose = (value: string) => ({
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? combobox.confirm : undefined}>
-      <ComboboxBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <ComboboxBench
+      settings={settings}
+      confirm={settings.confirm ? combobox.confirm : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 

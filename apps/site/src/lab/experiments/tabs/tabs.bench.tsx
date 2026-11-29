@@ -15,7 +15,7 @@ function SwitchField({ label, name }: { label: string; name: string }) {
   );
 }
 
-function TabsBench({ settings, onChange }: BenchProps) {
+function TabsBench({ settings, confirm, onChange }: BenchProps) {
   const keepMounted = settings.keepMounted;
   return (
     <Tabs
@@ -28,7 +28,7 @@ function TabsBench({ settings, onChange }: BenchProps) {
       }}
       className="w-80"
     >
-      <TabsList aria-label="Settings">
+      <TabsList aria-label="Settings" data-agent-confirm={confirm}>
         <TabsTab value="profile">Profile</TabsTab>
         <TabsTab value="notifications">Notifications</TabsTab>
         <TabsTab value="billing" disabled={settings.disabled}>

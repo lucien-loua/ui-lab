@@ -16,10 +16,10 @@ function drawerCode(settings: Settings) {
     "  setOpen(next);",
     "}}",
   ].filter(Boolean);
+  const mark = settings.confirm ? ' data-agent-confirm="Opens, moves or closes the drawer"' : "";
   const wrapper = [
     'className="flex items-center justify-between gap-4"',
     settings.rtl && 'dir="rtl"',
-    settings.confirm && 'data-agent-confirm="Opens, moves or closes the drawer"',
     settings.secret && "data-agent-secret",
   ]
     .filter(Boolean)
@@ -51,7 +51,7 @@ function PriceFilter() {
       <Drawer
 ${root.map((line) => `        ${line}`).join("\n")}
       >
-        <DrawerTrigger>Filters</DrawerTrigger>
+        <DrawerTrigger${mark}>Filters</DrawerTrigger>
         <DrawerBackdrop />
         <DrawerContent${snaps ? ' className="h-[calc(100dvh-3rem)] max-h-none [--footer-lift:calc((var(--drawer-progress)-1)*(100dvh-3rem))]"' : ""}>${snaps ? '\n          <DrawerHandle aria-label="Resize filters" />' : ""}
           <DrawerHeader>
@@ -62,7 +62,7 @@ ${root.map((line) => `        ${line}`).join("\n")}
             <FieldLabel>Max price</FieldLabel>
             <Input inputMode="numeric" value={draft} onValueChange={(value) => setDraft(value)} />
           </Field>
-          <DrawerFooter${snaps ? ' className="translate-y-(--footer-lift)"' : ""}>
+          <DrawerFooter${mark}${snaps ? ' className="translate-y-(--footer-lift)"' : ""}>
             <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
             <DrawerClose render={<Button />} value="apply">
               Apply

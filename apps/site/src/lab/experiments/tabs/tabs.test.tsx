@@ -11,17 +11,16 @@ const agent = createAgent({ allow: (step) => !step.confirm || approve });
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? "Changes the settings tab" : undefined}>
-      <TabsBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <TabsBench
+      settings={settings}
+      confirm={settings.confirm ? "Changes the settings tab" : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 
@@ -164,6 +163,15 @@ describe("Tabs, as an agent sees it", () => {
     expect((await agent.act(select)).ok).toBe(false);
     approve = true;
     expect((await agent.act(select)).ok).toBe(true);
+  });
+
+  test("marks the tabs, not what is inside a panel", async () => {
+    bench({ confirm: true });
+    approve = true;
+    await agent.act({ steps: [{ ref: "Settings", action: "setValue", args: ["Notifications"] }] });
+    approve = false;
+    const result = await agent.act(digest);
+    expect(result.ok, result.error?.message).toBe(true);
   });
 });
 

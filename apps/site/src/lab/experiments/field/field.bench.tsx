@@ -15,7 +15,7 @@ function Errors({ settings }: Pick<BenchProps, "settings">) {
   );
 }
 
-function FieldBench({ settings, onChange }: BenchProps) {
+function FieldBench({ settings, confirm, onChange }: BenchProps) {
   const [sent, setSent] = useState<string | null>(null);
   return (
     <form
@@ -28,6 +28,7 @@ function FieldBench({ settings, onChange }: BenchProps) {
     >
       <Field
         name="email"
+        data-agent-confirm={confirm}
         disabled={settings.disabled}
         invalid={settings.invalid ? true : undefined}
       >

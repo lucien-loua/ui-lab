@@ -5,11 +5,11 @@ import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 
 const initial = "#0ea5e9";
 
-function ColorPickerBench({ settings, onChange }: BenchProps) {
+function ColorPickerBench({ settings, confirm, onChange }: BenchProps) {
   const [value, setValue] = useState(initial);
   return (
     <div className="flex w-80 flex-col">
-      <Field>
+      <Field data-agent-confirm={confirm}>
         <FieldLabel>Accent color</FieldLabel>
         <ColorPickerPanel
           value={value}

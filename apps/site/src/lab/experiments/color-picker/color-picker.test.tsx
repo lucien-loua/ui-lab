@@ -21,17 +21,16 @@ const set = (value: string) => ({
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? colorPicker.confirm : undefined}>
-      <ColorPickerBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <ColorPickerBench
+      settings={settings}
+      confirm={settings.confirm ? colorPicker.confirm : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 

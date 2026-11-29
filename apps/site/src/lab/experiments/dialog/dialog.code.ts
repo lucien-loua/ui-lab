@@ -13,10 +13,10 @@ function dialogCode(settings: Settings) {
     "  setOpen(next);",
     "}}",
   ].filter(Boolean);
+  const mark = settings.confirm ? ' data-agent-confirm="Opens or closes the dialog"' : "";
   const wrapper = [
     'className="flex items-center justify-between gap-4"',
     settings.rtl && 'dir="rtl"',
-    settings.confirm && 'data-agent-confirm="Opens or closes the dialog"',
     settings.secret && "data-agent-secret",
   ]
     .filter(Boolean)
@@ -49,7 +49,7 @@ function EditProfile() {
       <Dialog
 ${root.map((line) => `        ${line}`).join("\n")}
       >
-        <DialogTrigger>Edit profile</DialogTrigger>${modal ? "" : "\n        <DialogBackdrop />"}
+        <DialogTrigger${mark}>Edit profile</DialogTrigger>${modal ? "" : "\n        <DialogBackdrop />"}
         <DialogContent>
           <DialogHeader className="pe-8">
             <DialogTitle>Profile</DialogTitle>
@@ -59,7 +59,7 @@ ${root.map((line) => `        ${line}`).join("\n")}
             <FieldLabel>Display name</FieldLabel>
             <Input value={draft} onValueChange={(value) => setDraft(value)} />
           </Field>
-          <DialogFooter>
+          <DialogFooter${mark}>
             <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
             <DialogClose render={<Button />} value="save">
               Save

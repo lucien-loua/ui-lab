@@ -6,6 +6,8 @@ type Control = { key: string; label: string; description: string };
 
 type BenchProps = {
   settings: Settings;
+  // The `data-agent-confirm` sentence for the control the agent changes, when it is switched on.
+  confirm?: string;
   // Returns false once the app has cancelled the change.
   onChange: (details: { source: string; cancel: () => void }) => boolean;
 };

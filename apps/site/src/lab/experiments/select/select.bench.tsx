@@ -16,7 +16,7 @@ const roles = [
   { value: "owner", label: "Owner", disabled: true },
 ];
 
-function SelectBench({ settings, onChange }: BenchProps) {
+function SelectBench({ settings, confirm, onChange }: BenchProps) {
   const shared = {
     items: settings.items ? roles : undefined,
     disabled: settings.disabled,
@@ -45,7 +45,7 @@ function SelectBench({ settings, onChange }: BenchProps) {
     </>
   );
   return (
-    <div className="flex flex-col items-stretch gap-2">
+    <div className="flex flex-col items-stretch gap-2" data-agent-confirm={confirm}>
       {settings.multiple ? (
         <Select key="multiple" multiple {...shared}>
           {parts}

@@ -9,10 +9,14 @@ import {
   OTPInputSlot,
 } from "@/components/ui/otp-input";
 
-function OtpInputBench({ settings, onChange }: BenchProps) {
+function OtpInputBench({ settings, confirm, onChange }: BenchProps) {
   const [complete, setComplete] = useState(false);
   return (
-    <Field className="w-fit" invalid={settings.invalid ? true : undefined}>
+    <Field
+      className="w-fit"
+      data-agent-confirm={confirm}
+      invalid={settings.invalid ? true : undefined}
+    >
       <FieldLabel>Verification code</FieldLabel>
       <OTPInput
         maxLength={6}

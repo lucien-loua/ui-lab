@@ -18,11 +18,11 @@ function BenchView() {
             // A width of your choosing, outlined so its edges show.
             style={width ? { width } : undefined}
             className="outline-offset-4 data-sized:outline-1 data-sized:outline-border data-sized:outline-dashed"
-            data-agent-confirm={settings.confirm ? meta.experiment.confirm : undefined}
             data-agent-secret={settings.secret ? "" : undefined}
           >
             <Bench
               settings={settings}
+              confirm={settings.confirm ? meta.experiment.confirm : undefined}
               onChange={(details) => {
                 if (!settings.cancel || details.source !== "agent") return true;
                 details.cancel();

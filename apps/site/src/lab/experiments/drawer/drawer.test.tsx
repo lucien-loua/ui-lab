@@ -26,17 +26,16 @@ const step = (ref: string, action: string, ...args: unknown[]) => ({
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? drawer.confirm : undefined}>
-      <DrawerBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <DrawerBench
+      settings={settings}
+      confirm={settings.confirm ? drawer.confirm : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 

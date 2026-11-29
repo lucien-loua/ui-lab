@@ -26,17 +26,16 @@ const setOpen = (ref: string, open: boolean) => ({
 
 function bench(settings: Settings = {}, source: string[] = []) {
   return render(
-    <div data-agent-confirm={settings.confirm ? dialog.confirm : undefined}>
-      <DialogBench
-        settings={settings}
-        onChange={(details) => {
-          source.push(details.source);
-          if (!settings.cancel) return true;
-          details.cancel();
-          return false;
-        }}
-      />
-    </div>,
+    <DialogBench
+      settings={settings}
+      confirm={settings.confirm ? dialog.confirm : undefined}
+      onChange={(details) => {
+        source.push(details.source);
+        if (!settings.cancel) return true;
+        details.cancel();
+        return false;
+      }}
+    />,
   );
 }
 
@@ -133,5 +132,14 @@ describe("Dialog, as an agent sees it", () => {
     result = await agent.act(example("Open it"));
     expect(result.ok, result.error?.message).toBe(true);
     expect(isOpen()).toBe(true);
+  });
+
+  test("marks only the trigger and the footer, not the field beside it", async () => {
+    bench({ confirm: true });
+    const result = await agent.act({
+      steps: [{ ref: "Team", action: "setValue", args: ["Acme"] }],
+    });
+    expect(result.ok, result.error?.message).toBe(true);
+    expect(asked.filter(Boolean)).toEqual([]);
   });
 });
