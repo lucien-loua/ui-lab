@@ -32,7 +32,9 @@ describe("Tabs, as an agent sees it", () => {
   test("shows the tabs and the selected panel only", () => {
     bench();
     const entries = agent.snapshot().filter((entry) => !entry.offPage);
-    expect(entries.map((entry) => entry.label).sort()).toEqual(["Display name", "Settings"]);
+    expect(
+      entries.map((entry) => entry.label).sort((a = "", b = "") => a.localeCompare(b)),
+    ).toEqual(["Display name", "Settings"]);
   });
 
   test.each([
