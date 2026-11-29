@@ -53,7 +53,7 @@ const checkbox: Experiment = {
     'The parent reads `"indeterminate"` while some boxes are checked. Checking it checks every enabled box. Asking it for `"indeterminate"` unchecks them all and succeeds.',
     "With a disabled box, checking the parent checks the others, yet the step fails with `didn't take` because the parent stays mixed. Check the boxes, not the error.",
     "The group takes values, not labels, as one array. It lists no choices to `query`.",
-    "Left alone, ui-sdk's group lets `setValue` check a disabled box and take any value, labels included, while the step succeeds (0.1.0-beta.19). This `CheckboxGroup` cancels both, given `allValues`, so the step fails with nothing changed.",
+    "Left alone, ui-sdk's group lets `setValue` check a disabled box and take any value, labels included, while the step succeeds (vercel-labs/ui#1540 covers the values). This `CheckboxGroup` cancels both, given `allValues`, so the step fails with nothing changed.",
     "`setValue` with one string is taken as a list of one.",
     "A disabled or read-only box takes no action. `data-agent-confirm` on the group covers each box in it.",
   ],
