@@ -6,6 +6,7 @@ import { checkbox } from "@/lab/experiments/checkbox";
 import { colorPicker } from "@/lab/experiments/color-picker";
 import { collapsible } from "@/lab/experiments/collapsible";
 import { combobox } from "@/lab/experiments/combobox";
+import { datePicker } from "@/lab/experiments/date-picker";
 import { dialog } from "@/lab/experiments/dialog";
 import { drawer } from "@/lab/experiments/drawer";
 import { input } from "@/lab/experiments/input";
@@ -50,6 +51,7 @@ const experiments = [
   alertDialog,
   toastExperiment,
   autocomplete,
+  datePicker,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
