@@ -12,7 +12,7 @@ const HoverCardTrigger = ({
 }: React.ComponentProps<typeof HoverCardTriggerPrimitive>) => (
   <HoverCardTriggerPrimitive
     className={cx(
-      "underline-offset-4 hover:underline outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      "underline-offset-4 hover:underline outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
       className,
     )}
     {...props}
@@ -39,8 +39,23 @@ const HoverCardArrow = ({
   <HoverCardArrowPrimitive className={cx("size-2 rotate-45 bg-popover", className)} {...props} />
 );
 
-const HoverCard = (props: React.ComponentProps<typeof HoverCardPrimitive>) => (
-  <HoverCardPrimitive {...props} />
+// `disabled` stops a person, but not an agent's `setOpen`.
+const HoverCard = ({
+  disabled,
+  onOpenChange,
+  ...props
+}: React.ComponentProps<typeof HoverCardPrimitive>) => (
+  <HoverCardPrimitive
+    disabled={disabled}
+    onOpenChange={(open, details) => {
+      if (disabled === true && open && details.source === "agent") {
+        details.cancel();
+        return;
+      }
+      onOpenChange?.(open, details);
+    }}
+    {...props}
+  />
 );
 
 export { HoverCardTrigger, HoverCardContent, HoverCardArrow, HoverCard };
