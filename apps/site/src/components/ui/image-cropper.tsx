@@ -11,12 +11,25 @@ import {
 } from "@ui-sdk/react/image-cropper";
 import { cx } from "@/lib/cx";
 
+// Left alone, ui-sdk's `setCrop` takes an incomplete crop from an agent and turns it into `NaN`.
+// A canceled change reads as success, so this throws: the step fails with this sentence and the
+// crop stays.
 const ImageCropper = ({
   className,
+  onCropChange,
   ...props
 }: React.ComponentProps<typeof ImageCropperPrimitive>) => (
   <ImageCropperPrimitive
     className={cx("flex w-full flex-col items-center gap-3", className)}
+    onCropChange={(crop, details) => {
+      if (
+        details.source === "agent" &&
+        ![crop.x, crop.y, crop.width, crop.height].every(Number.isFinite)
+      ) {
+        throw new TypeError("A crop needs x, y, width and height as numbers.");
+      }
+      onCropChange?.(crop, details);
+    }}
     {...props}
   />
 );
@@ -70,7 +83,7 @@ const ImageCropperHandle = ({
 }: React.ComponentProps<typeof ImageCropperHandlePrimitive>) => (
   <ImageCropperHandlePrimitive
     className={cx(
-      "size-3 rounded-none border border-transparent inset-ring bg-clip-padding inset-ring-black/30 bg-white outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      "size-3 -translate-1/2 data-disabled:hidden rounded-none before:absolute before:-inset-1.5 border border-transparent inset-ring bg-clip-padding inset-ring-black/30 bg-white outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
       className,
     )}
     {...props}
@@ -81,7 +94,13 @@ const ImageCropperZoom = ({
   className,
   ...props
 }: React.ComponentProps<typeof ImageCropperZoomPrimitive>) => (
-  <ImageCropperZoomPrimitive className={cx("w-full accent-primary", className)} {...props} />
+  <ImageCropperZoomPrimitive
+    className={cx(
+      "h-6 w-full accent-primary outline-none disabled:opacity-50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      className,
+    )}
+    {...props}
+  />
 );
 
 const ImageCropperRotate = ({
