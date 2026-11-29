@@ -19,6 +19,7 @@ import { numberInput } from "@/lab/experiments/number-input";
 import { otpInput } from "@/lab/experiments/otp-input";
 import { passwordInput } from "@/lab/experiments/password-input";
 import { popover } from "@/lab/experiments/popover";
+import { progress } from "@/lab/experiments/progress";
 import { radio } from "@/lab/experiments/radio";
 import { segmentedControl } from "@/lab/experiments/segmented-control";
 import { select } from "@/lab/experiments/select";
@@ -66,6 +67,7 @@ const experiments = [
   menubar,
   dateInput,
   timeInput,
+  progress,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
