@@ -42,6 +42,7 @@ import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import { Textarea } from "@ui-sdk/react/textarea";
 import { Tree, TreeGroup, TreeItem, TreeItemLabel } from "@ui-sdk/react/tree";
+import { TokenInput, TokenInputEditor } from "@ui-sdk/react/token-input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -486,6 +487,36 @@ describe("not reported yet", () => {
     const snapshot = agent.snapshot().find((item) => item.label === "Featured");
     expect(snapshot?.page).toBe(1);
     await expect(step("Featured", "expect", 1)).resolves.toBe(true);
+  });
+
+  it.fails("TokenInput refuses a part that is neither text nor a token", async () => {
+    const changed = vi.fn<() => void>();
+    render(
+      <TokenInput
+        onValueChange={(_, details) => {
+          changed();
+          details.cancel();
+        }}
+      >
+        <TokenInputEditor aria-label="Message" />
+      </TokenInput>,
+    );
+    await step("Message", "setValue", [3]);
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("TokenInput fails a canceled setValue when the value holds a token", async () => {
+    render(
+      <TokenInput
+        defaultValue={[{ type: "mention", value: "ines", label: "Ines", id: "ines" }]}
+        onValueChange={(_, details) => {
+          details.cancel();
+        }}
+      >
+        <TokenInputEditor aria-label="Message" />
+      </TokenInput>,
+    );
+    await expect(step("Message", "setValue", "x")).resolves.toBe(false);
   });
 
   it.fails("Accordion fails a canceled open", async () => {

@@ -39,6 +39,7 @@ import { timeInput } from "@/lab/experiments/time-input";
 import { timeline } from "@/lab/experiments/timeline";
 import { toastExperiment } from "@/lab/experiments/toast";
 import { toggle } from "@/lab/experiments/toggle";
+import { tokenInput } from "@/lab/experiments/token-input";
 
 const experiments = [
   select,
@@ -82,6 +83,7 @@ const experiments = [
   pagination,
   calendar,
   carousel,
+  tokenInput,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
