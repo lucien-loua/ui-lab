@@ -78,7 +78,7 @@ function ImageCropperHandle({
   return (
     <ImageCropperHandlePrimitive
       className={cx(
-        "size-3 rounded-full border border-transparent inset-ring bg-clip-padding inset-ring-black/30 bg-white outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "size-3 rounded-none border border-transparent inset-ring bg-clip-padding inset-ring-black/30 bg-white outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

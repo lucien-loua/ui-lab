@@ -32,7 +32,7 @@ function TimelineMarker({
   return (
     <TimelineMarkerPrimitive
       className={cx(
-        "col-start-1 row-start-1 mt-0.5 size-3 justify-self-center rounded-full border-2 border-transparent inset-ring-2 inset-ring-border bg-background data-complete:inset-ring-primary data-complete:bg-primary data-current:inset-ring-primary",
+        "col-start-1 row-start-1 mt-0.5 size-3 justify-self-center rounded-none border-2 border-transparent inset-ring-2 inset-ring-border bg-background data-complete:inset-ring-primary data-complete:bg-primary data-current:inset-ring-primary",
         className,
       )}
       {...props}

@@ -59,7 +59,7 @@ function DrawerHandle({ className, ...props }: React.ComponentProps<typeof Drawe
   return (
     <DrawerHandlePrimitive
       className={cx(
-        "mx-auto h-1 w-24 shrink-0 cursor-grab rounded-full bg-muted in-data-[side=top]:order-last in-data-[side=left]:absolute in-data-[side=left]:inset-y-0 in-data-[side=left]:right-2 in-data-[side=left]:my-auto in-data-[side=left]:h-24 in-data-[side=left]:w-1 in-data-[side=right]:absolute in-data-[side=right]:inset-y-0 in-data-[side=right]:left-2 in-data-[side=right]:my-auto in-data-[side=right]:h-24 in-data-[side=right]:w-1",
+        "mx-auto h-1 w-24 shrink-0 cursor-grab rounded-none bg-muted in-data-[side=top]:order-last in-data-[side=left]:absolute in-data-[side=left]:inset-y-0 in-data-[side=left]:right-2 in-data-[side=left]:my-auto in-data-[side=left]:h-24 in-data-[side=left]:w-1 in-data-[side=right]:absolute in-data-[side=right]:inset-y-0 in-data-[side=right]:left-2 in-data-[side=right]:my-auto in-data-[side=right]:h-24 in-data-[side=right]:w-1",
         className,
       )}
       {...props}
