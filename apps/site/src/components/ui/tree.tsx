@@ -46,7 +46,10 @@ const TreeItemIndicator = ({
   ...props
 }: React.ComponentProps<typeof TreeItemIndicatorPrimitive>) => (
   <TreeItemIndicatorPrimitive
-    className={cx("text-muted-foreground transition-transform data-expanded:rotate-90", className)}
+    className={cx(
+      "text-muted-foreground transition-transform data-expanded:rotate-90 rtl:data-expanded:-rotate-90",
+      className,
+    )}
     {...props}
   >
     {children ?? <CaretRightIcon aria-hidden className="rtl:rotate-180" />}
