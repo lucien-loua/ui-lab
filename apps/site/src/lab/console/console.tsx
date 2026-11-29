@@ -220,6 +220,7 @@ function AgentConsole() {
       <Resizable
         orientation={wide ? "horizontal" : "vertical"}
         autoSaveId="lab-console"
+        snapPoints={[25, 50, 75]}
         className="min-h-0 flex-1 rounded-none border-0"
       >
         <ResizablePanel id="console-steps" defaultSize={45} minSize={20}>

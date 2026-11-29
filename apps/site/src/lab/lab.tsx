@@ -19,6 +19,7 @@ function Lab() {
           orientation="vertical"
           controller={meta.rows}
           autoSaveId="lab-rows"
+          snapPoints={[25, 50, 75]}
           onLayoutCommit={actions.syncPanel}
           className="min-h-0 flex-1 rounded-none border-0"
         >
