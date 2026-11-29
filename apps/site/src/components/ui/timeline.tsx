@@ -19,7 +19,7 @@ const TimelineItem = ({
 }: React.ComponentProps<typeof TimelineItemPrimitive>) => (
   <TimelineItemPrimitive
     className={cx(
-      "relative grid grid-cols-[1rem_1fr] gap-x-3 pb-6 last:pb-0 [&>:not([data-slot=timeline-marker],[data-slot=timeline-connector])]:col-start-2",
+      "relative grid grid-cols-[1rem_1fr] gap-x-3 rounded-md pb-6 outline-none last:pb-0 focus-visible:inset-ring-1 focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 [&>:not([data-slot=timeline-marker],[data-slot=timeline-connector])]:col-start-2",
       className,
     )}
     {...props}
