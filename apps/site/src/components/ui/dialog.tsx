@@ -59,6 +59,22 @@ function DialogContent({
   );
 }
 
+function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="dialog-header" className={cx("flex flex-col gap-2", className)} {...props} />
+  );
+}
+
+function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-footer"
+      className={cx("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+      {...props}
+    />
+  );
+}
+
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogTitlePrimitive>) {
   return (
     <DialogTitlePrimitive
@@ -116,6 +132,8 @@ export {
   DialogTrigger,
   DialogBackdrop,
   DialogContent,
+  DialogHeader,
+  DialogFooter,
   DialogTitle,
   DialogDescription,
   DialogClose,

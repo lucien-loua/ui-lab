@@ -9,6 +9,8 @@ import {
   DialogClose,
   DialogContent,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
@@ -47,20 +49,20 @@ function DialogBench({ settings, onChange }: BenchProps) {
           {/* The lab and the home page position the frame around a bench, to keep it there. */}
           {modal === true && <DialogBackdrop className="absolute" />}
           <DialogContent inline className="absolute">
-            <div className="flex flex-col gap-2 pe-8">
+            <DialogHeader className="pe-8">
               <DialogTitle>Profile</DialogTitle>
               <DialogDescription>Change how your name appears to your team.</DialogDescription>
-            </div>
+            </DialogHeader>
             <Field>
               <FieldLabel>Display name</FieldLabel>
               <Input value={draft} onValueChange={(value) => setDraft(value)} />
             </Field>
-            <div className="flex justify-end gap-2">
+            <DialogFooter>
               <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
               <DialogClose render={<Button />} value="save">
                 Save
               </DialogClose>
-            </div>
+            </DialogFooter>
             <DialogClose
               aria-label="Close"
               render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}

@@ -10,7 +10,6 @@ import {
   DrawerClose as DrawerClosePrimitive,
   DrawerShortcut as DrawerShortcutPrimitive,
 } from "@ui-sdk/react/drawer";
-import { cn } from "cn";
 import { cx } from "@/lib/cx";
 
 function DrawerTrigger({
@@ -111,7 +110,7 @@ function DrawerClose({ className, ...props }: React.ComponentProps<typeof Drawer
 
 function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="drawer-header" className={cn("flex flex-col gap-2", className)} {...props} />
+    <div data-slot="drawer-header" className={cx("flex flex-col gap-2", className)} {...props} />
   );
 }
 
@@ -119,7 +118,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-footer"
-      className={cn("mt-auto flex justify-end gap-2", className)}
+      className={cx("mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
       {...props}
     />
   );

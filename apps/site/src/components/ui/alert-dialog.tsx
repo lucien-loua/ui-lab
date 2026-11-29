@@ -59,6 +59,26 @@ function AlertDialogContent({
   );
 }
 
+function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-dialog-header"
+      className={cx("flex flex-col gap-2", className)}
+      {...props}
+    />
+  );
+}
+
+function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-dialog-footer"
+      className={cx("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+      {...props}
+    />
+  );
+}
+
 function AlertDialogTitle({
   className,
   ...props
@@ -122,6 +142,8 @@ export {
   AlertDialogTrigger,
   AlertDialogBackdrop,
   AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
   AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogClose,
