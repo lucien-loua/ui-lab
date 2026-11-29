@@ -14,6 +14,7 @@ import { input } from "@/lab/experiments/input";
 import { field } from "@/lab/experiments/field";
 import { listbox } from "@/lab/experiments/listbox";
 import { menubar } from "@/lab/experiments/menubar";
+import { meter } from "@/lab/experiments/meter";
 import { menu } from "@/lab/experiments/menu";
 import { numberInput } from "@/lab/experiments/number-input";
 import { otpInput } from "@/lab/experiments/otp-input";
@@ -68,6 +69,7 @@ const experiments = [
   dateInput,
   timeInput,
   progress,
+  meter,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

@@ -30,6 +30,7 @@ import {
   PasswordInputToggle,
 } from "@ui-sdk/react/password-input";
 import { Popover, PopoverTrigger } from "@ui-sdk/react/popover";
+import { Meter, MeterLabel } from "@ui-sdk/react/meter";
 import { Progress, ProgressLabel } from "@ui-sdk/react/progress";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
@@ -370,6 +371,17 @@ describe("not reported yet", () => {
     const snapshot = agent.snapshot().find((item) => item.label === "Exporting");
     expect(snapshot?.value).toBe(60);
     await expect(step("Exporting", "expect", 60)).resolves.toBe(true);
+  });
+
+  it.fails("expect reads a Meter's value, as the snapshot does", async () => {
+    render(
+      <Meter value={60}>
+        <MeterLabel>Storage</MeterLabel>
+      </Meter>,
+    );
+    const snapshot = agent.snapshot().find((item) => item.label === "Storage");
+    expect(snapshot?.value).toBe(60);
+    await expect(step("Storage", "expect", 60)).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
