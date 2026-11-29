@@ -56,6 +56,7 @@ const radio: Experiment = {
     "A radio is 16 px with a 24 px target, and its label chooses it too. The edge of an unchecked one is at 3.15:1 in light and 4.36:1 in dark.",
     "Arrow keys move the choice and the focus ring follows. The dot scales in.",
     "In right to left the radios move to the other side by themselves. At 390 px nothing scrolls sideways.",
+    "With keyboard focus, the line inside the edge turns to the text color on an empty radio (6.28:1 change in light, 4:1 in dark) and to the page color inside a checked one (17.93:1 and 15.72:1).",
   ],
   code: radioCode,
   Bench: RadioBench,

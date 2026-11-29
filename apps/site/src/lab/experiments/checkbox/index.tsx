@@ -62,6 +62,7 @@ const checkbox: Experiment = {
     "Tab reaches each box, which shows its focus ring. Each row is 24 px tall and its label checks the box.",
     "In right to left the boxes move to the other side by themselves. At 390 px nothing scrolls sideways.",
     "In the console, `setValue` with a label fails and the boxes stay as they were.",
+    "With keyboard focus, the line inside the edge turns to the text color on an empty box (6.28:1 change in light, 4:1 in dark) and to the page color inside a checked one (17.93:1 and 15.72:1).",
   ],
   code: checkboxCode,
   Bench: CheckboxBench,

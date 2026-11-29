@@ -59,6 +59,7 @@ const switchExperiment: Experiment = {
     "While a save runs, a spinner shows in the thumb, the switch keeps its old side and the pointer shows progress, in light and dark.",
     "Space saves like a click, and the switch keeps focus and its ring while it does.",
     "In right to left the thumb slides the other way by itself. At 390 px nothing scrolls sideways.",
+    "With keyboard focus, a line of the page color shows inside the track: a change of 3.15:1 off and 17.93:1 on in light, 4.36:1 and 15.72:1 in dark.",
   ],
   code: switchCode,
   Bench: SwitchBench,
