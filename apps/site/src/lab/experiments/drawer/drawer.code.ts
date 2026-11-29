@@ -55,7 +55,7 @@ ${root.map((line) => `        ${line}`).join("\n")}
         <DrawerBackdrop />
         <DrawerContent${snaps ? ' className="h-[calc(100dvh-3rem)] max-h-none [--footer-lift:calc((var(--drawer-progress)-1)*(100dvh-3rem))]"' : ""}>${snaps ? '\n          <DrawerHandle aria-label="Resize filters" />' : ""}
           <DrawerHeader>
-            <DrawerTitle>Refine</DrawerTitle>
+            <DrawerTitle>Filters</DrawerTitle>
             <DrawerDescription>Narrow down the lamps you see.</DrawerDescription>
           </DrawerHeader>
           <Field>

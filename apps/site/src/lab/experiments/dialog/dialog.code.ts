@@ -52,7 +52,7 @@ ${root.map((line) => `        ${line}`).join("\n")}
         <DialogTrigger${mark}>Edit profile</DialogTrigger>${modal ? "" : "\n        <DialogBackdrop />"}
         <DialogContent>
           <DialogHeader className="pe-8">
-            <DialogTitle>Profile</DialogTitle>
+            <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>Change how your name appears to your team.</DialogDescription>
           </DialogHeader>
           <Field>

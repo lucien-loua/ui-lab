@@ -62,10 +62,12 @@ function Status({ run, running }: { run: Run | null; running: boolean }) {
 function ExamplePicker({
   examples,
   source,
+  needs,
   onPick,
 }: {
   examples: Example[];
   source: string;
+  needs: (example: Example) => string;
   onPick: (example: Example) => void;
 }) {
   const current = examples.find((example) => format(example) === source);
@@ -88,7 +90,10 @@ function ExamplePicker({
           <SelectItem key={example.label} value={example.label} label={example.label}>
             <span className="flex min-w-0 flex-col">
               <span>{example.label}</span>
-              <span className="text-xs text-muted-foreground">{example.description}</span>
+              <span className="text-xs text-muted-foreground">
+                {example.description}
+                {needs(example)}
+              </span>
             </span>
             <SelectItemIndicator />
           </SelectItem>
@@ -99,7 +104,7 @@ function ExamplePicker({
 }
 
 function AgentConsole() {
-  const { actions, meta } = useLab();
+  const { state, actions, meta } = useLab();
   const { experiment } = meta;
   const { examples } = experiment;
   const wide = useWide();
@@ -209,7 +214,20 @@ function AgentConsole() {
           <ExamplePicker
             examples={examples.filter((example) => modeOf(example) === mode)}
             source={source}
-            onPick={(example) => edit(mode, format(example))}
+            needs={(example) => {
+              const labels = Object.keys(example.settings ?? {}).map(
+                (key) => experiment.controls.find((control) => control.key === key)?.label ?? key,
+              );
+              return labels.length > 0 ? ` Turns on ${labels.join(", ")}.` : "";
+            }}
+            onPick={(example) => {
+              if (example.settings)
+                actions.setSetup({
+                  settings: { ...state.settings, ...example.settings },
+                  width: state.width,
+                });
+              edit(mode, format(example));
+            }}
           />
         </div>
         <Hint label={mode === "act" ? "Run the steps" : "Run the query"} shortcut="mod+enter">

@@ -2,7 +2,7 @@ import type { Experiment } from "@/lab/types";
 import { DrawerBench } from "@/lab/experiments/drawer/drawer.bench";
 import { drawerCode } from "@/lab/experiments/drawer/drawer.code";
 
-const drawerRef = "Refine";
+const drawerRef = "Filters";
 const setOpen = (open: boolean) => ({ ref: drawerRef, action: "setOpen", args: [open] });
 const snapTo = (point: number | string) => ({
   ref: drawerRef,
@@ -38,35 +38,33 @@ const drawer: Experiment = {
     },
   ],
   examples: [
-    {
-      label: "Open by the trigger",
-      description: "Opens it by the trigger's text.",
-      steps: [{ ref: "Filters", action: "setOpen", args: [true] }],
-    },
-    { label: "Open by the title", description: "Opens it by its title.", steps: [setOpen(true)] },
+    { label: "Open it", description: "Opens the drawer.", steps: [setOpen(true)] },
     {
       label: "Set a price and apply",
       description: "Opens it, changes the price, presses Apply.",
       steps: [
-        { ref: "Filters", action: "setOpen", args: [true] },
+        setOpen(true),
         { ref: "Max price", action: "setValue", args: ["80"] },
         { ref: drawerRef, action: "press", args: ["Apply"] },
       ],
     },
     {
       label: "Snap to all",
-      description: "Moves an open drawer to 1.",
-      steps: [snapTo(1)],
+      description: "Opens it if needed, then moves it to 1.",
+      settings: { snapPoints: true },
+      steps: [setOpen(true), snapTo(1)],
     },
     {
       label: "Snap to 0.75",
       description: "A point that isn't in snapPoints.",
-      steps: [snapTo(0.75)],
+      settings: { snapPoints: true },
+      steps: [setOpen(true), snapTo(0.75)],
     },
     {
       label: "Press the handle",
-      description: "Moves to the next snap point.",
-      steps: [{ ref: drawerRef, action: "press", args: ["Resize filters"] }],
+      description: "Opens it if needed, then moves to the next snap point.",
+      settings: { snapPoints: true },
+      steps: [setOpen(true), { ref: drawerRef, action: "press", args: ["Resize filters"] }],
     },
     {
       label: "Edit behind it",
@@ -74,11 +72,11 @@ const drawer: Experiment = {
       steps: [{ ref: "Search", action: "setValue", args: ["Floor lamps"] }],
     },
     { label: "Close it", description: "Closes the drawer.", steps: [setOpen(false)] },
-    { label: "Read the drawer", description: "Finds it by its name.", query: { text: "Refine" } },
+    { label: "Read the drawer", description: "Finds it by its name.", query: { text: "Filters" } },
   ],
   notes: [
-    "Closed, an agent sees one component with `setOpen`, `setSnapPoint` and `press`, named by its trigger. Unlike Dialog, it can't be opened by its title while closed.",
-    'Once open, it\'s named by its title, and lists its text (title, description and field labels), its buttons and the fields inside it. Its `snapPoint` reads `"content"` without `snapPoints`.',
+    "Closed, an agent sees one component with `setOpen`, `setSnapPoint` and `press`, named by its trigger.",
+    'The title repeats the trigger\'s text, so the agent keeps one name before and after the drawer opens. Open, it lists its text (title, description and field labels), its buttons and the fields inside it. Its `snapPoint` reads `"content"` without `snapPoints`.',
     'A Close part\'s `value` reaches `onOpenChange` as `details.returnValue`, with `details.source === "agent"`, so one call can fill the drawer and apply it.',
     "`setSnapPoint` moves an open drawer to one of its `snapPoints`. The snapshot doesn't list them, and a Handle shows up as one more button.",
     "`setSnapPoint` also takes a value that isn't in `snapPoints`, like `0.75`, reports it, and passes it to `onSnapPointChange`, while the sheet stays where it was. The test for this is marked as failing.",
@@ -88,7 +86,7 @@ const drawer: Experiment = {
   ],
   browserNotes: [
     'It opens at the first of its `snapPoints`, when the sheet is at least that large: a point can\'t be larger than the sheet, so the bench sizes it to `h-[calc(100dvh-3rem)]`. jsdom, which measures nothing, reports `"content"`.',
-    "Modal, the default: a later call on Search fails with `Search (c17) is behind Refine (c19), which is open.` With `modalAbove={0.5}`, the agent can change Search while the drawer rests at 0.5, and is stopped once it moves to 1.",
+    "Modal, the default: a later call on Search fails with `Search (c17) is behind Filters (c19), which is open.` With `modalAbove={0.5}`, the agent can change Search while the drawer rests at 0.5, and is stopped once it moves to 1.",
     "With `modal={false}`, the agent can change the field beside the open drawer.",
     "With `dismissible={false}`, Escape from a person leaves it open, and the agent's `setOpen(false)` closes it.",
     'A Handle press moves 0.5 → 1 and wraps back, as the docs say. `side="start"` opens from the right in a right-to-left page.',

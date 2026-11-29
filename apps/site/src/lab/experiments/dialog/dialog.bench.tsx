@@ -50,7 +50,7 @@ function DialogBench({ settings, confirm, onChange }: BenchProps) {
           {modal === true && <DialogBackdrop className="absolute" />}
           <DialogContent inline className="absolute">
             <DialogHeader className="pe-8">
-              <DialogTitle>Profile</DialogTitle>
+              <DialogTitle>Edit profile</DialogTitle>
               <DialogDescription>Change how your name appears to your team.</DialogDescription>
             </DialogHeader>
             <Field>

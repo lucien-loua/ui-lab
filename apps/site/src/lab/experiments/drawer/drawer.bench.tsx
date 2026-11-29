@@ -69,7 +69,7 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
           <DrawerContent className={props.snapPoints ? snapSize : undefined}>
             {props.snapPoints && <DrawerHandle aria-label="Resize filters" />}
             <DrawerHeader>
-              <DrawerTitle>Refine</DrawerTitle>
+              <DrawerTitle>Filters</DrawerTitle>
               <DrawerDescription>Narrow down the lamps you see.</DrawerDescription>
             </DrawerHeader>
             <Field>

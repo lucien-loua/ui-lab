@@ -58,23 +58,20 @@ describe("Drawer, as an agent sees it", () => {
     });
   });
 
-  test("opens by the trigger's text, but not by its title while closed", async () => {
+  test("opens by its name, which the title repeats", async () => {
     bench();
-    const byTitle = await agent.act(example("Open by the title"));
-    expect(byTitle.ok).toBe(false);
-    expect(byTitle.error?.message).toContain('No component "Refine"');
-    const byTrigger = await agent.act(example("Open by the trigger"));
-    expect(byTrigger.ok, byTrigger.error?.message).toBe(true);
+    const result = await agent.act(example("Open it"));
+    expect(result.ok, result.error?.message).toBe(true);
     expect(isOpen()).toBe(true);
   });
 
   test("once open, is named by its title and lists its text, buttons and field", async () => {
     bench();
-    const result = await agent.act(example("Open by the trigger"));
+    const result = await agent.act(example("Open it"));
     expect(result.open?.[0]).toMatchObject({
-      label: "Refine",
+      label: "Filters",
       snapPoint: "content",
-      text: ["Refine", "Narrow down the lamps you see.", "Max price"],
+      text: ["Filters", "Narrow down the lamps you see.", "Max price"],
       buttons: ["Cancel", "Apply"],
     });
     expect(result.appeared?.map((item) => item.label)).toContain("Max price");
@@ -90,9 +87,18 @@ describe("Drawer, as an agent sees it", () => {
     expect(source).toEqual(["agent", "agent"]);
   });
 
+  test("snaps from a closed drawer in one call, with the settings the example asks for", async () => {
+    const found = drawer.examples.find((item) => item.label === "Snap to all");
+    if (!found || !("steps" in found)) throw new Error("No act() example");
+    bench(found.settings);
+    const result = await agent.act({ steps: found.steps });
+    expect(result.ok, result.error?.message).toBe(true);
+    expect(entry()?.snapPoint).toBe(1);
+  });
+
   test("moves to a snap point with setSnapPoint, and lists the handle as a button", async () => {
     bench({ snapPoints: true });
-    await agent.act(example("Open by the trigger"));
+    await agent.act(example("Open it"));
     const result = await agent.act(example("Snap to all"));
     expect(result.ok, result.error?.message).toBe(true);
     expect(entry()?.snapPoint).toBe(1);
@@ -102,7 +108,7 @@ describe("Drawer, as an agent sees it", () => {
   test.fails("refuses a snap point that isn't in snapPoints", async () => {
     // ui-sdk takes 0.75 and reports it, though the sheet doesn't move.
     bench({ snapPoints: true });
-    await agent.act(example("Open by the trigger"));
+    await agent.act(example("Open it"));
     await agent.act(example("Snap to all"));
     const result = await agent.act(example("Snap to 0.75"));
     expect(result.ok).toBe(false);
@@ -111,7 +117,7 @@ describe("Drawer, as an agent sees it", () => {
 
   test("closes with setOpen even when it isn't dismissible", async () => {
     bench({ locked: true });
-    await agent.act(example("Open by the trigger"));
+    await agent.act(example("Open it"));
     const result = await agent.act(example("Close it"));
     expect(result.ok, result.error?.message).toBe(true);
     await waitFor(() => expect(isOpen()).toBe(false));
@@ -119,7 +125,7 @@ describe("Drawer, as an agent sees it", () => {
 
   test("stays closed when the app cancels the agent's change", async () => {
     bench({ cancel: true });
-    const result = await agent.act(example("Open by the trigger"));
+    const result = await agent.act(example("Open it"));
     expect(result.ok).toBe(false);
     expect(isOpen()).toBe(false);
   });

@@ -6,7 +6,12 @@ type Query = Parameters<ReturnType<typeof getAgent>["query"]>[0];
 
 type Mode = "act" | "query";
 
-type Example = { label: string; description: string } & ({ steps: AgentStep[] } | { query: Query });
+type Example = {
+  label: string;
+  description: string;
+  // Settings the example needs. Picking it turns them on, so it works from any starting point.
+  settings?: Record<string, boolean>;
+} & ({ steps: AgentStep[] } | { query: Query });
 
 type Run = {
   id: string;

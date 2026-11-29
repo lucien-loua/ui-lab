@@ -51,15 +51,47 @@ const select: Experiment = {
         { ref: "Role", action: "expect", args: ["Editor"] },
       ],
     },
+    {
+      label: "Choose two",
+      description: "Sets a list of labels.",
+      settings: { multiple: true },
+      steps: [{ ref: "Role", action: "setValue", args: [["Viewer", "Editor"]] }],
+    },
+    {
+      label: "Replace with one",
+      description: "One label replaces the choices instead of joining them.",
+      settings: { multiple: true },
+      steps: [
+        { ref: "Role", action: "setValue", args: [["Viewer", "Editor"]] },
+        { ref: "Role", action: "setValue", args: ["Admin"] },
+      ],
+    },
+    {
+      label: "Disabled in the list",
+      description: "A list with a disabled option changes nothing.",
+      settings: { multiple: true },
+      steps: [{ ref: "Role", action: "setValue", args: [["Viewer", "Owner"]] }],
+    },
+    {
+      label: "Clear the choices",
+      description: "Empties a multiple select.",
+      settings: { multiple: true },
+      steps: [
+        { ref: "Role", action: "setValue", args: [["Viewer", "Editor"]] },
+        { ref: "Role", action: "clear" },
+      ],
+    },
     { label: "Read the select", description: "Finds it by its label.", query: { text: "Role" } },
     {
       label: "List its options",
       description: "Returns every choice it has.",
+      settings: { items: true },
       query: { within: "Role" },
     },
     {
       label: "Search an option",
       description: "Keeps the choices matching text.",
+      settings: { items: true },
       query: { within: "Role", text: "ed" },
     },
     { label: "By kind", description: "Finds every select on the page.", query: { kind: "select" } },
@@ -72,6 +104,7 @@ const select: Experiment = {
   notes: [
     'An agent addresses it by its label. `setValue` takes an option\'s label, and `onValueChange` then receives `details.source === "agent"`.',
     "An agent's `setValue` fails and the value stays for an unknown option, a disabled option, a disabled or read-only select, and a change the app cancels with `details.cancel()`.",
+    "With `multiple`, `setValue` takes a list of labels. One label replaces the choices instead of adding to it, a second argument is ignored without an error, and a list holding a disabled option fails and changes nothing.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",
   ],
   code: selectCode,

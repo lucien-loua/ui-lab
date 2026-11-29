@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { describe, expect, test } from "vite-plus/test";
 import { combobox } from "@/lab/experiments/combobox";
@@ -77,6 +77,34 @@ describe("Combobox, as an agent sees it", () => {
     expect((await agent.act(choose("Remix"))).ok).toBe(false);
     approve = true;
     expect((await agent.act(choose("Remix"))).ok).toBe(true);
+  });
+
+  test("searching then choosing leaves no filter behind", async () => {
+    bench();
+    const found = combobox.examples.find((item) => item.label === "Search, then choose");
+    if (!found || !("steps" in found)) throw new Error("No act() example");
+    const result = await agent.act({ steps: found.steps });
+    expect(result.ok, result.error?.message).toBe(true);
+    expect(input().value).toBe("Next.js");
+    expect((await agent.act(choose("Remix"))).ok).toBe(true);
+  });
+
+  test("with multiple, takes a list, refuses an unknown label and clears", async () => {
+    const steps = (label: string) => {
+      const found = combobox.examples.find((item) => item.label === label);
+      if (!found || !("steps" in found)) throw new Error(`No act() example "${label}"`);
+      bench(found.settings);
+      return agent.act({ steps: found.steps });
+    };
+    const value = () => agent.snapshot().find((item) => item.component === "combobox")?.value;
+    expect((await steps("Choose two")).ok).toBe(true);
+    expect(value()).toEqual(["astro", "remix"]);
+    cleanup();
+    expect((await steps("Unknown in the list")).ok).toBe(false);
+    expect(value()).toEqual([]);
+    cleanup();
+    expect((await steps("Clear the choices")).ok).toBe(true);
+    expect(value()).toEqual([]);
   });
 
   test("every console example names this component", () => {

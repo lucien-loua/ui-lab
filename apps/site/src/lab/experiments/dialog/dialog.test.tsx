@@ -56,8 +56,8 @@ describe("Dialog, as an agent sees it", () => {
     expect(entry()?.open).toBe(false);
   });
 
-  test("opens by the trigger's name or the title while closed", async () => {
-    for (const ref of ["Edit profile", "Profile", "dialog"]) {
+  test("opens by the trigger's name or by dialog while closed", async () => {
+    for (const ref of ["Edit profile", "dialog"]) {
       const view = bench();
       const result = await agent.act(setOpen(ref, true));
       expect(result.ok, `${ref}: ${result.error?.message}`).toBe(true);
@@ -68,22 +68,20 @@ describe("Dialog, as an agent sees it", () => {
 
   test("once open, is named by its title and lists its text, buttons and field", async () => {
     bench();
-    const result = await agent.act(setOpen("Profile", true));
+    const result = await agent.act(setOpen("Edit profile", true));
     expect(result.open?.[0]).toMatchObject({
-      label: "Profile",
-      text: ["Profile", "Change how your name appears to your team.", "Display name"],
+      label: "Edit profile",
+      text: ["Edit profile", "Change how your name appears to your team.", "Display name"],
       buttons: ["Cancel", "Save", "Close"],
     });
     expect(result.appeared?.map((item) => item.label)).toContain("Display name");
   });
 
-  test("loses the trigger's name once open, so a step that uses it fails", async () => {
+  test("keeps one name before and after it opens", async () => {
     bench();
-    const result = await agent.act(example("Rename by the trigger's name"));
-    expect(result.ok).toBe(false);
-    expect(result.error?.step).toBe(2);
-    expect(result.error?.message).toContain('No component "Edit profile"');
-    expect(isOpen()).toBe(true);
+    const result = await agent.act(example("Rename and save"));
+    expect(result.ok, result.error?.message).toBe(true);
+    expect(result.steps.map((item) => item.step)).toEqual([0, 1, 2]);
   });
 
   test("renames and saves in one call, and the app reads the return value", async () => {
@@ -109,7 +107,7 @@ describe("Dialog, as an agent sees it", () => {
 
   test("closes with setOpen even when it isn't dismissible", async () => {
     bench({ locked: true });
-    await agent.act(setOpen("Profile", true));
+    await agent.act(setOpen("Edit profile", true));
     const result = await agent.act(example("Close it"));
     expect(result.ok, result.error?.message).toBe(true);
     await waitFor(() => expect(isOpen()).toBe(false));

@@ -2,7 +2,7 @@ import type { Experiment } from "@/lab/types";
 import { DialogBench } from "@/lab/experiments/dialog/dialog.bench";
 import { dialogCode } from "@/lab/experiments/dialog/dialog.code";
 
-const dialogRef = "Profile";
+const dialogRef = "Edit profile";
 const setOpen = (open: boolean) => ({ ref: dialogRef, action: "setOpen", args: [open] });
 const rename = { ref: "Display name", action: "setValue", args: ["Grace Hopper"] };
 
@@ -35,15 +35,6 @@ const dialog: Experiment = {
       steps: [setOpen(true), rename, { ref: dialogRef, action: "press", args: ["Save"] }],
     },
     {
-      label: "Rename by the trigger's name",
-      description: "The same steps, naming it Edit profile.",
-      steps: [
-        { ref: "Edit profile", action: "setOpen", args: [true] },
-        rename,
-        { ref: "Edit profile", action: "press", args: ["Save"] },
-      ],
-    },
-    {
       label: "Press Save while closed",
       description: "One step, with the dialog closed.",
       steps: [{ ref: dialogRef, action: "press", args: ["Save"] }],
@@ -54,11 +45,15 @@ const dialog: Experiment = {
       steps: [setOpen(true), { ref: "Team", action: "setValue", args: ["Difference Engine"] }],
     },
     { label: "Close it", description: "Closes the dialog.", steps: [setOpen(false)] },
-    { label: "Read the dialog", description: "Finds it by its name.", query: { text: "Profile" } },
+    {
+      label: "Read the dialog",
+      description: "Finds it by its name.",
+      query: { text: "Edit profile" },
+    },
   ],
   notes: [
-    "Closed, an agent sees one component with `setOpen` and `press`, named by its trigger. It opens by that name, by its title, or by `dialog`.",
-    "Once open, it's named by its title alone, and lists its text (title, description and field labels), its buttons and the fields inside it. A later step that still uses the trigger's name fails: refer to a dialog by its title.",
+    "Closed, an agent sees one component with `setOpen` and `press`, named by its trigger. It opens by that name or by `dialog`.",
+    "The title repeats the trigger's text, so the agent keeps one name before and after the dialog opens. Open, it lists its text (title, description and field labels), its buttons and the fields inside it. With a title that differs from the trigger, a later step that still uses the trigger's name fails.",
     "`press` with a button's text opens a closed dialog first, presses the button, and says both in the step's result.",
     'A Close part\'s `value` reaches `onOpenChange` as `details.returnValue`, with `details.source === "agent"`, so the app tells Save from Cancel.',
     "`setOpen(false)` closes it even with `dismissible={false}`: an agent can close a form with unsaved changes without being asked.",
@@ -66,7 +61,7 @@ const dialog: Experiment = {
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm` for each step, and a refusal leaves the dialog closed.",
   ],
   browserNotes: [
-    "Modal, the default: the page behind is inert. The snapshot lists the field behind as `disabled` with no actions, and a later call on it fails with `Team (c16) is behind Profile (c18), which is open. Finish that or close it first.` jsdom has no `inert`, so the tests can't see this.",
+    "Modal, the default: the page behind is inert. The snapshot lists the field behind as `disabled` with no actions, and a later call on it fails with `Team (c16) is behind Edit profile (c18), which is open. Finish that or close it first.` jsdom has no `inert`, so the tests can't see this.",
     "`act` resolves once the dialog is open, before the page behind it is inert. A step in that gap, in the same call or the next one, changes Team behind the modal. It shows when the open takes a moment, like the first open on this heavy page. Reported as vercel-labs/ui#1527.",
     'With `modal="trap-focus"` or `modal={false}`, the agent can change the field behind the open dialog.',
     "With `dismissible={false}`, Escape from a person leaves it open, and the agent's `setOpen(false)` closes it.",
