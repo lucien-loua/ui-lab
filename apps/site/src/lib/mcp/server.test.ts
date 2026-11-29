@@ -212,6 +212,22 @@ describe("add_component prompt", () => {
     expect(completion.values).toEqual(["combobox", "command"]);
   });
 
+  test("completes the last setting key of the chosen component", async () => {
+    const client = await connect();
+    const complete = async (value: string, id = "select") =>
+      (
+        await client.complete({
+          ref: { type: "ref/prompt", name: "add_component" },
+          argument: { name: "settings", value },
+          context: { arguments: { id } },
+        })
+      ).completion.values;
+    expect(await complete("mul")).toEqual(["multiple"]);
+    expect(await complete("multiple,re")).toEqual(["multiple,readOnly", "multiple,required"]);
+    expect(await complete("required, re")).toEqual(["required,readOnly"]);
+    expect(await complete("mul", "dialog")).toEqual([]);
+  });
+
   test("passes the settings on to the tool call", async () => {
     const text = await prompt({ id: "combobox", settings: "multiple, confirm" });
     expect(text).toContain('{"id":"combobox","settings":["multiple","confirm"]}');

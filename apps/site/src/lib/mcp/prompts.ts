@@ -13,10 +13,19 @@ const addComponent = definePrompt({
     id: completable(componentId, (typed) =>
       components.map((component) => component.id).filter((id) => id.startsWith(typed)),
     ),
-    settings: z
-      .string()
-      .optional()
-      .describe("Setting keys separated by commas, such as multiple,confirm."),
+    settings: completable(
+      z.string().optional().describe("Setting keys separated by commas, such as multiple,confirm."),
+      (typed = "", context) => {
+        const component = components.find((candidate) => candidate.id === context?.arguments?.id);
+        if (!component) return [];
+        const chosen = typed.split(",").map((key) => key.trim());
+        const last = chosen.pop() ?? "";
+        return component.settings
+          .map((setting) => setting.key)
+          .filter((key) => key.startsWith(last) && !chosen.includes(key))
+          .map((key) => [...chosen, key].join(","));
+      },
+    ),
   },
   run: ({ id, settings }) => {
     const component = findComponent(id);
