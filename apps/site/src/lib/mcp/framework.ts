@@ -2,7 +2,12 @@ import { McpServer, type PromptCallback } from "@modelcontextprotocol/sdk/server
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import type { z } from "zod";
 
-type Feature = (server: McpServer) => void;
+type Feature = {
+  kind: "tool" | "prompt";
+  name: string;
+  description: string;
+  register: (server: McpServer) => void;
+};
 
 type Tool<Input extends z.ZodRawShape> = {
   name: string;
@@ -14,7 +19,7 @@ type Tool<Input extends z.ZodRawShape> = {
 };
 
 function defineTool<Input extends z.ZodRawShape>({ name, input, run, ...config }: Tool<Input>) {
-  const feature: Feature = (server) => {
+  const register = (server: McpServer) => {
     const options = { ...config, annotations: { readOnlyHint: true, openWorldHint: false } };
     const reply = (args: unknown) => ({
       content: [{ type: "text" as const, text: run(args as z.output<z.ZodObject<Input>>) }],
@@ -23,7 +28,7 @@ function defineTool<Input extends z.ZodRawShape>({ name, input, run, ...config }
     if (!input) server.registerTool(name, options, () => reply({}));
     else server.registerTool(name, { ...options, inputSchema: input as z.ZodRawShape }, reply);
   };
-  return feature;
+  return { kind: "tool", name, description: config.description, register } satisfies Feature;
 }
 
 // MCP sends every prompt argument as a string.
@@ -38,14 +43,14 @@ type Prompt<Args extends PromptShape> = {
 };
 
 function definePrompt<Args extends PromptShape>({ name, args, run, ...config }: Prompt<Args>) {
-  const feature: Feature = (server) => {
+  const register = (server: McpServer) => {
     server.registerPrompt(name, { ...config, argsSchema: args }, ((
       values: z.output<z.ZodObject<Args>>,
     ) => ({
       messages: [{ role: "user" as const, content: { type: "text" as const, text: run(values) } }],
     })) as unknown as PromptCallback<Args>);
   };
-  return feature;
+  return { kind: "prompt", name, description: config.description, register } satisfies Feature;
 }
 
 type Definition = {
@@ -68,7 +73,7 @@ function createMcpHandler({ features, instructions, ...info }: Definition) {
     }
     // A server holds a single connection, so requests can't share one.
     const server = new McpServer(info, { instructions });
-    for (const register of features) register(server);
+    for (const feature of features) feature.register(server);
     const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
     await server.connect(transport);
     try {

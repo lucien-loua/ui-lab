@@ -7,7 +7,7 @@ import { z } from "zod";
 import { experiments } from "@/lab/experiments";
 import { collect, components } from "@/lib/mcp/catalog";
 import { createMcpHandler, defineTool } from "@/lib/mcp/framework";
-import { handleMcpRequest } from "@/lib/mcp/server";
+import { features, handleMcpRequest } from "@/lib/mcp/server";
 
 const url = "http://localhost:4000/mcp";
 
@@ -49,6 +49,16 @@ const example = createMcpHandler({
 });
 
 describe("MCP framework", () => {
+  test("describes each feature, for pages that list them", () => {
+    expect(features.map(({ kind, name }) => `${kind} ${name}`)).toEqual([
+      "tool list_components",
+      "tool get_component",
+      "tool get_setup",
+      "prompt add_component",
+    ]);
+    expect(features.every((feature) => feature.description)).toBe(true);
+  });
+
   test("announces the server and marks its tools read-only", async () => {
     const client = await connect(example);
     const { tools } = await client.listTools();

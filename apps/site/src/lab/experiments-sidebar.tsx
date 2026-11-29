@@ -10,7 +10,13 @@ function ExperimentsSidebar() {
   return (
     <Sidebar data-agent-hidden title="Experiments">
       <SidebarHeader>
-        <UiLabLogo className="h-5 w-auto shrink-0" />
+        <Link
+          to="/"
+          aria-label="UI Lab home"
+          className="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <UiLabLogo className="h-5 w-auto shrink-0" />
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <nav aria-label="Experiments" className="flex flex-col gap-1">

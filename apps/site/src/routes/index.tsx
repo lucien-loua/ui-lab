@@ -1,8 +1,182 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { useState, useSyncExternalStore } from "react";
+
+import { CopyButton } from "@/components/code/copy-button";
+import { AgentDemo } from "@/components/home/agent-demo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { UiLabLogo } from "@/components/layout/ui-lab-logo";
+import { Button } from "@/components/ui/button";
 import { experiments } from "@/lab/experiments";
+import { getMcpOverview } from "@/lib/mcp/overview";
 
 export const Route = createFileRoute("/")({
-  beforeLoad: () => {
-    throw redirect({ to: "/lab/$component", params: { component: experiments[0].id } });
-  },
+  loader: () => getMcpOverview(),
+  component: Home,
 });
+
+const subscribe = () => () => {};
+
+// The address this page was opened at. The server renders the dev server's.
+function useOrigin() {
+  return useSyncExternalStore(
+    subscribe,
+    () => window.location.origin,
+    () => "http://localhost:4000",
+  );
+}
+
+// Notes mark code with backticks.
+function Note({ text }: { text: string }) {
+  return text.split("`").map((part, index) =>
+    index % 2 ? (
+      <code key={index} className="font-mono text-[0.85em] text-foreground">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
+function Command() {
+  const command = `claude mcp add --transport http ui-lab ${useOrigin()}/mcp`;
+  return (
+    <div className="flex min-w-0 flex-wrap items-center justify-end gap-2 rounded-lg border bg-muted/40 py-2 ps-3 pe-2">
+      <code className="min-w-40 flex-1 font-mono text-xs/5 wrap-anywhere">{command}</code>
+      <CopyButton text={command} label="Copy the command" />
+    </div>
+  );
+}
+
+const section = "grid border-b lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]";
+const intro = "flex flex-col gap-4 px-6 py-12 lg:border-e lg:px-12 lg:py-16";
+const title = "text-3xl font-semibold tracking-tight text-balance";
+const lead = "max-w-prose text-pretty text-muted-foreground";
+
+function Home() {
+  const { components, features } = Route.useLoaderData();
+  const [id, setId] = useState(experiments[0].id);
+  const experiment = experiments.find((item) => item.id === id) ?? experiments[0];
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <header
+        data-agent-hidden
+        className="flex h-14 items-center justify-between gap-4 border-b px-6 lg:px-12"
+      >
+        <UiLabLogo className="h-5 w-auto" />
+        <ThemeToggle />
+      </header>
+      <main>
+        <div className={section}>
+          <div data-agent-hidden className={`${intro} justify-center gap-8`}>
+            <h1 className="text-5xl leading-[1.05] font-semibold tracking-tighter text-balance 2xl:text-7xl">
+              Know a component before you ship it
+            </h1>
+            <p className={`${lead} text-lg`}>
+              A personal lab for ui-sdk. Use a component yourself, watch an agent operate it, then
+              have your coding agent copy it into your app.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                size="lg"
+                render={<Link to="/lab/$component" params={{ component: experiment.id }} />}
+              >
+                Open the lab
+              </Button>
+              <Button size="lg" variant="outline" render={<a href="#connect" />}>
+                Connect an agent
+              </Button>
+            </div>
+          </div>
+          <AgentDemo experiment={experiment} onPick={setId} />
+        </div>
+
+        <section data-agent-hidden aria-labelledby="notes-title" className={section}>
+          <div className={`${intro} items-start`}>
+            <h2 id="notes-title" className={title}>
+              What's verified about {experiment.name}
+            </h2>
+            <p className={lead}>
+              Each note is covered by a test. The tests run in jsdom rather than a browser.
+            </p>
+            <Button
+              variant="outline"
+              render={<Link to="/lab/$component" params={{ component: experiment.id }} />}
+            >
+              Open {experiment.name} in the lab
+            </Button>
+          </div>
+          <ul className="flex flex-col divide-y">
+            {experiment.notes.map((note) => (
+              <li
+                key={note}
+                className="flex flex-1 items-center px-6 py-5 text-sm text-muted-foreground lg:px-12"
+              >
+                <p className="max-w-prose">
+                  <Note text={note} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section data-agent-hidden aria-labelledby="coverage-title" className={section}>
+          <div className={intro}>
+            <h2 id="coverage-title" className={title}>
+              {experiments.length} of {components.length} components tried
+            </h2>
+            <p className={lead}>
+              The filled ones have an experiment. The others are styled, and an agent can copy them,
+              but their behaviour hasn't been tried here.
+            </p>
+          </div>
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] content-center gap-2 px-6 py-12 lg:px-12">
+            {components.map(({ id, tried }) => (
+              <li key={id} className="flex">
+                {tried ? (
+                  <Button
+                    className="w-full justify-start font-mono text-xs"
+                    render={<Link to="/lab/$component" params={{ component: id }} />}
+                  >
+                    {id}
+                  </Button>
+                ) : (
+                  <span className="flex h-8 w-full items-center rounded-lg border border-dashed px-2.5 font-mono text-xs text-muted-foreground">
+                    {id}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section data-agent-hidden id="connect" aria-labelledby="connect-title" className={section}>
+          <div className={intro}>
+            <h2 id="connect-title" className={title}>
+              Connect an agent
+            </h2>
+            <p className={lead}>
+              Run this in the app that needs a component, with Claude Code. It works while the lab
+              is running at this address.
+            </p>
+            <Command />
+          </div>
+          <dl className="flex flex-col divide-y">
+            {features.map((feature) => (
+              <div
+                key={feature.name}
+                className="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:flex-row sm:items-center sm:justify-start sm:gap-6 lg:px-12"
+              >
+                <dt className="flex shrink-0 items-baseline gap-2 sm:w-56">
+                  <code className="font-mono text-sm">{feature.name}</code>
+                  <span className="text-xs text-muted-foreground">{feature.kind}</span>
+                </dt>
+                <dd className="max-w-prose text-sm text-muted-foreground">{feature.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </main>
+    </div>
+  );
+}

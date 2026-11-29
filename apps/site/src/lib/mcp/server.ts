@@ -12,11 +12,13 @@ To add a component to an app:
 
 A component marked "experimented" has notes verified by the lab's tests, which run in jsdom, not in a browser. One marked "wrapper only" is styled but its behaviour hasn't been tried in the lab: say so to the person.`;
 
+const features = [listComponents, getComponent, getSetup, addComponent];
+
 const handleMcpRequest = createMcpHandler({
   name: "ui-lab",
   version: "0.1.0",
   instructions,
-  features: [listComponents, getComponent, getSetup, addComponent],
+  features,
 });
 
-export { handleMcpRequest };
+export { features, handleMcpRequest };
