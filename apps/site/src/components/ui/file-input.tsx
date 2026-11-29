@@ -1,3 +1,4 @@
+import { XIcon } from "@phosphor-icons/react";
 import {
   FileInput as FileInputPrimitive,
   FileInputTrigger as FileInputTriggerPrimitive,
@@ -21,7 +22,7 @@ const FileInputTrigger = ({
       props.render
         ? className
         : cx(
-            "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background px-2.5 text-sm font-medium transition-[color,background-color,box-shadow] ease-out select-none motion-reduce:transition-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+            "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background px-2.5 text-sm font-medium text-foreground transition-[color,background-color,box-shadow] ease-out select-none motion-reduce:transition-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 dark:focus-visible:inset-ring-foreground/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
             className,
           )
     }
@@ -35,7 +36,7 @@ const FileInputDropzone = ({
 }: React.ComponentProps<typeof FileInputDropzonePrimitive>) => (
   <FileInputDropzonePrimitive
     className={cx(
-      "flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input p-4 text-center text-sm text-muted-foreground transition-colors data-dragging:border-ring data-dragging:bg-muted data-drag-reject:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+      "flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input p-4 text-center text-sm text-muted-foreground transition-colors data-dragging:border-ring data-dragging:bg-muted data-drag-reject:data-dragging:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
       className,
     )}
     {...props}
@@ -55,7 +56,7 @@ const FileInputItem = ({
 }: React.ComponentProps<typeof FileInputItemPrimitive>) => (
   <FileInputItemPrimitive
     className={cx(
-      "flex items-center justify-between gap-2 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border px-2.5 py-1.5 text-sm",
+      "flex items-center justify-between gap-2 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border px-2.5 py-1.5 text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
       className,
     )}
     {...props}
@@ -64,6 +65,7 @@ const FileInputItem = ({
 
 const FileInputItemRemove = ({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof FileInputItemRemovePrimitive>) => (
   <FileInputItemRemovePrimitive
@@ -72,7 +74,9 @@ const FileInputItemRemove = ({
       className,
     )}
     {...props}
-  />
+  >
+    {children ?? <XIcon aria-hidden />}
+  </FileInputItemRemovePrimitive>
 );
 
 export {
