@@ -38,7 +38,7 @@ const DateInputSegment = ({
 }: React.ComponentProps<typeof DateInputSegmentPrimitive>) => (
   <DateInputSegmentPrimitive
     className={cx(
-      "rounded-sm bg-transparent px-0.5 text-center tabular-nums outline-none focus:bg-primary focus:text-primary-foreground data-empty:text-muted-foreground data-[type=literal]:px-0 data-[type=literal]:text-muted-foreground not-data-[type=literal]:w-[calc(2ch+0.25rem)] data-[type=year]:w-[calc(4ch+0.25rem)]",
+      "rounded-sm bg-transparent px-0.5 text-center tabular-nums outline-none focus:bg-primary focus:text-primary-foreground data-empty:text-muted-foreground data-[type=literal]:px-0 data-[type=literal]:whitespace-pre data-[type=literal]:text-muted-foreground not-data-[type=literal]:w-[calc(2ch+0.25rem)] data-[type=year]:w-[calc(4ch+0.25rem)]",
       className,
     )}
     {...props}
