@@ -31,6 +31,7 @@ import { textarea } from "@/lab/experiments/textarea";
 import { tree } from "@/lab/experiments/tree";
 import { tooltip } from "@/lab/experiments/tooltip";
 import { timeInput } from "@/lab/experiments/time-input";
+import { timeline } from "@/lab/experiments/timeline";
 import { toastExperiment } from "@/lab/experiments/toast";
 import { toggle } from "@/lab/experiments/toggle";
 
@@ -70,6 +71,7 @@ const experiments = [
   timeInput,
   progress,
   meter,
+  timeline,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
