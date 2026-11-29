@@ -1,12 +1,30 @@
 import { Rating as RatingPrimitive, RatingItem as RatingItemPrimitive } from "@ui-sdk/react/rating";
 import { cx } from "@/lib/cx";
 
-const Rating = ({ className, ...props }: React.ComponentProps<typeof RatingPrimitive>) => (
+// Left alone, ui-sdk's setValue takes a score no star can show: a negative one, or one between two
+// steps. A person can't pick those, so an agent's change is canceled.
+const reachable = (value: number, step: number) =>
+  value >= 0 && Math.abs(value / step - Math.round(value / step)) < 1e-9;
+
+const Rating = ({
+  className,
+  step = 1,
+  onValueChange,
+  ...props
+}: React.ComponentProps<typeof RatingPrimitive>) => (
   <RatingPrimitive
     className={cx(
       "flex items-center gap-0.5 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
       className,
     )}
+    step={step}
+    onValueChange={(value, details) => {
+      if (details.source === "agent" && value !== null && !reachable(value, step)) {
+        details.cancel();
+        return;
+      }
+      onValueChange?.(value, details);
+    }}
     {...props}
   />
 );
