@@ -4,7 +4,14 @@ const key = "theme";
 const themeScript = `try{if(localStorage.getItem("${key}")==="dark")document.documentElement.classList.add("dark")}catch{}`;
 
 function setDarkTheme(dark: boolean) {
-  document.documentElement.classList.toggle("dark", dark);
+  const root = document.documentElement;
+  // Elements transition at different speeds, which mixes both themes while they switch.
+  root.classList.add("theme-switching");
+  root.classList.toggle("dark", dark);
+  // Two frames, so the new colors are painted before transitions come back.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => root.classList.remove("theme-switching")),
+  );
   try {
     localStorage.setItem(key, dark ? "dark" : "light");
   } catch {

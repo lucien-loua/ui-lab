@@ -7,7 +7,8 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
-    if (state === "idle") return;
+    // A failure stays: it says what to do instead.
+    if (state !== "copied") return;
     const timer = setTimeout(() => setState("idle"), 1500);
     return () => clearTimeout(timer);
   }, [state]);
@@ -26,7 +27,11 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       >
         {state === "copied" ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
         <span role="status">
-          {state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy"}
+          {state === "copied"
+            ? "Copied"
+            : state === "failed"
+              ? "Copy failed, select the text"
+              : "Copy"}
         </span>
       </Button>
     </Hint>
