@@ -7,7 +7,6 @@ import { githubLightTheme } from "@tanstack/highlight/themes/github-light";
 
 const highlighter = createHighlighter({ languages: [json, tsx] });
 
-// Both themes ship at once, so switching doesn't highlight anything again.
 const highlightCss = createThemeCss({
   light: githubLightTheme,
   dark: githubDarkTheme,
