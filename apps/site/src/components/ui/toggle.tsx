@@ -4,8 +4,9 @@ import {
   ToggleIcon as ToggleIconPrimitive,
 } from "@ui-sdk/react/toggle";
 import { cva, type VariantProps } from "class-variance-authority";
-import { useImperativeHandle, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { cx } from "@/lib/cx";
+import { useMergedRef } from "@/lib/use-merged-ref";
 
 const toggleVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] ease-out outline-none motion-reduce:transition-none active:not-data-disabled:translate-y-px focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:cursor-default data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -67,12 +68,13 @@ function ToggleGroup({
   onValueChange,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive>) {
-  const group = useRef<HTMLDivElement>(null);
-  useImperativeHandle(ref, () => group.current as HTMLDivElement);
+  const group = useRef<HTMLDivElement | null>(null);
+  const keep = useCallback((node: HTMLDivElement) => void (group.current = node), []);
+  const attach = useMergedRef(ref, keep);
 
   return (
     <ToggleGroupPrimitive
-      ref={group}
+      ref={attach}
       className={cx(
         "flex w-fit items-center gap-1 data-[orientation=vertical]:flex-col",
         className,
