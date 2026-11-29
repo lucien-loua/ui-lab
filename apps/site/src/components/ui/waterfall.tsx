@@ -14,12 +14,61 @@ import {
 } from "@ui-sdk/react/waterfall";
 import { cx } from "@/lib/cx";
 
-const Waterfall = ({ className, ...props }: React.ComponentProps<typeof WaterfallPrimitive>) => (
+type Span = React.ComponentProps<typeof WaterfallPrimitive>["items"][number];
+
+const flatten = (items: readonly Span[]): Span[] =>
+  items.flatMap((item) => [item, ...flatten(item.children ?? [])]);
+
+const relabel = (items: readonly Span[], label: (item: Span) => string): Span[] =>
+  items.map((item) => ({
+    ...item,
+    label: label(item),
+    children: item.children === undefined ? undefined : relabel(item.children, label),
+  }));
+
+// Left alone, an agent's `setValue` selects a span that doesn't exist, a number or a list, and its
+// `setExpanded` keeps unknown spans, or the letters of a name sent as text. Both are canceled.
+const Waterfall = ({
+  className,
+  items,
+  agentLabel,
+  onValueChange,
+  onExpandedChange,
+  ...props
+}: React.ComponentProps<typeof WaterfallPrimitive> & {
+  // What an agent reads for each span, which otherwise is its name alone: put the times in it. It
+  // also becomes the span's `label`, so keep the name first for typeahead, and render the rows.
+  agentLabel?: (item: Span) => string;
+}) => (
   <WaterfallPrimitive
     className={cx(
       "w-full overflow-auto rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border text-sm",
       className,
     )}
+    items={agentLabel === undefined ? items : relabel(items, agentLabel)}
+    onValueChange={(value, details) => {
+      if (
+        details.source === "agent" &&
+        value !== null &&
+        !flatten(items).some((item) => item.value === value)
+      ) {
+        details.cancel();
+        return;
+      }
+      onValueChange?.(value, details);
+    }}
+    onExpandedChange={(expanded, details) => {
+      const branches = new Set(
+        flatten(items)
+          .filter((item) => item.children !== undefined)
+          .map((item) => item.value),
+      );
+      if (details.source === "agent" && !expanded.every((value) => branches.has(value))) {
+        details.cancel();
+        return;
+      }
+      onExpandedChange?.(expanded, details);
+    }}
     {...props}
   />
 );
@@ -40,7 +89,7 @@ const WaterfallColumnHeader = ({
 }: React.ComponentProps<typeof WaterfallColumnHeaderPrimitive>) => (
   <WaterfallColumnHeaderPrimitive
     className={cx(
-      "shrink-0 px-2 first:w-28 nth-2:w-16 nth-3:relative nth-3:h-full nth-3:flex-1",
+      "shrink-0 px-2 first:w-28 nth-2:w-20 nth-3:relative nth-3:h-full nth-3:flex-1",
       className,
     )}
     {...props}
@@ -51,7 +100,14 @@ const WaterfallAxis = ({
   className,
   ...props
 }: React.ComponentProps<typeof WaterfallAxisPrimitive>) => (
-  <WaterfallAxisPrimitive className={cx("relative h-full w-full", className)} {...props} />
+  <WaterfallAxisPrimitive
+    // The axis renders its own ticks, so they are placed from here.
+    className={cx(
+      "relative h-full w-full *:absolute *:inset-s-(--waterfall-tick) *:top-1/2 *:-translate-y-1/2 *:whitespace-nowrap *:tabular-nums",
+      className,
+    )}
+    {...props}
+  />
 );
 
 const WaterfallTick = ({
@@ -86,7 +142,7 @@ const WaterfallRow = ({
 }: React.ComponentProps<typeof WaterfallRowPrimitive>) => (
   <WaterfallRowPrimitive
     className={cx(
-      "flex h-8 items-center border-b last:border-b-0 hover:bg-muted/50 data-selected:bg-muted outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+      "flex h-8 items-center border-b last:border-b-0 hover:bg-muted/50 data-selected:bg-muted outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
       className,
     )}
     {...props}
@@ -112,7 +168,10 @@ const WaterfallIndicator = ({
   ...props
 }: React.ComponentProps<typeof WaterfallIndicatorPrimitive>) => (
   <WaterfallIndicatorPrimitive
-    className={cx("text-muted-foreground transition-transform data-expanded:rotate-90", className)}
+    className={cx(
+      "text-muted-foreground transition-transform data-expanded:rotate-90 rtl:not-data-expanded:-scale-x-100",
+      className,
+    )}
     {...props}
   >
     {children ?? <CaretRightIcon aria-hidden />}
@@ -124,7 +183,10 @@ const WaterfallCell = ({
   ...props
 }: React.ComponentProps<typeof WaterfallCellPrimitive>) => (
   <WaterfallCellPrimitive
-    className={cx("w-16 shrink-0 px-2 text-muted-foreground tabular-nums", className)}
+    className={cx(
+      "w-20 shrink-0 px-2 whitespace-nowrap text-muted-foreground tabular-nums",
+      className,
+    )}
     {...props}
   />
 );
@@ -135,7 +197,7 @@ const WaterfallBar = ({
 }: React.ComponentProps<typeof WaterfallBarPrimitive>) => (
   <WaterfallBarPrimitive
     className={cx(
-      "relative mx-2 h-full flex-1 before:absolute before:inset-y-2.5 before:inset-s-(--waterfall-start) before:w-(--waterfall-size) before:min-w-px before:rounded-sm before:bg-primary outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      "relative mx-2 h-full flex-1 before:absolute before:inset-y-2.5 before:inset-s-(--waterfall-start) before:w-(--waterfall-size) before:min-w-px before:rounded-sm before:bg-primary outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
       className,
     )}
     {...props}
