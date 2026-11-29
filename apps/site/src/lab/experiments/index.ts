@@ -2,6 +2,7 @@ import { accordion } from "@/lab/experiments/accordion";
 import { button } from "@/lab/experiments/button";
 import { checkbox } from "@/lab/experiments/checkbox";
 import { colorPicker } from "@/lab/experiments/color-picker";
+import { collapsible } from "@/lab/experiments/collapsible";
 import { combobox } from "@/lab/experiments/combobox";
 import { dialog } from "@/lab/experiments/dialog";
 import { drawer } from "@/lab/experiments/drawer";
@@ -42,6 +43,7 @@ const experiments = [
   segmentedControl,
   popover,
   menu,
+  collapsible,
 ].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
