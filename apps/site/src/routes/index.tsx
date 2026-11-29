@@ -2,9 +2,9 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
-import { CopyButton } from "@/components/code/copy-button";
 import { AgentDemo } from "@/components/home/agent-demo";
 import { ComponentPalette } from "@/components/home/component-palette";
+import { ConnectAgent } from "@/components/home/connect-agent";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UiLabLogo } from "@/components/layout/ui-lab-logo";
 import { Button } from "@/components/ui/button";
@@ -49,16 +49,6 @@ function Note({ text }: { text: string }) {
     ) : (
       part
     ),
-  );
-}
-
-function Command() {
-  const command = `claude mcp add --transport http ui-lab ${getOrigin()}/mcp`;
-  return (
-    <div className="flex min-w-0 flex-wrap items-center justify-end gap-2 rounded-[18px] border border-transparent inset-ring bg-clip-padding inset-ring-border bg-muted/40 py-2 ps-3 pe-2">
-      <code className="min-w-40 flex-1 font-mono text-xs/5 wrap-anywhere">{command}</code>
-      <CopyButton text={command} label="Copy the command" />
-    </div>
   );
 }
 
@@ -201,15 +191,15 @@ function Home() {
         </section>
 
         <section data-agent-hidden id="connect" aria-labelledby="connect-title" className={section}>
-          <div className={intro}>
+          <div className={`${intro} min-w-0`}>
             <h2 id="connect-title" className={title}>
               Connect an agent
             </h2>
             <p className={lead}>
-              Run this in the app that needs a component, with Claude Code. It works while the lab
-              is running at this address.
+              Add the lab to the coding agent of the app that needs a component, or let the agent
+              set it up from a prompt.
             </p>
-            <Command />
+            <ConnectAgent url={`${getOrigin()}/mcp`} />
           </div>
           <dl className="flex flex-col divide-y">
             {features.map((feature) => (

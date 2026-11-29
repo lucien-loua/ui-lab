@@ -1,7 +1,8 @@
 # MCP server
 
-`/mcp` lets a coding agent copy a component from the lab into another app. Connect Claude
-Code to it while the dev server runs:
+`/mcp` lets a coding agent copy a component from the lab into another app. The home page
+shows how to connect Claude Code, Cursor, VS Code, Codex and others. With Claude Code, while
+the dev server runs:
 
 ```sh
 claude mcp add --transport http ui-lab http://localhost:4000/mcp
