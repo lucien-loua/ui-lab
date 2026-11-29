@@ -72,7 +72,7 @@ describe("Dialog, as an agent sees it", () => {
     const result = await agent.act(setOpen("Profile", true));
     expect(result.open?.[0]).toMatchObject({
       label: "Profile",
-      text: ["Profile", "Change how your name appears to your team."],
+      text: ["Profile", "Change how your name appears to your team.", "Display name"],
       buttons: ["Cancel", "Save", "Close"],
     });
     expect(result.appeared?.map((item) => item.label)).toContain("Display name");

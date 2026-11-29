@@ -58,7 +58,7 @@ const dialog: Experiment = {
   ],
   notes: [
     "Closed, an agent sees one component with `setOpen` and `press`, named by its trigger. It opens by that name, by its title, or by `dialog`.",
-    "Once open, it's named by its title alone, and lists its text, its buttons and the fields inside it. A later step that still uses the trigger's name fails: refer to a dialog by its title.",
+    "Once open, it's named by its title alone, and lists its text (title, description and field labels), its buttons and the fields inside it. A later step that still uses the trigger's name fails: refer to a dialog by its title.",
     "`press` with a button's text opens a closed dialog first, presses the button, and says both in the step's result.",
     'A Close part\'s `value` reaches `onOpenChange` as `details.returnValue`, with `details.source === "agent"`, so the app tells Save from Cancel.',
     "`setOpen(false)` closes it even with `dismissible={false}`: an agent can close a form with unsaved changes without being asked.",

@@ -29,12 +29,18 @@ const selected = () => screen.getByRole("tab", { selected: true }).textContent;
 const digest = { steps: [{ ref: "Weekly digest", action: "setChecked", args: [true] }] };
 
 describe("Tabs, as an agent sees it", () => {
-  test("shows the tabs and the selected panel only", () => {
+  test("shows the tabs and the selected panel, and names the closed tabs", () => {
     bench();
     const entries = agent.snapshot().filter((entry) => !entry.offPage);
+    const closed = entries.find((entry) => entry.component === "closed");
     expect(
-      entries.map((entry) => entry.label).sort((a = "", b = "") => a.localeCompare(b)),
+      entries
+        .filter((entry) => entry !== closed)
+        .map((entry) => entry.label)
+        .sort((a = "", b = "") => a.localeCompare(b)),
     ).toEqual(["Display name", "Settings"]);
+    expect(closed?.closed).toEqual(["Notifications", "Billing"]);
+    expect(closed?.actions).toEqual([]);
   });
 
   test.each([

@@ -63,6 +63,7 @@ const tabs: Experiment = {
     },
   ],
   notes: [
+    "The snapshot shows the selected panel, and ends with an entry of kind `closed` that names the other tabs, with a `note` telling the agent that one `act` can reach what they hold.",
     "An agent selects a tab with `press` on its text, or `setValue` on the tab list's label with a tab's label or value.",
     "A step reaches a component behind a closed tab: the bridge selects that tab, runs the step and leaves it selected. The step's `changes` list the tab first.",
     'Looking behind tabs selects each one and puts the selection back, and `onValueChange` receives every change with `source: "agent"`: a step on an unknown name fires it 4 times with 3 tabs. Keep side effects of a tab change out of that callback, or check `details.source`.',
