@@ -73,6 +73,13 @@ const combobox: Experiment = {
       query: { kind: "combobox" },
     },
   ],
+  notes: [
+    "With default settings, `snapshot()` lists it once, under its label.",
+    "An agent's `setValue` takes an option's label, and `onValueChange` then receives `details.source === \"agent\"`.",
+    "An agent's `setValue` fails and the input stays empty for an unknown option, a disabled option, a disabled or read-only combobox, and a change the app cancels with `details.cancel()`.",
+    "With `multiple`, a chosen option shows as a chip with a button named by its `aria-label`, `Remove <label>` here.",
+    "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",
+  ],
   code: comboboxCode,
   Bench: ComboboxBench,
 };

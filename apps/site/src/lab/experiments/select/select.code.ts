@@ -31,7 +31,7 @@ function selectCode(settings: Settings) {
 ${[...root, ...cancel].map((line) => `  ${line}`).join("\n")}
 >
   <SelectLabel>Role</SelectLabel>
-  <SelectTrigger>
+  <SelectTrigger className="w-full">
     <SelectValue />
   </SelectTrigger>
   <SelectContent${content}>
@@ -43,12 +43,12 @@ ${[...root, ...cancel].map((line) => `  ${line}`).join("\n")}
     ))}
   </SelectContent>
 </Select>`;
-  const body =
-    guards.length || settings.rtl
-      ? `<div ${[settings.rtl && 'dir="rtl"', ...guards].filter(Boolean).join(" ")}>
+  const wrapper = ['className="flex w-64 flex-col gap-2"', settings.rtl && 'dir="rtl"', ...guards]
+    .filter(Boolean)
+    .join(" ");
+  const body = `<div ${wrapper}>
 ${select.replace(/^/gm, "  ")}
-</div>`
-      : select;
+</div>`;
 
   return `import {
   Select,

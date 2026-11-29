@@ -27,7 +27,8 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
      write it.
    - `index.tsx`: the `Experiment` (see `types.ts`), with its `controls`, which arrive as
      `settings` and each take a one-line `description`, and its `examples` for the console
-     menu: a `description`, with `steps` for `act()` or `query` for `query()`.
+     menu: a `description`, with `steps` for `act()` or `query` for `query()`. Its `notes`
+     state what its tests verify.
    - `<id>.test.tsx`: copy `experiments/select/select.test.tsx` and adapt it.
 2. Add it to `experiments/index.ts`.
 
@@ -35,6 +36,24 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
 files; `vp test bench` would pick them up and find nothing to measure.
 
 The agent sees only the bench. Mark anything else you add to the page with `data-agent-hidden`.
+
+## MCP server
+
+`/mcp` lets a coding agent copy a component from the lab into another app. Connect Claude
+Code to it while the dev server runs:
+
+```sh
+claude mcp add --transport http ui-lab http://localhost:4000/mcp
+```
+
+| Tool              | Returns                                                  |
+| ----------------- | -------------------------------------------------------- |
+| `list_components` | Each component, experimented or wrapper only             |
+| `get_component`   | Its files and packages, plus its experiment if any       |
+| `get_setup`       | The requirements, styles and helpers every one relies on |
+
+It reads the real files of `components/`, `lib/` and `styles/`, so there is no copy to keep
+up to date. A new experiment shows up with its code, notes and examples.
 
 ## Commands
 

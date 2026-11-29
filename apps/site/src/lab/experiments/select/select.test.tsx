@@ -83,6 +83,10 @@ describe("Select, as an agent sees it", () => {
 });
 
 describe("generated code", () => {
+  test("spaces the label from the field", () => {
+    expect(select.code({})).toContain('<div className="flex w-64 flex-col gap-2">');
+  });
+
   test("follows the settings", () => {
     expect(select.code({})).not.toContain("multiple");
     const code = select.code({ multiple: true, confirm: true, cancel: true, align: true });

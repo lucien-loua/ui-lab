@@ -69,6 +69,11 @@ const select: Experiment = {
       query: { within: "Team" },
     },
   ],
+  notes: [
+    'An agent addresses it by its label. `setValue` takes an option\'s label, and `onValueChange` then receives `details.source === "agent"`.',
+    "An agent's `setValue` fails and the value stays for an unknown option, a disabled option, a disabled or read-only select, and a change the app cancels with `details.cancel()`.",
+    "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",
+  ],
   code: selectCode,
   Bench: SelectBench,
 };

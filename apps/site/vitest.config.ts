@@ -7,6 +7,7 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
-    css: false,
+    // Styles are skipped, except the text the MCP server hands out.
+    css: { include: [/\?raw/] },
   },
 });

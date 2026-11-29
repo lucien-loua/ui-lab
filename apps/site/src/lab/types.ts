@@ -17,6 +17,8 @@ type Experiment = {
   confirm: string;
   controls: Control[];
   examples: Example[];
+  // What the lab has verified about it, given to coding agents over MCP.
+  notes: string[];
   // The component as an app would write it with these settings.
   code: (settings: Settings) => string;
   Bench: (props: BenchProps) => React.ReactNode;

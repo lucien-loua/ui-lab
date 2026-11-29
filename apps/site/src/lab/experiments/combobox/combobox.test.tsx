@@ -90,6 +90,10 @@ describe("Combobox, as an agent sees it", () => {
 });
 
 describe("generated code", () => {
+  test("spaces the label from the field", () => {
+    expect(combobox.code({})).toContain('<div className="flex w-64 flex-col gap-2">');
+  });
+
   test("follows the settings", () => {
     expect(combobox.code({})).not.toContain("ComboboxChips");
     const code = combobox.code({ multiple: true, clear: true, custom: true, confirm: true });

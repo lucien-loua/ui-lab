@@ -63,9 +63,8 @@ ${indent(`${field}\n${buttons}`, 4)}
     settings.confirm && 'data-agent-confirm="Changes the framework"',
     settings.secret && "data-agent-secret",
   ].filter(Boolean);
-  const body = guards.length
-    ? `<div ${guards.join(" ")}>\n${indent(component, 2)}\n</div>`
-    : component;
+  const wrapper = ['className="flex w-64 flex-col gap-2"', ...guards].join(" ");
+  const body = `<div ${wrapper}>\n${indent(component, 2)}\n</div>`;
   const parts = [
     "Combobox",
     ...(settings.multiple ? ["ComboboxChip", "ComboboxChipRemove", "ComboboxChips"] : []),

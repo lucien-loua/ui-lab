@@ -26,24 +26,7 @@ import { Switch, SwitchThumb } from "@/components/ui/switch";
 import type { Control } from "@/lab/types";
 import type { Policy } from "@/lab/agent/use-bridge";
 import { widthLimits } from "@/lab/inspector/width";
-
-const guards: Control[] = [
-  {
-    key: "confirm",
-    label: "data-agent-confirm",
-    description: "A person has to approve each agent step.",
-  },
-  {
-    key: "secret",
-    label: "data-agent-secret",
-    description: "The agent reads the value as redacted.",
-  },
-  {
-    key: "cancel",
-    label: "app cancels changes",
-    description: "onValueChange refuses what the agent sets.",
-  },
-];
+import { guards } from "@/lab/guards";
 
 const policies: { value: Policy; label: string }[] = [
   { value: "allow", label: "Allow" },
