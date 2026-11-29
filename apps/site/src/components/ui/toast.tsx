@@ -26,7 +26,7 @@ function Toast({ className, ...props }: React.ComponentProps<typeof ToastPrimiti
   return (
     <ToastPrimitive
       className={cx(
-        "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] grid h-(--toast-height) grid-cols-[1fr_auto_auto] content-center items-center gap-x-3 gap-y-1 overflow-hidden rounded-lg p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none [--y:calc(var(--toast-index)*-12px)] [scale:calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] transition-[translate,scale,opacity,height] duration-400 select-none not-data-front:not-data-expanded:h-(--toast-front-height) data-expanded:[--y:calc(-1*(var(--toast-offset)+var(--toast-index)*12px))] data-expanded:[scale:1] data-ending-style:opacity-0 data-starting-style:opacity-0 data-starting-style:transition-none data-swiping:transition-none data-[side=top]:top-0 data-[side=top]:bottom-auto motion-reduce:transition-[opacity]",
+        "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] grid h-(--toast-height) grid-cols-[1fr_auto_auto] content-center items-center gap-x-3 gap-y-1 overflow-hidden rounded-lg p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none [--y:calc(var(--toast-index)*-12px)] [scale:calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] transition-[translate,scale,opacity,height] duration-400 select-none not-data-front:not-data-expanded:h-(--toast-front-height) data-expanded:[--y:calc(-1*(var(--toast-offset)+var(--toast-index)*12px))] data-expanded:[scale:1] data-ending-style:opacity-0 data-starting-style:opacity-0 data-starting-style:transition-none data-swiping:transition-none data-[side=top]:top-0 data-[side=top]:bottom-auto motion-reduce:transition-[opacity]",
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastA
         props.render
           ? className
           : cx(
-              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring inset-ring-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 col-start-2 row-span-2 row-start-1",
+              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 col-start-2 row-span-2 row-start-1",
               className,
             )
       }

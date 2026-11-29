@@ -91,7 +91,7 @@ function TreeItemCheckbox({
   return (
     <TreeItemCheckboxPrimitive
       className={cx(
-        "flex size-4 items-center justify-center rounded-[calc(var(--radius)-6px)] border border-transparent inset-ring inset-ring-input data-checked:bg-primary",
+        "flex size-4 items-center justify-center rounded-[calc(var(--radius)-6px)] border border-transparent inset-ring bg-clip-padding inset-ring-foreground/30 data-checked:bg-primary",
         className,
       )}
       {...props}

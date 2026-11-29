@@ -52,7 +52,7 @@ function ComboboxInput({
   return (
     <ComboboxInputPrimitive
       className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring inset-ring-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 in-data-[slot=combobox-field]:h-7 in-data-[slot=combobox-field]:mt-px in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:inset-ring-0 in-data-[slot=combobox-field]:bg-transparent in-data-[slot=combobox-field]:px-1.5 in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:dark:bg-transparent in-data-[slot=combobox-field]:focus-visible:ring-0",
+        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 in-data-[slot=combobox-field]:h-7 in-data-[slot=combobox-field]:mt-px in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:inset-ring-0 in-data-[slot=combobox-field]:bg-transparent in-data-[slot=combobox-field]:px-1.5 in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:dark:bg-transparent in-data-[slot=combobox-field]:focus-visible:ring-0",
         className,
       )}
       {...props}
@@ -108,7 +108,7 @@ function ComboboxChips({
   return (
     <ComboboxChipsPrimitive
       className={cx(
-        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-transparent inset-ring inset-ring-input px-1 py-0.5 text-sm focus-within:inset-ring-ring focus-within:ring-3 focus-within:ring-ring/50 [&_input]:h-6 [&_input]:w-auto [&_input]:flex-1 [&_input]:min-w-32 [&_input]:border-0 [&_input]:inset-ring-0 [&_input]:bg-transparent [&_input]:ring-0 in-data-[slot=combobox-field]:min-h-0 in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:inset-ring-0 in-data-[slot=combobox-field]:px-0 in-data-[slot=combobox-field]:py-0.75 in-data-[slot=combobox-field]:[&_input]:h-6! in-data-[slot=combobox-field]:[&_input]:mt-0! in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:focus-within:ring-0",
+        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent px-1 py-0.5 text-sm focus-within:inset-ring-ring focus-within:ring-3 focus-within:ring-ring/50 [&_input]:h-6 [&_input]:w-auto [&_input]:flex-1 [&_input]:min-w-32 [&_input]:border-0 [&_input]:inset-ring-0 [&_input]:bg-transparent [&_input]:ring-0 in-data-[slot=combobox-field]:min-h-0 in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:bg-transparent in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:inset-ring-0 in-data-[slot=combobox-field]:px-0 in-data-[slot=combobox-field]:py-0.75 in-data-[slot=combobox-field]:[&_input]:h-6! in-data-[slot=combobox-field]:[&_input]:mt-0! in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:focus-within:ring-0 bg-input/50",
         className,
       )}
       {...props}
@@ -120,7 +120,7 @@ function ComboboxChip({ className, ...props }: React.ComponentProps<typeof Combo
   return (
     <ComboboxChipPrimitive
       className={cx(
-        "flex h-6 items-center gap-1 rounded-md bg-muted ps-2 pe-0.5 text-xs font-medium outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "flex h-6 items-center gap-1 rounded-sm bg-background ps-2 pe-0.5 text-xs font-medium ring-1 ring-foreground/10 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}
@@ -318,7 +318,7 @@ function ComboboxContent({
   return (
     <ComboboxContentPrimitive
       className={cx(
-        "origin-(--transform-origin) rounded-lg border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto overscroll-contain p-1",
+        "origin-(--transform-origin) rounded-lg border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto overscroll-contain p-1",
         className,
       )}
       {...props}
@@ -333,7 +333,7 @@ function ComboboxField({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="combobox-field"
       className={cn(
-        "flex min-h-8 w-full items-start gap-0.5 rounded-lg border border-transparent inset-ring inset-ring-input bg-transparent px-0.5 transition-colors has-[input:focus-visible]:inset-ring-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:inset-ring-destructive has-[input:disabled]:opacity-50 dark:bg-input/30",
+        "flex min-h-8 w-full items-start gap-0.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-0.75 transition-colors has-[input:focus-visible]:inset-ring-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:inset-ring-destructive has-[input:disabled]:opacity-50",
         className,
       )}
       {...props}

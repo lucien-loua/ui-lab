@@ -52,7 +52,7 @@ function AgentDemo({ experiment }: { experiment: Experiment }) {
     <div className="flex min-h-0 min-w-0 flex-col">
       <div className="flex min-h-64 flex-1 flex-col overflow-auto lg:min-h-52 lg:flex-2 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] p-3 sm:p-4">
         {/* m-auto centres the component and still lets a large one scroll. */}
-        <div className="m-auto rounded-xl border border-transparent inset-ring inset-ring-border bg-background p-4 shadow-sm sm:p-6">
+        <div className="m-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
           <Bench settings={{}} onChange={() => true} />
         </div>
       </div>
@@ -74,7 +74,7 @@ function AgentDemo({ experiment }: { experiment: Experiment }) {
         <p role="status" className={outcome?.ok === false ? "text-sm text-destructive" : "text-sm"}>
           {outcome?.message ?? "Use the component yourself, or pick a call for the agent to make."}
         </p>
-        <div className="flex h-96 flex-col overflow-hidden rounded-lg border border-transparent inset-ring inset-ring-border bg-muted/40 lg:h-auto lg:min-h-0 lg:flex-1">
+        <div className="flex h-96 flex-col overflow-hidden rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-muted/40 lg:h-auto lg:min-h-0 lg:flex-1">
           {outcome ? (
             <>
               <p className="border-b px-3 py-2 font-mono text-xs wrap-anywhere">{outcome.call}</p>

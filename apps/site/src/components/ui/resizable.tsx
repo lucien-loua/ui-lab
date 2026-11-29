@@ -48,7 +48,7 @@ function Resizable({
       ref={group}
       controller={resize}
       className={cx(
-        "size-full rounded-lg border border-transparent inset-ring inset-ring-border motion-safe:data-settling:*:transition-[flex-basis,flex-grow] motion-safe:data-settling:*:duration-200",
+        "size-full rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border motion-safe:data-settling:*:transition-[flex-basis,flex-grow] motion-safe:data-settling:*:duration-200",
         className,
       )}
       onLayoutCommit={(layout, details) => {

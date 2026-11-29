@@ -18,7 +18,7 @@ function Waterfall({ className, ...props }: React.ComponentProps<typeof Waterfal
   return (
     <WaterfallPrimitive
       className={cx(
-        "w-full overflow-auto rounded-lg border border-transparent inset-ring inset-ring-border text-sm",
+        "w-full overflow-auto rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border text-sm",
         className,
       )}
       {...props}

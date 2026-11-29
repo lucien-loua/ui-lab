@@ -94,7 +94,7 @@ function ColorPickerSwatch({
   return (
     <ColorPickerSwatchPrimitive
       className={cx(
-        "size-8 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/10",
+        "size-8 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/5 dark:ring-foreground/10",
         className,
       )}
       {...props}
@@ -109,7 +109,7 @@ function ColorPickerInput({
   return (
     <ColorPickerInputPrimitive
       className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring inset-ring-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}
@@ -124,7 +124,7 @@ function ColorPickerChannelInput({
   return (
     <ColorPickerChannelInputPrimitive
       className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring inset-ring-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}
@@ -139,7 +139,7 @@ function ColorPickerEyeDropper({
   return (
     <ColorPickerEyeDropperPrimitive
       className={cx(
-        "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring inset-ring-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background px-2.5 text-sm font-medium transition-all select-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -163,7 +163,7 @@ function ColorPickerSwatchItem({
   return (
     <ColorPickerSwatchItemPrimitive
       className={cx(
-        "size-6 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/10 data-selected:ring-2 data-selected:ring-foreground outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "size-6 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/5 dark:ring-foreground/10 data-selected:ring-2 data-selected:ring-foreground outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

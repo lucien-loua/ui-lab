@@ -78,7 +78,7 @@ function Listbox<T = string, Multiple extends boolean | undefined = false>(
     <ListboxPrimitive<T, Multiple>
       {...props}
       className={cx(
-        "flex max-h-72 w-full flex-col overflow-y-auto rounded-lg border border-transparent inset-ring inset-ring-border p-1 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "flex max-h-72 w-full flex-col overflow-y-auto rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border p-1 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         props.className,
       )}
     />

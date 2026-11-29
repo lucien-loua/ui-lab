@@ -112,7 +112,7 @@ function NavigationMenuViewport({
   return (
     <NavigationMenuViewportPrimitive
       className={cx(
-        "h-(--viewport-height) w-(--viewport-width) overflow-hidden rounded-lg border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[width,height,opacity] duration-200 data-starting-style:opacity-0 data-ending-style:opacity-0",
+        "h-(--viewport-height) w-(--viewport-width) overflow-hidden rounded-lg border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none transition-[width,height,opacity] duration-200 data-starting-style:opacity-0 data-ending-style:opacity-0",
         className,
       )}
       {...props}

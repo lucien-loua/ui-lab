@@ -36,7 +36,7 @@ function BenchView() {
         <div
           data-agent-hidden
           role="alert"
-          className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-transparent inset-ring inset-ring-ring bg-muted p-4 text-sm"
+          className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-transparent inset-ring bg-clip-padding inset-ring-ring bg-muted p-4 text-sm"
         >
           <p>
             The agent wants to run <code>{pending.step.action}</code> on{" "}

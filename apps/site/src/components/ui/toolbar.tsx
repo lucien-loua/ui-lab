@@ -12,7 +12,7 @@ function Toolbar({ className, ...props }: React.ComponentProps<typeof ToolbarPri
   return (
     <ToolbarPrimitive
       className={cx(
-        "flex w-fit items-center gap-1 rounded-lg border border-transparent inset-ring inset-ring-border bg-background p-1 data-[orientation=vertical]:flex-col",
+        "flex w-fit items-center gap-1 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background p-1 data-[orientation=vertical]:flex-col",
         className,
       )}
       {...props}
@@ -57,7 +57,7 @@ function ToolbarInput({ className, ...props }: React.ComponentProps<typeof Toolb
   return (
     <ToolbarInputPrimitive
       className={cx(
-        "min-w-0 rounded-lg border border-transparent inset-ring inset-ring-input bg-transparent px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 h-7 w-32",
+        "min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 h-7 w-32",
         className,
       )}
       {...props}

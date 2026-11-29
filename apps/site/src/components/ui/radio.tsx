@@ -13,7 +13,7 @@ function Radio({ className, ...props }: React.ComponentProps<typeof RadioPrimiti
   return (
     <RadioPrimitive
       className={cx(
-        "inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-transparent inset-ring inset-ring-input data-checked:inset-ring-primary data-checked:bg-primary dark:bg-input/30 dark:data-checked:bg-primary outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-transparent inset-ring bg-clip-padding inset-ring-foreground/30 data-checked:inset-ring-primary data-checked:bg-primary dark:bg-input/30 dark:data-checked:bg-primary outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
       {...props}

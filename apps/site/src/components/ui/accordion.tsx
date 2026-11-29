@@ -30,7 +30,7 @@ function AccordionHeader({
 }
 
 const accordionTriggerVariants = cva(
-  "group/accordion-trigger flex flex-1 items-center justify-between gap-4 border border-transparent inset-ring inset-ring-transparent text-start font-medium transition-all outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+  "group/accordion-trigger flex flex-1 items-center justify-between gap-4 border border-transparent inset-ring bg-clip-padding inset-ring-transparent text-start font-medium transition-all outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
   {
     defaultVariants: { variant: "default" },
     variants: {
