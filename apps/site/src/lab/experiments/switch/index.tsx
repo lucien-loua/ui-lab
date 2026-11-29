@@ -50,7 +50,7 @@ const switchExperiment: Experiment = {
     "A `Switch` with `onSave` keeps its state until the save resolves. A save under a second lets the agent's step succeed, and the app's result is in the read-only field named Last save for `expect`.",
     "A failed save leaves the switch as it was, and the step fails with `didn't take`. The error doesn't say why: read the field.",
     "A step waits about a second. A slower save fails the step with `didn't take`, yet it still saves and the switch turns on afterwards: check the field before sending it again.",
-    "The ui-sdk docs' Saving on Toggle example lets `imperative` changes through without saving, and an agent's change is one: the step succeeds, the switch turns on and nothing is saved (0.1.0-beta.19). This `Switch` saves it.",
+    "The ui-sdk docs' Saving on Toggle example lets `imperative` changes through without saving, and an agent's change is one: the step succeeds, the switch turns on and nothing is saved (vercel-labs/ui#1538). This `Switch` saves it.",
     "`toggle` also saves, but its step succeeds before the save ends.",
     "`onSave` receives the change's `source`, and `onCheckedChange` keeps it when the saved state shows.",
     "Put `data-agent-confirm` on the switch whose change needs a person.",
