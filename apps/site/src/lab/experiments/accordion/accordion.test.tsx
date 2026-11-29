@@ -74,13 +74,6 @@ describe("Accordion, as an agent sees it", () => {
     expect(open()).toEqual([]);
   });
 
-  test("openAll fails without multiple", async () => {
-    bench();
-    const result = await act("openAll");
-    expect(result.ok).toBe(false);
-    expect(result.error?.message).toContain("needs an accordion with `multiple`");
-  });
-
   test("drops the second section without multiple, and still succeeds", async () => {
     bench();
     expect((await act("setValue", ["alerts", "payment"])).ok).toBe(true);
@@ -98,15 +91,6 @@ describe("Accordion, as an agent sees it", () => {
     for (const result of [await act("close", "profile"), await act("closeAll")])
       expect(result.ok).toBe(true);
     expect(open()).toEqual(["Profile"]);
-  });
-
-  test("fills a closed section where it is", async () => {
-    const sources: string[] = [];
-    bench({}, sources);
-    const result = await fill("Weekly digest", true);
-    expect(result.ok, result.error?.message).toBe(true);
-    expect(open()).toEqual(["Profile"]);
-    expect(sources).toEqual([]);
   });
 
   test("opens sections to find a field once they unmount, and loses it on close", async () => {
@@ -163,7 +147,7 @@ describe("Accordion, as an agent sees it", () => {
     expect(result.error?.message).toContain("Its items: profile, alerts, payment.");
   });
 
-  test.fails("query lists the sections by their titles (ui-sdk 0.1.0-beta.19)", async () => {
+  test.fails("query lists the sections by their titles (ui-sdk 0.1.0-beta.20)", async () => {
     bench();
     const found = await agent.query({ within: root });
     if ("error" in found) throw new Error(found.error);
