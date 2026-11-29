@@ -72,7 +72,7 @@ function TabsTab({ className, ...props }: React.ComponentProps<typeof TabsTabPri
   return (
     <TabsTabPrimitive
       className={cx(
-        "inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--radius)-3px)] px-2 py-0.5 text-sm in-data-[size=sm]:text-xs font-medium whitespace-nowrap hover:text-foreground data-selected:text-foreground data-[orientation=vertical]:w-full outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex h-full items-center justify-center gap-1.5 rounded-[calc(var(--radius)-3px)] px-2 py-0.5 text-sm in-data-[size=sm]:text-xs font-medium whitespace-nowrap hover:text-foreground data-selected:text-foreground data-[orientation=vertical]:w-full outline-none transition-colors border border-transparent inset-ring inset-ring-transparent bg-clip-padding focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
