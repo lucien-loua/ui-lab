@@ -3,6 +3,7 @@ import { useState, useSyncExternalStore } from "react";
 
 import { CopyButton } from "@/components/code/copy-button";
 import { AgentDemo } from "@/components/home/agent-demo";
+import { ComponentPalette } from "@/components/home/component-palette";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UiLabLogo } from "@/components/layout/ui-lab-logo";
 import { Button } from "@/components/ui/button";
@@ -64,10 +65,14 @@ function Home() {
         className="flex h-14 items-center justify-between gap-4 border-b px-6 lg:px-12"
       >
         <UiLabLogo className="h-5 w-auto" />
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <ComponentPalette experiment={experiment} onPick={setId} />
+          <ThemeToggle />
+        </div>
       </header>
       <main>
-        <div className={section}>
+        {/* One screen tall on wide viewports, down to a height where the demo still works. */}
+        <div className={`${section} lg:h-[calc(100dvh-3.5rem)] lg:min-h-144 lg:grid-rows-1`}>
           <div data-agent-hidden className={`${intro} justify-center gap-8`}>
             <h1 className="text-5xl leading-[1.05] font-semibold tracking-tighter text-balance 2xl:text-7xl">
               Know a component before you ship it
@@ -88,7 +93,7 @@ function Home() {
               </Button>
             </div>
           </div>
-          <AgentDemo experiment={experiment} onPick={setId} />
+          <AgentDemo key={experiment.id} experiment={experiment} />
         </div>
 
         <section data-agent-hidden aria-labelledby="notes-title" className={section}>
