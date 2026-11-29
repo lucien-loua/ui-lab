@@ -215,10 +215,19 @@ function AgentConsole() {
             examples={examples.filter((example) => modeOf(example) === mode)}
             source={source}
             needs={(example) => {
-              const labels = Object.keys(example.settings ?? {}).map(
-                (key) => experiment.controls.find((control) => control.key === key)?.label ?? key,
-              );
-              return labels.length > 0 ? ` Turns on ${labels.join(", ")}.` : "";
+              return [true, false]
+                .map((on) => {
+                  const labels = Object.entries(example.settings ?? {})
+                    .filter(([, value]) => value === on)
+                    .map(
+                      ([key]) =>
+                        experiment.controls.find((control) => control.key === key)?.label ?? key,
+                    );
+                  return labels.length > 0
+                    ? ` Turns ${on ? "on" : "off"} ${labels.join(", ")}.`
+                    : "";
+                })
+                .join("");
             }}
             onPick={(example) => {
               if (example.settings)

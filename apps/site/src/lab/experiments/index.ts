@@ -1,3 +1,4 @@
+import { accordion } from "@/lab/experiments/accordion";
 import { button } from "@/lab/experiments/button";
 import { colorPicker } from "@/lab/experiments/color-picker";
 import { combobox } from "@/lab/experiments/combobox";
@@ -22,6 +23,7 @@ const experiments = [
   colorPicker,
   button,
   input,
+  accordion,
 ];
 
 export { experiments };
