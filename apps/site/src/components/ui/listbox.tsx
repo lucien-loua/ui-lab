@@ -18,7 +18,7 @@ const ListboxItem = ({
 }: React.ComponentProps<typeof ListboxItemPrimitive>) => (
   <ListboxItemPrimitive
     className={cx(
-      "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
+      "relative flex w-full cursor-default items-center gap-1.5 rounded-md border border-transparent inset-ring inset-ring-transparent bg-clip-padding px-1.25 py-0.75 text-sm outline-none select-none focus-visible:inset-ring-foreground/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
       className,
     )}
     {...props}
