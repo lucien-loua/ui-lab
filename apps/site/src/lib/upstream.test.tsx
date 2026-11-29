@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import {
   Accordion,
   AccordionHeader,
@@ -17,6 +17,12 @@ import { Dialog, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Drawer, DrawerTrigger } from "@ui-sdk/react/drawer";
 import { FileInput } from "@ui-sdk/react/file-input";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/react/hover-card";
+import {
+  ImageCropper,
+  ImageCropperImage,
+  ImageCropperSelection,
+  ImageCropperViewport,
+} from "@ui-sdk/react/image-cropper";
 import { Input } from "@ui-sdk/react/input";
 import { Listbox, ListboxItem } from "@ui-sdk/react/listbox";
 import {
@@ -113,6 +119,31 @@ const renderAccordion = (
 };
 
 const rejects = async () => await Promise.reject(new Error("Server said no"));
+
+const renderCropper = async (onChange: (x: number, source: string) => boolean) => {
+  vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get").mockReturnValue(640);
+  vi.spyOn(HTMLImageElement.prototype, "naturalHeight", "get").mockReturnValue(420);
+  render(
+    <ImageCropper
+      aria-label="Cover"
+      src="/cover.png"
+      onCropChange={(crop, details) => {
+        if (onChange(crop.x, details.source)) {
+          details.cancel();
+        }
+      }}
+    >
+      <ImageCropperViewport>
+        <ImageCropperImage alt="Photo" />
+        <ImageCropperSelection />
+      </ImageCropperViewport>
+    </ImageCropper>,
+  );
+  await act(async () => {
+    fireEvent.load(screen.getByAltText("Photo"));
+    await Promise.resolve();
+  });
+};
 
 describe("a disabled trigger keeps an agent out", () => {
   it.fails.each([
@@ -730,6 +761,24 @@ describe("not reported yet", () => {
       </Toolbar>,
     );
     await expect(step("Help", "press")).resolves.toBe(true);
+  });
+
+  it.fails("ImageCropper refuses an incomplete crop", async () => {
+    const sent = vi.fn<(x: number) => void>();
+    await renderCropper((x, source) => {
+      if (source !== "agent") {
+        return false;
+      }
+      sent(x);
+      return true;
+    });
+    await step("Cover", "setCrop", {});
+    expect(sent).not.toHaveBeenCalled();
+  });
+
+  it.fails("a canceled ImageCropper change fails", async () => {
+    await renderCropper((_, source) => source === "agent");
+    await expect(step("Cover", "rotate")).resolves.toBe(false);
   });
 
   it.fails("Accordion fails a canceled open", async () => {

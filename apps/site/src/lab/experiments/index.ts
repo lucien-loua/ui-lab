@@ -46,6 +46,7 @@ import { navigationMenu } from "@/lab/experiments/navigation-menu";
 import { resizable } from "@/lab/experiments/resizable";
 import { hoverCard } from "@/lab/experiments/hover-card";
 import { toolbar } from "@/lab/experiments/toolbar";
+import { imageCropper } from "@/lab/experiments/image-cropper";
 
 const experiments = [
   select,
@@ -96,6 +97,7 @@ const experiments = [
   resizable,
   hoverCard,
   toolbar,
+  imageCropper,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
