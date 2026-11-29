@@ -9,6 +9,7 @@ import {
 import { createAgent } from "@ui-sdk/react/agent";
 import { AlertDialog, AlertDialogTrigger } from "@ui-sdk/react/alert-dialog";
 import { Calendar } from "@ui-sdk/react/calendar";
+import { Carousel, CarouselViewport } from "@ui-sdk/react/carousel";
 import { Checkbox, CheckboxGroup } from "@ui-sdk/react/checkbox";
 import { Collapsible, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
@@ -474,6 +475,17 @@ describe("not reported yet", () => {
   it.fails("a read-only Calendar lets an agent turn its months, as it does a person", async () => {
     render(<Calendar aria-label="Booking" today="2026-10-16" readOnly />);
     await expect(step("Booking", "next")).resolves.toBe(true);
+  });
+
+  it.fails("expect reads a Carousel's page, as the snapshot does", async () => {
+    render(
+      <Carousel aria-label="Featured">
+        <CarouselViewport />
+      </Carousel>,
+    );
+    const snapshot = agent.snapshot().find((item) => item.label === "Featured");
+    expect(snapshot?.page).toBe(1);
+    await expect(step("Featured", "expect", 1)).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {

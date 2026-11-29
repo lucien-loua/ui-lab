@@ -3,6 +3,7 @@ import { alertDialog } from "@/lab/experiments/alert-dialog";
 import { autocomplete } from "@/lab/experiments/autocomplete";
 import { button } from "@/lab/experiments/button";
 import { calendar } from "@/lab/experiments/calendar";
+import { carousel } from "@/lab/experiments/carousel";
 import { checkbox } from "@/lab/experiments/checkbox";
 import { colorPicker } from "@/lab/experiments/color-picker";
 import { collapsible } from "@/lab/experiments/collapsible";
@@ -80,6 +81,7 @@ const experiments = [
   command,
   pagination,
   calendar,
+  carousel,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
