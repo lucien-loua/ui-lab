@@ -63,6 +63,7 @@ const colorPicker: Experiment = {
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm` for each step.",
   ],
   browserNotes: [
+    "On a small touch screen the picker's popover is a bottom sheet, and its format list opens over it as a second sheet with 44 px options. Checked with touch emulation at 390 px.",
     "`ColorPickerPanel` opens in a popover by default; `inline` shows it in the page. Its trigger shows the swatch and the value, inside the group the field's label names.",
     'The area\'s thumb is named "Saturation and brightness", and the arrow keys move it: Left, then Shift+Down, turn #0ea5e9 into #0e93cf.',
     "Every opaque value fits in the value field, in all four formats, like `oklch(0.7005 0.1506 149.91)`. A translucent OKLCH or HSL value, up to 37 characters, scrolls in it.",
