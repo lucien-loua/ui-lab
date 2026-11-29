@@ -31,7 +31,7 @@ const CalendarPrevious = ({
 }: React.ComponentProps<typeof CalendarPreviousPrimitive>) => (
   <CalendarPreviousPrimitive
     className={cx(
-      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-1 focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
       className,
     )}
     {...props}
@@ -47,7 +47,7 @@ const CalendarNext = ({
 }: React.ComponentProps<typeof CalendarNextPrimitive>) => (
   <CalendarNextPrimitive
     className={cx(
-      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-1 focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
       className,
     )}
     {...props}
@@ -86,7 +86,7 @@ const CalendarDay = ({
 }: React.ComponentProps<typeof CalendarDayPrimitive>) => (
   <CalendarDayPrimitive
     className={cx(
-      "size-8 cursor-default text-center align-middle rounded-md text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 data-today:bg-muted data-outside:text-muted-foreground data-range-middle:rounded-none data-range-middle:bg-muted data-selected:not-data-range-middle:bg-primary data-selected:not-data-range-middle:text-primary-foreground data-unavailable:text-muted-foreground data-unavailable:line-through data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+      "size-8 cursor-default text-center align-middle rounded-md text-sm outline-none hover:bg-muted focus-visible:inset-ring-1 focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-selected:not-data-range-middle:focus-visible:inset-ring-background data-today:bg-muted data-outside:text-muted-foreground data-range-middle:rounded-none data-range-middle:bg-muted data-selected:not-data-range-middle:bg-primary data-selected:not-data-range-middle:text-primary-foreground data-unavailable:text-muted-foreground data-unavailable:line-through data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
       className,
     )}
     {...props}
