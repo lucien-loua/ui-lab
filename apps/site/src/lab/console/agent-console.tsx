@@ -2,7 +2,7 @@ import { useLab } from "@/lab/context";
 import { readRequest } from "@/lab/console/request";
 import type { Request } from "@/lab/console/request";
 import { Hint } from "@/components/layout/hint";
-import { PlayIcon, BracketsCurlyIcon, ClockIcon } from "@phosphor-icons/react";
+import { PlayIcon, BracketsCurlyIcon, ClockIcon, TrashIcon } from "@phosphor-icons/react";
 import { announce } from "@ui-sdk/core";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRef, useState } from "react";
@@ -217,7 +217,121 @@ const AgentConsole = () => {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex shrink-0 items-center gap-3 border-b px-3 py-1.5">
+      <Resizable
+        orientation={wide ? "horizontal" : "vertical"}
+        autoSaveId="lab-console"
+        snapPoints={[25, 50, 75]}
+        className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
+      >
+        <ResizablePanel id="console-steps" defaultSize={45} minSize={wide ? "280px" : 20}>
+          <Field invalid={problem !== ""} className="h-full gap-0">
+            <FieldLabel className="sr-only">
+              {mode === "act" ? "Steps for act()" : "Input for query()"}
+            </FieldLabel>
+            <CodeEditor
+              lang="json"
+              value={source}
+              onValueChange={(text) => {
+                setDrafts((all) => ({ ...all, [mode]: text }));
+              }}
+            />
+            {problem && <FieldError className="border-t px-3 py-1.5">{problem}</FieldError>}
+          </Field>
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize result" />
+        <ResizablePanel
+          id="console-result"
+          minSize={wide ? "340px" : 20}
+          className="overflow-hidden"
+        >
+          <Tabs
+            value={view}
+            onValueChange={(value) => {
+              if (value !== null && value !== "") {
+                setView(value);
+              }
+            }}
+            className="relative h-full gap-0"
+          >
+            <TabsList aria-label="Output" className="m-1 shrink-0">
+              <TabsTab value="result">
+                <TabsTabIcon>
+                  <BracketsCurlyIcon weight="fill" />
+                </TabsTabIcon>
+                Result
+              </TabsTab>
+              <TabsTab value="history">
+                <TabsTabIcon>
+                  <ClockIcon weight="fill" />
+                </TabsTabIcon>
+                History ({history.runs.length})
+              </TabsTab>
+            </TabsList>
+            {view === "result" && shown && !running && (
+              <CopyButton
+                text={JSON.stringify(shown.result, null, 2)}
+                label="Copy the result"
+                iconOnly
+                className="absolute inset-e-1 top-1"
+              />
+            )}
+            {view === "history" && history.runs.length > 0 && (
+              <Hint label="Forget every past run">
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  aria-label="Clear history"
+                  className="absolute inset-e-1 top-1"
+                  onClick={() => {
+                    history.clear();
+                  }}
+                >
+                  <TrashIcon aria-hidden />
+                </Button>
+              </Hint>
+            )}
+            <TabsPanel
+              value="result"
+              keepMounted
+              className="flex min-h-0 flex-col not-data-selected:hidden"
+            >
+              <div className="flex shrink-0 flex-wrap items-center gap-x-3 border-t px-3 py-1.5 font-mono text-xs">
+                <Status run={shown} running={running} />
+              </div>
+              {shown ? (
+                <CodeBlock
+                  code={JSON.stringify(shown.result, null, 2)}
+                  lang="json"
+                  aria-label="Result"
+                  data-slot="console-result"
+                  className="whitespace-pre-wrap"
+                />
+              ) : (
+                <p data-slot="console-result" className="p-3 font-mono text-xs">
+                  Run a step or a query to see what the agent gets back.
+                </p>
+              )}
+            </TabsPanel>
+            <TabsPanel value="history" className="min-h-0 overflow-auto border-t">
+              <History
+                runs={history.runs}
+                selected={shown?.id}
+                disabled={running}
+                onOpen={(past) => {
+                  edit(past.mode, past.source);
+                  setShown(past);
+                  setView("result");
+                }}
+                onReplay={(past) => {
+                  edit(past.mode, past.source);
+                  void run(past.mode, past.source);
+                }}
+              />
+            </TabsPanel>
+          </Tabs>
+        </ResizablePanel>
+      </Resizable>
+      <div className="flex shrink-0 items-center gap-3 border-t px-3 py-1.5">
         <SegmentedControl
           aria-label="Bridge method"
 
@@ -283,104 +397,6 @@ const AgentConsole = () => {
           </Button>
         </Hint>
       </div>
-      <Resizable
-        orientation={wide ? "horizontal" : "vertical"}
-        autoSaveId="lab-console"
-        snapPoints={[25, 50, 75]}
-        className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
-      >
-        <ResizablePanel id="console-steps" defaultSize={45} minSize={20}>
-          <Field invalid={problem !== ""} className="h-full gap-0">
-            <FieldLabel className="sr-only">
-              {mode === "act" ? "Steps for act()" : "Input for query()"}
-            </FieldLabel>
-            <CodeEditor
-              lang="json"
-              value={source}
-              onValueChange={(text) => {
-                setDrafts((all) => ({ ...all, [mode]: text }));
-              }}
-            />
-            {problem && <FieldError className="border-t px-3 py-1.5">{problem}</FieldError>}
-          </Field>
-        </ResizablePanel>
-        <ResizableHandle aria-label="Resize result" />
-        <ResizablePanel id="console-result" minSize={20} className="overflow-hidden">
-          <Tabs
-            value={view}
-            onValueChange={(value) => {
-              if (value !== null && value !== "") {
-                setView(value);
-              }
-            }}
-            className="h-full gap-0"
-          >
-            <TabsList aria-label="Output" className="m-1 shrink-0">
-              <TabsTab value="result">
-                <TabsTabIcon>
-                  <BracketsCurlyIcon weight="fill" />
-                </TabsTabIcon>
-                Result
-              </TabsTab>
-              <TabsTab value="history">
-                <TabsTabIcon>
-                  <ClockIcon weight="fill" />
-                </TabsTabIcon>
-                History ({history.runs.length})
-              </TabsTab>
-            </TabsList>
-            <TabsPanel
-              value="result"
-              keepMounted
-              className="flex min-h-0 flex-col not-data-selected:hidden"
-            >
-              <div className="flex shrink-0 flex-wrap items-center gap-x-3 border-y px-3 py-1.5 font-mono text-xs">
-                <Status run={shown} running={running} />
-                {shown && !running && (
-                  <span className="ms-auto">
-                    <CopyButton
-                      text={JSON.stringify(shown.result, null, 2)}
-                      label="Copy the result"
-                    />
-                  </span>
-                )}
-              </div>
-              {shown ? (
-                <CodeBlock
-                  code={JSON.stringify(shown.result, null, 2)}
-                  lang="json"
-                  aria-label="Result"
-                  data-slot="console-result"
-                  className="whitespace-pre-wrap"
-                />
-              ) : (
-                <p data-slot="console-result" className="p-3 font-mono text-xs">
-                  Run a step or a query to see what the agent gets back.
-                </p>
-              )}
-            </TabsPanel>
-            <TabsPanel value="history" className="min-h-0 overflow-auto border-t">
-              <History
-                runs={history.runs}
-                selected={shown?.id}
-                disabled={running}
-                onOpen={(past) => {
-                  edit(past.mode, past.source);
-                  setShown(past);
-                  setView("result");
-                }}
-                onReplay={(past) => {
-                  edit(past.mode, past.source);
-                  void run(past.mode, past.source);
-                }}
-                onClear={() => {
-                  history.clear();
-                }}
-              />
-            </TabsPanel>
-          </Tabs>
-        </ResizablePanel>
-      </Resizable>
     </div>
   );
 };

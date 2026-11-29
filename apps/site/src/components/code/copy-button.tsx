@@ -10,7 +10,17 @@ const captions = Object.freeze({
   failed: "Copy failed, select the text",
 });
 
-const CopyButton = ({ text, label }: { text: string; label: string }) => {
+const CopyButton = ({
+  text,
+  label,
+  iconOnly,
+  className,
+}: {
+  text: string;
+  label: string;
+  iconOnly?: boolean;
+  className?: string;
+}) => {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
@@ -30,6 +40,8 @@ const CopyButton = ({ text, label }: { text: string; label: string }) => {
     <Hint label={state === "copied" ? "Copied" : label} closeOnPress={false}>
       <Button
         variant="ghost"
+        size={iconOnly === true ? "icon" : undefined}
+        className={className}
         aria-label={label}
         onClick={async () => {
           try {
@@ -44,7 +56,7 @@ const CopyButton = ({ text, label }: { text: string; label: string }) => {
         }}
       >
         {state === "copied" ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-        <span>{captions[state]}</span>
+        {iconOnly !== true && <span>{captions[state]}</span>}
       </Button>
     </Hint>
   );

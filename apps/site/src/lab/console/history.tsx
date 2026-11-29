@@ -30,31 +30,24 @@ const History = ({
   disabled,
   onOpen,
   onReplay,
-  onClear,
 }: {
   runs: Run[];
   selected: string | undefined;
   disabled: boolean;
   onOpen: (run: Run) => void;
   onReplay: (run: Run) => void;
-  onClear: () => void;
 }) => {
   if (runs.length === 0) {
     return <p className="p-3 text-xs text-muted-foreground">Runs you make are listed here.</p>;
   }
   return (
     <div className="flex flex-col">
-      <Hint label="Forget every past run">
-        <Button variant="ghost" className="m-1 self-end" onClick={onClear}>
-          Clear history
-        </Button>
-      </Hint>
       <ol className="flex flex-col font-mono text-xs">
         {runs.map((run) => {
           const text = describe(run);
           const time = new Date(run.at).toLocaleTimeString();
           return (
-            <li key={run.id} className="flex items-center gap-1 border-t pe-1">
+            <li key={run.id} className="flex items-center gap-1 border-t pe-1 first:border-t-0">
               <button
                 type="button"
                 aria-current={run.id === selected || undefined}
