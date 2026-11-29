@@ -12,10 +12,32 @@ import { useMergedRef } from "@/lib/use-merged-ref";
 const snapDistance = 3;
 const settleTime = 200;
 
+const sizeBefore = (layout: readonly number[], count: number) =>
+  layout.slice(0, count).reduce((total, size) => total + size, 0);
+
+const partsOf = (group: HTMLElement | null, slot: string) =>
+  [...(group?.children ?? [])].filter(
+    (child): child is HTMLElement => child instanceof HTMLElement && child.dataset.slot === slot,
+  );
+
+// A disabled handle stops a person, but not an agent's `setLayout` or `collapse`. The controller
+// already holds the new layout when the change is announced, so the old one is read off the panels.
+const movesDisabledHandle = (group: HTMLElement | null, next: readonly number[]) => {
+  const shown = partsOf(group, "resizable-panel").map((panel) =>
+    Number(panel.style.getPropertyValue("--resizable-panel-size").replace("%", "")),
+  );
+  return partsOf(group, "resizable-handle").some(
+    (handle, index) =>
+      handle.dataset.disabled !== undefined &&
+      Math.abs(sizeBefore(next, index + 1) - sizeBefore(shown, index + 1)) > 0.001,
+  );
+};
+
 const Resizable = ({
   className,
   snapPoints,
   controller,
+  onLayoutChange,
   onLayoutCommit,
   ref,
   ...props
@@ -63,6 +85,13 @@ const Resizable = ({
         "size-full rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border motion-safe:data-settling:*:transition-[flex-basis,flex-grow] motion-safe:data-settling:*:duration-200",
         className,
       )}
+      onLayoutChange={(layout, details) => {
+        if (details.source === "agent" && movesDisabledHandle(group.current, layout)) {
+          details.cancel();
+          return;
+        }
+        onLayoutChange?.(layout, details);
+      }}
       onLayoutCommit={(layout, details) => {
         onLayoutCommit?.(layout, details);
         if (details.reason === "drag") {
