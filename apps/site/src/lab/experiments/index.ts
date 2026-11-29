@@ -1,3 +1,4 @@
+import { button } from "@/lab/experiments/button";
 import { colorPicker } from "@/lab/experiments/color-picker";
 import { combobox } from "@/lab/experiments/combobox";
 import { dialog } from "@/lab/experiments/dialog";
@@ -18,6 +19,7 @@ const experiments = [
   dialog,
   drawer,
   colorPicker,
+  button,
 ];
 
 export { experiments };

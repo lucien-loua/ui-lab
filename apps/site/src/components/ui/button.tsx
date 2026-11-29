@@ -1,9 +1,10 @@
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
-  "focus-visible:inset-ring-foreground/50 focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:inset-ring-destructive dark:aria-invalid:inset-ring-destructive/50 rounded-lg border border-transparent inset-ring inset-ring-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] outline-none select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "focus-visible:inset-ring-foreground/50 focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:inset-ring-destructive dark:aria-invalid:inset-ring-destructive/50 rounded-lg border border-transparent inset-ring inset-ring-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 group/button inline-flex data-pending:cursor-progress data-pending:[&_[data-icon=inline-start]]:hidden shrink-0 items-center justify-center whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity,translate,scale] outline-none select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     defaultVariants: {
       size: "default",
@@ -45,10 +46,21 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  children,
   ...props
 }: React.ComponentProps<typeof ButtonPrimitive> & VariantProps<typeof buttonVariants>) {
   return (
-    <ButtonPrimitive className={cn(buttonVariants({ className, size, variant }))} {...props} />
+    <ButtonPrimitive className={cn(buttonVariants({ className, size, variant }))} {...props}>
+      {(state) => (
+        <>
+          <CircleNotchIcon
+            aria-hidden="true"
+            className="hidden animate-spin group-has-data-[icon=inline-start]/button:group-data-pending/button:block motion-reduce:animate-pulse"
+          />
+          {typeof children === "function" ? children(state) : children}
+        </>
+      )}
+    </ButtonPrimitive>
   );
 }
 
