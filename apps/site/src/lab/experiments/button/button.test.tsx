@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { describe, expect, test } from "vite-plus/test";
 import { button } from "@/lab/experiments/button";
@@ -69,7 +69,7 @@ describe("Button, as an agent sees it", () => {
     const result = await agent.act({ steps: [title("Launch notes"), publish] });
     expect(result.ok).toBe(false);
     expect(result.error?.message).toContain("Couldn't publish");
-    expect(lastAction().value).toBe("Couldn't publish. Try again.");
+    await waitFor(() => expect(lastAction().value).toBe("Couldn't publish. Try again."));
     expect(publishButton().hasAttribute("data-pending")).toBe(false);
   });
 
