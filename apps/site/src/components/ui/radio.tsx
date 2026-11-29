@@ -6,7 +6,7 @@ import {
 import { cx } from "@/lib/cx";
 
 // ui-sdk lets `setValue`, which agents call, store a list: the step succeeds and nothing is
-// checked.
+// checked: vercel-labs/ui#1547.
 function RadioGroup({
   className,
   onValueChange,
