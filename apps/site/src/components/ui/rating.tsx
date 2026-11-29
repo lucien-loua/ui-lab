@@ -17,7 +17,7 @@ function RatingItem({ className, ...props }: React.ComponentProps<typeof RatingI
   return (
     <RatingItemPrimitive
       className={cx(
-        "rounded-sm text-muted-foreground data-filled:text-warning data-highlighted:text-warning data-partial:text-warning outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "rounded-sm text-muted-foreground data-filled:text-warning data-highlighted:text-warning data-partial:text-warning outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

@@ -53,7 +53,7 @@ function SegmentedControlItem({
   return (
     <SegmentedControlItemPrimitive
       className={cx(
-        "inline-flex h-full items-center justify-center gap-1.5 rounded-md px-2 text-sm in-data-[size=sm]:text-xs font-medium text-muted-foreground data-checked:text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex h-full items-center justify-center gap-1.5 rounded-md px-2 text-sm in-data-[size=sm]:text-xs font-medium text-muted-foreground data-checked:text-foreground outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

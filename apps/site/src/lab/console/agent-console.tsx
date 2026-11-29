@@ -221,7 +221,7 @@ function AgentConsole() {
         orientation={wide ? "horizontal" : "vertical"}
         autoSaveId="lab-console"
         snapPoints={[25, 50, 75]}
-        className="min-h-0 flex-1 rounded-none border-0"
+        className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
       >
         <ResizablePanel id="console-steps" defaultSize={45} minSize={20}>
           <Field invalid={problem !== ""} className="h-full gap-0">

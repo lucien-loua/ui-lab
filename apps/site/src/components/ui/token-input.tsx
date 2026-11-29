@@ -14,7 +14,7 @@ function TokenInputEditor({
   return (
     <TokenInputEditorPrimitive
       className={cx(
-        "min-h-16 w-full rounded-lg border border-input px-2.5 py-2 text-sm dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 data-empty:before:pointer-events-none data-empty:before:float-start data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)]",
+        "min-h-16 w-full rounded-lg border border-transparent inset-ring inset-ring-input px-2.5 py-2 text-sm dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 data-empty:before:pointer-events-none data-empty:before:float-start data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)]",
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ function TokenInputTokenRemove({
   return (
     <TokenInputTokenRemovePrimitive
       className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-4",
+        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-4",
         className,
       )}
       {...props}

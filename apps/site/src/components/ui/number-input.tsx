@@ -24,7 +24,7 @@ function NumberInputGroup({
   return (
     <NumberInputGroupPrimitive
       className={cx(
-        "flex h-8 w-full items-center gap-0.5 rounded-lg border border-input bg-transparent px-0.5 transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input:disabled]:opacity-50 dark:bg-input/30",
+        "flex h-8 w-full items-center gap-0.5 rounded-lg border border-transparent inset-ring inset-ring-input bg-transparent px-0.5 transition-colors has-[input:focus-visible]:inset-ring-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:inset-ring-destructive has-[input:disabled]:opacity-50 dark:bg-input/30",
         className,
       )}
       {...props}
@@ -39,7 +39,7 @@ function NumberInputControl({
   return (
     <NumberInputControlPrimitive
       className={cx(
-        "h-full w-full min-w-0 flex-1 border-0 bg-transparent px-1 text-center text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm",
+        "h-full w-full min-w-0 flex-1 border-0 inset-ring-0 bg-transparent px-1 text-center text-base tabular-nums outline-none placeholder:text-muted-foreground md:text-sm",
         className,
       )}
       {...props}

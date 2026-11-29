@@ -22,7 +22,7 @@ function TriggerMenuInput({
   return (
     <TriggerMenuInputPrimitive
       className={cx(
-        "w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 h-auto min-h-16 py-2",
+        "w-full min-w-0 rounded-lg border border-transparent inset-ring inset-ring-input bg-transparent px-2.5 text-base transition-colors placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 h-auto min-h-16 py-2",
         className,
       )}
       {...props}
@@ -146,7 +146,7 @@ function TriggerMenuContent({
   return (
     <TriggerMenuContentPrimitive
       className={cx(
-        "origin-(--transform-origin) rounded-lg border-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-32 overflow-y-auto p-1",
+        "origin-(--transform-origin) rounded-lg border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-32 overflow-y-auto p-1",
         className,
       )}
       {...props}

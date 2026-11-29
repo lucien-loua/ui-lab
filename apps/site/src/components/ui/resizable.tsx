@@ -48,7 +48,7 @@ function Resizable({
       ref={group}
       controller={resize}
       className={cx(
-        "size-full rounded-lg border motion-safe:data-settling:*:transition-[flex-basis,flex-grow] motion-safe:data-settling:*:duration-200",
+        "size-full rounded-lg border border-transparent inset-ring inset-ring-border motion-safe:data-settling:*:transition-[flex-basis,flex-grow] motion-safe:data-settling:*:duration-200",
         className,
       )}
       onLayoutCommit={(layout, details) => {
@@ -74,7 +74,7 @@ function ResizableHandle({
   return (
     <ResizableHandlePrimitive
       className={cx(
-        "bg-border transition-colors data-dragging:bg-ring data-hovering:bg-ring data-[orientation=horizontal]:w-px data-[orientation=vertical]:h-px outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "bg-border transition-colors data-dragging:bg-ring data-hovering:bg-ring data-[orientation=horizontal]:w-px data-[orientation=vertical]:h-px outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

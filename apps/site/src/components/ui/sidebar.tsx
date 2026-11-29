@@ -71,7 +71,7 @@ function SidebarProvider({
         autoSaveId="sidebar-columns"
         onLayoutCommit={read}
         data-slot="sidebar-provider"
-        className={cn("relative h-svh rounded-none border-0", className as string)}
+        className={cn("relative h-svh rounded-none border-0 inset-ring-0", className as string)}
         {...props}
       />
     </SidebarContext>

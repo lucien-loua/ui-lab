@@ -75,7 +75,7 @@ function SliderThumb({ className, ...props }: React.ComponentProps<typeof Slider
   return (
     <SliderThumbPrimitive
       className={cx(
-        "size-3 rounded-full border border-ring bg-white ring-ring/50 transition-shadow hover:ring-3 has-focus-visible:ring-3 data-dragging:ring-3",
+        "size-3 rounded-full border border-transparent inset-ring inset-ring-ring bg-white ring-ring/50 transition-shadow hover:ring-3 has-focus-visible:ring-3 data-dragging:ring-3",
         className,
       )}
       {...props}
