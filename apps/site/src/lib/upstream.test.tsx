@@ -23,6 +23,11 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from "@ui-sdk/react/menu";
+import {
+  PasswordInput,
+  PasswordInputControl,
+  PasswordInputToggle,
+} from "@ui-sdk/react/password-input";
 import { Popover, PopoverTrigger } from "@ui-sdk/react/popover";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
@@ -275,6 +280,16 @@ describe("not reported yet", () => {
     );
     await step("Channels", "setValue", ["a", "a"]);
     expect(changed).toHaveBeenCalledWith(["a"]);
+  });
+
+  it.fails("a read-only PasswordInput lets an agent show it, as it does a person", async () => {
+    render(
+      <PasswordInput readOnly defaultValue="hunter2">
+        <PasswordInputControl aria-label="Password" />
+        <PasswordInputToggle aria-label="Show password" />
+      </PasswordInput>,
+    );
+    await expect(step("Password", "setVisible", true)).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {

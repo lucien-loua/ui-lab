@@ -14,6 +14,7 @@ import { field } from "@/lab/experiments/field";
 import { menu } from "@/lab/experiments/menu";
 import { numberInput } from "@/lab/experiments/number-input";
 import { otpInput } from "@/lab/experiments/otp-input";
+import { passwordInput } from "@/lab/experiments/password-input";
 import { popover } from "@/lab/experiments/popover";
 import { radio } from "@/lab/experiments/radio";
 import { segmentedControl } from "@/lab/experiments/segmented-control";
@@ -52,6 +53,7 @@ const experiments = [
   toastExperiment,
   autocomplete,
   datePicker,
+  passwordInput,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
