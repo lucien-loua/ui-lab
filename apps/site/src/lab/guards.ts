@@ -1,6 +1,5 @@
 import type { Control } from "@/lab/types";
 
-// The agent switches every experiment has, beside its own controls.
 const guards: Control[] = [
   {
     key: "confirm",

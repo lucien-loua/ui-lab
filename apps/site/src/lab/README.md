@@ -39,21 +39,8 @@ The agent sees only the bench. Mark anything else you add to the page with `data
 
 ## MCP server
 
-`/mcp` lets a coding agent copy a component from the lab into another app. Connect Claude
-Code to it while the dev server runs:
-
-```sh
-claude mcp add --transport http ui-lab http://localhost:4000/mcp
-```
-
-| Tool              | Returns                                                  |
-| ----------------- | -------------------------------------------------------- |
-| `list_components` | Each component, experimented or wrapper only             |
-| `get_component`   | Its files and packages, plus its experiment if any       |
-| `get_setup`       | The requirements, styles and helpers every one relies on |
-
-It reads the real files of `components/`, `lib/` and `styles/`, so there is no copy to keep
-up to date. A new experiment shows up with its code, notes and examples.
+A coding agent can copy a component from the lab into another app. A new experiment shows
+up there with its code, notes and examples. See [`../lib/mcp`](../lib/mcp/README.md).
 
 ## Commands
 

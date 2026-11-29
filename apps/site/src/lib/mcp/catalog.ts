@@ -1,48 +1,53 @@
-import manifest from "../../package.json";
+import manifest from "../../../package.json";
 import { experiments } from "@/lab/experiments";
 import { guards } from "@/lab/guards";
+import type { Control, Experiment } from "@/lab/types";
 
 // The real files, inlined at build time: a Worker has no file system to read them from.
-const sources = import.meta.glob<string>(
-  ["../components/**/*.tsx", "../lib/*.ts", "../styles/*.css"],
+const modules = import.meta.glob<string>(
+  ["/src/components/**/*.tsx", "/src/lib/*.ts", "/src/styles/*.css"],
   { query: "?raw", import: "default", eager: true },
 );
 
-const files = new Map(
-  Object.entries(sources).map(([path, code]) => [path.replace("../", "src/"), code]),
-);
+const sources = new Map(Object.entries(modules).map(([path, code]) => [path.slice(1), code]));
+
+type Component = {
+  id: string;
+  path: string;
+  docs?: string;
+  experiment?: Experiment;
+  settings: Control[];
+};
 
 // Built from other components, so ui-sdk has no page for it.
 const undocumented = new Set(["sidebar"]);
 
-const components = [...files.keys()]
+const rtl = { key: "rtl", label: 'dir="rtl"', description: "Reads right to left." };
+
+const components: Component[] = [...sources.keys()]
   .flatMap((path) => /^src\/components\/ui\/(.+)\.tsx$/.exec(path)?.[1] ?? [])
   .sort()
   .map((id) => {
     const experiment = experiments.find((candidate) => candidate.id === id);
     return {
       id,
-      experiment,
       path: `src/components/ui/${id}.tsx`,
       docs: undocumented.has(id)
         ? undefined
         : `node_modules/@ui-sdk/react/docs/components/${id}.md`,
+      experiment,
+      settings: experiment ? [...experiment.controls, ...guards, rtl] : [],
     };
   });
 
-const switches = (id: string) => {
-  const experiment = components.find((component) => component.id === id)?.experiment;
-  if (!experiment) return [];
-  return [
-    ...experiment.controls,
-    ...guards,
-    { key: "rtl", label: 'dir="rtl"', description: "Reads right to left." },
-  ];
+const versions: Record<string, string> = {
+  ...manifest.devDependencies,
+  ...manifest.dependencies,
 };
 
 function resolve(specifier: string) {
   const base = specifier.replace("@/", "src/");
-  const path = [`${base}.tsx`, `${base}.ts`].find((candidate) => files.has(candidate));
+  const path = [`${base}.tsx`, `${base}.ts`].find((candidate) => sources.has(candidate));
   if (!path) throw new Error(`The MCP catalog doesn't hold ${specifier}.`);
   return path;
 }
@@ -53,18 +58,12 @@ const packageName = (specifier: string) =>
     .slice(0, specifier.startsWith("@") ? 2 : 1)
     .join("/");
 
-const versions: Record<string, string> = {
-  ...manifest.devDependencies,
-  ...manifest.dependencies,
-};
-
-// Follows the imports of the given files, to everything an app has to copy and install.
 function collect(entries: string[], extraPackages: string[] = []) {
   const paths = new Set(entries);
   const packages = new Set(extraPackages);
   // A Set's iteration also visits what is added during it.
   for (const path of paths) {
-    const code = files.get(path);
+    const code = sources.get(path);
     if (code === undefined) throw new Error(`The MCP catalog doesn't hold ${path}.`);
     const imports = path.endsWith(".css")
       ? /^@import "([^"]+)"/gm
@@ -77,7 +76,7 @@ function collect(entries: string[], extraPackages: string[] = []) {
     }
   }
   return {
-    files: [...paths].map((path) => ({ path, code: files.get(path)! })),
+    files: [...paths].map((path) => ({ path, code: sources.get(path)! })),
     packages: [...packages]
       .filter((name) => name !== "react" && name !== "react-dom")
       .sort()
@@ -89,4 +88,5 @@ function collect(entries: string[], extraPackages: string[] = []) {
   };
 }
 
-export { collect, components, switches };
+export { collect, components, resolve };
+export type { Component };
