@@ -174,7 +174,7 @@ function ComboboxItem({ className, ...props }: React.ComponentProps<typeof Combo
   return (
     <ComboboxItemPrimitive
       className={cx(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm in-data-[presentation=sheet]:min-h-11 in-data-[presentation=sheet]:px-3 outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
         className,
       )}
       {...props}
@@ -298,8 +298,12 @@ function ComboboxStatus({
   );
 }
 
+// "auto" throws where `matchMedia` is missing, as in jsdom.
 const Combobox = ((props: React.ComponentProps<typeof ComboboxPrimitive>) => (
-  <ComboboxPrimitive {...props} />
+  <ComboboxPrimitive
+    presentation={typeof matchMedia === "function" ? "auto" : undefined}
+    {...props}
+  />
 )) as typeof ComboboxPrimitive;
 
 function ComboboxItems(props: React.ComponentProps<typeof ComboboxItemsPrimitive>) {
@@ -317,7 +321,7 @@ function ComboboxContent({
   return (
     <ComboboxContentPrimitive
       className={cx(
-        "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto scrollbar-none overscroll-contain p-1",
+        "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto scrollbar-none overscroll-contain p-1 data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:mx-auto data-[presentation=sheet]:bg-popover data-[presentation=sheet]:p-2 data-[presentation=sheet]:pb-[max(0.5rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:h-[min(24rem,var(--available-height))]",
         className,
       )}
       {...props}

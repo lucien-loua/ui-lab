@@ -104,6 +104,9 @@ const combobox: Experiment = {
     "With `multiple`, `setValue` takes a list of labels, and a list with an unknown label fails and changes nothing. `press` on a chip's `Remove <label>` button finds nothing to press: an agent removes a choice by setting the list again.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",
   ],
+  browserNotes: [
+    "The `Combobox` presents as `auto`: on a small touch screen the list is a bottom sheet with the input in its header, a steady height while filtering and 44 px options. Checked with touch emulation at 390 px.",
+  ],
   code: comboboxCode,
   Bench: ComboboxBench,
 };

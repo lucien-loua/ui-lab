@@ -141,7 +141,8 @@ describe("MCP tools", () => {
       "## Notes",
     ])
       expect(text).toContain(part);
-    expect(text).not.toContain("## Checked in a browser");
+    const unchecked = await call("get_component", { id: "tabs" });
+    expect(unchecked.text).not.toContain("## Checked in a browser");
   });
 
   test("keeps what was checked in a browser apart from the tested notes", async () => {

@@ -67,6 +67,7 @@ const dialog: Experiment = {
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm` for each step, and a refusal leaves the dialog closed.",
   ],
   browserNotes: [
+    "The `Dialog` presents as `auto`: centred on a desktop, a full-width bottom sheet on a small touch screen. The bench raises the sheet viewport over the lab panels, which an app has no need to do. Checked with touch emulation at 390 px.",
     "Modal, the default: the page behind is inert. The snapshot lists the field behind as `disabled` with no actions, and a later call on it fails with `Team (c16) is behind Edit profile (c18), which is open. Finish that or close it first.` jsdom has no `inert`, so the tests can't see this.",
     "`act` resolves once the dialog is open, before the page behind it is inert. A step in that gap, in the same call or the next one, changes Team behind the modal. It shows when the open takes a moment, like the first open on this heavy page. Reported as vercel-labs/ui#1527.",
     'With `modal="trap-focus"` or `modal={false}`, the agent can change the field behind the open dialog.',

@@ -51,7 +51,7 @@ function DialogContent({
   return (
     <DialogContentPrimitive
       className={cx(
-        "fixed inset-0 m-auto grid h-fit max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] gap-4 overflow-y-auto rounded-xl p-4 sm:max-w-sm border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none",
+        "fixed inset-0 m-auto grid h-fit max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] gap-4 overflow-y-auto rounded-xl p-4 sm:max-w-sm border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none data-[presentation=sheet]:inset-auto data-[presentation=sheet]:inset-x-0 data-[presentation=sheet]:my-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:sm:max-w-lg data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:data-starting-style:scale-100 data-[presentation=sheet]:data-starting-style:opacity-100 data-[presentation=sheet]:data-ending-style:scale-100 data-[presentation=sheet]:data-ending-style:opacity-100",
         className,
       )}
       {...props}
@@ -124,8 +124,14 @@ function DialogShortcut({
   );
 }
 
+// "auto" throws where `matchMedia` is missing, as in jsdom.
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive>) {
-  return <DialogPrimitive {...props} />;
+  return (
+    <DialogPrimitive
+      presentation={typeof matchMedia === "function" ? "auto" : undefined}
+      {...props}
+    />
+  );
 }
 
 export {

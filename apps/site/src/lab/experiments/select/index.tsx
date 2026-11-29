@@ -107,6 +107,9 @@ const select: Experiment = {
     "With `multiple`, `setValue` takes a list of labels. One label replaces the choices instead of adding to it, a second argument is ignored without an error, and a list holding a disabled option fails and changes nothing.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",
   ],
+  browserNotes: [
+    "The `Select` presents as `auto`: a popover on a desktop, a bottom sheet on a small touch screen, with 44 px options. Checked with touch emulation at 390 px, where tapping an option selects it and closes the sheet.",
+  ],
   code: selectCode,
   Bench: SelectBench,
 };

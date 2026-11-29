@@ -24,7 +24,8 @@ function DialogBench({ settings, confirm, onChange }: BenchProps) {
   const [draft, setDraft] = useState(name);
   const modal = settings.nonModal ? false : settings.trapFocus ? "trap-focus" : true;
   return (
-    <div className="flex w-72 flex-col gap-6">
+    // A sheet covers the window from its own viewport, which the lab's panels would paint over.
+    <div className="flex w-72 flex-col gap-6 [&_[data-slot=dialog-viewport]]:z-50">
       <Field>
         <FieldLabel>Team</FieldLabel>
         <Input defaultValue="Analytical Engine" />
