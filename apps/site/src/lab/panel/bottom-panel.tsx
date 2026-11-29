@@ -9,7 +9,13 @@ import { Journal } from "@/lab/panel/journal";
 function BottomPanel() {
   const { state, actions } = useLab();
   return (
-    <Tabs defaultValue="console" data-agent-hidden className="h-full gap-0">
+    <Tabs
+      defaultValue="console"
+      role="region"
+      aria-label="Panel"
+      data-agent-hidden
+      className="h-full gap-0"
+    >
       <div className="flex shrink-0 items-center justify-between gap-2 border-b px-3 py-1.5">
         <TabsList aria-label="Panel">
           <TabsTab value="console">

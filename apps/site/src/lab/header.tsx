@@ -13,7 +13,7 @@ function webmcpStatus(webmcp: boolean | null) {
 function LabHeader() {
   const { state, actions, meta } = useLab();
   return (
-    <SidebarHeader data-agent-hidden className="justify-between px-3">
+    <SidebarHeader role="banner" data-agent-hidden className="justify-between px-3">
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger label="Toggle experiments" />
         <h1 className="truncate font-semibold">{meta.experiment.name}</h1>
