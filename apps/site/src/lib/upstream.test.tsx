@@ -70,6 +70,7 @@ import {
 import { Toolbar, ToolbarInput, ToolbarLink } from "@ui-sdk/react/toolbar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
+import { Waterfall } from "@ui-sdk/react/waterfall";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 // ui-sdk alone, without the lab's wrappers. Each test states what ui-sdk should do and is marked
@@ -144,6 +145,16 @@ const renderCropper = async (onChange: (x: number, source: string) => boolean) =
     await Promise.resolve();
   });
 };
+
+const spans = [
+  {
+    value: "build",
+    label: "build",
+    start: 0,
+    duration: 900,
+    children: [{ value: "types", label: "types", start: 0, duration: 240 }],
+  },
+];
 
 describe("a disabled trigger keeps an agent out", () => {
   it.fails.each([
@@ -779,6 +790,35 @@ describe("not reported yet", () => {
   it.fails("a canceled ImageCropper change fails", async () => {
     await renderCropper((_, source) => source === "agent");
     await expect(step("Cover", "rotate")).resolves.toBe(false);
+  });
+
+  it.fails("an agent reads how long a Waterfall's span lasts", () => {
+    render(<Waterfall aria-label="Trace" items={spans} />);
+    const snapshot = agent.snapshot().find((item) => item.label === "Trace");
+    expect(JSON.stringify(snapshot?.items)).toContain("240");
+  });
+
+  it.fails("Waterfall refuses to select a span it doesn't have", async () => {
+    render(<Waterfall aria-label="Trace" items={spans} />);
+    await expect(step("Trace", "setValue", "lint")).resolves.toBe(false);
+  });
+
+  it.fails("Waterfall refuses to expand a span it doesn't have", async () => {
+    render(<Waterfall aria-label="Trace" items={spans} />);
+    await expect(step("Trace", "setExpanded", ["lint"])).resolves.toBe(false);
+  });
+
+  it.fails("a canceled Waterfall expand fails", async () => {
+    render(
+      <Waterfall
+        aria-label="Trace"
+        items={spans}
+        onExpandedChange={(_, details) => {
+          details.cancel();
+        }}
+      />,
+    );
+    await expect(step("Trace", "expand", "build")).resolves.toBe(false);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
