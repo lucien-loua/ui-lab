@@ -2,33 +2,36 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { createToggleGroupController } from "@ui-sdk/react/toggle";
 import { act as flush } from "react";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 import { toggle } from "@/lab/experiments/toggle";
 import { ToggleBench } from "@/lab/experiments/toggle/toggle.bench";
 import { Toggle, ToggleGroup } from "@/components/ui/toggle";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
-const agent = createAgent({ allow: (step) => !step.confirm || approve });
+const agent = createAgent({
+  allow: (step) => step.confirm === undefined || step.confirm === "" || approve,
+});
 
-const act = (ref: string, action: string, value: unknown) =>
-  agent.act({ steps: [{ ref, action, args: [value] }] });
-const format = (value: unknown) => act("Formatting", "setValue", value);
+const act = async (ref: string, action: string, value: unknown) =>
+  await agent.act({ steps: [{ ref, action, args: [value] }] });
+const format = async (value: unknown) => await act("Formatting", "setValue", value);
 
-function bench(settings: Settings = {}, sources: string[] = []) {
-  return render(
+const bench = (settings: Settings = {}, sources: string[] = []) =>
+  render(
     <ToggleBench
       settings={settings}
       confirm={settings.confirm ? "Changes the formatting" : undefined}
       onChange={(details) => {
         sources.push(details.source);
-        if (!settings.cancel) return true;
+        if (!settings.cancel) {
+          return true;
+        }
         details.cancel();
         return false;
       }}
     />,
   );
-}
 
 const pressed = () =>
   screen
@@ -36,10 +39,10 @@ const pressed = () =>
     .map((item) => item.getAttribute("aria-label") ?? item.textContent);
 
 describe("Toggle, as an agent sees it", () => {
-  test("lists each toggle, and each group as one more", () => {
+  it("lists each toggle, and each group as one more", () => {
     bench();
-    const entries = agent.snapshot().filter((entry) => !entry.offPage);
-    expect(entries.map((entry) => [entry.label, entry.actions.join()])).toEqual([
+    const entries = agent.snapshot().filter((entry) => entry.offPage !== true);
+    expect(entries.map((entry) => [entry.label, entry.actions.join(",")])).toStrictEqual([
       ["Bold", "setPressed"],
       ["Italic", "setPressed"],
       ["Underline", "setPressed"],
@@ -52,75 +55,88 @@ describe("Toggle, as an agent sees it", () => {
     ]);
   });
 
-  test("sets a group's pressed toggles, as the agent", async () => {
+  it("sets a group's pressed toggles, as the agent", async () => {
     const sources: string[] = [];
     bench({}, sources);
-    expect((await format(["bold", "italic"])).ok).toBe(true);
-    expect(pressed()).toEqual(["Bold", "Italic", "Align start"]);
-    expect(sources).toEqual(["agent"]);
+    await expect(format(["bold", "italic"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(pressed()).toStrictEqual(["Bold", "Italic", "Align start"]);
+    expect(sources).toStrictEqual(["agent"]);
   });
 
-  test("moves the single choice", async () => {
+  it("moves the single choice", async () => {
     bench();
-    expect((await act("Align center", "setPressed", true)).ok).toBe(true);
-    expect(pressed()).toEqual(["Underline", "Align center"]);
+    await expect(act("Align center", "setPressed", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(pressed()).toStrictEqual(["Underline", "Align center"]);
   });
 
-  test("takes only true or false on a single toggle", async () => {
+  it("takes only true or false on a single toggle", async () => {
     bench();
-    expect((await act("Pin", "setPressed", "false")).error?.message).toContain("true or false");
-    expect((await act("Pin", "setPressed", true)).ok).toBe(true);
+    const refused = await act("Pin", "setPressed", "false");
+    expect(refused.error?.message).toContain("true or false");
+    await expect(act("Pin", "setPressed", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
     expect(pressed()).toContain("Pin");
   });
 
-  test.each([
+  it.each([
     ["an unknown value", ["strike"]],
     ["a repeated value", ["bold", "bold"]],
   ])("refuses %s", async (_, value) => {
     const sources: string[] = [];
     bench({}, sources);
-    expect((await format(value)).ok).toBe(false);
-    expect(pressed()).toEqual(["Underline", "Align start"]);
-    expect(sources).toEqual([]);
+    await expect(format(value)).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    expect(pressed()).toStrictEqual(["Underline", "Align start"]);
+    expect(sources).toStrictEqual([]);
   });
 
-  test.each(["strike", 1])("presses nothing for toggle(%s)", async (value) => {
+  it.each(["strike", 1])("presses nothing for toggle(%s)", async (value) => {
     const sources: string[] = [];
     bench({}, sources);
     await act("Formatting", "toggle", value);
     await act("Alignment", "toggle", value);
-    expect(pressed()).toEqual(["Underline", "Align start"]);
-    expect(sources).toEqual([]);
+    expect(pressed()).toStrictEqual(["Underline", "Align start"]);
+    expect(sources).toStrictEqual([]);
   });
 
-  test("fails the step of a refused toggle", async () => {
+  it("fails the step of a refused toggle", async () => {
     bench();
-    expect((await act("Formatting", "toggle", "strike")).ok).toBe(false);
+    await expect(act("Formatting", "toggle", "strike")).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
   });
 
-  test("keeps one alignment pressed", async () => {
+  it("keeps one alignment pressed", async () => {
     bench();
-    expect((await act("Alignment", "setValue", [])).ok).toBe(false);
+    await expect(act("Alignment", "setValue", [])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
     expect(pressed()).toContain("Align start");
   });
 
-  test("keeps a disabled toggle pressed", async () => {
+  it("keeps a disabled toggle pressed", async () => {
     bench({ disabled: true });
-    expect((await format([])).ok).toBe(false);
-    expect((await format(["bold"])).ok).toBe(false);
-    expect((await format(["underline", "bold"])).ok).toBe(true);
-    expect(pressed()).toEqual(["Bold", "Underline", "Align start"]);
+    await expect(format([])).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    await expect(format(["bold"])).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    await expect(format(["underline", "bold"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(pressed()).toStrictEqual(["Bold", "Underline", "Align start"]);
   });
 
-  test("shows Underline pressed once disabled, even if it was released", async () => {
+  it("shows Underline pressed once disabled, even if it was released", async () => {
     const view = bench();
     await format([]);
     view.rerender(<ToggleBench settings={{ disabled: true }} onChange={() => true} />);
-    expect((await format([])).ok).toBe(false);
-    expect(pressed()).toEqual(["Underline", "Align start"]);
+    await expect(format([])).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    expect(pressed()).toStrictEqual(["Underline", "Align start"]);
   });
 
-  test("lets another choice release a disabled one, as a person can", async () => {
+  it("lets another choice release a disabled one, as a person can", async () => {
     render(
       <ToggleGroup aria-label="View" defaultValue={["grid"]}>
         <Toggle value="list">List</Toggle>
@@ -129,11 +145,13 @@ describe("Toggle, as an agent sees it", () => {
         </Toggle>
       </ToggleGroup>,
     );
-    expect((await act("View", "setValue", ["list"])).ok).toBe(true);
-    expect(pressed()).toEqual(["List"]);
+    await expect(act("View", "setValue", ["list"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(pressed()).toStrictEqual(["List"]);
   });
 
-  test("leaves the app's own controller free", () => {
+  it("leaves the app's own controller free", () => {
     const controller = createToggleGroupController();
     render(
       <ToggleGroup
@@ -145,65 +163,82 @@ describe("Toggle, as an agent sees it", () => {
         <Toggle value="list">List</Toggle>
       </ToggleGroup>,
     );
-    flush(() => void controller.setValue([]));
-    expect(screen.queryAllByRole("button", { pressed: true })).toEqual([]);
+    flush(() => {
+      controller.setValue([]);
+    });
+    expect(screen.queryAllByRole("button", { pressed: true })).toStrictEqual([]);
   });
 
-  test.fails("runs a toggle's own onPressedChange for a group's setValue (ui-sdk)", async () => {
+  it.fails("runs a toggle's own onPressedChange for a group's setValue (ui-sdk)", async () => {
     render(
       <ToggleGroup multiple aria-label="View">
-        <Toggle value="grid" onPressedChange={(_, details) => details.cancel()}>
+        <Toggle
+          value="grid"
+          onPressedChange={(_, details) => {
+            details.cancel();
+          }}
+        >
           Grid
         </Toggle>
       </ToggleGroup>,
     );
     await act("View", "setValue", ["grid"]);
-    expect(screen.queryAllByRole("button", { pressed: true })).toEqual([]);
+    expect(screen.queryAllByRole("button", { pressed: true })).toStrictEqual([]);
   });
 
-  test("takes no action while the groups are disabled", async () => {
+  it("takes no action while the groups are disabled", async () => {
     bench({ groupDisabled: true });
-    expect((await format(["bold"])).error?.message).toContain("It takes: nothing.");
-    expect((await act("Pin", "setPressed", true)).error?.message).toContain("It takes: nothing.");
+    const refused = await format(["bold"]);
+    expect(refused.error?.message).toContain("It takes: nothing.");
+    const refused2 = await act("Pin", "setPressed", true);
+    expect(refused2.error?.message).toContain("It takes: nothing.");
   });
 
-  test("keeps its value when the app cancels", async () => {
+  it("keeps its value when the app cancels", async () => {
     bench({ cancel: true });
-    expect((await format(["bold"])).ok).toBe(false);
-    expect(pressed()).toEqual(["Underline", "Align start"]);
+    await expect(format(["bold"])).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    expect(pressed()).toStrictEqual(["Underline", "Align start"]);
   });
 
-  test("waits for a person on the marked group and its toggles", async () => {
+  it("waits for a person on the marked group and its toggles", async () => {
     bench({ confirm: true });
     approve = false;
-    expect((await format(["bold"])).ok).toBe(false);
-    expect((await act("Bold", "setPressed", true)).ok).toBe(false);
+    await expect(format(["bold"])).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    await expect(act("Bold", "setPressed", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
     approve = true;
-    expect((await act("Bold", "setPressed", true)).ok).toBe(true);
+    await expect(act("Bold", "setPressed", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
   });
 
-  test("a person presses and releases, but keeps one alignment", () => {
+  it("a person presses and releases, but keeps one alignment", () => {
     bench();
     fireEvent.click(screen.getByRole("button", { name: "Underline" }));
     fireEvent.click(screen.getByRole("button", { name: "Align start" }));
-    expect(pressed()).toEqual(["Align start"]);
+    expect(pressed()).toStrictEqual(["Align start"]);
   });
 
-  test.each(toggle.examples.filter((example) => "steps" in example))(
+  it.each(toggle.examples.filter((example) => "steps" in example))(
     "the $label example runs on its own",
     async (example) => {
       bench(example.settings);
-      if (!("steps" in example)) return;
+      if (!("steps" in example)) {
+        return;
+      }
       const result = await agent.act({ steps: example.steps });
-      expect(result.ok, result.error?.message).toBe(
-        ["Format the text", "Center it", "Pin it"].includes(example.label),
+      expect(result).toStrictEqual(
+        expect.objectContaining({
+          ok: ["Format the text", "Center it", "Pin it"].includes(example.label),
+        }),
       );
     },
   );
 });
 
 describe("generated code", () => {
-  test("follows the settings", () => {
+  it("follows the settings", () => {
     expect(toggle.code({})).not.toContain("disabled");
     const code = toggle.code({
       disabled: true,
@@ -212,7 +247,8 @@ describe("generated code", () => {
       cancel: true,
       rtl: true,
     });
-    for (const text of ["disabled", 'dir="rtl"', "data-agent-confirm", "details.cancel()"])
+    for (const text of ["disabled", 'dir="rtl"', "data-agent-confirm", "details.cancel()"]) {
       expect(code).toContain(text);
+    }
   });
 });

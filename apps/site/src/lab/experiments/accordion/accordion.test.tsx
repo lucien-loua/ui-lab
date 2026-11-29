@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 import { accordion } from "@/lab/experiments/accordion";
 import { AccordionBench } from "@/lab/experiments/accordion/accordion.bench";
 import type { Settings } from "@/lab/types";
@@ -9,34 +9,37 @@ let approve = false;
 const asked: string[] = [];
 const agent = createAgent({
   allow: (step) => {
-    if (!step.confirm) return true;
+    if (step.confirm === undefined || step.confirm === "") {
+      return true;
+    }
     asked.push(step.confirm);
     return approve;
   },
 });
 
 const root = "Account settings";
-const act = (action: string, ...args: unknown[]) =>
-  agent.act({ steps: [{ ref: root, action, args }] });
-const fill = (ref: string, value: unknown) =>
-  agent.act({
+const act = async (action: string, ...args: unknown[]) =>
+  await agent.act({ steps: [{ ref: root, action, args }] });
+const fill = async (ref: string, value: unknown) =>
+  await agent.act({
     steps: [{ ref, action: typeof value === "boolean" ? "setChecked" : "setValue", args: [value] }],
   });
 
-function bench(settings: Settings = {}, sources: string[] = []) {
-  return render(
+const bench = (settings: Settings = {}, sources: string[] = []) =>
+  render(
     <AccordionBench
       settings={settings}
       confirm={settings.confirm ? "Changes the payment section" : undefined}
       onChange={(details) => {
         sources.push(details.source);
-        if (!settings.cancel) return true;
+        if (!settings.cancel) {
+          return true;
+        }
         details.cancel();
         return false;
       }}
     />,
   );
-}
 
 const open = () =>
   ["Profile", "Alerts", "Payment"].filter(
@@ -44,15 +47,24 @@ const open = () =>
   );
 
 describe("Accordion, as an agent sees it", () => {
-  test("lists its six actions and its sections", () => {
+  it("lists its six actions and its sections", () => {
     bench();
-    const entry = agent.snapshot().find((item) => item.component === "accordion" && !item.offPage);
+    const entry = agent
+      .snapshot()
+      .find((item) => item.component === "accordion" && item.offPage !== true);
     expect(entry?.label).toBe(root);
-    expect(entry?.actions).toEqual(["setValue", "open", "close", "toggle", "openAll", "closeAll"]);
-    expect(entry?.value).toEqual(["profile"]);
+    expect(entry?.actions).toStrictEqual([
+      "setValue",
+      "open",
+      "close",
+      "toggle",
+      "openAll",
+      "closeAll",
+    ]);
+    expect(entry?.value).toStrictEqual(["profile"]);
   });
 
-  test.each([
+  it.each([
     ["setValue", [["Alerts"]], ["Alerts"]],
     ["open", ["Alerts"], ["Alerts"]],
     ["toggle", ["Alerts"], ["Alerts"]],
@@ -61,43 +73,50 @@ describe("Accordion, as an agent sees it", () => {
     const sources: string[] = [];
     bench({}, sources);
     const result = await act(action, ...args);
-    expect(result.ok, result.error?.message).toBe(true);
-    expect(open()).toEqual(expected);
-    expect(sources).toEqual(["agent"]);
+    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
+    expect(open()).toStrictEqual(expected);
+    expect(sources).toStrictEqual(["agent"]);
   });
 
-  test("openAll and closeAll work with multiple", async () => {
+  it("openAll and closeAll work with multiple", async () => {
     bench({ multiple: true });
-    expect((await act("openAll")).ok).toBe(true);
-    expect(open()).toEqual(["Profile", "Alerts", "Payment"]);
-    expect((await act("closeAll")).ok).toBe(true);
-    expect(open()).toEqual([]);
+    await expect(act("openAll")).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
+    expect(open()).toStrictEqual(["Profile", "Alerts", "Payment"]);
+    await expect(act("closeAll")).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
+    expect(open()).toStrictEqual([]);
   });
 
-  test("drops the second section without multiple, and still succeeds", async () => {
+  it("drops the second section without multiple, and still succeeds", async () => {
     bench();
-    expect((await act("setValue", ["alerts", "payment"])).ok).toBe(true);
-    expect(open()).toEqual(["Alerts"]);
+    await expect(act("setValue", ["alerts", "payment"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(open()).toStrictEqual(["Alerts"]);
   });
 
-  test("ignores a second argument with multiple", async () => {
+  it("ignores a second argument with multiple", async () => {
     bench({ multiple: true });
-    expect((await act("setValue", "alerts", "payment")).ok).toBe(true);
-    expect(open()).toEqual(["Alerts"]);
+    await expect(act("setValue", "alerts", "payment")).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(open()).toStrictEqual(["Alerts"]);
   });
 
-  test("succeeds without a change when the section can't close", async () => {
+  it("succeeds without a change when the section can't close", async () => {
     bench({ keepOpen: true });
-    for (const result of [await act("close", "profile"), await act("closeAll")])
+    for (const result of [await act("close", "profile"), await act("closeAll")]) {
       expect(result.ok).toBe(true);
-    expect(open()).toEqual(["Profile"]);
+    }
+    expect(open()).toStrictEqual(["Profile"]);
   });
 
-  test("opens sections to find a field once they unmount, and loses it on close", async () => {
+  it("opens sections to find a field once they unmount, and loses it on close", async () => {
     const sources: string[] = [];
     bench({ unmount: true }, sources);
-    expect((await fill("Weekly digest", true)).ok).toBe(true);
-    expect(open()).toEqual(["Alerts"]);
+    await expect(fill("Weekly digest", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(open()).toStrictEqual(["Alerts"]);
     expect(sources.every((source) => source === "agent")).toBe(true);
     await act("open", "profile");
     await act("open", "alerts");
@@ -107,66 +126,87 @@ describe("Accordion, as an agent sees it", () => {
     expect(lost.ok).toBe(false);
   });
 
-  test("openAll skips the disabled section and open refuses it", async () => {
+  it("openAll skips the disabled section and open refuses it", async () => {
     bench({ multiple: true, disabled: true });
     await act("openAll");
-    expect(open()).toEqual(["Profile", "Alerts"]);
-    expect((await act("open", "payment")).error?.message).toContain("is disabled now");
+    expect(open()).toStrictEqual(["Profile", "Alerts"]);
+    const refused = await act("open", "payment");
+    expect(refused.error?.message).toContain("is disabled now");
   });
 
-  test("keeps the disabled section's field out of reach", async () => {
+  it("keeps the disabled section's field out of reach", async () => {
     bench({ disabled: true });
-    expect((await fill("Invoice email", "a@b.co")).ok).toBe(false);
+    await expect(fill("Invoice email", "a@b.co")).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
   });
 
-  test.each([false, true])(
+  it.each([false, true])(
     "waits for a person before filling the marked section (unmount: %s)",
     async (unmount) => {
       bench({ confirm: true, unmount });
       approve = false;
       asked.length = 0;
-      expect((await fill("Invoice email", "a@b.co")).ok).toBe(false);
-      expect((await act("open", "payment")).ok).toBe(false);
+      await expect(fill("Invoice email", "a@b.co")).resolves.toStrictEqual(
+        expect.objectContaining({ ok: false }),
+      );
+      await expect(act("open", "payment")).resolves.toStrictEqual(
+        expect.objectContaining({ ok: false }),
+      );
       expect(asked).toContain("Changes the payment section");
-      expect(open()).toEqual(["Profile"]);
+      expect(open()).toStrictEqual(["Profile"]);
       approve = true;
-      expect((await act("open", "payment")).ok).toBe(true);
+      await expect(act("open", "payment")).resolves.toStrictEqual(
+        expect.objectContaining({ ok: true }),
+      );
     },
   );
 
-  test("fails a canceled setValue, yet reports a canceled open as done", async () => {
+  it("fails a canceled setValue, yet reports a canceled open as done", async () => {
     bench({ cancel: true });
-    expect((await act("setValue", ["alerts"])).ok).toBe(false);
-    expect((await act("open", "alerts")).ok).toBe(true);
-    expect(open()).toEqual(["Profile"]);
+    await expect(act("setValue", ["alerts"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
+    await expect(act("open", "alerts")).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(open()).toStrictEqual(["Profile"]);
   });
 
-  test("names an unknown section's choices", async () => {
+  it("names an unknown section's choices", async () => {
     bench();
     const result = await act("open", "Coupons");
     expect(result.error?.message).toContain("Its items: profile, alerts, payment.");
   });
 
-  test.fails("query lists the sections by their titles (ui-sdk 0.1.0-beta.20)", async () => {
+  it.fails("query lists the sections by their titles (ui-sdk 0.1.0-beta.20)", async () => {
     bench();
     const found = await agent.query({ within: root });
-    if ("error" in found) throw new Error(found.error);
-    expect(found[0].items?.map((item) => item.label)).toEqual(["Profile", "Alerts", "Payment"]);
+    if ("error" in found) {
+      throw new Error(found.error);
+    }
+    expect(found[0].items?.map((item) => item.label)).toStrictEqual([
+      "Profile",
+      "Alerts",
+      "Payment",
+    ]);
   });
 
-  test.each(accordion.examples.filter((example) => "steps" in example))(
+  it.each(accordion.examples.filter((example) => "steps" in example))(
     "the $label example works on its own",
     async (example) => {
       bench(example.settings);
-      if (!("steps" in example)) return;
+      if (!("steps" in example)) {
+        return;
+      }
       const result = await agent.act({ steps: example.steps });
-      expect(result.ok, result.error?.message).toBe(true);
+      expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
     },
   );
 });
 
 describe("generated code", () => {
-  test("follows the settings", () => {
+  it("follows the settings", () => {
     expect(accordion.code({})).toContain("keepMounted");
     expect(accordion.code({ unmount: true })).not.toContain("keepMounted");
     const code = accordion.code({
@@ -182,7 +222,8 @@ describe("generated code", () => {
       "<Field disabled>",
       "data-agent-confirm",
       "details.cancel()",
-    ])
+    ]) {
       expect(code).toContain(text);
+    }
   });
 });

@@ -1,7 +1,7 @@
 import { act, render } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 import { createDialogController } from "@ui-sdk/react/dialog";
-import { describe, expect, test, vi } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -25,13 +25,14 @@ import { Toggle, ToggleGroup } from "@/components/ui/toggle";
 
 const agent = createAgent();
 
-async function step(ref: string, action: string, ...args: unknown[]) {
+const step = async (ref: string, action: string, ...args: unknown[]) => {
   let ok = false;
   await act(async () => {
-    ok = (await agent.act({ steps: [{ ref, action, args }] })).ok;
+    const result = await agent.act({ steps: [{ ref, action, args }] });
+    ({ ok } = result);
   });
   return ok;
-}
+};
 
 const popups = [
   ["Dialog", Dialog, DialogTrigger, DialogContent, DialogTitle],
@@ -40,11 +41,31 @@ const popups = [
   ["Collapsible", Collapsible, CollapsibleTrigger, CollapsiblePanel, "h3"],
 ] as const;
 
+const billing = (off: boolean) => (
+  <Dialog>
+    <DialogTrigger
+      disabled={off}
+      render={
+        off ? (
+          <button key="off" type="button" aria-label="Billing" />
+        ) : (
+          <button key="on" type="button" aria-label="Billing" />
+        )
+      }
+    >
+      Billing
+    </DialogTrigger>
+    <DialogContent>
+      <DialogTitle>Billing</DialogTitle>
+    </DialogContent>
+  </Dialog>
+);
+
 describe("a disabled trigger, for an agent", () => {
-  test.each(popups)("keeps %s closed", async (_, Root, Trigger, Content, Title) => {
-    const opened = vi.fn();
+  it.each(popups)("keeps %s closed", async (_, Root, Trigger, Content, Title) => {
+    const opened = vi.fn<() => void>();
     const Panel = Content as React.FC<React.PropsWithChildren>;
-    const Heading = Title as React.FC<React.PropsWithChildren>;
+    const Heading: React.ElementType = Title;
     render(
       <Root onOpenChange={opened}>
         <Trigger disabled>Settings</Trigger>
@@ -53,13 +74,13 @@ describe("a disabled trigger, for an agent", () => {
         </Panel>
       </Root>,
     );
-    expect(await step("Settings", "setOpen", true)).toBe(false);
+    await expect(step("Settings", "setOpen", true)).resolves.toBe(false);
     expect(opened).not.toHaveBeenCalled();
   });
 
-  test.each(popups)("lets an enabled %s open", async (_, Root, Trigger, Content, Title) => {
+  it.each(popups)("lets an enabled %s open", async (_, Root, Trigger, Content, Title) => {
     const Panel = Content as React.FC<React.PropsWithChildren>;
-    const Heading = Title as React.FC<React.PropsWithChildren>;
+    const Heading: React.ElementType = Title;
     render(
       <Root>
         <Trigger>Options</Trigger>
@@ -68,11 +89,11 @@ describe("a disabled trigger, for an agent", () => {
         </Panel>
       </Root>,
     );
-    expect(await step("Options", "setOpen", true)).toBe(true);
+    await expect(step("Options", "setOpen", true)).resolves.toBe(true);
   });
 
-  test("keeps a menu's items from running", async () => {
-    const remove = vi.fn();
+  it("keeps a menu's items from running", async () => {
+    const remove = vi.fn<() => void>();
     render(
       <Menu>
         <MenuTrigger disabled>Actions</MenuTrigger>
@@ -81,12 +102,12 @@ describe("a disabled trigger, for an agent", () => {
         </MenuContent>
       </Menu>,
     );
-    expect(await step("Actions", "setOpen", true)).toBe(false);
+    await expect(step("Actions", "setOpen", true)).resolves.toBe(false);
     await step("Delete all", "press");
     expect(remove).not.toHaveBeenCalled();
   });
 
-  test("keeps a disabled context area's menu closed", async () => {
+  it("keeps a disabled context area's menu closed", async () => {
     render(
       <Menu>
         <MenuContextTrigger disabled>Files</MenuContextTrigger>
@@ -95,12 +116,14 @@ describe("a disabled trigger, for an agent", () => {
         </MenuContent>
       </Menu>,
     );
-    const menu = agent.snapshot().find((entry) => entry.component === "menu" && !entry.offPage);
-    expect(await step(menu?.ref ?? "", "setOpen", true)).toBe(false);
+    const menu = agent
+      .snapshot()
+      .find((entry) => entry.component === "menu" && entry.offPage !== true);
+    await expect(step(menu?.ref ?? "", "setOpen", true)).resolves.toBe(false);
   });
 
-  test("keeps a disabled submenu closed", async () => {
-    const purge = vi.fn();
+  it("keeps a disabled submenu closed", async () => {
+    const purge = vi.fn<() => void>();
     render(
       <Menu>
         <MenuTrigger>File</MenuTrigger>
@@ -114,15 +137,15 @@ describe("a disabled trigger, for an agent", () => {
         </MenuContent>
       </Menu>,
     );
-    expect(await step("File", "setOpen", true)).toBe(true);
-    expect(await step("More", "setOpen", true)).toBe(false);
+    await expect(step("File", "setOpen", true)).resolves.toBe(true);
+    await expect(step("More", "setOpen", true)).resolves.toBe(false);
     await step("Purge", "press");
     expect(purge).not.toHaveBeenCalled();
   });
 
-  test("hands an app's callback ref the trigger once", () => {
-    const ref = vi.fn();
-    const group = vi.fn();
+  it("hands an app's callback ref the trigger once", () => {
+    const ref = vi.fn<(node: unknown) => void>();
+    const group = vi.fn<(node: unknown) => void>();
     const ui = () => (
       <>
         <Dialog>
@@ -136,28 +159,18 @@ describe("a disabled trigger, for an agent", () => {
     const view = render(ui());
     view.rerender(ui());
     view.rerender(ui());
-    expect([ref.mock.calls.length, group.mock.calls.length]).toEqual([1, 1]);
+    expect([ref.mock.calls.length, group.mock.calls.length]).toStrictEqual([1, 1]);
     view.unmount();
     expect(ref).toHaveBeenLastCalledWith(null);
   });
 
-  test("follows a trigger whose element changes", async () => {
-    const ui = (off: boolean) => (
-      <Dialog>
-        <DialogTrigger disabled={off} render={off ? <button key="off" /> : <button key="on" />}>
-          Billing
-        </DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Billing</DialogTitle>
-        </DialogContent>
-      </Dialog>
-    );
-    const view = render(ui(true));
-    view.rerender(ui(false));
-    expect(await step("Billing", "setOpen", true)).toBe(true);
+  it("follows a trigger whose element changes", async () => {
+    const view = render(billing(true));
+    view.rerender(billing(false));
+    await expect(step("Billing", "setOpen", true)).resolves.toBe(true);
   });
 
-  test("doesn't count a trigger that belongs to another dialog", async () => {
+  it("doesn't count a trigger that belongs to another dialog", async () => {
     const other = createDialogController();
     render(
       <>
@@ -175,6 +188,6 @@ describe("a disabled trigger, for an agent", () => {
         </Dialog>
       </>,
     );
-    expect(await step("Profile", "setOpen", true)).toBe(true);
+    await expect(step("Profile", "setOpen", true)).resolves.toBe(true);
   });
 });

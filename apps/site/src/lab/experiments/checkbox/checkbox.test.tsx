@@ -1,41 +1,44 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 import { checkbox } from "@/lab/experiments/checkbox";
 import { CheckboxBench } from "@/lab/experiments/checkbox/checkbox.bench";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
-const agent = createAgent({ allow: (step) => !step.confirm || approve });
+const agent = createAgent({
+  allow: (step) => step.confirm === undefined || step.confirm === "" || approve,
+});
 
 const group = "Notification channels";
-const act = (ref: string, action: string, ...args: unknown[]) =>
-  agent.act({ steps: [{ ref, action, args }] });
+const act = async (ref: string, action: string, ...args: unknown[]) =>
+  await agent.act({ steps: [{ ref, action, args }] });
 
-function bench(settings: Settings = {}, sources: string[] = []) {
-  return render(
+const bench = (settings: Settings = {}, sources: string[] = []) =>
+  render(
     <CheckboxBench
       settings={settings}
       confirm={settings.confirm ? "Changes the notification channels" : undefined}
       onChange={(details) => {
         sources.push(details.source);
-        if (!settings.cancel) return true;
+        if (!settings.cancel) {
+          return true;
+        }
         details.cancel();
         return false;
       }}
     />,
   );
-}
 
 // All channels, Email, Push, SMS.
 const boxes = () => screen.getAllByRole("checkbox").map((box) => box.getAttribute("aria-checked"));
 const start = ["mixed", "true", "false", "false"];
 
 describe("Checkbox, as an agent sees it", () => {
-  test("lists each box and the group", () => {
+  it("lists each box and the group", () => {
     bench();
-    const entries = agent.snapshot().filter((entry) => !entry.offPage);
-    expect(entries.map((entry) => [entry.label, entry.actions])).toEqual([
+    const entries = agent.snapshot().filter((entry) => entry.offPage !== true);
+    expect(entries.map((entry) => [entry.label, entry.actions])).toStrictEqual([
       ["All channels", ["setChecked"]],
       ["Email", ["setChecked"]],
       ["Push", ["setChecked"]],
@@ -44,103 +47,131 @@ describe("Checkbox, as an agent sees it", () => {
     ]);
   });
 
-  test("checks one box, as the agent", async () => {
+  it("checks one box, as the agent", async () => {
     const sources: string[] = [];
     bench({}, sources);
-    expect((await act("Push", "setChecked", true)).ok).toBe(true);
-    expect(boxes()).toEqual(["mixed", "true", "true", "false"]);
-    expect(sources).toEqual(["agent"]);
+    await expect(act("Push", "setChecked", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(boxes()).toStrictEqual(["mixed", "true", "true", "false"]);
+    expect(sources).toStrictEqual(["agent"]);
   });
 
-  test("checks every box from the parent", async () => {
+  it("checks every box from the parent", async () => {
     bench();
-    expect((await act("All channels", "setChecked", true)).ok).toBe(true);
-    expect(boxes()).toEqual(["true", "true", "true", "true"]);
+    await expect(act("All channels", "setChecked", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(boxes()).toStrictEqual(["true", "true", "true", "true"]);
   });
 
-  test("replaces the list, and takes one string as a list", async () => {
+  it("replaces the list, and takes one string as a list", async () => {
     bench();
-    expect((await act(group, "setValue", ["push", "sms"])).ok).toBe(true);
-    expect(boxes()).toEqual(["mixed", "false", "true", "true"]);
-    expect((await act(group, "setValue", "email")).ok).toBe(true);
-    expect(boxes()).toEqual(start);
+    await expect(act(group, "setValue", ["push", "sms"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(boxes()).toStrictEqual(["mixed", "false", "true", "true"]);
+    await expect(act(group, "setValue", "email")).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(boxes()).toStrictEqual(start);
   });
 
-  test("unchecks all through the group", async () => {
+  it("unchecks all through the group", async () => {
     bench();
-    expect((await act(group, "setAll", false)).ok).toBe(true);
-    expect(boxes()).toEqual(["false", "false", "false", "false"]);
+    await expect(act(group, "setAll", false)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(boxes()).toStrictEqual(["false", "false", "false", "false"]);
   });
 
-  test("refuses an unknown value", async () => {
+  it("refuses an unknown value", async () => {
     const sources: string[] = [];
     bench({}, sources);
-    expect((await act(group, "setValue", ["pigeon"])).ok).toBe(false);
-    expect(boxes()).toEqual(start);
-    expect(sources).toEqual([]);
+    await expect(act(group, "setValue", ["pigeon"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
+    expect(boxes()).toStrictEqual(start);
+    expect(sources).toStrictEqual([]);
   });
 
-  test("takes a box's label for its value", async () => {
+  it("takes a box's label for its value", async () => {
     bench();
-    expect((await act(group, "setValue", ["Push"])).ok).toBe(true);
-    expect(boxes()).toEqual(["mixed", "false", "true", "false"]);
+    await expect(act(group, "setValue", ["Push"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(boxes()).toStrictEqual(["mixed", "false", "true", "false"]);
   });
 
-  test("refuses to check a disabled box through the group", async () => {
+  it("refuses to check a disabled box through the group", async () => {
     bench({ disabled: true });
-    expect((await act(group, "setValue", ["sms"])).ok).toBe(false);
-    expect(boxes()).toEqual(start);
-    expect((await act(group, "setValue", ["push"])).ok).toBe(true);
+    await expect(act(group, "setValue", ["sms"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
+    expect(boxes()).toStrictEqual(start);
+    await expect(act(group, "setValue", ["push"])).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
   });
 
-  test("checks the other boxes from the parent, yet reports it didn't take", async () => {
+  it("checks the other boxes from the parent, yet reports it didn't take", async () => {
     bench({ disabled: true });
     const result = await act("All channels", "setChecked", true);
     expect(result.error?.message).toContain("didn't take");
-    expect(boxes()).toEqual(["mixed", "true", "true", "false"]);
+    expect(boxes()).toStrictEqual(["mixed", "true", "true", "false"]);
   });
 
-  test("unchecks everything when the parent is asked to be mixed", async () => {
+  it("unchecks everything when the parent is asked to be mixed", async () => {
     bench();
-    expect((await act("All channels", "setChecked", "indeterminate")).ok).toBe(true);
-    expect(boxes()).toEqual(["false", "false", "false", "false"]);
+    await expect(act("All channels", "setChecked", "indeterminate")).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    expect(boxes()).toStrictEqual(["false", "false", "false", "false"]);
   });
 
-  test.each([
+  it.each([
     ["disabled", "SMS"],
     ["readOnly", "Push"],
   ])("takes no action while %s", async (setting, ref) => {
     bench({ [setting]: true });
     const result = await act(ref, "setChecked", true);
     expect(result.error?.message).toContain("It takes: nothing.");
-    expect(boxes()).toEqual(start);
+    expect(boxes()).toStrictEqual(start);
   });
 
-  test("keeps its boxes when the app cancels", async () => {
+  it("keeps its boxes when the app cancels", async () => {
     bench({ cancel: true });
-    expect((await act("Push", "setChecked", true)).ok).toBe(false);
-    expect(boxes()).toEqual(start);
+    await expect(act("Push", "setChecked", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
+    expect(boxes()).toStrictEqual(start);
   });
 
-  test("waits for a person on any box of a marked group", async () => {
+  it("waits for a person on any box of a marked group", async () => {
     bench({ confirm: true });
     approve = false;
-    expect((await act("Push", "setChecked", true)).ok).toBe(false);
+    await expect(act("Push", "setChecked", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
     approve = true;
-    expect((await act("Push", "setChecked", true)).ok).toBe(true);
+    await expect(act("Push", "setChecked", true)).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
   });
 
-  test("a person checks a box by its label", () => {
+  it("a person checks a box by its label", () => {
     bench();
     fireEvent.click(screen.getByText("Push"));
-    expect(boxes()).toEqual(["mixed", "true", "true", "false"]);
+    expect(boxes()).toStrictEqual(["mixed", "true", "true", "false"]);
   });
 
-  test.each(checkbox.examples.filter((example) => "steps" in example))(
+  it.each(checkbox.examples.filter((example) => "steps" in example))(
     "the $label example runs on its own",
     async (example) => {
       bench(example.settings);
-      if (!("steps" in example)) return;
+      if (!("steps" in example)) {
+        return;
+      }
       const result = await agent.act({ steps: example.steps });
       expect(result.ok).toBe(example.label !== "Unknown value");
     },
@@ -148,10 +179,11 @@ describe("Checkbox, as an agent sees it", () => {
 });
 
 describe("generated code", () => {
-  test("follows the settings", () => {
+  it("follows the settings", () => {
     expect(checkbox.code({})).not.toContain("disabled");
     const code = checkbox.code({ disabled: true, readOnly: true, confirm: true, cancel: true });
-    for (const text of ["disabled", "readOnly", "data-agent-confirm", "details.cancel()"])
+    for (const text of ["disabled", "readOnly", "data-agent-confirm", "details.cancel()"]) {
       expect(code).toContain(text);
+    }
   });
 });

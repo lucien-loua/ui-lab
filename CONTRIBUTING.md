@@ -20,8 +20,6 @@ bun run check   # format, lint, types and tests
 bun run build
 ```
 
-Some test files still have lint errors, so `check` currently stops before the tests. Until they're fixed, also run `bun run typecheck` and `bun run test`, and add no new errors.
-
 From the root, `vp check --fix` fixes what it can. Committing runs it on the staged files.
 
 Tests named `test.fails` or `it.fails` are expected to fail: each marks something ui-sdk doesn't do yet. When one starts to pass, the matching workaround can usually go.

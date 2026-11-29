@@ -1,105 +1,113 @@
 import { render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 import { numberInput } from "@/lab/experiments/number-input";
 import { NumberInputBench } from "@/lab/experiments/number-input/number-input.bench";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
 // The bridge has no destroy, so the file shares one.
-const agent = createAgent({ allow: (step) => !step.confirm || approve });
+const agent = createAgent({
+  allow: (step) => step.confirm === undefined || step.confirm === "" || approve,
+});
 
 const set = (value: unknown) => ({ steps: [{ ref: "Seats", action: "setValue", args: [value] }] });
 const step = (action: string) => ({ steps: [{ ref: "Seats", action }] });
 
-function bench(settings: Settings = {}, source: string[] = []) {
-  return render(
+const bench = (settings: Settings = {}, source: string[] = []) =>
+  render(
     <NumberInputBench
       settings={settings}
       confirm={settings.confirm ? "Changes the seats" : undefined}
       onChange={(details) => {
         source.push(details.source);
-        if (!settings.cancel) return true;
+        if (!settings.cancel) {
+          return true;
+        }
         details.cancel();
         return false;
       }}
     />,
   );
-}
 
 const shown = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Seats" }).value;
 
 describe("Number Input, as an agent sees it", () => {
-  test("is one component with its bounds and step", () => {
+  it("is one component with its bounds and step", () => {
     bench();
-    const entries = agent.snapshot().filter((entry) => !entry.offPage);
-    expect(entries.map((entry) => [entry.label, entry.actions])).toEqual([
+    const entries = agent.snapshot().filter((entry) => entry.offPage !== true);
+    expect(entries.map((entry) => [entry.label, entry.actions])).toStrictEqual([
       ["Seats", ["setValue", "increment", "decrement"]],
     ]);
-    expect([entries[0].value, entries[0].min, entries[0].max, entries[0].step]).toEqual([
+    expect([entries[0].value, entries[0].min, entries[0].max, entries[0].step]).toStrictEqual([
       5, 1, 20, 1,
     ]);
   });
 
-  test("sets a number in range, as the agent", async () => {
+  it("sets a number in range, as the agent", async () => {
     const source: string[] = [];
     bench({}, source);
     const result = await agent.act(set(12));
-    expect(result.ok, result.error?.message).toBe(true);
+    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
     expect(shown()).toBe("12");
-    expect(source).toEqual(["agent"]);
+    expect(source).toStrictEqual(["agent"]);
   });
 
-  test.each([25, 0])("refuses %s outside the range and changes nothing", async (value) => {
+  it.each([25, 0])("refuses %s outside the range and changes nothing", async (value) => {
     const source: string[] = [];
     bench({}, source);
     const result = await agent.act(set(value));
     expect(result.ok).toBe(false);
     expect(result.error?.message).toContain(`takes a number from 1 to 20, not ${value}.`);
     expect(shown()).toBe("5");
-    expect(source).toEqual([]);
+    expect(source).toStrictEqual([]);
   });
 
-  test("reads the number at the start of a text", async () => {
+  it("reads the number at the start of a text", async () => {
     bench();
-    expect((await agent.act(set("9 days"))).ok).toBe(true);
+    await expect(agent.act(set("9 days"))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
     expect(shown()).toBe("9");
   });
 
-  test.each(["1,499.5", "abc"])("refuses %s, naming the component by its ref", async (value) => {
+  it.each(["1,499.5", "abc"])("refuses %s, naming the component by its ref", async (value) => {
     bench();
     const result = await agent.act(set(value));
     expect(result.ok).toBe(false);
-    expect(result.error?.message).toMatch(/^number-input c\d+ takes a number\.$/);
+    expect(result.error?.message).toMatch(/^number-input c\d+ takes a number\.$/u);
     expect(shown()).toBe("5");
   });
 
-  test("fails a number between steps, yet moves to the nearest step", async () => {
+  it("fails a number between steps, yet moves to the nearest step", async () => {
     const source: string[] = [];
     bench({}, source);
     const result = await agent.act(set(7.5));
     expect(result.ok).toBe(false);
     expect(result.error?.message).toContain("took 8, not 7.5");
     expect(shown()).toBe("8");
-    expect(source).toEqual(["agent"]);
+    expect(source).toStrictEqual(["agent"]);
   });
 
-  test("counts steps from min", async () => {
+  it("counts steps from min", async () => {
     bench({ step: true });
-    expect((await agent.act(set(10))).error?.message).toContain("took 11, not 10");
+    const refused = await agent.act(set(10));
+    expect(refused.error?.message).toContain("took 11, not 10");
     expect(shown()).toBe("11");
   });
 
-  test.each([
+  it.each([
     ["increment", "6"],
     ["decrement", "4"],
   ])("%s steps once", async (action, value) => {
     bench();
-    expect((await agent.act(step(action))).ok).toBe(true);
+    await expect(agent.act(step(action))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
     expect(shown()).toBe(value);
   });
 
-  test("fails an increment at the maximum", async () => {
+  it("fails an increment at the maximum", async () => {
     bench();
     await agent.act(set(20));
     const result = await agent.act(step("increment"));
@@ -107,55 +115,59 @@ describe("Number Input, as an agent sees it", () => {
     expect(shown()).toBe("20");
   });
 
-  test("null empties it", async () => {
+  it("null empties it", async () => {
     bench();
-    expect((await agent.act(set(null))).ok).toBe(true);
+    await expect(agent.act(set(null))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
     expect(shown()).toBe("");
   });
 
-  test("takes any number without bounds", async () => {
+  it("takes any number without bounds", async () => {
     bench({ unbounded: true });
-    expect((await agent.act(set(250))).ok).toBe(true);
+    await expect(agent.act(set(250))).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
     expect(shown()).toBe("250");
   });
 
-  test.each(["disabled", "readOnly"])("takes no action while %s", async (setting) => {
+  it.each(["disabled", "readOnly"])("takes no action while %s", async (setting) => {
     bench({ [setting]: true });
-    for (const request of [set(12), step("increment")]) {
-      const result = await agent.act(request);
-      expect(result.ok).toBe(false);
-      expect(result.error?.message).toContain("It takes: nothing.");
-    }
+    const typed = await agent.act(set(12));
+    const stepped = await agent.act(step("increment"));
+    expect([typed.ok, stepped.ok]).toStrictEqual([false, false]);
+    expect(typed.error?.message).toContain("It takes: nothing.");
+    expect(stepped.error?.message).toContain("It takes: nothing.");
     expect(shown()).toBe("5");
   });
 
-  test("keeps its value when the app cancels", async () => {
+  it("keeps its value when the app cancels", async () => {
     bench({ cancel: true });
-    expect((await agent.act(set(12))).ok).toBe(false);
+    await expect(agent.act(set(12))).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     expect(shown()).toBe("5");
   });
 
-  test("waits for a person on a marked step", async () => {
+  it("waits for a person on a marked step", async () => {
     bench({ confirm: true });
     approve = false;
-    expect((await agent.act(set(12))).ok).toBe(false);
+    await expect(agent.act(set(12))).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     approve = true;
-    expect((await agent.act(set(12))).ok).toBe(true);
+    await expect(agent.act(set(12))).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
   });
 
-  test("every console example names this component", () => {
-    for (const example of numberInput.examples) {
-      if ("steps" in example)
-        expect(example.steps.every((item) => item.ref === "Seats")).toBe(true);
-    }
+  it("every console example names this component", () => {
+    const steps = numberInput.examples.flatMap((example) =>
+      "steps" in example ? example.steps : [],
+    );
+    expect(steps.filter((item) => item.ref !== "Seats")).toStrictEqual([]);
   });
 });
 
 describe("generated code", () => {
-  test("follows the settings", () => {
+  it("follows the settings", () => {
     expect(numberInput.code({})).toContain("max={20}");
     expect(numberInput.code({ unbounded: true })).not.toContain("max=");
     const code = numberInput.code({ step: true, readOnly: true, cancel: true });
-    for (const text of ["step={5}", "readOnly", "details.cancel()"]) expect(code).toContain(text);
+    for (const text of ["step={5}", "readOnly", "details.cancel()"]) {
+      expect(code).toContain(text);
+    }
   });
 });

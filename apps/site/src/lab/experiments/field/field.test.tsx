@@ -1,62 +1,67 @@
 import { render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 import { field } from "@/lab/experiments/field";
 import { FieldBench } from "@/lab/experiments/field/field.bench";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
 // The bridge has no destroy, so the file shares one.
-const agent = createAgent({ allow: (step) => !step.confirm || approve });
+const agent = createAgent({
+  allow: (step) => step.confirm === undefined || step.confirm === "" || approve,
+});
 
 const fill = (value: string) => ({
   steps: [{ ref: "Email", action: "setValue", args: [value] }],
 });
 
-function bench(settings: Settings = {}, source: string[] = []) {
-  return render(
+const bench = (settings: Settings = {}, source: string[] = []) =>
+  render(
     <FieldBench
       settings={settings}
       confirm={settings.confirm ? "Changes the email" : undefined}
       onChange={(details) => {
         source.push(details.source);
-        if (!settings.cancel) return true;
+        if (!settings.cancel) {
+          return true;
+        }
         details.cancel();
         return false;
       }}
     />,
   );
-}
 
 const press = { steps: [{ ref: "Subscribe", action: "press" }] };
 
 const input = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Email" });
-const visible = () => agent.snapshot().filter((entry) => !entry.offPage);
+const visible = () => agent.snapshot().filter((entry) => entry.offPage !== true);
 
 describe("Field, as an agent sees it", () => {
-  test("shows the input and the button, not the field", () => {
+  it("shows the input and the button, not the field", () => {
     bench();
-    expect(visible().map((entry) => entry.component)).toEqual(["input", "button"]);
+    expect(visible().map((entry) => entry.component)).toStrictEqual(["input", "button"]);
     expect(visible()[0].label).toBe("Email");
   });
 
-  test("fills the input by the field's label, as the agent", async () => {
+  it("fills the input by the field's label, as the agent", async () => {
     const source: string[] = [];
     bench({}, source);
     const result = await agent.act(fill("ada@example.com"));
-    expect(result.ok, result.error?.message).toBe(true);
+    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
     expect(input().value).toBe("ada@example.com");
-    expect(source).toEqual(["agent"]);
+    expect(source).toStrictEqual(["agent"]);
   });
 
-  test("takes an invalid value without an error before a submit", async () => {
+  it("takes an invalid value without an error before a submit", async () => {
     bench({ required: true });
-    expect((await agent.act(fill("ada"))).ok).toBe(true);
+    await expect(agent.act(fill("ada"))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
     expect(input().getAttribute("aria-invalid")).toBeNull();
     expect(visible().some((entry) => entry.component === "field")).toBe(false);
   });
 
-  test("a press that the form refuses still succeeds, and the field appears with its error", async () => {
+  it("a press that the form refuses still succeeds, and the field appears with its error", async () => {
     bench({ required: true });
     const result = await agent.act(press);
     expect(result.ok).toBe(true);
@@ -67,33 +72,33 @@ describe("Field, as an agent sees it", () => {
     expect(appeared?.text).toContain("Enter your email address.");
   });
 
-  test("after a refused submit, a new value updates the error without reporting it", async () => {
+  it("after a refused submit, a new value updates the error without reporting it", async () => {
     bench({ required: true });
     await agent.act(press);
     const result = await agent.act(fill("ada"));
     expect(result.ok).toBe(true);
-    expect(result.appeared).toEqual([]);
-    const field = visible().find((entry) => entry.component === "field");
-    expect(field?.text).toContain("Enter an email address like ada@example.com.");
+    expect(result.appeared).toStrictEqual([]);
+    const wrapper = visible().find((entry) => entry.component === "field");
+    expect(wrapper?.text).toContain("Enter an email address like ada@example.com.");
   });
 
-  test("lists its errors as text", async () => {
+  it("lists its errors as text", async () => {
     bench({ required: true });
     await agent.act(press);
-    const field = visible().find((entry) => entry.component === "field");
-    expect(field?.errors).toEqual(["Enter your email address."]);
+    const wrapper = visible().find((entry) => entry.component === "field");
+    expect(wrapper?.errors).toStrictEqual(["Enter your email address."]);
   });
 
-  test("submits once the value is valid", async () => {
+  it("submits once the value is valid", async () => {
     bench({ required: true });
     const result = await agent.act({ steps: [...fill("ada@example.com").steps, ...press.steps] });
-    expect(result.ok, result.error?.message).toBe(true);
+    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
     expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Subscribed" }).value).toBe(
       "ada@example.com",
     );
   });
 
-  test("shows its own English messages by default, and the browser's with an empty FieldError", async () => {
+  it("shows its own English messages by default, and the browser's with an empty FieldError", async () => {
     const view = bench({ required: true });
     await agent.act(press);
     expect(screen.getByText("Enter your email address.")).toBeTruthy();
@@ -104,50 +109,56 @@ describe("Field, as an agent sees it", () => {
     expect(input().validationMessage).not.toBe("");
   });
 
-  test("an error from the app shows at once", () => {
+  it("an error from the app shows at once", () => {
     bench({ invalid: true });
     expect(screen.getByText("This email is already taken.")).toBeTruthy();
-    const field = visible().find((entry) => entry.component === "field");
-    expect(field?.text).toContain("This email is already taken.");
+    const wrapper = visible().find((entry) => entry.component === "field");
+    expect(wrapper?.text).toContain("This email is already taken.");
   });
 
-  test("changes nothing while disabled", async () => {
+  it("changes nothing while disabled", async () => {
     bench({ disabled: true });
-    expect((await agent.act(fill("ada@example.com"))).ok).toBe(false);
+    await expect(agent.act(fill("ada@example.com"))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
     expect(input().value).toBe("");
   });
 
-  test("keeps its value when the app cancels", async () => {
+  it("keeps its value when the app cancels", async () => {
     bench({ cancel: true });
-    expect((await agent.act(fill("ada@example.com"))).ok).toBe(false);
+    await expect(agent.act(fill("ada@example.com"))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
     expect(input().value).toBe("");
   });
 
-  test("waits for a person on a marked step", async () => {
+  it("waits for a person on a marked step", async () => {
     bench({ confirm: true });
     approve = false;
-    expect((await agent.act(fill("ada@example.com"))).ok).toBe(false);
+    await expect(agent.act(fill("ada@example.com"))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: false }),
+    );
     approve = true;
-    expect((await agent.act(fill("ada@example.com"))).ok).toBe(true);
+    await expect(agent.act(fill("ada@example.com"))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
   });
 
-  test("every console example names a part of the bench", () => {
-    for (const example of field.examples) {
-      if ("steps" in example) {
-        expect(
-          example.steps.every((step) => ["Email", "Subscribe", "Subscribed"].includes(step.ref)),
-        ).toBe(true);
-      }
-    }
+  it("every console example names a part of the bench", () => {
+    const steps = field.examples.flatMap((example) => ("steps" in example ? example.steps : []));
+    expect(
+      steps.filter((step) => !["Email", "Subscribe", "Subscribed"].includes(step.ref)),
+    ).toStrictEqual([]);
   });
 });
 
 describe("generated code", () => {
-  test("follows the settings", () => {
+  it("follows the settings", () => {
     expect(field.code({})).not.toContain("required");
     const code = field.code({ required: true, invalid: true, confirm: true, cancel: true });
-    for (const text of ["required", "invalid", "data-agent-confirm", "details.cancel()"])
+    for (const text of ["required", "invalid", "data-agent-confirm", "details.cancel()"]) {
       expect(code).toContain(text);
+    }
     expect(field.code({})).toContain('match="typeMismatch"');
     expect(field.code({ native: true })).not.toContain("match=");
   });

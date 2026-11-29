@@ -29,25 +29,58 @@ import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import { Textarea } from "@ui-sdk/react/textarea";
 import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
-import { describe, expect, test, vi } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 // ui-sdk alone, without the lab's wrappers. Each test states what ui-sdk should do and is marked
 // `fails` while it doesn't: when one starts passing, its protection in components/ui can go.
 // jsdom can't judge what is hidden, so only state and callbacks are asserted here.
 const agent = createAgent();
 
-async function step(ref: string, action: string, ...args: unknown[]) {
+const step = async (ref: string, action: string, ...args: unknown[]) => {
   let ok = false;
   await act(async () => {
-    ok = (await agent.act({ steps: [{ ref, action, args }] })).ok;
+    const result = await agent.act({ steps: [{ ref, action, args }] });
+    ({ ok } = result);
   });
   return ok;
-}
+};
 
 const attribute = (element: HTMLElement, name: string) => element.getAttribute(name);
 
+const renderGroup = (props: {
+  multiple?: boolean;
+  deselectable?: boolean;
+  defaultValue?: string[];
+}) => {
+  const controller = createToggleGroupController();
+  render(
+    <ToggleGroup aria-label="Formats" controller={controller} {...props}>
+      <Toggle value="a">A</Toggle>
+      <Toggle value="b">B</Toggle>
+    </ToggleGroup>,
+  );
+  return controller;
+};
+
+const renderAccordion = (
+  onValueChange?: (value: unknown, details: { cancel: () => void }) => void,
+) => {
+  render(
+    <Accordion aria-label="Account" render={<fieldset />} onValueChange={onValueChange}>
+      <AccordionItem value="a">
+        <AccordionHeader>
+          <AccordionTrigger>Alerts</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel />
+      </AccordionItem>
+    </Accordion>,
+  );
+};
+
+const rejects = async () => await Promise.reject(new Error("Server said no"));
+
 describe("a disabled trigger keeps an agent out", () => {
-  test.fails.each([
+  it.fails.each([
     ["Popover", Popover, PopoverTrigger],
     ["Dialog", Dialog, DialogTrigger],
     ["Drawer", Drawer, DrawerTrigger],
@@ -55,7 +88,7 @@ describe("a disabled trigger keeps an agent out", () => {
     ["Collapsible", Collapsible, CollapsibleTrigger],
     ["Menu", Menu, MenuTrigger],
   ] as const)("%s", async (_, Component, ComponentTrigger) => {
-    const opened = vi.fn();
+    const opened = vi.fn<() => void>();
     const Root = Component as React.FC<React.PropsWithChildren<{ onOpenChange: () => void }>>;
     const Trigger = ComponentTrigger as React.FC<React.PropsWithChildren<{ disabled: boolean }>>;
     render(
@@ -67,8 +100,8 @@ describe("a disabled trigger keeps an agent out", () => {
     expect(opened).not.toHaveBeenCalled();
   });
 
-  test.fails("a menu's context area", async () => {
-    const opened = vi.fn();
+  it.fails("a menu's context area", async () => {
+    const opened = vi.fn<() => void>();
     render(
       <Menu onOpenChange={opened}>
         <MenuContextTrigger disabled>Files</MenuContextTrigger>
@@ -77,13 +110,15 @@ describe("a disabled trigger keeps an agent out", () => {
         </MenuContent>
       </Menu>,
     );
-    const menu = agent.snapshot().find((entry) => entry.component === "menu" && !entry.offPage);
+    const menu = agent
+      .snapshot()
+      .find((entry) => entry.component === "menu" && entry.offPage !== true);
     await step(menu?.ref ?? "", "setOpen", true);
     expect(opened).not.toHaveBeenCalled();
   });
 
-  test.fails("a submenu", async () => {
-    const opened = vi.fn();
+  it.fails("a submenu", async () => {
+    const opened = vi.fn<() => void>();
     render(
       <Menu>
         <MenuTrigger>File</MenuTrigger>
@@ -103,19 +138,8 @@ describe("a disabled trigger keeps an agent out", () => {
   });
 });
 
-describe("ToggleGroup", () => {
-  function group(props: { multiple?: boolean; deselectable?: boolean; defaultValue?: string[] }) {
-    const controller = createToggleGroupController();
-    render(
-      <ToggleGroup aria-label="Formats" controller={controller} {...props}>
-        <Toggle value="a">A</Toggle>
-        <Toggle value="b">B</Toggle>
-      </ToggleGroup>,
-    );
-    return controller;
-  }
-
-  test.fails("keeps a disabled toggle pressed", async () => {
+describe(ToggleGroup, () => {
+  it.fails("keeps a disabled toggle pressed", async () => {
     render(
       <ToggleGroup multiple aria-label="Formats" defaultValue={["a"]}>
         <Toggle value="a" disabled>
@@ -127,10 +151,15 @@ describe("ToggleGroup", () => {
     expect(attribute(screen.getByRole("button"), "aria-pressed")).toBe("true");
   });
 
-  test.fails.each(["setValue", "toggle"])("runs a toggle's own cancel on %s", async (action) => {
+  it.fails.each(["setValue", "toggle"])("runs a toggle's own cancel on %s", async (action) => {
     render(
       <ToggleGroup multiple aria-label="Formats">
-        <Toggle value="a" onPressedChange={(_, details) => details.cancel()}>
+        <Toggle
+          value="a"
+          onPressedChange={(_, details) => {
+            details.cancel();
+          }}
+        >
           A
         </Toggle>
       </ToggleGroup>,
@@ -139,22 +168,22 @@ describe("ToggleGroup", () => {
     expect(attribute(screen.getByRole("button"), "aria-pressed")).toBe("false");
   });
 
-  test.fails("refuses toggle with an unknown value (vercel-labs/ui#1553)", async () => {
-    const controller = group({ defaultValue: ["a"], deselectable: false });
+  it.fails("refuses toggle with an unknown value (vercel-labs/ui#1553)", async () => {
+    const controller = renderGroup({ defaultValue: ["a"], deselectable: false });
     await step("Formats", "toggle", "nope");
-    expect(controller.getValue()).toEqual(["a"]);
+    expect(controller.getValue()).toStrictEqual(["a"]);
   });
 
-  test.fails("keeps one pressed with deselectable false (vercel-labs/ui#1553)", async () => {
-    const controller = group({ defaultValue: ["a"], deselectable: false });
+  it.fails("keeps one pressed with deselectable false (vercel-labs/ui#1553)", async () => {
+    const controller = renderGroup({ defaultValue: ["a"], deselectable: false });
     await step("Formats", "setValue", []);
-    expect(controller.getValue()).toEqual(["a"]);
+    expect(controller.getValue()).toStrictEqual(["a"]);
   });
 
-  test.fails("doesn't press a value twice (vercel-labs/ui#1553)", async () => {
-    const controller = group({ multiple: true });
+  it.fails("doesn't press a value twice (vercel-labs/ui#1553)", async () => {
+    const controller = renderGroup({ multiple: true });
     await step("Formats", "setValue", ["a", "a"]);
-    expect(controller.getValue()).toEqual(["a"]);
+    expect(controller.getValue()).toStrictEqual(["a"]);
   });
 });
 
@@ -166,7 +195,7 @@ describe("a single choice stays checked", () => {
     ["SegmentedControl", SegmentedControl, SegmentedControlItem, "", "#1554"],
   ] as const;
 
-  test.fails.each(choices)("%s refuses %j (%s)", async (...row) => {
+  it.fails.each(choices)("%s refuses %j (%s)", async (...row) => {
     const [, Component, Option, value] = row;
     const Group = Component as React.FC<
       React.PropsWithChildren<{ "aria-label": string; defaultValue: string }>
@@ -184,11 +213,11 @@ describe("a single choice stays checked", () => {
 });
 
 describe("text and numbers", () => {
-  test.fails.each([
+  it.fails.each([
     ["Input", Input],
     ["Textarea", Textarea],
   ] as const)("%s refuses what nobody can type (vercel-labs/ui#1546)", async (_, Component) => {
-    const changed = vi.fn();
+    const changed = vi.fn<() => void>();
     const Field = Component as React.FC<{
       "aria-label": string;
       maxLength: number;
@@ -199,8 +228,8 @@ describe("text and numbers", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  test.fails("a single Slider refuses an object", async () => {
-    const changed = vi.fn();
+  it.fails("a single Slider refuses an object", async () => {
+    const changed = vi.fn<() => void>();
     render(
       <Slider aria-label="Volume" defaultValue={50} onValueChange={changed}>
         <SliderControl>
@@ -215,13 +244,12 @@ describe("text and numbers", () => {
 });
 
 describe("agent results", () => {
-  test.fails("a press fails when the menu item's action rejects (vercel-labs/ui#1561)", async () => {
-    const run = () => Promise.reject(new Error("Server said no"));
+  it.fails("a press fails when the menu item's action rejects (vercel-labs/ui#1561)", async () => {
     render(
       <Menu>
         <MenuTrigger>Actions</MenuTrigger>
         <MenuContent>
-          <MenuItem onSelect={run}>Duplicate</MenuItem>
+          <MenuItem onSelect={rejects}>Duplicate</MenuItem>
         </MenuContent>
       </Menu>,
     );
@@ -233,10 +261,15 @@ describe("agent results", () => {
 });
 
 describe("not reported yet", () => {
-  test.fails("CheckboxGroup doesn't check a value twice", async () => {
-    const changed = vi.fn();
+  it.fails("CheckboxGroup doesn't check a value twice", async () => {
+    const changed = vi.fn<(value: string[]) => void>();
     render(
-      <CheckboxGroup aria-label="Channels" onValueChange={(value) => changed(value)}>
+      <CheckboxGroup
+        aria-label="Channels"
+        onValueChange={(value) => {
+          changed(value);
+        }}
+      >
         <Checkbox value="a" aria-label="A" />
       </CheckboxGroup>,
     );
@@ -244,21 +277,10 @@ describe("not reported yet", () => {
     expect(changed).toHaveBeenCalledWith(["a"]);
   });
 
-  function accordion(onValueChange?: (value: unknown, details: { cancel: () => void }) => void) {
-    render(
-      <Accordion aria-label="Account" role="group" onValueChange={onValueChange}>
-        <AccordionItem value="a">
-          <AccordionHeader>
-            <AccordionTrigger>Alerts</AccordionTrigger>
-          </AccordionHeader>
-          <AccordionPanel />
-        </AccordionItem>
-      </Accordion>,
-    );
-  }
-
-  test.fails("Accordion fails a canceled open", async () => {
-    accordion((_, details) => details.cancel());
-    expect(await step("Account", "open", "a")).toBe(false);
+  it.fails("Accordion fails a canceled open", async () => {
+    renderAccordion((_, details) => {
+      details.cancel();
+    });
+    await expect(step("Account", "open", "a")).resolves.toBe(false);
   });
 });

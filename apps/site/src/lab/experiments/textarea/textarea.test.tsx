@@ -1,39 +1,42 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
-import { describe, expect, test, vi } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { textarea } from "@/lab/experiments/textarea";
 import { TextareaBench } from "@/lab/experiments/textarea/textarea.bench";
 import { Input } from "@/components/ui/input";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
-const agent = createAgent({ allow: (step) => !step.confirm || approve });
+const agent = createAgent({
+  allow: (step) => step.confirm === undefined || step.confirm === "" || approve,
+});
 
-const set = (value: unknown, ref = "Feedback") =>
-  agent.act({ steps: [{ ref, action: "setValue", args: [value] }] });
+const set = async (value: unknown, ref = "Feedback") =>
+  await agent.act({ steps: [{ ref, action: "setValue", args: [value] }] });
 
-function bench(settings: Settings = {}, sources: string[] = []) {
-  return render(
+const bench = (settings: Settings = {}, sources: string[] = []) =>
+  render(
     <TextareaBench
       settings={settings}
       confirm={settings.confirm ? "Changes the feedback" : undefined}
       onChange={(details) => {
         sources.push(details.source);
-        if (!settings.cancel) return true;
+        if (!settings.cancel) {
+          return true;
+        }
         details.cancel();
         return false;
       }}
     />,
   );
-}
 
 const area = () => screen.getByRole<HTMLTextAreaElement>("textbox", { name: "Feedback" });
 
 describe("Textarea, as an agent sees it", () => {
-  test("is a required textarea beside its Send button", () => {
+  it("is a required textarea beside its Send button", () => {
     bench();
-    const [entry] = agent.snapshot().filter((item) => !item.offPage);
-    expect([entry.component, entry.label, entry.actions, entry.required]).toEqual([
+    const entry = agent.snapshot().find((item) => item.offPage !== true);
+    expect([entry?.component, entry?.label, entry?.actions, entry?.required]).toStrictEqual([
       "textarea",
       "Feedback",
       ["setValue", "clear"],
@@ -41,15 +44,15 @@ describe("Textarea, as an agent sees it", () => {
     ]);
   });
 
-  test("keeps line breaks, as the agent", async () => {
+  it("keeps line breaks, as the agent", async () => {
     const sources: string[] = [];
     bench({}, sources);
-    expect((await set("one\ntwo")).ok).toBe(true);
+    await expect(set("one\ntwo")).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
     expect(area().value).toBe("one\ntwo");
-    expect(sources).toEqual(["agent"]);
+    expect(sources).toStrictEqual(["agent"]);
   });
 
-  test("sends and checks in one call", async () => {
+  it("sends and checks in one call", async () => {
     bench();
     const result = await agent.act({
       steps: [
@@ -58,11 +61,11 @@ describe("Textarea, as an agent sees it", () => {
         { ref: "Last sent", action: "expect", args: ["Great lab"] },
       ],
     });
-    expect(result.ok, result.error?.message).toBe(true);
+    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
     expect(area().value).toBe("");
   });
 
-  test.each([
+  it.each([
     ["text past maxLength", "x".repeat(161)],
     ["null", null],
     ["a list", ["a", "b"]],
@@ -71,54 +74,59 @@ describe("Textarea, as an agent sees it", () => {
     const sources: string[] = [];
     bench({}, sources);
     await set("kept");
-    expect((await set(value)).ok).toBe(false);
+    await expect(set(value)).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     expect(area().value).toBe("kept");
-    expect(sources).toEqual(["agent"]);
+    expect(sources).toStrictEqual(["agent"]);
   });
 
-  test("keeps its text for an object, yet the step succeeds", async () => {
+  it("keeps its text for an object, yet the step succeeds", async () => {
     bench();
     await set("kept");
-    expect((await set({ a: 1 })).ok).toBe(true);
+    await expect(set({ a: 1 })).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
     expect(area().value).toBe("kept");
   });
 
-  test("takes text up to maxLength, and a number as text", async () => {
+  it("takes text up to maxLength, and a number as text", async () => {
     bench();
-    expect((await set("x".repeat(160))).ok).toBe(true);
-    expect((await set(42)).ok).toBe(true);
+    await expect(set("x".repeat(160))).resolves.toStrictEqual(
+      expect.objectContaining({ ok: true }),
+    );
+    await expect(set(42)).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
     expect(area().value).toBe("42");
   });
 
-  test("guards the Input the same way", async () => {
-    const change = vi.fn();
+  it("guards the Input the same way", async () => {
+    const change = vi.fn<() => void>();
     render(<Input aria-label="Code" maxLength={3} defaultValue="ok" onValueChange={change} />);
-    for (const value of [null, { a: 1 }, "abcd"]) await set(value, "Code");
+    await set(null, "Code");
+    await set({ a: 1 }, "Code");
+    await set("abcd", "Code");
     expect(change).not.toHaveBeenCalled();
     expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Code" }).value).toBe("ok");
-    expect((await set("abc", "Code")).ok).toBe(true);
+    await expect(set("abc", "Code")).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
   });
 
-  test.each(["disabled", "readOnly"])("takes no action while %s", async (setting) => {
+  it.each(["disabled", "readOnly"])("takes no action while %s", async (setting) => {
     bench({ [setting]: true });
-    expect((await set("hello")).error?.message).toContain("It takes: nothing.");
+    const refused = await set("hello");
+    expect(refused.error?.message).toContain("It takes: nothing.");
   });
 
-  test("keeps its text when the app cancels", async () => {
+  it("keeps its text when the app cancels", async () => {
     bench({ cancel: true });
-    expect((await set("hello")).ok).toBe(false);
+    await expect(set("hello")).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     expect(area().value).toBe("");
   });
 
-  test("waits for a person on a marked field", async () => {
+  it("waits for a person on a marked field", async () => {
     bench({ confirm: true });
     approve = false;
-    expect((await set("hello")).ok).toBe(false);
+    await expect(set("hello")).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     approve = true;
-    expect((await set("hello")).ok).toBe(true);
+    await expect(set("hello")).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
   });
 
-  test("a person sends with the shortcut", async () => {
+  it("a person sends with the shortcut", async () => {
     bench();
     await set("Shortcut");
     fireEvent.keyDown(area(), { key: "Enter", ctrlKey: true, metaKey: false });
@@ -128,22 +136,25 @@ describe("Textarea, as an agent sees it", () => {
     );
   });
 
-  test.each(textarea.examples.filter((example) => "steps" in example))(
+  it.each(textarea.examples.filter((example) => "steps" in example))(
     "the $label example runs on its own",
     async (example) => {
       bench(example.settings);
-      if (!("steps" in example)) return;
+      if (!("steps" in example)) {
+        return;
+      }
       const result = await agent.act({ steps: example.steps });
-      expect(result.ok, result.error?.message).toBe(example.label !== "Too long");
+      expect(result).toStrictEqual(expect.objectContaining({ ok: example.label !== "Too long" }));
     },
   );
 });
 
 describe("generated code", () => {
-  test("follows the settings", () => {
+  it("follows the settings", () => {
     expect(textarea.code({})).not.toContain("readOnly\n");
     const code = textarea.code({ disabled: true, readOnly: true, confirm: true, cancel: true });
-    for (const text of ["disabled", "readOnly", "data-agent-confirm", "details.cancel()"])
+    for (const text of ["disabled", "readOnly", "data-agent-confirm", "details.cancel()"]) {
       expect(code).toContain(text);
+    }
   });
 });

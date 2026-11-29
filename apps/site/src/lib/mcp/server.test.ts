@@ -95,7 +95,7 @@ describe("MCP framework", () => {
 
   it("refuses an input of the wrong shape", async () => {
     const result = await call("greet", { who: 1 }, example);
-    expect(result).toMatchObject({ isError: true });
+    expect(result).toStrictEqual(expect.objectContaining({ isError: true }));
     expect(result.text).toContain("who");
   });
 
@@ -147,7 +147,7 @@ describe("MCP tools", () => {
       id: "combobox",
       settings: ["multiple", "confirm"],
     });
-    expect(result).toMatchObject({ isError: false });
+    expect(result).toStrictEqual(expect.objectContaining({ isError: false }));
     for (const part of [
       "### src/components/ui/combobox.tsx",
       "### src/lib/cx.ts",
@@ -204,7 +204,7 @@ describe("MCP tools", () => {
     [{ id: "tooltip", settings: ["multiple"] }, "takes no settings"],
   ])("explains what is wrong with %o", async (args, message) => {
     const result = await call("get_component", args);
-    expect(result).toMatchObject({ isError: true });
+    expect(result).toStrictEqual(expect.objectContaining({ isError: true }));
     expect(result.text).toContain(message);
   });
 
@@ -232,7 +232,7 @@ describe("MCP tools", () => {
     const component = components.find((candidate) => candidate.id === id);
     const settings = component?.settings.map((setting) => setting.key);
     const result = await call("get_component", { id, settings });
-    expect(result).toMatchObject({ isError: false });
+    expect(result).toStrictEqual(expect.objectContaining({ isError: false }));
   });
 });
 

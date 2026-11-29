@@ -75,7 +75,8 @@ What the lint enforces, and how the code is written. Write it this way the first
 **Tests** (Vitest, imported from `vite-plus/test`)
 
 - Write `it`, not `test`. Put an awaited result in a variable before reading a member of it. Assert with `toStrictEqual`.
-- Test files still carry older lint errors, so `bun run check` stops at lint before the tests. Until they're fixed, run `bun run typecheck` and `bun run test` too, don't add new errors, and fix the ones in a file you change.
+- Check an agent's result with `toStrictEqual(expect.objectContaining({ ok: true }))`: a failure then shows the agent's error. `toMatchObject` hides it.
+- `prefer-to-be-truthy` and `prefer-to-be-falsy` are off in tests, on purpose: assert the exact boolean.
 
 ## Start an experiment
 
