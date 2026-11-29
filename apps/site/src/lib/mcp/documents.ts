@@ -21,7 +21,7 @@ const themeScript = `<script>
 
 // The ui-sdk docs write their examples for @ui-sdk/core/web.css, which the lab doesn't load.
 const fromTheDocs = list([
-  'Their layout and variant attributes, like `data-slot="stack"`, `data-slot="row"` and `data-variant="solid"`, are styled by `@ui-sdk/core/web.css` alone, which this lab doesn\'t use. Here they render unstyled: lay out with Tailwind classes instead, like `flex flex-col gap-2` or `flex justify-end gap-2`.',
+  'Their layout attributes, like `data-slot="stack"`, `"row"`, `"hint"`, `"grip"` and `"scroll"`, are styled by the docs site alone, and their `data-variant="solid"` and `"destructive"` by `@ui-sdk/core/web.css`, which this lab doesn\'t use. Here both render unstyled: lay out with Tailwind classes instead, like `flex flex-col gap-2` for a stack, `flex justify-end gap-2` for a row, and `min-h-0 flex-1 overflow-y-auto` for a scroll area. A decorative grip is an `aria-hidden` div with DrawerHandle\'s classes: `mx-auto h-1 w-24 shrink-0 rounded-full bg-muted`.',
   'For a button variant, render the lab\'s Button in the part, like `<DialogClose render={<Button variant="outline" />}>`. Get it with get_component `{"id":"button"}`.',
   "Their icons come from `lucide-react`; this lab uses `@phosphor-icons/react`. Most names match, like `XIcon` and `CheckIcon`, but not all: lucide's `ChevronDownIcon` is Phosphor's `CaretDownIcon`. Other ui-sdk parts an example imports, like Field or Input, belong to that example only: add them when the app needs them, from this lab.",
   'An icon-only part, like a Close button, needs an `aria-label` and a place: `render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}` puts it in the top corner of a dialog with `p-4`.',
@@ -49,7 +49,7 @@ The app needs React 19 or newer.
 
 ${list(packages)}
 
-With a bundler other than Vite, replace \`@tailwindcss/vite\` with Tailwind's package for it. \`tailwindcss\` and \`@tailwindcss/vite\` only run at build time: put them where the app keeps its build tools. With no rule in the app, \`dependencies\` is fine, as in Tailwind's own guide.
+With a bundler other than Vite, replace \`@tailwindcss/vite\` with Tailwind's package for it. \`tailwindcss\` and \`@tailwindcss/vite\` only run at build time: put them where the app keeps its build tools. With no rule in the app, \`dependencies\` is fine, as in Tailwind's own guide. The others, fonts included, are used by the app at runtime: \`dependencies\`.
 
 ## 2. Set up Tailwind and the \`@/\` alias
 

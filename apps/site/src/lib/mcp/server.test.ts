@@ -166,7 +166,8 @@ describe("MCP tools", () => {
     for (const id of ["drawer", "select"]) {
       const { text } = await call("get_component", { id });
       const section = text.slice(text.indexOf("## Examples from the ui-sdk docs"));
-      expect(section).toContain("@ui-sdk/core/web.css");
+      expect(section).toContain("styled by the docs site alone");
+      expect(section).toContain("min-h-0 flex-1 overflow-y-auto");
       expect(section).toContain("render={<Button");
       expect(section).toContain("CaretDownIcon");
     }
