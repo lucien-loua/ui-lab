@@ -27,7 +27,6 @@ import {
   ComboboxEmpty as ComboboxEmptyPrimitive,
   ComboboxStatus as ComboboxStatusPrimitive,
 } from "@ui-sdk/react/combobox";
-import { cn } from "cn";
 import { cx } from "@/lib/cx";
 
 function ComboboxLabel({
@@ -332,7 +331,7 @@ function ComboboxField({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="combobox-field"
-      className={cn(
+      className={cx(
         "flex min-h-8 w-full items-start gap-0.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-0.75 transition-colors has-[input:focus-visible]:inset-ring-foreground/50 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:inset-ring-destructive has-[input:disabled]:opacity-50",
         className,
       )}

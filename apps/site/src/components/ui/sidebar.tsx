@@ -2,9 +2,9 @@ import { Hint } from "@/components/layout/hint";
 import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { createContext, use, useEffect, useState } from "react";
-import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
+import { cx } from "@/lib/cx";
 import {
   Resizable,
   ResizableHandle,
@@ -71,7 +71,7 @@ function SidebarProvider({
         autoSaveId="sidebar-columns"
         onLayoutCommit={read}
         data-slot="sidebar-provider"
-        className={cn("relative h-svh rounded-none border-0 inset-ring-0", className as string)}
+        className={cx("relative h-svh rounded-none border-0 inset-ring-0", className)}
         {...props}
       />
     </SidebarContext>
@@ -122,7 +122,7 @@ function Sidebar({
         <aside
           aria-label={title}
           data-slot="sidebar"
-          className={cn("flex h-full flex-col bg-sidebar text-sidebar-foreground", className)}
+          className={cx("flex h-full flex-col bg-sidebar text-sidebar-foreground", className)}
           {...props}
         >
           {children}
@@ -137,7 +137,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-header"
-      className={cn("flex h-14 shrink-0 items-center gap-2 border-b px-4", className)}
+      className={cx("flex h-14 shrink-0 items-center gap-2 border-b px-4", className)}
       {...props}
     />
   );
@@ -147,7 +147,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
-      className={cn("relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3", className)}
+      className={cx("relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3", className)}
       {...props}
     />
   );
@@ -158,7 +158,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
     <ResizablePanel id="sidebar-inset" minSize="360px" className="overflow-hidden">
       <div
         data-slot="sidebar-inset"
-        className={cn("flex h-full min-w-0 flex-col bg-background", className)}
+        className={cx("flex h-full min-w-0 flex-col bg-background", className)}
         {...props}
       />
     </ResizablePanel>
