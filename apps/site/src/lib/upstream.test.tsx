@@ -32,6 +32,7 @@ import {
 import { Popover, PopoverTrigger } from "@ui-sdk/react/popover";
 import { Meter, MeterLabel } from "@ui-sdk/react/meter";
 import { Progress, ProgressLabel } from "@ui-sdk/react/progress";
+import { Rating, RatingItem } from "@ui-sdk/react/rating";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
@@ -382,6 +383,28 @@ describe("not reported yet", () => {
     const snapshot = agent.snapshot().find((item) => item.label === "Storage");
     expect(snapshot?.value).toBe(60);
     await expect(step("Storage", "expect", 60)).resolves.toBe(true);
+  });
+
+  it.fails.each([
+    ["a score between two stars", 4.5, 1],
+    ["a score between two half stars", 4.3, 0.5],
+    ["a negative score", -1, 1],
+  ] as const)("a Rating refuses %s", async (_, value, increment) => {
+    const changed = vi.fn<(score: number | null) => void>();
+    render(
+      <Rating
+        aria-label="Stay"
+        step={increment}
+        defaultValue={3}
+        onValueChange={(score) => {
+          changed(score);
+        }}
+      >
+        <RatingItem />
+      </Rating>,
+    );
+    await step("Stay", "setValue", value);
+    expect(changed).not.toHaveBeenCalled();
   });
 
   it.fails("Accordion fails a canceled open", async () => {

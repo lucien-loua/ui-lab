@@ -1,0 +1,49 @@
+import { StarIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Rating, RatingItem } from "@/components/ui/rating";
+import { Result } from "@/lab/result";
+import type { BenchProps } from "@/lab/types";
+
+const RatingBench = ({ settings, confirm, onChange }: BenchProps) => {
+  const [score, setScore] = useState<number | null>(3);
+  const max = settings.ten ? 10 : 5;
+  const readout = () => {
+    if (settings.readOnly) {
+      return "4.2";
+    }
+    return score === null ? "None" : `${String(score)} of ${String(max)}`;
+  };
+  return (
+    <Field className="w-64 in-data-sized:w-full" disabled={settings.disabled}>
+      <FieldLabel>How was your stay?</FieldLabel>
+      <Rating
+        key={`${max}-${String(settings.half)}`}
+        aria-label="Stay rating"
+        max={max}
+        step={settings.half ? 0.5 : 1}
+        defaultValue={settings.readOnly ? 4.2 : 3}
+        deselectable={settings.deselectable}
+        disabled={settings.disabled}
+        readOnly={settings.readOnly}
+        required={settings.required}
+        name="stay"
+        data-agent-confirm={confirm}
+        onValueChange={(value, details) => {
+          if (!onChange(details)) {
+            return;
+          }
+          setScore(value);
+        }}
+      >
+        <RatingItem>
+          {({ fill }) => <StarIcon aria-hidden weight={fill === 1 ? "fill" : "regular"} />}
+        </RatingItem>
+      </Rating>
+      <FieldDescription>Tap a star to rate. Half stars count.</FieldDescription>
+      <Result label="Your score" value={readout()} className="mt-2" />
+    </Field>
+  );
+};
+
+export { RatingBench };

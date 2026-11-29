@@ -23,6 +23,7 @@ import { popover } from "@/lab/experiments/popover";
 import { progress } from "@/lab/experiments/progress";
 import { radio } from "@/lab/experiments/radio";
 import { segmentedControl } from "@/lab/experiments/segmented-control";
+import { rating } from "@/lab/experiments/rating";
 import { select } from "@/lab/experiments/select";
 import { slider } from "@/lab/experiments/slider";
 import { switchExperiment } from "@/lab/experiments/switch";
@@ -72,6 +73,7 @@ const experiments = [
   progress,
   meter,
   timeline,
+  rating,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
