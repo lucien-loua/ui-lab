@@ -26,7 +26,7 @@ function CodeBlock({
       data-slot="code-block"
       tabIndex={0}
       className={cn(
-        "min-h-0 flex-1 overflow-auto p-3 font-mono text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset scrollbar-none scroll-fade",
+        "min-h-0 flex-1 overflow-auto p-3 font-mono text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset scrollbar-none scroll-fade",
         className,
       )}
       {...props}

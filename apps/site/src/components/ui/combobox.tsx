@@ -318,7 +318,7 @@ function ComboboxContent({
   return (
     <ComboboxContentPrimitive
       className={cx(
-        "origin-(--transform-origin) rounded-lg border-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto p-1",
+        "origin-(--transform-origin) rounded-lg border-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto overscroll-contain p-1",
         className,
       )}
       {...props}

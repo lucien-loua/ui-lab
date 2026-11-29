@@ -33,12 +33,12 @@ const combobox: Experiment = {
       steps: [setFramework("Remix")],
     },
     {
-      label: "Unknown option",
+      label: "Ask for an unknown option",
       description: "Asks for a framework that isn't listed.",
       steps: [setFramework("Qwik")],
     },
     {
-      label: "Disabled option",
+      label: "Ask for a disabled option",
       description: "Asks for an option that is disabled.",
       steps: [setFramework("Gatsby")],
     },

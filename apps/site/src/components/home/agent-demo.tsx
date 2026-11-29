@@ -22,7 +22,9 @@ async function run(example: Example): Promise<Outcome> {
     return {
       call: `act(${JSON.stringify({ steps: example.steps })})`,
       ok: result.ok,
-      message: result.error?.message ?? "The agent's change was applied.",
+      message: result.error
+        ? `The agent’s step failed: ${result.error.message}`
+        : "The agent’s change was applied.",
       result,
     };
   }
@@ -77,6 +79,7 @@ function AgentDemo({ experiment }: { experiment: Experiment }) {
             <>
               <p className="border-b px-3 py-2 font-mono text-xs wrap-anywhere">{outcome.call}</p>
               <CodeBlock
+                role="region"
                 aria-label="What the agent gets back"
                 code={JSON.stringify(outcome.result, null, 2)}
                 lang="json"

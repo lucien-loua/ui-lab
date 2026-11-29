@@ -35,7 +35,7 @@ function ComponentPalette({
         <DialogShortcut className="ps-2 max-sm:hidden" />
       </DialogTrigger>
       <DialogBackdrop />
-      <DialogContent className="gap-0 p-0">
+      <DialogContent className="gap-0 p-1">
         <DialogTitle className="sr-only">Switch component</DialogTitle>
         <Command
           autoHighlight

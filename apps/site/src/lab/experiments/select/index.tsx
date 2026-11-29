@@ -29,12 +29,12 @@ const select: Experiment = {
       steps: [{ ref: "Role", action: "setValue", args: ["Admin"] }],
     },
     {
-      label: "Unknown option",
+      label: "Ask for an unknown option",
       description: "Asks for a value that doesn't exist.",
       steps: [{ ref: "Role", action: "setValue", args: ["Guest"] }],
     },
     {
-      label: "Disabled option",
+      label: "Ask for a disabled option",
       description: "Asks for an option that is disabled.",
       steps: [{ ref: "Role", action: "setValue", args: ["Owner"] }],
     },

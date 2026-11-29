@@ -1,4 +1,5 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
+import { HeadContent, Scripts, createRootRoute, useRouter } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import { highlightCss } from "@/lib/highlight";
 import { themeScript } from "@/lib/theme";
@@ -28,9 +29,23 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
 });
 
+function useFocusTitleOnNavigation() {
+  const router = useRouter();
+  useEffect(
+    () =>
+      router.subscribe("onResolved", ({ pathChanged }) => {
+        if (!pathChanged) return;
+        const title = document.querySelector<HTMLElement>("h1");
+        title?.setAttribute("tabindex", "-1");
+        title?.focus({ preventScroll: true });
+      }),
+    [router],
+  );
+}
+
 function RootDocument({ children }: { children: React.ReactNode }) {
+  useFocusTitleOnNavigation();
   return (
-    // The theme script changes the class before React hydrates.
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />

@@ -5,7 +5,6 @@ import { LabLayout } from "@/lab/layout";
 import { readWidth } from "@/lab/inspector/width";
 
 export const Route = createFileRoute("/lab/$component")({
-  // The switches that are on and the width, so a reload or a shared link opens the same setup.
   validateSearch: (search: Record<string, unknown>): { on?: string; width?: number } => {
     const on = typeof search.on === "string" && search.on ? search.on : undefined;
     const width = readWidth(search.width) ?? undefined;
