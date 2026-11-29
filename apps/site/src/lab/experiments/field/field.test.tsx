@@ -57,7 +57,7 @@ describe("Field, as an agent sees it", () => {
   });
 
   test("a press that the form refuses still succeeds, and the field appears with its error", async () => {
-    bench({ required: true, messages: true });
+    bench({ required: true });
     const result = await agent.act(press);
     expect(result.ok).toBe(true);
     expect(screen.queryByRole("textbox", { name: "Subscribed" })).toBeNull();
@@ -68,7 +68,7 @@ describe("Field, as an agent sees it", () => {
   });
 
   test("after a refused submit, a new value updates the error without reporting it", async () => {
-    bench({ required: true, messages: true });
+    bench({ required: true });
     await agent.act(press);
     const result = await agent.act(fill("ada"));
     expect(result.ok).toBe(true);
@@ -78,7 +78,7 @@ describe("Field, as an agent sees it", () => {
   });
 
   test.fails("lists its errors as text (ui-sdk gives the error parts' ids)", async () => {
-    bench({ required: true, messages: true });
+    bench({ required: true });
     await agent.act(press);
     const field = visible().find((entry) => entry.component === "field");
     expect(field?.errors).toEqual(["Enter your email address."]);
@@ -91,6 +91,17 @@ describe("Field, as an agent sees it", () => {
     expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Subscribed" }).value).toBe(
       "ada@example.com",
     );
+  });
+
+  test("shows its own English messages by default, and the browser's with an empty FieldError", async () => {
+    const view = bench({ required: true });
+    await agent.act(press);
+    expect(screen.getByText("Enter your email address.")).toBeTruthy();
+    view.unmount();
+    bench({ required: true, native: true });
+    await agent.act(press);
+    expect(screen.queryByText("Enter your email address.")).toBeNull();
+    expect(input().validationMessage).not.toBe("");
   });
 
   test("an error from the app shows at once", () => {
@@ -137,6 +148,7 @@ describe("generated code", () => {
     const code = field.code({ required: true, invalid: true, confirm: true, cancel: true });
     for (const text of ["required", "invalid", "data-agent-confirm", "details.cancel()"])
       expect(code).toContain(text);
-    expect(field.code({ messages: true })).toContain('match="typeMismatch"');
+    expect(field.code({})).toContain('match="typeMismatch"');
+    expect(field.code({ native: true })).not.toContain("match=");
   });
 });

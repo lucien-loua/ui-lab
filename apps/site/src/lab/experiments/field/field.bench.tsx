@@ -7,7 +7,7 @@ import { Result } from "@/lab/result";
 
 function Errors({ settings }: Pick<BenchProps, "settings">) {
   if (settings.invalid) return <FieldError match>This email is already taken.</FieldError>;
-  if (!settings.messages) return <FieldError />;
+  if (settings.native) return <FieldError />;
   return (
     <>
       <FieldError match="valueMissing">Enter your email address.</FieldError>

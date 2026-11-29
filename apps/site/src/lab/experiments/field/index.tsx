@@ -10,9 +10,9 @@ const field: Experiment = {
     { key: "required", label: "required", description: "The form needs a value." },
     { key: "disabled", label: "disabled", description: "Can't be focused or changed." },
     {
-      key: "messages",
-      label: "match",
-      description: "Errors in your words instead of the browser's.",
+      key: "native",
+      label: "empty FieldError",
+      description: "The browser's message, in the browser's language.",
     },
     { key: "invalid", label: "invalid", description: "An error from your code, shown at once." },
   ],
@@ -51,6 +51,7 @@ const field: Experiment = {
   notes: [
     "An agent fills the Input by the field's label. The field itself shows in the snapshot only while it has errors.",
     "After a valid submit the app shows what it subscribed in a read-only Input named Subscribed, so the agent can check it with `expect` in the same call. The same text in a paragraph would be invisible to it.",
+    "The errors are written in the site's language, with `match` on each one. An empty `FieldError` shows the browser's own message, in the browser's language, so the page and the agent read a different language from the rest of the interface.",
     "Before a submit, an invalid value is taken without an error: the step succeeds and nothing shows.",
     "A press on a submit button that the form refuses still succeeds. The result's `appeared` holds the field, with its error in `text`, next to the description.",
     "Once errors show, a new value updates them without a change in the step's result: read the field again with `query` or `snapshot`.",
