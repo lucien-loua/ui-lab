@@ -5,6 +5,7 @@ import { button } from "@/lab/experiments/button";
 import { checkbox } from "@/lab/experiments/checkbox";
 import { colorPicker } from "@/lab/experiments/color-picker";
 import { collapsible } from "@/lab/experiments/collapsible";
+import { command } from "@/lab/experiments/command";
 import { combobox } from "@/lab/experiments/combobox";
 import { dateInput } from "@/lab/experiments/date-input";
 import { datePicker } from "@/lab/experiments/date-picker";
@@ -74,6 +75,7 @@ const experiments = [
   meter,
   timeline,
   rating,
+  command,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

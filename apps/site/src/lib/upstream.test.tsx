@@ -10,6 +10,7 @@ import { createAgent } from "@ui-sdk/react/agent";
 import { AlertDialog, AlertDialogTrigger } from "@ui-sdk/react/alert-dialog";
 import { Checkbox, CheckboxGroup } from "@ui-sdk/react/checkbox";
 import { Collapsible, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
+import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
 import { Dialog, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Drawer, DrawerTrigger } from "@ui-sdk/react/drawer";
 import { Input } from "@ui-sdk/react/input";
@@ -404,6 +405,44 @@ describe("not reported yet", () => {
       </Rating>,
     );
     await step("Stay", "setValue", value);
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("a Command refuses to run what its query hides", async () => {
+    const ran = vi.fn<(value: string) => void>();
+    render(
+      <Command
+        defaultQuery="share"
+        onAction={(value) => {
+          ran(value);
+        }}
+      >
+        <CommandInput aria-label="Commands" />
+        <CommandList>
+          <CommandItem value="share">Share</CommandItem>
+          <CommandItem value="delete">Delete</CommandItem>
+        </CommandList>
+      </Command>,
+    );
+    await step("Commands", "run", "delete");
+    expect(ran).not.toHaveBeenCalled();
+  });
+
+  it.fails("a Command refuses a page it doesn't have", async () => {
+    const changed = vi.fn<(pages: string[]) => void>();
+    render(
+      <Command
+        onPagesChange={(pages) => {
+          changed(pages);
+        }}
+      >
+        <CommandInput aria-label="Commands" />
+        <CommandList>
+          <CommandItem value="share">Share</CommandItem>
+        </CommandList>
+      </Command>,
+    );
+    await step("Commands", "setPages", ["nope"]);
     expect(changed).not.toHaveBeenCalled();
   });
 
