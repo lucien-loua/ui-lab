@@ -1,8 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
+import { createRadioGroupController } from "@ui-sdk/react/radio";
+import { act as flush } from "react";
 import { describe, expect, test } from "vite-plus/test";
 import { radio } from "@/lab/experiments/radio";
 import { RadioBench } from "@/lab/experiments/radio/radio.bench";
+import { Radio, RadioGroup } from "@/components/ui/radio";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
@@ -70,18 +73,23 @@ describe("Radio, as an agent sees it", () => {
     expect(checked()).toEqual(["Monthly"]);
   });
 
-  test("refuses a list and keeps its choice", async () => {
+  test.each([[["yearly"]], [""], [null]])("refuses %j and keeps its choice", async (value) => {
     const sources: string[] = [];
     bench({}, sources);
-    expect((await set(["yearly"])).ok).toBe(false);
+    expect((await set(value)).ok).toBe(false);
     expect(checked()).toEqual(["Monthly"]);
     expect(sources).toEqual([]);
   });
 
-  test("unchecks everything for null", async () => {
-    bench();
-    expect((await set(null)).ok).toBe(true);
-    expect(checked()).toEqual([]);
+  test("lets the app's own controller clear it", () => {
+    const controller = createRadioGroupController();
+    render(
+      <RadioGroup aria-label="Range" controller={controller} defaultValue="day">
+        <Radio value="day" aria-label="Day" />
+      </RadioGroup>,
+    );
+    flush(() => void controller.setValue(null));
+    expect(screen.queryAllByRole("radio", { checked: true })).toEqual([]);
   });
 
   test.each(["groupDisabled", "readOnly"])("takes no action while %s", async (setting) => {
