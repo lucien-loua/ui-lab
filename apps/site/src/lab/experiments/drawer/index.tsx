@@ -18,13 +18,15 @@ const drawer: Experiment = {
     { key: "bottom", label: 'side="bottom"', description: "Slides up from the bottom edge." },
     {
       key: "snapPoints",
-      label: "snapPoints={[0.5, 1]}",
-      description: "A bottom sheet resting at half or all of the screen, with a handle.",
+      label: 'snapPoints={["19rem", 1]}',
+      description: "A bottom sheet resting at 19rem or full height, with a handle.",
+      needsHeight: true,
     },
     {
       key: "modalAbove",
-      label: "modalAbove={0.5}",
-      description: "The page stays usable at half. Adds the snap points.",
+      label: 'modalAbove="19rem"',
+      description: "The page stays usable at 19rem. Adds the snap points.",
+      needsHeight: true,
     },
     {
       key: "nonModal",
@@ -89,10 +91,11 @@ const drawer: Experiment = {
   ],
   browserNotes: [
     'It opens at the first of its `snapPoints`, when the sheet is at least that large: a point can\'t be larger than the sheet, so the bench sizes it to its own height minus 3rem (`100dvh-3rem` in an app). jsdom, which measures nothing, reports `"content"`.',
-    "Modal, the default: a later call on Search fails with `Search (c17) is behind Filters (c19), which is open.` With `modalAbove={0.5}`, the agent can change Search while the drawer rests at 0.5, and is stopped once it moves to 1.",
+    'Modal, the default: a later call on Search fails with `Search (c17) is behind Filters (c19), which is open.` With `modalAbove="19rem"`, the agent can change Search while the drawer rests at 19rem, and is stopped once it moves to 1.',
     "With `modal={false}`, the agent can change the field beside the open drawer.",
     "With `dismissible={false}`, Escape from a person leaves it open, and the agent's `setOpen(false)` closes it.",
-    'A Handle press moves 0.5 → 1 and wraps back, as the docs say. `side="start"` opens from the right in a right-to-left page.',
+    'A Handle press moves 19rem → 1 and wraps back, as the docs say. `side="start"` opens from the right in a right-to-left page.',
+    "Make the first snap point a length that holds the footer and what's above it. As a fraction (`0.5`), a short window left the lifted footer over the field. Turning the snap points on in the settings closes the lab's bottom panel to give the sheet room.",
     "Below its largest snap point the sheet's bottom is off screen, footer included. `--drawer-progress` is set on the sheet and doesn't inherit, so the sheet turns it into `--footer-lift` and the footer rises by the hidden part.",
     "The viewport and backdrop are popovers fixed to the window, even with `container`, so they cover the lab's console and panels. The bench measures its own area into `--bench-*` variables and gives the backdrop and the viewport those edges; the viewport sets its inset inline, so only an important class overrides it. It follows the bench when a panel is resized or collapsed. An app has no such need and keeps the window.",
     "The lab also lets presses through its backdrop and passes its panels to `persistentElements`.",

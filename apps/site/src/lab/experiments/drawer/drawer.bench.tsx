@@ -20,7 +20,10 @@ import { Input } from "@/components/ui/input";
 import { NumberInput, NumberInputControl, NumberInputGroup } from "@/components/ui/number-input";
 import { cx } from "@/lib/cx";
 
-const snapPoints = [0.5, 1];
+// The first point is a length that holds the whole form: as a fraction, a short window left the
+// lifted footer over the field.
+const firstPoint = "19rem" as const;
+const snapPoints = [firstPoint, 1];
 // A snap point can't be larger than the sheet, so the sheet nearly fills the height.
 // Below its largest point the sheet's bottom is off screen, so the footer rises by the
 // hidden part. --drawer-progress doesn't inherit: the sheet turns it into --footer-lift.
@@ -40,7 +43,7 @@ function drawerProps(settings: Settings) {
   return {
     side: settings.bottom || snaps ? ("bottom" as const) : ("start" as const),
     snapPoints: snaps ? snapPoints : undefined,
-    modalAbove: settings.modalAbove ? 0.5 : undefined,
+    modalAbove: settings.modalAbove ? firstPoint : undefined,
     modal: settings.nonModal ? false : undefined,
     dismissible: settings.locked ? false : undefined,
   };

@@ -4,8 +4,8 @@ function drawerCode(settings: Settings) {
   const snaps = settings.snapPoints || settings.modalAbove;
   const root = [
     settings.bottom || snaps ? 'side="bottom"' : 'side="start"',
-    snaps && "snapPoints={[0.5, 1]}",
-    settings.modalAbove && "modalAbove={0.5}",
+    snaps && 'snapPoints={["19rem", 1]}',
+    settings.modalAbove && 'modalAbove="19rem"',
     settings.nonModal && "modal={false}",
     settings.locked && "dismissible={false}",
     "open={open}",

@@ -207,8 +207,11 @@ function SettingsPanel() {
   const count = (items: { key: string }[]) => items.filter((item) => settings[item.key]).length;
   const environment = Number(settings.rtl ?? false) + Number(width !== null);
   const active = count([...controls, ...guards]) + environment;
-  const set = (key: string, on: boolean) =>
+  const set = (key: string, on: boolean) => {
     actions.setSetup({ settings: { ...settings, [key]: on }, width });
+    if (on && controls.some((control) => control.key === key && control.needsHeight))
+      actions.closePanel();
+  };
   const rows = (items: Control[]) =>
     items.map((control) => (
       <SwitchRow

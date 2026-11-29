@@ -2,7 +2,13 @@ import type { Example } from "@/lab/console/runs";
 
 type Settings = Record<string, boolean>;
 
-type Control = { key: string; label: string; description: string };
+type Control = {
+  key: string;
+  label: string;
+  description: string;
+  // Turning it on in the settings closes the bottom panel, for a taller bench.
+  needsHeight?: boolean;
+};
 
 type BenchProps = {
   settings: Settings;
