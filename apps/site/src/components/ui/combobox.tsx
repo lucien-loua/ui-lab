@@ -107,7 +107,7 @@ function ComboboxChips({
   return (
     <ComboboxChipsPrimitive
       className={cx(
-        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent px-1 py-0.5 text-sm focus-within:inset-ring-foreground/50 focus-within:ring-3 focus-within:ring-ring/50 [&_input]:h-6 [&_input]:w-auto [&_input]:flex-1 [&_input]:min-w-32 [&_input]:border-0 [&_input]:inset-ring-0 [&_input]:bg-transparent [&_input]:ring-0 in-data-[slot=combobox-field]:min-h-0 in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:bg-transparent in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:inset-ring-0 in-data-[slot=combobox-field]:px-0 in-data-[slot=combobox-field]:py-0.75 in-data-[slot=combobox-field]:[&_input]:h-6! in-data-[slot=combobox-field]:[&_input]:mt-0! in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:focus-within:ring-0 bg-input/50",
+        "flex min-h-8 w-full flex-wrap items-center gap-1 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent px-1 py-0.5 text-sm focus-within:inset-ring-foreground/50 focus-within:ring-3 focus-within:ring-ring/50 [&_input]:h-6 [&_input]:w-auto [&_input]:flex-1 [&_input]:min-w-24 [&_input]:border-0 [&_input]:inset-ring-0 [&_input]:bg-transparent [&_input]:ring-0 in-data-[slot=combobox-field]:min-h-0 in-data-[slot=combobox-field]:min-w-0 in-data-[slot=combobox-field]:flex-1 in-data-[slot=combobox-field]:bg-transparent in-data-[slot=combobox-field]:border-0 in-data-[slot=combobox-field]:inset-ring-0 in-data-[slot=combobox-field]:px-0 in-data-[slot=combobox-field]:py-0.75 in-data-[slot=combobox-field]:[&_input]:h-6! in-data-[slot=combobox-field]:[&_input]:mt-0! in-data-[slot=combobox-field]:ring-0 in-data-[slot=combobox-field]:focus-within:ring-0 bg-input/50",
         className,
       )}
       {...props}
@@ -135,7 +135,7 @@ function ComboboxChipRemove({
   return (
     <ComboboxChipRemovePrimitive
       className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-5",
+        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5 size-6",
         className,
       )}
       {...props}
