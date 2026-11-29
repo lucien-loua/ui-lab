@@ -12,7 +12,7 @@ One experiment per ui-sdk component, at `/lab/<id>`.
 | `panel/`       | The bottom panel and its journal                  |
 | `experiments/` | One folder per component                          |
 
-The page itself is `lab.tsx`, with the left sidebar, header and bench beside it.
+The page itself is `layout.tsx`, with the left sidebar, header and bench beside it.
 
 `context.tsx` holds the lab's state. `LabProvider` is the only place that knows where it
 comes from (the URL, the bridge); every part reads `state`, `actions` and `meta` with

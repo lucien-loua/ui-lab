@@ -5,7 +5,7 @@ import {
   type AgentStep,
 } from "@ui-sdk/react/agent";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getAgent, setAllow } from "@/lab/agent/agent";
+import { getAgent, setAllow } from "@/lab/agent/bridge";
 import type { Query } from "@/lab/console/runs";
 
 type Policy = "allow" | "ask" | "refuse";

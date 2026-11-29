@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { experiments } from "@/lab/experiments";
 import { LabProvider } from "@/lab/context";
-import { Lab } from "@/lab/lab";
+import { LabLayout } from "@/lab/layout";
 import { readWidth } from "@/lab/inspector/width";
 
 export const Route = createFileRoute("/lab/$component")({
@@ -44,7 +44,7 @@ function Experiment() {
         });
       }}
     >
-      <Lab />
+      <LabLayout />
     </LabProvider>
   );
 }

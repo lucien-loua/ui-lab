@@ -14,7 +14,7 @@ const inspectorTabs = [
   { value: "code", label: "Code", Icon: CodeIcon },
 ];
 
-function Inspector() {
+function InspectorSidebar() {
   const { state, meta } = useLab();
   const { experiment } = meta;
   const code = experiment.code(state.settings);
@@ -53,4 +53,4 @@ function Inspector() {
   );
 }
 
-export { Inspector };
+export { InspectorSidebar };

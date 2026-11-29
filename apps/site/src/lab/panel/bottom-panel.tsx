@@ -3,7 +3,7 @@ import { Hint } from "@/components/layout/hint";
 import { XIcon, TerminalWindowIcon, ListBulletsIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui/tabs";
-import { AgentConsole } from "@/lab/console/console";
+import { AgentConsole } from "@/lab/console/agent-console";
 import { Journal } from "@/lab/panel/journal";
 
 function BottomPanel() {

@@ -4,11 +4,11 @@ import { BenchView } from "@/lab/bench";
 import { useLab } from "@/lab/context";
 import { ExperimentsSidebar } from "@/lab/experiments-sidebar";
 import { LabHeader } from "@/lab/header";
-import { Inspector } from "@/lab/inspector/inspector";
+import { InspectorSidebar } from "@/lab/inspector/inspector-sidebar";
 import { BottomPanel } from "@/lab/panel/bottom-panel";
 
 // The layout only. Each part reads what it needs from the LabProvider around it.
-function Lab() {
+function LabLayout() {
   const { actions, meta } = useLab();
   return (
     <SidebarProvider>
@@ -38,9 +38,9 @@ function Lab() {
           </ResizablePanel>
         </Resizable>
       </SidebarInset>
-      <Inspector />
+      <InspectorSidebar />
     </SidebarProvider>
   );
 }
 
-export { Lab };
+export { LabLayout };
