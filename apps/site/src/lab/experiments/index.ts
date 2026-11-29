@@ -1,5 +1,6 @@
 import { accordion } from "@/lab/experiments/accordion";
 import { button } from "@/lab/experiments/button";
+import { checkbox } from "@/lab/experiments/checkbox";
 import { colorPicker } from "@/lab/experiments/color-picker";
 import { combobox } from "@/lab/experiments/combobox";
 import { dialog } from "@/lab/experiments/dialog";
@@ -24,6 +25,7 @@ const experiments = [
   button,
   input,
   accordion,
+  checkbox,
 ].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
