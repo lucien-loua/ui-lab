@@ -67,7 +67,7 @@ const dialog: Experiment = {
   ],
   browserNotes: [
     "Modal, the default: the page behind is inert. The snapshot lists the field behind as `disabled` with no actions, and a later call on it fails with `Team (c16) is behind Profile (c18), which is open. Finish that or close it first.` jsdom has no `inert`, so the tests can't see this.",
-    "A step in the same call as the one that opens the modal isn't blocked: `setOpen(true)` then `setValue` on Team changes the field behind the dialog.",
+    "`act` resolves once the dialog is open, before the page behind it is inert. A step in that gap, in the same call or the next one, changes Team behind the modal. It shows when the open takes a moment, like the first open on this heavy page. Reported as vercel-labs/ui#1527.",
     'With `modal="trap-focus"` or `modal={false}`, the agent can change the field behind the open dialog.',
     "With `dismissible={false}`, Escape from a person leaves it open, and the agent's `setOpen(false)` closes it.",
     "`persistentElements` keeps parts of the page usable under the modal, and presses on them don't close it. The lab passes its own panels, so a person can answer the agent while the dialog is open.",
