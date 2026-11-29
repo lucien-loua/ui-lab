@@ -41,6 +41,7 @@ import { toastExperiment } from "@/lab/experiments/toast";
 import { toggle } from "@/lab/experiments/toggle";
 import { tokenInput } from "@/lab/experiments/token-input";
 import { fileInput } from "@/lab/experiments/file-input";
+import { triggerMenu } from "@/lab/experiments/trigger-menu";
 
 const experiments = [
   select,
@@ -86,6 +87,7 @@ const experiments = [
   carousel,
   tokenInput,
   fileInput,
+  triggerMenu,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

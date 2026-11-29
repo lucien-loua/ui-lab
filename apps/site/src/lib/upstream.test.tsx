@@ -44,6 +44,13 @@ import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/s
 import { Textarea } from "@ui-sdk/react/textarea";
 import { Tree, TreeGroup, TreeItem, TreeItemLabel } from "@ui-sdk/react/tree";
 import { TokenInput, TokenInputEditor } from "@ui-sdk/react/token-input";
+import {
+  TriggerMenu,
+  TriggerMenuContent,
+  TriggerMenuInput,
+  TriggerMenuItem,
+  TriggerMenuList,
+} from "@ui-sdk/react/trigger-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -528,6 +535,40 @@ describe("not reported yet", () => {
   it.fails("open on a File Input refuses a file it doesn't hold", async () => {
     render(<FileInput aria-label="Documents" defaultValue={[new File(["a"], "a.pdf")]} />);
     await expect(step("Documents", "open", "nope.pdf")).resolves.toBe(false);
+  });
+
+  it.fails("TriggerMenu leaves a read-only field as it is", async () => {
+    render(
+      <TriggerMenu triggers={[{ char: "@" }]}>
+        <TriggerMenuInput aria-label="Message" readOnly defaultValue="Hi " />
+      </TriggerMenu>,
+    );
+    await step("Message", "open");
+    expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("Hi ");
+  });
+
+  it.fails("an insert on a closed TriggerMenu fails", async () => {
+    render(
+      <TriggerMenu triggers={[{ char: "@" }]}>
+        <TriggerMenuInput aria-label="Message" />
+      </TriggerMenu>,
+    );
+    await expect(step("Message", "insert", "x")).resolves.toBe(false);
+  });
+
+  it.fails("press chooses a suggestion of a TriggerMenu", async () => {
+    render(
+      <TriggerMenu triggers={[{ char: "@" }]}>
+        <TriggerMenuInput aria-label="Message" />
+        <TriggerMenuContent>
+          <TriggerMenuList>
+            <TriggerMenuItem value="codex">Codex</TriggerMenuItem>
+          </TriggerMenuList>
+        </TriggerMenuContent>
+      </TriggerMenu>,
+    );
+    await step("Message", "open");
+    await expect(step("Message", "press", "Codex")).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
