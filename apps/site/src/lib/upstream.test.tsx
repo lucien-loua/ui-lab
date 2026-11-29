@@ -15,6 +15,7 @@ import { Collapsible, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
 import { Dialog, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Drawer, DrawerTrigger } from "@ui-sdk/react/drawer";
+import { FileInput } from "@ui-sdk/react/file-input";
 import { Input } from "@ui-sdk/react/input";
 import { Listbox, ListboxItem } from "@ui-sdk/react/listbox";
 import {
@@ -517,6 +518,16 @@ describe("not reported yet", () => {
       </TokenInput>,
     );
     await expect(step("Message", "setValue", "x")).resolves.toBe(false);
+  });
+
+  it.fails("expect on a File Input tells its files apart", async () => {
+    render(<FileInput aria-label="Documents" defaultValue={[new File(["a"], "a.pdf")]} />);
+    await expect(step("Documents", "expect", [{}])).resolves.toBe(false);
+  });
+
+  it.fails("open on a File Input refuses a file it doesn't hold", async () => {
+    render(<FileInput aria-label="Documents" defaultValue={[new File(["a"], "a.pdf")]} />);
+    await expect(step("Documents", "open", "nope.pdf")).resolves.toBe(false);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
