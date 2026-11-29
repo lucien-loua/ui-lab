@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/drawer";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { NumberInput, NumberInputControl, NumberInputGroup } from "@/components/ui/number-input";
 import { cx } from "@/lib/cx";
 
 const snapPoints = [0.5, 1];
@@ -47,7 +48,7 @@ function drawerProps(settings: Settings) {
 
 function DrawerBench({ settings, confirm, onChange }: BenchProps) {
   const [open, setOpen] = useState(false);
-  const [price, setPrice] = useState("120");
+  const [price, setPrice] = useState<number | null>(120);
   const [draft, setDraft] = useState(price);
   const props = drawerProps(settings);
   return (
@@ -57,7 +58,11 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
         <Input defaultValue="Desk lamps" />
       </Field>
       <div className="flex items-center justify-between gap-4">
-        <Result label="Price limit" value={`$${price}`} className="min-w-0 flex-1" />
+        <Result
+          label="Price limit"
+          value={price === null ? "None" : `$${price}`}
+          className="min-w-0 flex-1"
+        />
         <Drawer
           {...props}
           open={open}
@@ -80,7 +85,16 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
             </DrawerHeader>
             <Field>
               <FieldLabel>Max price</FieldLabel>
-              <Input inputMode="numeric" value={draft} onValueChange={(value) => setDraft(value)} />
+              <NumberInput
+                min={0}
+                step={0.01}
+                value={draft}
+                onValueChange={(value) => setDraft(value)}
+              >
+                <NumberInputGroup>
+                  <NumberInputControl className="px-2 text-start" />
+                </NumberInputGroup>
+              </NumberInput>
             </Field>
             <DrawerFooter
               data-agent-confirm={confirm}

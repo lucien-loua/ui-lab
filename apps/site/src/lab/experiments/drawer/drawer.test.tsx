@@ -93,6 +93,15 @@ describe("Drawer, as an agent sees it", () => {
     expect(source).toEqual(["agent", "agent"]);
   });
 
+  test("refuses a price that isn't a number", async () => {
+    bench();
+    await agent.act(example("Open it"));
+    const result = await agent.act(step("Max price", "setValue", "cheap"));
+    expect(result.ok).toBe(false);
+    expect(result.error?.message).toContain("takes a number");
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Max price" }).value).toBe("120");
+  });
+
   test("snaps from a closed drawer in one call, with the settings the example asks for", async () => {
     const found = drawer.examples.find((item) => item.label === "Snap to all");
     if (!found || !("steps" in found)) throw new Error("No act() example");

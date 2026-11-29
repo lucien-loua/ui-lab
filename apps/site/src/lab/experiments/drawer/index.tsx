@@ -82,6 +82,7 @@ const drawer: Experiment = {
     'A Close part\'s `value` reaches `onOpenChange` as `details.returnValue`, with `details.source === "agent"`, so one call can fill the drawer and apply it.',
     "`setSnapPoint` moves an open drawer to one of its `snapPoints`. The snapshot doesn't list them, and a Handle shows up as one more button.",
     "`setSnapPoint` also takes a value that isn't in `snapPoints`, like `0.75`, reports it, and passes it to `onSnapPointChange`, while the sheet stays where it was. The test for this is marked as failing.",
+    "Max price is a Number Input, so text like `cheap` is refused and the price stays. A text field would take it.",
     "`setOpen(false)` closes it even with `dismissible={false}`.",
     "When the app cancels the change with `details.cancel()`, the drawer stays closed and the step fails.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm` for each step, and a refusal leaves the drawer closed.",

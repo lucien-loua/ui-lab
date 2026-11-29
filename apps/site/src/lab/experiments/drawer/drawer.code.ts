@@ -40,16 +40,17 @@ import {
 } from "@/components/ui/drawer";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { NumberInput, NumberInputControl, NumberInputGroup } from "@/components/ui/number-input";
 
 function PriceFilter() {
   const [open, setOpen] = useState(false);
-  const [price, setPrice] = useState("120");
+  const [price, setPrice] = useState<number | null>(120);
   const [draft, setDraft] = useState(price);
   return (
     <div ${wrapper}>
       <Field>
         <FieldLabel>Price limit</FieldLabel>
-        <Input readOnly value={\`$\${price}\`} />
+        <Input readOnly value={price === null ? "None" : \`$\${price}\`} />
       </Field>
       <Drawer
 ${root.map((line) => `        ${line}`).join("\n")}
@@ -63,7 +64,11 @@ ${root.map((line) => `        ${line}`).join("\n")}
           </DrawerHeader>
           <Field>
             <FieldLabel>Max price</FieldLabel>
-            <Input inputMode="numeric" value={draft} onValueChange={(value) => setDraft(value)} />
+            <NumberInput min={0} step={0.01} value={draft} onValueChange={(value) => setDraft(value)}>
+              <NumberInputGroup>
+                <NumberInputControl className="px-2 text-start" />
+              </NumberInputGroup>
+            </NumberInput>
           </Field>
           <DrawerFooter${mark}${snaps ? ' className="translate-y-(--footer-lift)"' : ""}>
             <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
