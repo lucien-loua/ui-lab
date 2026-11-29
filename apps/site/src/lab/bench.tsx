@@ -38,7 +38,7 @@ const BenchView = () => {
 
   return (
     <main ref={main} aria-label="Bench" className="relative h-full">
-      <div className="flex h-full overflow-auto p-6">
+      <div className="flex h-full overflow-auto p-6 scrollbar-none scroll-fade-y">
         {/* m-auto centres the component and still lets a tall one scroll. */}
         <div className="m-auto">
           <div
