@@ -15,6 +15,7 @@ import { slider } from "@/lab/experiments/slider";
 import { switchExperiment } from "@/lab/experiments/switch";
 import { tabs } from "@/lab/experiments/tabs";
 import { textarea } from "@/lab/experiments/textarea";
+import { toggle } from "@/lab/experiments/toggle";
 
 const experiments = [
   select,
@@ -34,6 +35,7 @@ const experiments = [
   slider,
   radio,
   textarea,
+  toggle,
 ].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
