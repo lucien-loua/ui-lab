@@ -3,6 +3,7 @@ import { colorPicker } from "@/lab/experiments/color-picker";
 import { combobox } from "@/lab/experiments/combobox";
 import { dialog } from "@/lab/experiments/dialog";
 import { drawer } from "@/lab/experiments/drawer";
+import { input } from "@/lab/experiments/input";
 import { field } from "@/lab/experiments/field";
 import { numberInput } from "@/lab/experiments/number-input";
 import { otpInput } from "@/lab/experiments/otp-input";
@@ -20,6 +21,7 @@ const experiments = [
   drawer,
   colorPicker,
   button,
+  input,
 ];
 
 export { experiments };
