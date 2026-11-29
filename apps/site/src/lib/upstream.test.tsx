@@ -34,6 +34,7 @@ import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import { Textarea } from "@ui-sdk/react/textarea";
+import { Tree, TreeGroup, TreeItem, TreeItemLabel } from "@ui-sdk/react/tree";
 import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -308,6 +309,36 @@ describe("not reported yet", () => {
       </Listbox>,
     );
     await step("Topics", "setValue", ["B"]);
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails.each([
+    ["a file", "readme.md"],
+    ["a list", ["docs"]],
+    ["a text", "docs"],
+  ] as const)("a Tree refuses to expand %s", async (_, value) => {
+    const changed = vi.fn<(expanded: unknown) => void>();
+    render(
+      <Tree
+        aria-label="Files"
+        onExpandedChange={(expanded) => {
+          changed(expanded);
+        }}
+      >
+        <TreeItem value="docs">
+          <TreeItemLabel>docs</TreeItemLabel>
+          <TreeGroup>
+            <TreeItem value="docs/a.md">
+              <TreeItemLabel>a.md</TreeItemLabel>
+            </TreeItem>
+          </TreeGroup>
+        </TreeItem>
+        <TreeItem value="readme.md">
+          <TreeItemLabel>readme.md</TreeItemLabel>
+        </TreeItem>
+      </Tree>,
+    );
+    await step("Files", "expand", value);
     expect(changed).not.toHaveBeenCalled();
   });
 
