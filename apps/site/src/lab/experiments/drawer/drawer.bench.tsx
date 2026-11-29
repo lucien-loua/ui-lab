@@ -16,13 +16,21 @@ import {
 } from "@/components/ui/drawer";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { cx } from "@/lib/cx";
 
 const snapPoints = [0.5, 1];
 // A snap point can't be larger than the sheet, so the sheet nearly fills the height.
 // Below its largest point the sheet's bottom is off screen, so the footer rises by the
 // hidden part. --drawer-progress doesn't inherit: the sheet turns it into --footer-lift.
 const snapSize =
-  "h-[calc(100dvh-3rem)] data-[side=bottom]:max-h-none [--footer-lift:calc((var(--drawer-progress)-1)*(100dvh-3rem))]";
+  "h-[calc(var(--bench-height,100dvh)-3rem)] data-[side=bottom]:max-h-none [--footer-lift:calc((var(--drawer-progress)-1)*(var(--bench-height,100dvh)-3rem))]";
+// The lab confines the drawer to the bench, so its console and panels stay visible.
+const backdropEdges =
+  "top-[var(--bench-top,0px)] right-[var(--bench-right,0px)] bottom-[var(--bench-bottom,0px)] left-[var(--bench-left,0px)]";
+// The viewport sets its inset and overflow inline, so only important classes win. Clipped, a sheet
+// that slides in or rests below the bench edge no longer covers the lab's panels.
+const viewportEdges =
+  "[&_[data-slot=drawer-viewport]]:top-[var(--bench-top,0px)]! [&_[data-slot=drawer-viewport]]:right-[var(--bench-right,0px)]! [&_[data-slot=drawer-viewport]]:bottom-[calc(var(--bench-bottom,0px)+var(--keyboard-inset,0px))]! [&_[data-slot=drawer-viewport]]:left-[var(--bench-left,0px)]! [&_[data-slot=drawer-viewport]]:overflow-hidden!";
 const liftedFooter = "translate-y-(--footer-lift)";
 
 function drawerProps(settings: Settings) {
@@ -42,7 +50,7 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
   const [draft, setDraft] = useState(price);
   const props = drawerProps(settings);
   return (
-    <div className="flex w-72 flex-col gap-6">
+    <div className={cx("flex w-72 flex-col gap-6", viewportEdges)}>
       <Field>
         <FieldLabel>Search</FieldLabel>
         <Input defaultValue="Desk lamps" />
@@ -65,7 +73,7 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
         >
           <DrawerTrigger data-agent-confirm={confirm}>Filters</DrawerTrigger>
           {/* The drawer covers the window: let presses reach the lab's panels under it. */}
-          <DrawerBackdrop className="pointer-events-none" />
+          <DrawerBackdrop className={cx("pointer-events-none", backdropEdges)} />
           <DrawerContent className={props.snapPoints ? snapSize : undefined}>
             {props.snapPoints && <DrawerHandle aria-label="Resize filters" />}
             <DrawerHeader>

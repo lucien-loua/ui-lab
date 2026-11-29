@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useLab } from "@/lab/context";
 import { Button } from "@/components/ui/button";
 import { cx } from "@/lib/cx";
@@ -7,8 +8,33 @@ function BenchView() {
   const { state, actions, meta } = useLab();
   const { settings, width, pending } = state;
   const { Bench } = meta.experiment;
+  const main = useRef<HTMLElement>(null);
+
+  // A popup in the top layer ignores its ancestors, so it covers the whole window. These give
+  // a bench the area it can be confined to, to leave the lab's panels visible.
+  useEffect(() => {
+    const element = main.current;
+    if (!element) return;
+    const measure = () => {
+      const rect = element.getBoundingClientRect();
+      element.style.setProperty("--bench-top", `${rect.top}px`);
+      element.style.setProperty("--bench-left", `${rect.left}px`);
+      element.style.setProperty("--bench-right", `${window.innerWidth - rect.right}px`);
+      element.style.setProperty("--bench-bottom", `${window.innerHeight - rect.bottom}px`);
+      element.style.setProperty("--bench-height", `${rect.height}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
   return (
-    <main aria-label="Bench" className="relative h-full">
+    <main ref={main} aria-label="Bench" className="relative h-full">
       <div className="flex h-full overflow-auto p-6">
         {/* m-auto centres the component and still lets a tall one scroll. */}
         <div className="m-auto">
