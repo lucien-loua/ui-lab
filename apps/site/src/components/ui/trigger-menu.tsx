@@ -1,3 +1,4 @@
+import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea";
 import {
   TriggerMenuContent as TriggerMenuContentPrimitive,
   TriggerMenu as TriggerMenuPrimitive,
@@ -14,16 +15,42 @@ import {
   TriggerMenuStatus as TriggerMenuStatusPrimitive,
 } from "@ui-sdk/react/trigger-menu";
 import { cx } from "@/lib/cx";
+import { isTypedText } from "@/lib/text-value";
 
+// An input is a `Textarea` unless `render` says otherwise, so an agent can write in it. Left alone,
+// its `open` and `insert` also write into a read-only field, so that `Textarea` cancels the change,
+// and text from a script that a person couldn't type, such as past `maxLength`.
+// An element of your own passed to `render` has to do the same.
 const TriggerMenuInput = ({
   className,
+  readOnly,
+  render,
+  onValueChange,
   ...props
-}: React.ComponentProps<typeof TriggerMenuInputPrimitive>) => (
+}: React.ComponentProps<typeof TriggerMenuInputPrimitive> & {
+  onValueChange?: React.ComponentProps<typeof TextareaPrimitive>["onValueChange"];
+}) => (
   <TriggerMenuInputPrimitive
     className={cx(
       "w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 h-auto min-h-16 py-2",
       className,
     )}
+    readOnly={readOnly}
+    render={
+      render ?? (
+        <TextareaPrimitive
+          onValueChange={(value, details) => {
+            const untypable =
+              details.reason === "imperative" && !isTypedText(value, props.maxLength);
+            if (readOnly === true || untypable) {
+              details.cancel();
+              return;
+            }
+            onValueChange?.(value, details);
+          }}
+        />
+      )
+    }
     {...props}
   />
 );
