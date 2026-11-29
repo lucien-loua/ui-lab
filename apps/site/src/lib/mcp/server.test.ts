@@ -159,6 +159,17 @@ describe("MCP tools", () => {
     expect(text).toContain("### src/components/ui/drawer.tsx");
     expect(text).not.toContain("## Notes");
     expect(text).not.toContain("docs/components");
+    expect(text).not.toContain("## Examples from the ui-sdk docs");
+  });
+
+  test("warns that the ui-sdk docs' examples are styled by web.css", async () => {
+    for (const id of ["drawer", "select"]) {
+      const { text } = await call("get_component", { id });
+      const section = text.slice(text.indexOf("## Examples from the ui-sdk docs"));
+      expect(section).toContain("@ui-sdk/core/web.css");
+      expect(section).toContain("render={<Button");
+      expect(section).toContain("CaretDownIcon");
+    }
   });
 
   test.each([
@@ -183,6 +194,9 @@ describe("MCP tools", () => {
       '"paths"',
       "plugins: [tailwindcss()]",
       'import tailwindcss from "@tailwindcss/vite";',
+      "only run at build time",
+      "starter page",
+      'matchMedia("(prefers-color-scheme: dark)")',
     ])
       expect(text).toContain(part);
   });

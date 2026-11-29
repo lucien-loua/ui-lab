@@ -10,6 +10,23 @@ const fileBlocks = (files: { path: string; code: string }[]) =>
     .map(({ path, code }) => `### ${path}\n\n${block(path.split(".").at(-1)!, code)}`)
     .join("\n\n");
 
+const themeScript = `<script>
+  {
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => document.documentElement.classList.toggle("dark", dark.matches);
+    apply();
+    dark.addEventListener("change", apply);
+  }
+</script>`;
+
+// The ui-sdk docs write their examples for @ui-sdk/core/web.css, which the lab doesn't load.
+const fromTheDocs = list([
+  'Their layout and variant attributes, like `data-slot="stack"`, `data-slot="row"` and `data-variant="solid"`, are styled by `@ui-sdk/core/web.css` alone, which this lab doesn\'t use. Here they render unstyled: lay out with Tailwind classes instead, like `flex flex-col gap-2` or `flex justify-end gap-2`.',
+  'For a button variant, render the lab\'s Button in the part, like `<DialogClose render={<Button variant="outline" />}>`. Get it with get_component `{"id":"button"}`.',
+  "Their icons come from `lucide-react`; this lab uses `@phosphor-icons/react`. Most names match, like `XIcon` and `CheckIcon`, but not all: lucide's `ChevronDownIcon` is Phosphor's `CaretDownIcon`. Other ui-sdk parts an example imports, like Field or Input, belong to that example only: add them when the app needs them, from this lab.",
+  'An icon-only part, like a Close button, needs an `aria-label` and a place: `render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}` puts it in the top corner of a dialog with `p-4`.',
+]);
+
 const viteConfig = `import { fileURLToPath, URL } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -32,7 +49,7 @@ The app needs React 19 or newer.
 
 ${list(packages)}
 
-With a bundler other than Vite, replace \`@tailwindcss/vite\` with Tailwind's package for it.
+With a bundler other than Vite, replace \`@tailwindcss/vite\` with Tailwind's package for it. \`tailwindcss\` and \`@tailwindcss/vite\` only run at build time: put them where the app keeps its build tools. With no rule in the app, \`dependencies\` is fine, as in Tailwind's own guide.
 
 ## 2. Set up Tailwind and the \`@/\` alias
 
@@ -54,10 +71,13 @@ Import \`src/styles/global.css\` once, in the app's entry file: \`import "@/styl
 
 ${list([
   "A starter stylesheet, one the template created and the app hasn't changed since (like Vite's `index.css` and `App.css`), is replaced without asking: remove its imports and delete it, or its rules override these. Git history, when there is one, tells whether it changed.",
+  "The same goes for a starter page the app hasn't changed, like Vite's `App.tsx` and its demo: the component can take the demo's place. A page the app changed is the person's: add to it.",
   "In an app with a stylesheet of its own, merge the two into one and import Tailwind once. Keep `@layer ui-sdk;` above that import. The app's tokens and base rules may clash with these: ask the person which to keep.",
   "It sets Geist as the font. To keep the app's fonts, remove the two `@fontsource-variable` imports and their packages, and set `--font-sans` and `--font-mono` in `@theme inline`.",
-  "Dark mode applies under a `.dark` class on an ancestor.",
-])}`;
+  "Dark mode applies under a `.dark` class on an ancestor; the styles don't read `prefers-color-scheme`. When the app followed the system theme, as Vite's starter stylesheet does, keep that with a script in `index.html`'s `<head>`, which runs before the first paint:",
+])}
+
+${block("html", themeScript)}`;
 }
 
 function componentDocument(
@@ -86,6 +106,7 @@ function componentDocument(
     `## Packages\n\n${list(packages)}`,
     `## Files\n\n${fileBlocks(files)}`,
     usage && `## Usage\n\n${block("tsx", usage)}`,
+    docs && `## Examples from the ui-sdk docs\n\n${fromTheDocs}`,
     experiment && `## Notes\n\n${list(experiment.notes)}`,
     experiment?.browserNotes &&
       `## Checked in a browser\n\nChecked by hand in Chromium with agent-browser, not by a test.\n\n${list(experiment.browserNotes)}`,
