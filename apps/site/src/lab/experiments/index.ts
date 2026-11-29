@@ -2,6 +2,7 @@ import { accordion } from "@/lab/experiments/accordion";
 import { alertDialog } from "@/lab/experiments/alert-dialog";
 import { autocomplete } from "@/lab/experiments/autocomplete";
 import { button } from "@/lab/experiments/button";
+import { calendar } from "@/lab/experiments/calendar";
 import { checkbox } from "@/lab/experiments/checkbox";
 import { colorPicker } from "@/lab/experiments/color-picker";
 import { collapsible } from "@/lab/experiments/collapsible";
@@ -78,6 +79,7 @@ const experiments = [
   rating,
   command,
   pagination,
+  calendar,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

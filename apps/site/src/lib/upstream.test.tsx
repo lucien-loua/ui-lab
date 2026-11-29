@@ -8,6 +8,7 @@ import {
 } from "@ui-sdk/react/accordion";
 import { createAgent } from "@ui-sdk/react/agent";
 import { AlertDialog, AlertDialogTrigger } from "@ui-sdk/react/alert-dialog";
+import { Calendar } from "@ui-sdk/react/calendar";
 import { Checkbox, CheckboxGroup } from "@ui-sdk/react/checkbox";
 import { Collapsible, CollapsibleTrigger } from "@ui-sdk/react/collapsible";
 import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/command";
@@ -452,6 +453,27 @@ describe("not reported yet", () => {
     const snapshot = agent.snapshot().find((item) => item.label === "Results");
     expect(snapshot?.page).toBe(5);
     await expect(step("Results", "expect", 5)).resolves.toBe(true);
+  });
+
+  it.fails("a Calendar refuses a month past its maximum, as Next does", async () => {
+    const changed = vi.fn<(month: string) => void>();
+    render(
+      <Calendar
+        aria-label="Booking"
+        today="2026-10-16"
+        max="2026-11-20"
+        onMonthChange={(month) => {
+          changed(month);
+        }}
+      />,
+    );
+    await step("Booking", "setMonth", "2027-01");
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("a read-only Calendar lets an agent turn its months, as it does a person", async () => {
+    render(<Calendar aria-label="Booking" today="2026-10-16" readOnly />);
+    await expect(step("Booking", "next")).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
