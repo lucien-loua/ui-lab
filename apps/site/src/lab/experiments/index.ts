@@ -1,5 +1,6 @@
 import { accordion } from "@/lab/experiments/accordion";
 import { alertDialog } from "@/lab/experiments/alert-dialog";
+import { autocomplete } from "@/lab/experiments/autocomplete";
 import { button } from "@/lab/experiments/button";
 import { checkbox } from "@/lab/experiments/checkbox";
 import { colorPicker } from "@/lab/experiments/color-picker";
@@ -48,6 +49,7 @@ const experiments = [
   collapsible,
   alertDialog,
   toastExperiment,
+  autocomplete,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
