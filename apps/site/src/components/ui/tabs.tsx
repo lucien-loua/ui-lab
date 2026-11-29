@@ -60,7 +60,7 @@ function TabsIndicator({
   return (
     <TabsIndicatorPrimitive
       className={cx(
-        "absolute top-(--active-tab-top) left-(--active-tab-left) -z-10 h-(--active-tab-height) w-(--active-tab-width) rounded-[calc(var(--radius)-3px)] bg-background shadow-sm ring-1 ring-foreground/5 transition-[top,left,width,height] duration-200 ease-out data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-input dark:ring-foreground/10",
+        "absolute top-(--active-tab-top) left-(--active-tab-left) -z-10 h-(--active-tab-height) w-(--active-tab-width) rounded-[calc(var(--radius)-3px)] border-b-2 border-foreground bg-background shadow-sm ring-1 ring-foreground/5 transition-[top,left,width,height] duration-200 ease-out data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-input dark:ring-foreground/10",
         className,
       )}
       {...props}
