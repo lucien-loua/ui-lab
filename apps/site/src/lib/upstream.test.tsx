@@ -214,6 +214,24 @@ describe("text and numbers", () => {
   });
 });
 
+describe("agent results", () => {
+  test.fails("a press fails when the menu item's action rejects (vercel-labs/ui#1561)", async () => {
+    const run = () => Promise.reject(new Error("Server said no"));
+    render(
+      <Menu>
+        <MenuTrigger>Actions</MenuTrigger>
+        <MenuContent>
+          <MenuItem onSelect={run}>Duplicate</MenuItem>
+        </MenuContent>
+      </Menu>,
+    );
+    const result = await agent.act({
+      steps: [{ ref: "Actions", action: "press", args: ["Duplicate"] }],
+    });
+    expect(result.ok).toBe(false);
+  });
+});
+
 describe("not reported yet", () => {
   test.fails("CheckboxGroup doesn't check a value twice", async () => {
     const changed = vi.fn();

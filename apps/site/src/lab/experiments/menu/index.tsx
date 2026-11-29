@@ -64,7 +64,7 @@ const menu: Experiment = {
     "A submenu is a second `menu`, named by its sub-trigger, once its parent is open: press the sub-trigger, then press the item on the submenu.",
     "Items show as the menu's `buttons`, checkbox and radio items included, with no checked state: a press toggles blind. Show the state somewhere the agent can read, like a read-only field.",
     "A disabled item is refused with `is disabled now`.",
-    "`press` succeeds before an item's async action settles, and still succeeds when it rejects. An `expect` in the same call can come too early: read what the app shows in the next call.",
+    "`press` succeeds before an item's async action settles, and still succeeds when it rejects (vercel-labs/ui#1561). An `expect` in the same call can come too early: read what the app shows in the next call.",
     "Left alone, ui-sdk's `setOpen` opens a menu whose trigger is disabled, or a submenu or context area that is. This `Menu` and `MenuSub` cancel that. A trigger outside the menu, connected by a controller, isn't checked.",
     "`data-agent-confirm` goes on the item that needs a person: a refusal leaves the menu closed.",
   ],

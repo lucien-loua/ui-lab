@@ -90,7 +90,7 @@ describe("Menu, as an agent sees it", () => {
     });
   });
 
-  test.fails("fails the step of a failing action (ui-sdk reports success)", async () => {
+  test.fails("fails the step of a failing action (vercel-labs/ui#1561)", async () => {
     bench({ fails: true });
     expect((await press("Duplicate")).ok).toBe(false);
   });
