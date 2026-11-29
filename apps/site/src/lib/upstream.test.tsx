@@ -25,6 +25,7 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from "@ui-sdk/react/menu";
+import { Pagination } from "@ui-sdk/react/pagination";
 import {
   PasswordInput,
   PasswordInputControl,
@@ -444,6 +445,13 @@ describe("not reported yet", () => {
     );
     await step("Commands", "setPages", ["nope"]);
     expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("expect reads a Pagination's page, as the snapshot does", async () => {
+    render(<Pagination aria-label="Results" pageCount={20} defaultPage={5} />);
+    const snapshot = agent.snapshot().find((item) => item.label === "Results");
+    expect(snapshot?.page).toBe(5);
+    await expect(step("Results", "expect", 5)).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {

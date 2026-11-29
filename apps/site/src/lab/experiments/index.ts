@@ -18,6 +18,7 @@ import { menubar } from "@/lab/experiments/menubar";
 import { meter } from "@/lab/experiments/meter";
 import { menu } from "@/lab/experiments/menu";
 import { numberInput } from "@/lab/experiments/number-input";
+import { pagination } from "@/lab/experiments/pagination";
 import { otpInput } from "@/lab/experiments/otp-input";
 import { passwordInput } from "@/lab/experiments/password-input";
 import { popover } from "@/lab/experiments/popover";
@@ -76,6 +77,7 @@ const experiments = [
   timeline,
   rating,
   command,
+  pagination,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
