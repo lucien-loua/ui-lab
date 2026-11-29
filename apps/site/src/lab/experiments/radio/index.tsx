@@ -1,0 +1,64 @@
+import type { Experiment } from "@/lab/types";
+import { RadioBench } from "@/lab/experiments/radio/radio.bench";
+import { radioCode } from "@/lab/experiments/radio/radio.code";
+
+const working = { readOnly: false, groupDisabled: false, disabled: false };
+const set = (value: unknown) => ({ ref: "Billing period", action: "setValue", args: [value] });
+
+const radio: Experiment = {
+  id: "radio",
+  name: "Radio",
+  confirm: "Changes the billing period",
+  controls: [
+    { key: "disabled", label: "disabled option", description: "Lifetime can't be chosen." },
+    { key: "groupDisabled", label: "disabled group", description: "Nothing can be focused." },
+    { key: "readOnly", label: "readOnly", description: "Arrows move focus, nothing changes." },
+  ],
+  examples: [
+    {
+      label: "Choose by label",
+      description: "Sets the group by an option's label, then checks it.",
+      settings: working,
+      steps: [set("Yearly"), { ref: "Billing period", action: "expect", args: ["yearly"] }],
+    },
+    {
+      label: "Unknown option",
+      description: "Refused, with the choices.",
+      settings: working,
+      steps: [set("Weekly")],
+    },
+    {
+      label: "Disabled option",
+      description: "Lifetime is refused.",
+      settings: { ...working, disabled: true },
+      steps: [set("Lifetime")],
+    },
+    {
+      label: "A list",
+      description: "A group takes one value: the component refuses this.",
+      settings: working,
+      steps: [set(["yearly"])],
+    },
+    {
+      label: "List the options",
+      description: "Returns each option as a choice.",
+      query: { within: "Billing period" },
+    },
+  ],
+  notes: [
+    "The agent sees one `radio` component, the group, named by its Field's label, with its options as `items` and one action, `setValue`. The radios aren't components, but an option's name works as the step's `ref`.",
+    "`setValue` takes an option's value or label. An unknown one is refused with the choices, and a disabled one with `is disabled now`. A disabled or read-only group takes no action.",
+    "Left alone, ui-sdk's group stores a list, succeeds and checks nothing (0.1.0-beta.19). This `RadioGroup` cancels it, so the step fails with nothing changed.",
+    "`setValue` with `null` unchecks every option, which a person can't do.",
+    "`data-agent-confirm` goes on the group.",
+  ],
+  browserNotes: [
+    "A radio is 16 px with a 24 px target, and its label chooses it too. The edge of an unchecked one is at 3.15:1 in light and 4.36:1 in dark.",
+    "Arrow keys move the choice and the focus ring follows. The dot scales in.",
+    "In right to left the radios move to the other side by themselves. At 390 px nothing scrolls sideways.",
+  ],
+  code: radioCode,
+  Bench: RadioBench,
+};
+
+export { radio };
