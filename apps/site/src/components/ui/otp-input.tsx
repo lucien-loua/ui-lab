@@ -9,6 +9,7 @@ import { cx } from "@/lib/cx";
 function OTPInput({ className, ...props }: React.ComponentProps<typeof OTPInputPrimitive>) {
   return (
     <OTPInputPrimitive
+      dir="ltr"
       className={cx(
         "group/otp-input flex items-center gap-2 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
         className,

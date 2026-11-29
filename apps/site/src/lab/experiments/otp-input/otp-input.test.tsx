@@ -120,6 +120,15 @@ describe("OTP Input, as an agent sees it", () => {
     expect(JSON.stringify(field)).not.toContain("expired");
   });
 
+  test("stays left to right in a right-to-left page, so a code reads the way it was typed", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <OtpInputBench settings={{}} onChange={() => true} />
+      </div>,
+    );
+    expect(container.querySelector("[data-slot=otp-input]")?.getAttribute("dir")).toBe("ltr");
+  });
+
   test("every console example names this component", () => {
     for (const example of otpInput.examples) {
       if ("steps" in example) {
