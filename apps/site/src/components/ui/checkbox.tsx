@@ -20,7 +20,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
   );
 }
 
-// ui-sdk lets `setValue`, which agents call, check unknown values and disabled boxes.
+// ui-sdk lets `setValue`, which agents call, check unknown values (vercel-labs/ui#1540) and disabled boxes.
 function allows(group: HTMLElement | null, next: string[], allValues?: string[]) {
   if (allValues && !next.every((value) => allValues.includes(value))) return false;
   const locked = group?.querySelectorAll<HTMLElement>("[data-disabled][data-value]") ?? [];

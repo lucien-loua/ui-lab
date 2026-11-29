@@ -212,7 +212,7 @@ function SelectStatus({ className, ...props }: React.ComponentProps<typeof Selec
   );
 }
 
-// "auto" throws where `matchMedia` is missing, as in jsdom.
+// "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
 const Select = ((props: React.ComponentProps<typeof SelectPrimitive>) => (
   <SelectPrimitive
     presentation={typeof matchMedia === "function" ? "auto" : undefined}

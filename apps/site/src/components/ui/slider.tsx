@@ -9,7 +9,7 @@ import {
 import { cx } from "@/lib/cx";
 
 // ui-sdk lets `setValue`, which agents call, give a range text or the wrong number of values:
-// the step succeeds and the thumbs break.
+// the step succeeds and the thumbs break: vercel-labs/ui#1539.
 function fits(next: number | number[], current: number | number[]) {
   const values = [next].flat();
   return (

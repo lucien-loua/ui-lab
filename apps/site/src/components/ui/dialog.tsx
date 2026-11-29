@@ -124,7 +124,7 @@ function DialogShortcut({
   );
 }
 
-// "auto" throws where `matchMedia` is missing, as in jsdom.
+// "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive>) {
   return (
     <DialogPrimitive

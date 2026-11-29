@@ -11,7 +11,7 @@ import { cx } from "@/lib/cx";
 type Source = Parameters<typeof withSource>[0];
 
 // With `onSave`, the new state shows once it resolves. The reason can't tell our own change
-// apart: an agent's is "imperative" too, so letting that reason through would never save it.
+// apart: an agent's is "imperative" too, so letting that reason through would never save it: vercel-labs/ui#1538.
 function Switch({
   className,
   onSave,
