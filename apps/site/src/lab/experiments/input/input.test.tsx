@@ -90,7 +90,12 @@ describe("Input, as an agent sees it", () => {
     expect(field().value).toBe("ada.dev");
   });
 
-  test.fails("shows the Clear button when it starts filled (vercel-labs/ui#1535)", () => {
+  test("shows the Clear button of a filled input a moment after the first render", async () => {
+    bench();
+    expect(await screen.findByRole("button", { name: "Clear" })).toBeTruthy();
+  });
+
+  test.fails("shows it with the first render (vercel-labs/ui#1535)", () => {
     bench();
     expect(screen.getByRole("button", { name: "Clear" })).toBeTruthy();
   });

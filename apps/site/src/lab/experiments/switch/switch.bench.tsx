@@ -5,7 +5,7 @@ import { Result } from "@/lab/result";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Switch, SwitchThumb } from "@/components/ui/switch";
 
-const saveDelay = 600;
+const saveDelay = 300;
 const slowDelay = 2000;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
