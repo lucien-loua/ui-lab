@@ -40,7 +40,7 @@ const addComponent = definePrompt({
 
 1. Look at how the app is set up: bundler, Tailwind, path aliases, global stylesheet and any component of the same name.
 2. Call get_setup and apply what the app is missing.
-3. Call get_component with ${call}, then add its packages and files. Ask before overwriting a file or changing the app's tokens.
+3. Call get_component with ${call}, then add its packages and files. Ask before overwriting a file or changing the app's tokens; a starter stylesheet the app never changed doesn't count.
 4. ${component.experiment ? "Render it from the usage code, adapted to the app's data." : "Tell me the lab hasn't tried this component, then write its usage from the ui-sdk docs installed in the app."}
 5. Run the app's type check, tests and build. Check the component in a browser if you can.
 6. Report what you changed and what you couldn't verify.`;

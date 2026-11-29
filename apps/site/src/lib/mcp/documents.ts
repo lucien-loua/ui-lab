@@ -53,8 +53,8 @@ ${fileBlocks(files)}
 Import \`src/styles/global.css\` once, in the app's entry file: \`import "@/styles/global.css";\`. Without it the components have no styles.
 
 ${list([
-  "In a new app, it replaces the starter stylesheet: remove that import, or its rules override these.",
-  "In an app with its own global stylesheet, merge the two into one and import Tailwind once. Keep `@layer ui-sdk;` above that import. The app's tokens and base rules may clash with these: ask the person which to keep.",
+  "A starter stylesheet, one the template created and the app hasn't changed since (like Vite's `index.css` and `App.css`), is replaced without asking: remove its imports and delete it, or its rules override these. Git history, when there is one, tells whether it changed.",
+  "In an app with a stylesheet of its own, merge the two into one and import Tailwind once. Keep `@layer ui-sdk;` above that import. The app's tokens and base rules may clash with these: ask the person which to keep.",
   "It sets Geist as the font. To keep the app's fonts, remove the two `@fontsource-variable` imports and their packages, and set `--font-sans` and `--font-mono` in `@theme inline`.",
   "Dark mode applies under a `.dark` class on an ancestor.",
 ])}`;
