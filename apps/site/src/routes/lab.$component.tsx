@@ -3,6 +3,7 @@ import { experiments } from "@/lab/experiments";
 import { LabProvider } from "@/lab/context";
 import { LabLayout } from "@/lab/layout";
 import { readWidth } from "@/lab/inspector/width";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/lab/$component")({
   validateSearch: (search: Record<string, unknown>): { on?: string; width?: number } => {
@@ -13,7 +14,18 @@ export const Route = createFileRoute("/lab/$component")({
   loader: ({ params }) => {
     if (!experiments.some((item) => item.id === params.component)) throw notFound();
   },
-  head: ({ params }) => ({ meta: [{ title: `${params.component} · UI Lab` }] }),
+  head: ({ params }) => {
+    const experiment = experiments.find((item) => item.id === params.component);
+    if (!experiment)
+      return {
+        meta: [{ title: "No experiment · UI Lab" }, { name: "robots", content: "noindex" }],
+      };
+    return seo({
+      title: `${experiment.name} · ui-sdk experiment · UI Lab`,
+      description: `How ui-sdk's ${experiment.name} behaves for a person and an AI agent: ${experiment.notes.length} verified notes, its settings, agent examples and the code to copy.`,
+      path: `/lab/${experiment.id}`,
+    });
+  },
   component: Experiment,
   notFoundComponent: () => <p className="p-6 text-sm">No experiment by that name.</p>,
 });

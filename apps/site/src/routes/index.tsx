@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { CaretDownIcon } from "@phosphor-icons/react";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 
 import { CopyButton } from "@/components/code/copy-button";
 import { AgentDemo } from "@/components/home/agent-demo";
@@ -10,22 +10,34 @@ import { UiLabLogo } from "@/components/layout/ui-lab-logo";
 import { Button } from "@/components/ui/button";
 import { experiments } from "@/lab/experiments";
 import { getMcpOverview } from "@/lib/mcp/overview";
+import { getOrigin, seo, siteName } from "@/lib/seo";
+
+const homeTitle = "UI Lab · ui-sdk components tried by people and AI agents";
+const homeDescription =
+  "Use each ui-sdk component yourself, watch an AI agent operate it, read what the lab verified, then copy it into your app through the lab's MCP server.";
 
 export const Route = createFileRoute("/")({
   loader: () => getMcpOverview(),
+  head: () => {
+    const head = seo({ title: homeTitle, description: homeDescription, path: "/" });
+    return {
+      ...head,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: siteName,
+            url: `${getOrigin()}/`,
+            description: homeDescription,
+          }),
+        },
+      ],
+    };
+  },
   component: Home,
 });
-
-const subscribe = () => () => {};
-
-// The address this page was opened at. The server renders the dev server's.
-function useOrigin() {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.location.origin,
-    () => "http://localhost:4000",
-  );
-}
 
 // Notes mark code with backticks.
 function Note({ text }: { text: string }) {
@@ -41,7 +53,7 @@ function Note({ text }: { text: string }) {
 }
 
 function Command() {
-  const command = `claude mcp add --transport http ui-lab ${useOrigin()}/mcp`;
+  const command = `claude mcp add --transport http ui-lab ${getOrigin()}/mcp`;
   return (
     <div className="flex min-w-0 flex-wrap items-center justify-end gap-2 rounded-[18px] border border-transparent inset-ring bg-clip-padding inset-ring-border bg-muted/40 py-2 ps-3 pe-2">
       <code className="min-w-40 flex-1 font-mono text-xs/5 wrap-anywhere">{command}</code>
