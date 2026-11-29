@@ -5,37 +5,14 @@ import { LabLayout } from "@/lab/layout";
 import { readWidth } from "@/lab/inspector/width";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/lab/$component")({
-  validateSearch: (search: Record<string, unknown>): { on?: string; width?: number } => {
-    const on = typeof search.on === "string" && search.on ? search.on : undefined;
-    const width = readWidth(search.width) ?? undefined;
-    return { ...(on && { on }), ...(width && { width }) };
-  },
-  loader: ({ params }) => {
-    if (!experiments.some((item) => item.id === params.component)) throw notFound();
-  },
-  head: ({ params }) => {
-    const experiment = experiments.find((item) => item.id === params.component);
-    if (!experiment)
-      return {
-        meta: [{ title: "No experiment · UI Lab" }, { name: "robots", content: "noindex" }],
-      };
-    return seo({
-      title: `${experiment.name} · ui-sdk experiment · UI Lab`,
-      description: `How ui-sdk's ${experiment.name} behaves for a person and an AI agent: ${experiment.notes.length} verified notes, its settings, agent examples and the code to copy.`,
-      path: `/lab/${experiment.id}`,
-    });
-  },
-  component: Experiment,
-  notFoundComponent: () => <p className="p-6 text-sm">No experiment by that name.</p>,
-});
-
-function Experiment() {
+const Experiment = () => {
   const { component } = Route.useParams();
   const { on, width } = Route.useSearch();
   const navigate = Route.useNavigate();
   const experiment = experiments.find((item) => item.id === component);
-  if (!experiment) return null;
+  if (!experiment) {
+    return null;
+  }
   const settings = Object.fromEntries((on?.split(",") ?? []).map((key) => [key, true]));
   return (
     <LabProvider
@@ -48,7 +25,7 @@ function Experiment() {
         void navigate({
           search: {
             ...(enabled.length > 0 && { on: enabled.join(",") }),
-            ...(nextWidth && { width: nextWidth }),
+            ...(nextWidth !== null && { width: nextWidth }),
           },
           replace: true,
           resetScroll: false,
@@ -58,4 +35,32 @@ function Experiment() {
       <LabLayout />
     </LabProvider>
   );
-}
+};
+
+export const Route = createFileRoute("/lab/$component")({
+  validateSearch: (search: Record<string, unknown>): { on?: string; width?: number } => {
+    const on = typeof search.on === "string" && search.on ? search.on : undefined;
+    const width = readWidth(search.width) ?? undefined;
+    return { ...(on !== undefined && { on }), ...(width !== undefined && { width }) };
+  },
+  loader: ({ params }) => {
+    if (!experiments.some((item) => item.id === params.component)) {
+      notFound({ throw: true });
+    }
+  },
+  head: ({ params }) => {
+    const experiment = experiments.find((item) => item.id === params.component);
+    if (!experiment) {
+      return {
+        meta: [{ title: "No experiment · UI Lab" }, { name: "robots", content: "noindex" }],
+      };
+    }
+    return seo({
+      title: `${experiment.name} · ui-sdk experiment · UI Lab`,
+      description: `How ui-sdk's ${experiment.name} behaves for a person and an AI agent: ${experiment.notes.length} verified notes, its settings, agent examples and the code to copy.`,
+      path: `/lab/${experiment.id}`,
+    });
+  },
+  component: Experiment,
+  notFoundComponent: () => <p className="p-6 text-sm">No experiment by that name.</p>,
+});

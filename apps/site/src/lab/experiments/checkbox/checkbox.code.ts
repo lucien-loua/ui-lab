@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function checkboxCode(settings: Settings) {
+const checkboxCode = (settings: Settings) => {
   const root = [
     'aria-label="Notification channels"',
     'className="w-64"',
@@ -53,6 +53,6 @@ ${root.map((line) => `      ${line}`).join("\n")}
 
 export { NotificationChannels };
 `;
-}
+};
 
 export { checkboxCode };

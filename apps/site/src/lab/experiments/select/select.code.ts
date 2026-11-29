@@ -2,9 +2,9 @@ import type { Settings } from "@/lab/types";
 import { roles } from "@/lab/experiments/select/select.bench";
 
 const literal = (role: (typeof roles)[number]) =>
-  `  { value: "${role.value}", label: "${role.label}"${role.disabled ? ", disabled: true" : ""} },`;
+  `  { value: "${role.value}", label: "${role.label}"${role.disabled === true ? ", disabled: true" : ""} },`;
 
-function selectCode(settings: Settings) {
+const selectCode = (settings: Settings) => {
   const root = [
     settings.multiple && "multiple",
     settings.items && "items={roles}",
@@ -47,7 +47,7 @@ ${[...root, ...cancel].map((line) => `  ${line}`).join("\n")}
     .filter(Boolean)
     .join(" ");
   const body = `<div ${wrapper}>
-${select.replace(/^/gm, "  ")}
+${select.replaceAll(/^/gmu, "  ")}
 </div>`;
 
   return `import {
@@ -66,12 +66,12 @@ ${roles.map(literal).join("\n")}
 
 function RoleSelect() {
   return (
-${body.replace(/^/gm, "    ")}
+${body.replaceAll(/^/gmu, "    ")}
   );
 }
 
 export { RoleSelect };
 `;
-}
+};
 
 export { selectCode };

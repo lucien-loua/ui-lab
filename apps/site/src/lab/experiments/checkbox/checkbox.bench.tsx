@@ -11,18 +11,16 @@ const channels = [
 
 const all = channels.map((channel) => channel.value);
 
-function Option({ label, ...props }: React.ComponentProps<typeof Checkbox> & { label: string }) {
-  return (
-    <Field className="min-h-6 flex-row items-center">
-      <Checkbox {...props}>
-        <CheckboxIndicator />
-      </Checkbox>
-      <FieldLabel className="font-normal">{label}</FieldLabel>
-    </Field>
-  );
-}
+const Option = ({ label, ...props }: React.ComponentProps<typeof Checkbox> & { label: string }) => (
+  <Field className="min-h-6 flex-row items-center">
+    <Checkbox {...props}>
+      <CheckboxIndicator />
+    </Checkbox>
+    <FieldLabel className="font-normal">{label}</FieldLabel>
+  </Field>
+);
 
-function CheckboxBench({ settings, confirm, onChange }: BenchProps) {
+const CheckboxBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [value, setValue] = useState(["email"]);
 
   return (
@@ -34,7 +32,9 @@ function CheckboxBench({ settings, confirm, onChange }: BenchProps) {
       readOnly={settings.readOnly}
       data-agent-confirm={confirm}
       onValueChange={(next, details) => {
-        if (onChange(details)) setValue(next);
+        if (onChange(details)) {
+          setValue(next);
+        }
       }}
     >
       <Option parent label="All channels" />
@@ -50,6 +50,6 @@ function CheckboxBench({ settings, confirm, onChange }: BenchProps) {
       </div>
     </CheckboxGroup>
   );
-}
+};
 
 export { CheckboxBench };

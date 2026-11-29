@@ -14,150 +14,133 @@ import {
 } from "@ui-sdk/react/waterfall";
 import { cx } from "@/lib/cx";
 
-function Waterfall({ className, ...props }: React.ComponentProps<typeof WaterfallPrimitive>) {
-  return (
-    <WaterfallPrimitive
-      className={cx(
-        "w-full overflow-auto rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border text-sm",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+const Waterfall = ({ className, ...props }: React.ComponentProps<typeof WaterfallPrimitive>) => (
+  <WaterfallPrimitive
+    className={cx(
+      "w-full overflow-auto rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border text-sm",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function WaterfallHeaderRow({
+const WaterfallHeaderRow = ({
   className,
   ...props
-}: React.ComponentProps<typeof WaterfallHeaderRowPrimitive>) {
-  return (
-    <WaterfallHeaderRowPrimitive
-      className={cx("flex h-8 items-center border-b text-xs text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof WaterfallHeaderRowPrimitive>) => (
+  <WaterfallHeaderRowPrimitive
+    className={cx("flex h-8 items-center border-b text-xs text-muted-foreground", className)}
+    {...props}
+  />
+);
 
-function WaterfallColumnHeader({
+const WaterfallColumnHeader = ({
   className,
   ...props
-}: React.ComponentProps<typeof WaterfallColumnHeaderPrimitive>) {
-  return (
-    <WaterfallColumnHeaderPrimitive
-      className={cx(
-        "shrink-0 px-2 first:w-28 nth-2:w-16 nth-3:relative nth-3:h-full nth-3:flex-1",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof WaterfallColumnHeaderPrimitive>) => (
+  <WaterfallColumnHeaderPrimitive
+    className={cx(
+      "shrink-0 px-2 first:w-28 nth-2:w-16 nth-3:relative nth-3:h-full nth-3:flex-1",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function WaterfallAxis({
+const WaterfallAxis = ({
   className,
   ...props
-}: React.ComponentProps<typeof WaterfallAxisPrimitive>) {
-  return <WaterfallAxisPrimitive className={cx("relative h-full w-full", className)} {...props} />;
-}
+}: React.ComponentProps<typeof WaterfallAxisPrimitive>) => (
+  <WaterfallAxisPrimitive className={cx("relative h-full w-full", className)} {...props} />
+);
 
-function WaterfallTick({
+const WaterfallTick = ({
   className,
   ...props
-}: React.ComponentProps<typeof WaterfallTickPrimitive>) {
-  return (
-    <WaterfallTickPrimitive
-      className={cx(
-        "absolute inset-s-(--waterfall-tick) top-1/2 -translate-y-1/2 text-xs whitespace-nowrap tabular-nums",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof WaterfallTickPrimitive>) => (
+  <WaterfallTickPrimitive
+    className={cx(
+      "absolute inset-s-(--waterfall-tick) top-1/2 -translate-y-1/2 text-xs whitespace-nowrap tabular-nums",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function WaterfallMark({
+const WaterfallMark = ({
   className,
   ...props
-}: React.ComponentProps<typeof WaterfallMarkPrimitive>) {
-  return (
-    <WaterfallMarkPrimitive
-      className={cx(
-        "absolute inset-y-0 inset-s-(--waterfall-mark) w-px overflow-hidden bg-destructive text-[0]",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof WaterfallMarkPrimitive>) => (
+  <WaterfallMarkPrimitive
+    className={cx(
+      "absolute inset-y-0 inset-s-(--waterfall-mark) w-px overflow-hidden bg-destructive text-[0]",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function WaterfallRow({ className, ...props }: React.ComponentProps<typeof WaterfallRowPrimitive>) {
-  return (
-    <WaterfallRowPrimitive
-      className={cx(
-        "flex h-8 items-center border-b last:border-b-0 hover:bg-muted/50 data-selected:bg-muted outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function WaterfallRowHeader({
+const WaterfallRow = ({
   className,
   ...props
-}: React.ComponentProps<typeof WaterfallRowHeaderPrimitive>) {
-  return (
-    <WaterfallRowHeaderPrimitive
-      className={cx(
-        "flex w-28 shrink-0 items-center gap-1.5 truncate pe-2 ps-[calc(var(--waterfall-level)*0.5rem)]",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof WaterfallRowPrimitive>) => (
+  <WaterfallRowPrimitive
+    className={cx(
+      "flex h-8 items-center border-b last:border-b-0 hover:bg-muted/50 data-selected:bg-muted outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function WaterfallIndicator({
+const WaterfallRowHeader = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof WaterfallRowHeaderPrimitive>) => (
+  <WaterfallRowHeaderPrimitive
+    className={cx(
+      "flex w-28 shrink-0 items-center gap-1.5 truncate pe-2 ps-[calc(var(--waterfall-level)*0.5rem)]",
+      className,
+    )}
+    {...props}
+  />
+);
+
+const WaterfallIndicator = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof WaterfallIndicatorPrimitive>) {
-  return (
-    <WaterfallIndicatorPrimitive
-      className={cx(
-        "text-muted-foreground transition-transform data-expanded:rotate-90",
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <CaretRightIcon aria-hidden />}
-    </WaterfallIndicatorPrimitive>
-  );
-}
+}: React.ComponentProps<typeof WaterfallIndicatorPrimitive>) => (
+  <WaterfallIndicatorPrimitive
+    className={cx("text-muted-foreground transition-transform data-expanded:rotate-90", className)}
+    {...props}
+  >
+    {children ?? <CaretRightIcon aria-hidden />}
+  </WaterfallIndicatorPrimitive>
+);
 
-function WaterfallCell({
+const WaterfallCell = ({
   className,
   ...props
-}: React.ComponentProps<typeof WaterfallCellPrimitive>) {
-  return (
-    <WaterfallCellPrimitive
-      className={cx("w-16 shrink-0 px-2 text-muted-foreground tabular-nums", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof WaterfallCellPrimitive>) => (
+  <WaterfallCellPrimitive
+    className={cx("w-16 shrink-0 px-2 text-muted-foreground tabular-nums", className)}
+    {...props}
+  />
+);
 
-function WaterfallBar({ className, ...props }: React.ComponentProps<typeof WaterfallBarPrimitive>) {
-  return (
-    <WaterfallBarPrimitive
-      className={cx(
-        "relative mx-2 h-full flex-1 before:absolute before:inset-y-2.5 before:inset-s-(--waterfall-start) before:w-(--waterfall-size) before:min-w-px before:rounded-sm before:bg-primary outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+const WaterfallBar = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof WaterfallBarPrimitive>) => (
+  <WaterfallBarPrimitive
+    className={cx(
+      "relative mx-2 h-full flex-1 before:absolute before:inset-y-2.5 before:inset-s-(--waterfall-start) before:w-(--waterfall-size) before:min-w-px before:rounded-sm before:bg-primary outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      className,
+    )}
+    {...props}
+  />
+);
 
 export {
   Waterfall,

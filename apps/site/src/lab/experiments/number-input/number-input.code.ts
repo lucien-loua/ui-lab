@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function numberInputCode(settings: Settings) {
+const numberInputCode = (settings: Settings) => {
   const root = [
     "defaultValue={5}",
     !settings.unbounded && "min={1}",
@@ -59,6 +59,6 @@ ${root.map((line) => `        ${line}`).join("\n")}
 
 export { SeatsInput };
 `;
-}
+};
 
 export { numberInputCode };

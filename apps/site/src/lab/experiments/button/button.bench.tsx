@@ -5,12 +5,15 @@ import { Result } from "@/lab/result";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { wait } from "@/lib/wait";
+
+const cannotCancel = () => {
+  // The app refuses a click by returning early, so there is nothing to cancel.
+};
 
 const publishDelay = 1200;
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function ButtonBench({ settings, confirm, onChange }: BenchProps) {
+const ButtonBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState("Nothing yet");
   const hint = useId();
@@ -20,7 +23,12 @@ function ButtonBench({ settings, confirm, onChange }: BenchProps) {
     <div className="flex w-72 flex-col gap-6">
       <Field>
         <FieldLabel>Title</FieldLabel>
-        <Input value={title} onValueChange={(value) => setTitle(value)} />
+        <Input
+          value={title}
+          onValueChange={(value) => {
+            setTitle(value);
+          }}
+        />
       </Field>
       <div className="flex flex-col gap-2">
         <Button
@@ -30,7 +38,9 @@ function ButtonBench({ settings, confirm, onChange }: BenchProps) {
           pendingAnnouncement="Publishing"
           data-agent-confirm={confirm}
           onClick={async (_, { source }) => {
-            if (!onChange({ source, cancel: () => {} })) return;
+            if (!onChange({ source, cancel: cannotCancel })) {
+              return;
+            }
             setStatus("Publishing");
             await wait(publishDelay);
             if (settings.fails) {
@@ -50,6 +60,6 @@ function ButtonBench({ settings, confirm, onChange }: BenchProps) {
       <Result label="Last action" value={status} />
     </div>
   );
-}
+};
 
 export { ButtonBench, publishDelay };

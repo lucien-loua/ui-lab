@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function tabsCode(settings: Settings) {
+const tabsCode = (settings: Settings) => {
   const root = [
     'defaultValue="profile"',
     settings.vertical && 'orientation="vertical"',
@@ -69,6 +69,6 @@ ${root.map((line) => `      ${line}`).join("\n")}
 
 export { SettingsTabs };
 `;
-}
+};
 
 export { tabsCode };

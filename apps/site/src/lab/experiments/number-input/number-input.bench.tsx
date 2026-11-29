@@ -8,7 +8,7 @@ import {
   NumberInputIncrement,
 } from "@/components/ui/number-input";
 
-function NumberInputBench({ settings, confirm, onChange }: BenchProps) {
+const NumberInputBench = ({ settings, confirm, onChange }: BenchProps) => {
   const bounds = settings.unbounded ? {} : { min: 1, max: 20 };
   return (
     <Field className="w-48" data-agent-confirm={confirm}>
@@ -36,6 +36,6 @@ function NumberInputBench({ settings, confirm, onChange }: BenchProps) {
       </FieldDescription>
     </Field>
   );
-}
+};
 
 export { NumberInputBench };

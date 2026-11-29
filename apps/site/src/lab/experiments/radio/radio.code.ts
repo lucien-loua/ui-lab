@@ -1,7 +1,7 @@
 import type { Settings } from "@/lab/types";
 import { periods } from "@/lab/experiments/radio/radio.bench";
 
-function radioCode(settings: Settings) {
+const radioCode = (settings: Settings) => {
   const group = [
     'className="gap-4 pt-1"',
     'name="period"',
@@ -50,6 +50,6 @@ ${options}
 
 export { BillingPeriod };
 `;
-}
+};
 
 export { radioCode };

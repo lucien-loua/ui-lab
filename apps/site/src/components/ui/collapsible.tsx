@@ -9,11 +9,11 @@ import { createTriggerGuard } from "@/lib/trigger-guard";
 
 const triggerGuard = createTriggerGuard();
 
-function Collapsible({
+const Collapsible = ({
   className,
   onOpenChange,
   ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive>) {
+}: React.ComponentProps<typeof CollapsiblePrimitive>) => {
   const { triggers, guard } = triggerGuard.useGuard();
 
   return (
@@ -25,14 +25,14 @@ function Collapsible({
       />
     </triggerGuard.Triggers>
   );
-}
+};
 
-function CollapsibleTrigger({
+const CollapsibleTrigger = ({
   className,
   children,
   ref,
   ...props
-}: React.ComponentProps<typeof CollapsibleTriggerPrimitive>) {
+}: React.ComponentProps<typeof CollapsibleTriggerPrimitive>) => {
   const attach = triggerGuard.useTrigger(ref, false);
 
   return (
@@ -61,30 +61,26 @@ function CollapsibleTrigger({
       )}
     </CollapsibleTriggerPrimitive>
   );
-}
+};
 
 // The padding sits inside the animated element: on it, the measured height leaves the padding
 // out and the panel jumps at the end. The side room keeps focus rings from being clipped.
-function CollapsiblePanel({
+const CollapsiblePanel = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof CollapsiblePanelPrimitive>) {
-  return (
-    <CollapsiblePanelPrimitive
-      className={cx(
-        "-mx-1 h-(--collapsible-panel-height) overflow-hidden text-sm transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
-        className,
-      )}
-      {...props}
-    >
-      {(state) => (
-        <div className="px-1 py-1">
-          {typeof children === "function" ? children(state) : children}
-        </div>
-      )}
-    </CollapsiblePanelPrimitive>
-  );
-}
+}: React.ComponentProps<typeof CollapsiblePanelPrimitive>) => (
+  <CollapsiblePanelPrimitive
+    className={cx(
+      "-mx-1 h-(--collapsible-panel-height) overflow-hidden text-sm transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
+      className,
+    )}
+    {...props}
+  >
+    {(state) => (
+      <div className="px-1 py-1">{typeof children === "function" ? children(state) : children}</div>
+    )}
+  </CollapsiblePanelPrimitive>
+);
 
 export { Collapsible, CollapsibleTrigger, CollapsiblePanel };

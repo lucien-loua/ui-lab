@@ -3,7 +3,8 @@ import {
   ToggleGroup as ToggleGroupPrimitive,
   ToggleIcon as ToggleIconPrimitive,
 } from "@ui-sdk/react/toggle";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { useCallback, useRef } from "react";
 import { cx } from "@/lib/cx";
 import { useMergedRef } from "@/lib/use-merged-ref";
@@ -30,46 +31,58 @@ const toggleVariants = cva(
   },
 );
 
-function Toggle({
+const Toggle = ({
   className,
   variant,
   size,
   ...props
-}: React.ComponentProps<typeof TogglePrimitive> & VariantProps<typeof toggleVariants>) {
-  return (
-    <TogglePrimitive
-      data-value={props.value}
-      className={cx(toggleVariants({ size, variant }), className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof TogglePrimitive> & VariantProps<typeof toggleVariants>) => (
+  <TogglePrimitive
+    data-value={props.value}
+    className={cx(toggleVariants({ size, variant }), className)}
+    {...props}
+  />
+);
 
 // ui-sdk lets an agent's `setValue` and `toggle` do what a person can't: press a value no toggle
 // has, repeat one, empty a group that keeps one pressed (vercel-labs/ui#1553), or unpress a
 // disabled toggle.
-function canBePressed(next: unknown[], toggles: Element[], keepsOne: boolean, multiple: boolean) {
-  const values: unknown[] = toggles.map((toggle) => toggle.getAttribute("data-value"));
+const canBePressed = (
+  next: unknown[],
+  toggles: HTMLElement[],
+  keepsOne: boolean,
+  multiple: boolean,
+) => {
+  const values = new Set<unknown>(toggles.map((toggle) => toggle.dataset.value));
   const pressed = toggles.filter((toggle) => toggle.getAttribute("aria-pressed") === "true");
-  if (new Set(next).size !== next.length) return false;
-  if (next.some((value) => !values.includes(value))) return false;
-  if (keepsOne && next.length === 0 && pressed.length > 0) return false;
+  if (new Set(next).size !== next.length) {
+    return false;
+  }
+  if (next.some((value) => !values.has(value))) {
+    return false;
+  }
+  if (keepsOne && next.length === 0 && pressed.length > 0) {
+    return false;
+  }
   // With one choice, pressing another toggle releases a disabled one for a person too.
-  if (!multiple && next.length > 0) return true;
+  if (!multiple && next.length > 0) {
+    return true;
+  }
   return pressed.every(
-    (toggle) =>
-      !toggle.hasAttribute("data-disabled") || next.includes(toggle.getAttribute("data-value")),
+    (toggle) => !Object.hasOwn(toggle.dataset, "disabled") || next.includes(toggle.dataset.value),
   );
-}
+};
 
-function ToggleGroup({
+const ToggleGroup = ({
   className,
   ref,
   onValueChange,
   ...props
-}: React.ComponentProps<typeof ToggleGroupPrimitive>) {
+}: React.ComponentProps<typeof ToggleGroupPrimitive>) => {
   const group = useRef<HTMLDivElement | null>(null);
-  const keep = useCallback((node: HTMLDivElement) => void (group.current = node), []);
+  const keep = useCallback((node: HTMLDivElement) => {
+    group.current = node;
+  }, []);
   const attach = useMergedRef(ref, keep);
 
   return (
@@ -81,7 +94,7 @@ function ToggleGroup({
       )}
       onValueChange={(value, details) => {
         const multiple = props.multiple === true;
-        const toggles = [...(group.current?.querySelectorAll("[data-value]") ?? [])];
+        const toggles = [...(group.current?.querySelectorAll<HTMLElement>("[data-value]") ?? [])];
         if (
           details.source === "agent" &&
           !canBePressed(value, toggles, !multiple && props.deselectable === false, multiple)
@@ -94,15 +107,13 @@ function ToggleGroup({
       {...props}
     />
   );
-}
+};
 
-function ToggleIcon({ className, ...props }: React.ComponentProps<typeof ToggleIconPrimitive>) {
-  return (
-    <ToggleIconPrimitive
-      className={cx("inline-flex rtl:data-mirror:-scale-x-100", className)}
-      {...props}
-    />
-  );
-}
+const ToggleIcon = ({ className, ...props }: React.ComponentProps<typeof ToggleIconPrimitive>) => (
+  <ToggleIconPrimitive
+    className={cx("inline-flex rtl:data-mirror:-scale-x-100", className)}
+    {...props}
+  />
+);
 
 export { Toggle, ToggleGroup, ToggleIcon, toggleVariants };

@@ -5,14 +5,14 @@ import {
   Switch as SwitchPrimitive,
   SwitchThumb as SwitchThumbPrimitive,
 } from "@ui-sdk/react/switch";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 
 type Source = Parameters<typeof withSource>[0];
 
 // With `onSave`, the new state shows once it resolves. A flag lets our own commit through: it
 // keeps the person's or agent's source, so neither the reason nor the source can tell it apart.
-function Switch({
+const Switch = ({
   className,
   onSave,
   onSaveError,
@@ -22,27 +22,34 @@ function Switch({
 }: React.ComponentProps<typeof SwitchPrimitive> & {
   onSave?: (checked: boolean, details: { source: Source }) => Promise<unknown>;
   onSaveError?: (error: unknown) => void;
-}) {
-  const [own] = useState(createSwitchController);
+}) => {
+  const own = useMemo(() => createSwitchController(), []);
   const [saving, setSaving] = useState(false);
   const pending = useRef(false);
   const committing = useRef(false);
   const target = controller ?? own;
 
   const save = async (checked: boolean, source: Source) => {
-    if (!onSave) return;
+    if (!onSave) {
+      return;
+    }
     pending.current = true;
     setSaving(true);
+    let failed = false;
+    let reason: unknown;
     try {
       await onSave(checked, { source });
       committing.current = true;
       withSource(source, () => target.setChecked(checked));
     } catch (error) {
-      onSaveError?.(error);
-    } finally {
-      committing.current = false;
-      pending.current = false;
-      setSaving(false);
+      failed = true;
+      reason = error;
+    }
+    committing.current = false;
+    pending.current = false;
+    setSaving(false);
+    if (failed) {
+      onSaveError?.(reason);
     }
   };
 
@@ -61,33 +68,33 @@ function Switch({
           return;
         }
         details.cancel();
-        if (!pending.current) void save(checked, details.source);
+        if (!pending.current) {
+          void save(checked, details.source);
+        }
       }}
     />
   );
-}
+};
 
-function SwitchThumb({
+const SwitchThumb = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof SwitchThumbPrimitive>) {
-  return (
-    <SwitchThumbPrimitive
-      className={cx(
-        "pointer-events-none mx-0.5 flex size-3 items-center justify-center rounded-none bg-background transition-transform duration-150 ease-out motion-reduce:transition-none data-checked:translate-x-3.5 data-unchecked:translate-x-0 rtl:data-checked:-translate-x-3.5 dark:data-checked:bg-primary-foreground dark:data-unchecked:bg-foreground",
-        className,
-      )}
-      {...props}
-    >
-      {children ?? (
-        <CircleNotchIcon
-          aria-hidden="true"
-          className="hidden size-2.5 animate-spin text-foreground group-aria-busy/switch:block motion-reduce:animate-pulse dark:in-data-checked:text-primary dark:in-data-unchecked:text-background"
-        />
-      )}
-    </SwitchThumbPrimitive>
-  );
-}
+}: React.ComponentProps<typeof SwitchThumbPrimitive>) => (
+  <SwitchThumbPrimitive
+    className={cx(
+      "pointer-events-none mx-0.5 flex size-3 items-center justify-center rounded-none bg-background transition-transform duration-150 ease-out motion-reduce:transition-none data-checked:translate-x-3.5 data-unchecked:translate-x-0 rtl:data-checked:-translate-x-3.5 dark:data-checked:bg-primary-foreground dark:data-unchecked:bg-foreground",
+      className,
+    )}
+    {...props}
+  >
+    {children ?? (
+      <CircleNotchIcon
+        aria-hidden="true"
+        className="hidden size-2.5 animate-spin text-foreground group-aria-busy/switch:block motion-reduce:animate-pulse dark:in-data-checked:text-primary dark:in-data-unchecked:text-background"
+      />
+    )}
+  </SwitchThumbPrimitive>
+);
 
 export { Switch, SwitchThumb };

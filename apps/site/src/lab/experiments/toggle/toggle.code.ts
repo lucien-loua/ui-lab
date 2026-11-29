@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function toggleCode(settings: Settings) {
+const toggleCode = (settings: Settings) => {
   const formatting = [
     "multiple",
     'aria-label="Formatting"',
@@ -89,6 +89,6 @@ ${formatting.map((line) => `        ${line}`).join("\n")}
 
 export { Formatting };
 `;
-}
+};
 
 export { toggleCode };

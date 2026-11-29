@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function menuCode(settings: Settings) {
+const menuCode = (settings: Settings) => {
   const off = settings.disabled ? " disabled" : "";
   const mark = settings.confirm ? ' data-agent-confirm="Deletes the project"' : "";
   const cancel = settings.cancel
@@ -122,6 +122,6 @@ function ProjectActions() {
 
 export { ProjectActions };
 `;
-}
+};
 
 export { menuCode };

@@ -1,9 +1,10 @@
 import type { Settings } from "@/lab/types";
 
-function switchCode(settings: Settings) {
+const lines = (props: (string | false | undefined)[]) =>
+  props.map((prop) => `\n          ${prop}`).join("");
+
+const switchCode = (settings: Settings) => {
   const shared = [settings.disabled && "disabled", settings.readOnly && "readOnly"].filter(Boolean);
-  const lines = (props: (string | false | undefined)[]) =>
-    props.map((prop) => `\n          ${prop}`).join("");
   const backups = [
     'name="backups"',
     ...shared,
@@ -68,6 +69,6 @@ function NotificationSettings() {
 
 export { NotificationSettings };
 `;
-}
+};
 
 export { switchCode };

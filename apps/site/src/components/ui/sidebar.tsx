@@ -1,10 +1,12 @@
+import { cn } from "cn";
 import { Hint } from "@/components/layout/hint";
 import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
-import { createContext, use, useEffect, useState } from "react";
+import { createContext, use, useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { cx } from "@/lib/cx";
+import { outsideTypeahead } from "@/lib/outside-typeahead";
 import {
   Resizable,
   ResizableHandle,
@@ -16,56 +18,86 @@ import { useWide } from "@/lib/use-wide";
 // ui-sdk ships no sidebar: resizable columns on wide screens, its Drawer on narrow ones.
 type Side = "left" | "right";
 
-type SidebarState = {
+interface SidebarState {
   desktop: boolean;
   open: Record<Side, boolean>;
   drawer: Side | null;
   setDrawer: (side: Side | null) => void;
   toggle: (side: Side) => void;
-};
+}
 
 const panelId = (side: Side) => `sidebar-${side}`;
 
 const SidebarContext = createContext<SidebarState | null>(null);
 
-function useSidebar() {
+const useSidebar = () => {
   const state = use(SidebarContext);
-  if (!state) throw new Error("Sidebar parts need a SidebarProvider.");
+  if (!state) {
+    throw new Error("Sidebar parts need a SidebarProvider.");
+  }
   return state;
-}
+};
 
-function SidebarProvider({
+const SidebarProvider = ({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof Resizable>, "controller">) {
+}: Omit<React.ComponentProps<typeof Resizable>, "controller">) => {
   const desktop = useWide();
-  const [controller] = useState(createResizableController);
+  const controller = useMemo(() => createResizableController(), []);
   const [open, setOpen] = useState({ left: true, right: true });
   const [drawer, setDrawer] = useState<Side | null>(null);
 
-  const read = () =>
+  const read = useCallback(() => {
     setOpen({
       left: !controller.isCollapsed(panelId("left")),
       right: !controller.isCollapsed(panelId("right")),
     });
+  }, [controller]);
   // A saved layout is restored without a change event.
   useEffect(() => {
-    if (!desktop) return;
-    const frame = requestAnimationFrame(read);
-    return () => cancelAnimationFrame(frame);
+    const frame = desktop ? requestAnimationFrame(read) : undefined;
+    return () => {
+      if (frame !== undefined) {
+        cancelAnimationFrame(frame);
+      }
+    };
   });
 
-  const toggle = (side: Side) => {
-    if (!desktop) setDrawer(side);
-    else if (controller.isCollapsed(panelId(side))) controller.expand(panelId(side));
-    else controller.collapse(panelId(side));
-  };
+  const toggle = useCallback(
+    (side: Side) => {
+      if (!desktop) {
+        setDrawer(side);
+      } else if (controller.isCollapsed(panelId(side))) {
+        controller.expand(panelId(side));
+      } else {
+        controller.collapse(panelId(side));
+      }
+    },
+    [desktop, controller],
+  );
 
-  useShortcut("mod+b", () => toggle("left"), { description: "Toggle left sidebar" });
-  useShortcut("mod+alt+b", () => toggle("right"), { description: "Toggle right sidebar" });
+  useShortcut(
+    "mod+b",
+    () => {
+      toggle("left");
+    },
+    { description: "Toggle left sidebar" },
+  );
+  useShortcut(
+    "o",
+    () => {
+      toggle("right");
+    },
+    { description: "Toggle right sidebar", when: outsideTypeahead },
+  );
+
+  const value = useMemo(
+    () => ({ desktop, open, drawer, setDrawer, toggle }),
+    [desktop, open, drawer, toggle],
+  );
 
   return (
-    <SidebarContext value={{ desktop, open, drawer, setDrawer, toggle }}>
+    <SidebarContext value={value}>
       <Resizable
         controller={controller}
         autoSaveId="sidebar-columns"
@@ -76,22 +108,24 @@ function SidebarProvider({
       />
     </SidebarContext>
   );
-}
+};
 
-function Sidebar({
+const Sidebar = ({
   side = "left",
   title,
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<"aside">, "ref"> & { side?: Side; title: string }) {
+}: Omit<React.ComponentProps<"aside">, "ref"> & { side?: Side; title: string }) => {
   const { desktop, drawer, setDrawer } = useSidebar();
   if (!desktop) {
     return (
       <Drawer
         side={side}
         open={drawer === side}
-        onOpenChange={(next) => setDrawer(next ? side : null)}
+        onOpenChange={(next) => {
+          setDrawer(next ? side : null);
+        }}
       >
         <DrawerContent {...props} className="w-80 max-w-[85vw] gap-0 p-0">
           <DrawerTitle className="sr-only">{title}</DrawerTitle>
@@ -122,7 +156,7 @@ function Sidebar({
         <aside
           aria-label={title}
           data-slot="sidebar"
-          className={cx("flex h-full flex-col bg-sidebar text-sidebar-foreground", className)}
+          className={cn("flex h-full flex-col bg-sidebar text-sidebar-foreground", className)}
           {...props}
         >
           {children}
@@ -131,55 +165,51 @@ function Sidebar({
       {side === "left" && handle}
     </>
   );
-}
+};
 
-function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
+const SidebarHeader = ({ className, ...props }: React.ComponentProps<"header">) => (
+  <header
+    data-slot="sidebar-header"
+    className={cn("flex h-14 shrink-0 items-center gap-2 border-b px-4", className)}
+    {...props}
+  />
+);
+
+const SidebarContent = ({ className, ...props }: React.ComponentProps<"div">) => (
+  <div
+    data-slot="sidebar-content"
+    className={cn("relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3", className)}
+    {...props}
+  />
+);
+
+const SidebarInset = ({ className, ...props }: React.ComponentProps<"div">) => (
+  <ResizablePanel id="sidebar-inset" minSize="360px" className="overflow-hidden">
     <div
-      data-slot="sidebar-header"
-      className={cx("flex h-14 shrink-0 items-center gap-2 border-b px-4", className)}
+      data-slot="sidebar-inset"
+      className={cn("flex h-full min-w-0 flex-col bg-background", className)}
       {...props}
     />
-  );
-}
+  </ResizablePanel>
+);
 
-function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sidebar-content"
-      className={cx("relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3", className)}
-      {...props}
-    />
-  );
-}
-
-function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <ResizablePanel id="sidebar-inset" minSize="360px" className="overflow-hidden">
-      <div
-        data-slot="sidebar-inset"
-        className={cx("flex h-full min-w-0 flex-col bg-background", className)}
-        {...props}
-      />
-    </ResizablePanel>
-  );
-}
-
-function SidebarTrigger({
+const SidebarTrigger = ({
   side = "left",
   label,
   ...props
-}: React.ComponentProps<typeof Button> & { side?: Side; label: string }) {
+}: React.ComponentProps<typeof Button> & { side?: Side; label: string }) => {
   const { desktop, open, drawer, toggle } = useSidebar();
   return (
-    <Hint label={label} shortcut={side === "left" ? "mod+b" : "mod+alt+b"}>
+    <Hint label={label} shortcut={side === "left" ? "mod+b" : "o"}>
       <Button
-        variant="toolbar"
+        variant="outline"
         size="icon"
         aria-label={label}
         aria-expanded={desktop ? open[side] : drawer === side}
         aria-controls={desktop ? panelId(side) : undefined}
-        onClick={() => toggle(side)}
+        onClick={() => {
+          toggle(side);
+        }}
         {...props}
       >
         <SidebarSimpleIcon
@@ -189,6 +219,6 @@ function SidebarTrigger({
       </Button>
     </Hint>
   );
-}
+};
 
 export { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarProvider, SidebarTrigger };

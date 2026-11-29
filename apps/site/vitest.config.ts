@@ -8,6 +8,6 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
     // Styles are skipped, except the text the MCP server hands out.
-    css: { include: [/\?raw/] },
+    css: { include: [/\?raw/u] },
   },
 });

@@ -3,11 +3,12 @@ import {
   SegmentedControlIndicator as SegmentedControlIndicatorPrimitive,
   SegmentedControlItem as SegmentedControlItemPrimitive,
 } from "@ui-sdk/react/segmented-control";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { cx } from "@/lib/cx";
 
 const segmentedControlVariants = cva(
-  "group/segmented relative isolate inline-flex w-fit items-center rounded-lg bg-muted p-[3px] data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+  "group/segmented relative isolate inline-flex w-fit items-center rounded-lg bg-muted p-0.75 data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
   {
     defaultVariants: { size: "default" },
     variants: {
@@ -18,58 +19,52 @@ const segmentedControlVariants = cva(
 
 // ui-sdk lets `setValue`, which agents call, store a list, "" (vercel-labs/ui#1554) or null:
 // nothing is checked, which a person can't do.
-function SegmentedControl({
+const SegmentedControl = ({
   className,
   size = "default",
   onValueChange,
   ...props
 }: React.ComponentProps<typeof SegmentedControlPrimitive> &
-  VariantProps<typeof segmentedControlVariants>) {
-  return (
-    <SegmentedControlPrimitive
-      data-size={size}
-      className={cx(segmentedControlVariants({ size }), className)}
-      onValueChange={(value, details) => {
-        if (details.source === "agent" && (typeof value !== "string" || value === "")) {
-          details.cancel();
-          return;
-        }
-        onValueChange?.(value, details);
-      }}
-      {...props}
-    />
-  );
-}
+  VariantProps<typeof segmentedControlVariants>) => (
+  <SegmentedControlPrimitive
+    data-size={size}
+    className={cx(segmentedControlVariants({ size }), className)}
+    onValueChange={(value, details) => {
+      if (details.source === "agent" && (typeof value !== "string" || value === "")) {
+        details.cancel();
+        return;
+      }
+      onValueChange?.(value, details);
+    }}
+    {...props}
+  />
+);
 
-function SegmentedControlIndicator({
+const SegmentedControlIndicator = ({
   className,
   ...props
-}: React.ComponentProps<typeof SegmentedControlIndicatorPrimitive>) {
-  return (
-    <SegmentedControlIndicatorPrimitive
-      className={cx(
-        "absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) -z-10 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-[calc(var(--radius)-3px)] bg-background shadow-sm inset-ring inset-ring-foreground/50 transition-[top,left,width,height] duration-200 ease-out data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-input",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof SegmentedControlIndicatorPrimitive>) => (
+  <SegmentedControlIndicatorPrimitive
+    className={cx(
+      "absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) -z-10 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-[calc(var(--radius)-3px)] bg-background shadow-sm inset-ring inset-ring-foreground/50 transition-[top,left,width,height] duration-200 ease-out data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-input",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function SegmentedControlItem({
+const SegmentedControlItem = ({
   className,
   ...props
-}: React.ComponentProps<typeof SegmentedControlItemPrimitive>) {
-  return (
-    <SegmentedControlItemPrimitive
-      className={cx(
-        "inline-flex h-full group-data-[orientation=vertical]/segmented:h-6.5 group-data-[orientation=vertical]/segmented:group-data-[size=sm]/segmented:h-6 group-data-[orientation=vertical]/segmented:justify-start items-center justify-center gap-1.5 rounded-[calc(var(--radius)-3px)] px-2 text-sm in-data-[size=sm]:text-xs font-medium text-foreground/60 data-checked:text-foreground transition-[color,box-shadow] ease-out motion-reduce:transition-none outline-none hover:text-foreground focus-visible:inset-ring focus-visible:inset-ring-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof SegmentedControlItemPrimitive>) => (
+  <SegmentedControlItemPrimitive
+    className={cx(
+      "inline-flex h-full group-data-[orientation=vertical]/segmented:h-6.5 group-data-[orientation=vertical]/segmented:group-data-[size=sm]/segmented:h-6 group-data-[orientation=vertical]/segmented:justify-start items-center justify-center gap-1.5 rounded-[calc(var(--radius)-3px)] px-2 text-sm in-data-[size=sm]:text-xs font-medium text-foreground/60 data-checked:text-foreground transition-[color,box-shadow] ease-out motion-reduce:transition-none outline-none hover:text-foreground focus-visible:inset-ring focus-visible:inset-ring-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  />
+);
 
 export {
   SegmentedControl,

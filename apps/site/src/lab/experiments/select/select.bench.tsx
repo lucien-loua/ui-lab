@@ -16,7 +16,7 @@ const roles = [
   { value: "owner", label: "Owner", disabled: true },
 ];
 
-function SelectBench({ settings, confirm, onChange }: BenchProps) {
+const SelectBench = ({ settings, confirm, onChange }: BenchProps) => {
   const shared = {
     items: settings.items ? roles : undefined,
     disabled: settings.disabled,
@@ -57,6 +57,6 @@ function SelectBench({ settings, confirm, onChange }: BenchProps) {
       )}
     </div>
   );
-}
+};
 
 export { SelectBench, roles };

@@ -31,7 +31,10 @@ const frameworks = [
 const labelOf = (value: string) =>
   frameworks.find((framework) => framework.value === value)?.label ?? value;
 
-function ComboboxBench({ settings, confirm, onChange }: BenchProps) {
+const isStrings = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "string");
+
+const ComboboxBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [field, setField] = useState<HTMLDivElement | null>(null);
   const shared = {
     items: settings.items ? frameworks : undefined,
@@ -88,7 +91,7 @@ function ComboboxBench({ settings, confirm, onChange }: BenchProps) {
             <ComboboxChips>
               <ComboboxValue>
                 {(state) =>
-                  (state.value as string[]).map((value, index) => (
+                  (isStrings(state.value) ? state.value : []).map((value, index) => (
                     <ComboboxChip key={value} value={value}>
                       {state.labels[index]}
                       <ComboboxChipRemove aria-label={`Remove ${state.labels[index]}`} />
@@ -114,6 +117,6 @@ function ComboboxBench({ settings, confirm, onChange }: BenchProps) {
       )}
     </div>
   );
-}
+};
 
 export { ComboboxBench, frameworks, labelOf };

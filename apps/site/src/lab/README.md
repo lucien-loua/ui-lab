@@ -56,16 +56,18 @@ Run from `apps/site`:
 
 ## Shortcuts
 
-`mod` is ⌘ on Apple platforms and Ctrl elsewhere.
+`mod` is ⌘ on Apple platforms and Ctrl elsewhere. A key without `mod` does nothing while someone
+types in a field, or in an open list or menu, where a letter picks an option
+(`lib/outside-typeahead.ts`).
 
 | Keys        | Does                      |
 | ----------- | ------------------------- |
 | `mod+b`     | Toggles the left sidebar  |
-| `mod+alt+b` | Toggles the right sidebar |
+| `o`         | Toggles the right sidebar |
 | `mod+j`     | Toggles the bottom panel  |
 | `mod+enter` | Runs the console input    |
-| `mod+alt+t` | Toggles dark mode         |
-| `mod+alt+r` | Turns every switch off    |
+| `d`         | Toggles the theme         |
+| `shift+r`   | Turns every switch off    |
 
 Every action button shows its tooltip, with its keys when it has some: wrap it in `Hint`
 (`components/layout/hint.tsx`) and bind the keys with `useShortcut`.

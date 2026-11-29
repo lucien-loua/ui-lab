@@ -2,23 +2,23 @@ import type { Example } from "@/lab/console/runs";
 
 type Settings = Record<string, boolean>;
 
-type Control = {
+interface Control {
   key: string;
   label: string;
   description: string;
   // Turning it on in the settings closes the bottom panel, for a taller bench.
   needsHeight?: boolean;
-};
+}
 
-type BenchProps = {
+interface BenchProps {
   settings: Settings;
   // The `data-agent-confirm` sentence for the control the agent changes, when it is switched on.
   confirm?: string;
   // Returns false once the app has cancelled the change.
   onChange: (details: { source: string; cancel: () => void }) => boolean;
-};
+}
 
-type Experiment = {
+interface Experiment {
   id: string;
   name: string;
   // What `data-agent-confirm` says an agent step on the bench would do.
@@ -32,6 +32,6 @@ type Experiment = {
   // The component as an app would write it with these settings.
   code: (settings: Settings) => string;
   Bench: (props: BenchProps) => React.ReactNode;
-};
+}
 
 export type { BenchProps, Control, Experiment, Settings };

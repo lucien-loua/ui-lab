@@ -8,7 +8,15 @@ const getOrigin = createIsomorphicFn()
   .server(() => getRequestUrl().origin)
   .client(() => window.location.origin);
 
-function seo({ title, description, path }: { title: string; description: string; path: string }) {
+const seo = ({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}) => {
   const url = `${getOrigin()}${path}`;
   return {
     meta: [
@@ -25,6 +33,6 @@ function seo({ title, description, path }: { title: string; description: string;
     ],
     links: [{ rel: "canonical", href: url }],
   };
-}
+};
 
 export { getOrigin, seo, siteName };

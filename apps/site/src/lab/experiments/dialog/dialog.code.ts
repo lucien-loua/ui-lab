@@ -1,10 +1,15 @@
 import type { Settings } from "@/lab/types";
 
-function dialogCode(settings: Settings) {
-  const modal = settings.nonModal ? "false" : settings.trapFocus ? '"trap-focus"' : null;
+const dialogCode = (settings: Settings) => {
+  let modal: string | null = null;
+  if (settings.nonModal) {
+    modal = "false";
+  } else if (settings.trapFocus) {
+    modal = '"trap-focus"';
+  }
   const root = [
     "open={open}",
-    modal && `modal={${modal}}`,
+    modal !== null && `modal={${modal}}`,
     settings.locked && "dismissible={false}",
     "onOpenChange={(next, details) => {",
     ...(settings.cancel ? ['  if (details.source === "agent") return details.cancel();'] : []),
@@ -52,7 +57,7 @@ function EditProfile() {
       <Dialog
 ${root.map((line) => `        ${line}`).join("\n")}
       >
-        <DialogTrigger${mark}>Edit profile</DialogTrigger>${modal ? "" : "\n        <DialogBackdrop />"}
+        <DialogTrigger${mark}>Edit profile</DialogTrigger>${modal === null ? "\n        <DialogBackdrop />" : ""}
         <DialogContent>
           <DialogHeader className="pe-8">
             <DialogTitle>Edit profile</DialogTitle>
@@ -70,7 +75,7 @@ ${root.map((line) => `        ${line}`).join("\n")}
           </DialogFooter>
           <DialogClose
             aria-label="Close"
-            render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}
+            render={<Button variant="ghost" size="icon-sm" className="absolute inset-e-3 top-3" />}
           >
             <XIcon aria-hidden />
           </DialogClose>
@@ -82,6 +87,6 @@ ${root.map((line) => `        ${line}`).join("\n")}
 
 export { EditProfile };
 `;
-}
+};
 
 export { dialogCode };

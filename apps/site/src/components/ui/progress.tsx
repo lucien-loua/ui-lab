@@ -7,59 +7,51 @@ import {
 } from "@ui-sdk/react/progress";
 import { cx } from "@/lib/cx";
 
-function Progress({ className, ...props }: React.ComponentProps<typeof ProgressPrimitive>) {
-  return (
-    <ProgressPrimitive
-      className={cx("flex w-full flex-wrap justify-between gap-2", className)}
-      {...props}
-    />
-  );
-}
+const Progress = ({ className, ...props }: React.ComponentProps<typeof ProgressPrimitive>) => (
+  <ProgressPrimitive
+    className={cx("flex w-full flex-wrap justify-between gap-2", className)}
+    {...props}
+  />
+);
 
-function ProgressLabel({
+const ProgressLabel = ({
   className,
   ...props
-}: React.ComponentProps<typeof ProgressLabelPrimitive>) {
-  return <ProgressLabelPrimitive className={cx("text-sm font-medium", className)} {...props} />;
-}
+}: React.ComponentProps<typeof ProgressLabelPrimitive>) => (
+  <ProgressLabelPrimitive className={cx("text-sm font-medium", className)} {...props} />
+);
 
-function ProgressValue({
+const ProgressValue = ({
   className,
   ...props
-}: React.ComponentProps<typeof ProgressValuePrimitive>) {
-  return (
-    <ProgressValuePrimitive
-      className={cx("text-sm text-muted-foreground tabular-nums", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ProgressValuePrimitive>) => (
+  <ProgressValuePrimitive
+    className={cx("text-sm text-muted-foreground tabular-nums", className)}
+    {...props}
+  />
+);
 
-function ProgressTrack({
+const ProgressTrack = ({
   className,
   ...props
-}: React.ComponentProps<typeof ProgressTrackPrimitive>) {
-  return (
-    <ProgressTrackPrimitive
-      className={cx("relative h-1 w-full overflow-hidden rounded-none bg-muted", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ProgressTrackPrimitive>) => (
+  <ProgressTrackPrimitive
+    className={cx("relative h-1 w-full overflow-hidden rounded-none bg-muted", className)}
+    {...props}
+  />
+);
 
-function ProgressIndicator({
+const ProgressIndicator = ({
   className,
   ...props
-}: React.ComponentProps<typeof ProgressIndicatorPrimitive>) {
-  return (
-    <ProgressIndicatorPrimitive
-      className={cx(
-        "block h-full bg-primary transition-[width] data-indeterminate:w-full data-indeterminate:animate-pulse",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ProgressIndicatorPrimitive>) => (
+  <ProgressIndicatorPrimitive
+    className={cx(
+      "block h-full bg-primary transition-[width] data-indeterminate:w-full data-indeterminate:animate-pulse",
+      className,
+    )}
+    {...props}
+  />
+);
 
 export { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator };

@@ -5,15 +5,17 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { SidebarHeader, SidebarTrigger } from "@/components/ui/sidebar";
 
-function webmcpStatus(webmcp: boolean | null) {
-  if (webmcp === null) return "";
+const webmcpStatus = (webmcp: boolean | null) => {
+  if (webmcp === null) {
+    return "";
+  }
   return webmcp ? "WebMCP tools registered" : "No WebMCP in this browser";
-}
+};
 
-function LabHeader() {
+const LabHeader = () => {
   const { state, actions, meta } = useLab();
   return (
-    <SidebarHeader role="banner" data-agent-hidden className="justify-between px-3">
+    <SidebarHeader data-agent-hidden className="justify-between px-3">
       <div className="flex min-w-0 items-center gap-2">
         <SidebarTrigger label="Toggle experiments" />
         <h1 className="truncate font-semibold">{meta.experiment.name}</h1>
@@ -25,11 +27,13 @@ function LabHeader() {
         <ThemeToggle />
         <Hint label="Toggle panel" shortcut="mod+j">
           <Button
-            variant="toolbar"
+            variant="outline"
             size="icon"
             aria-label="Toggle panel"
             aria-expanded={state.panelOpen}
-            onClick={actions.togglePanel}
+            onClick={() => {
+              actions.togglePanel();
+            }}
           >
             <TerminalWindowIcon aria-hidden />
           </Button>
@@ -38,6 +42,6 @@ function LabHeader() {
       </div>
     </SidebarHeader>
   );
-}
+};
 
 export { LabHeader };

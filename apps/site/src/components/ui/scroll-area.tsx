@@ -9,80 +9,72 @@ import {
 } from "@ui-sdk/react/scroll-area";
 import { cx } from "@/lib/cx";
 
-function ScrollArea({ className, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive>) {
-  return <ScrollAreaPrimitive className={cx("relative overflow-hidden", className)} {...props} />;
-}
+const ScrollArea = ({ className, ...props }: React.ComponentProps<typeof ScrollAreaPrimitive>) => (
+  <ScrollAreaPrimitive className={cx("relative overflow-hidden", className)} {...props} />
+);
 
-function ScrollAreaViewport({
+const ScrollAreaViewport = ({
   className,
   ...props
-}: React.ComponentProps<typeof ScrollAreaViewportPrimitive>) {
-  return (
-    <ScrollAreaViewportPrimitive
-      className={cx(
-        "size-full rounded-[inherit] outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ScrollAreaViewportPrimitive>) => (
+  <ScrollAreaViewportPrimitive
+    className={cx(
+      "size-full rounded-[inherit] outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ScrollAreaContent({
+const ScrollAreaContent = ({
   className,
   ...props
-}: React.ComponentProps<typeof ScrollAreaContentPrimitive>) {
-  return <ScrollAreaContentPrimitive className={cx("", className)} {...props} />;
-}
+}: React.ComponentProps<typeof ScrollAreaContentPrimitive>) => (
+  <ScrollAreaContentPrimitive className={cx("", className)} {...props} />
+);
 
-function ScrollAreaScrollbar({
+const ScrollAreaScrollbar = ({
   className,
   ...props
-}: React.ComponentProps<typeof ScrollAreaScrollbarPrimitive>) {
-  return (
-    <ScrollAreaScrollbarPrimitive
-      className={cx(
-        "flex touch-none p-px opacity-0 transition-opacity select-none data-visible:opacity-100 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:w-2.5",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ScrollAreaScrollbarPrimitive>) => (
+  <ScrollAreaScrollbarPrimitive
+    className={cx(
+      "flex touch-none p-px opacity-0 transition-opacity select-none data-visible:opacity-100 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:w-2.5",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ScrollAreaThumb({
+const ScrollAreaThumb = ({
   className,
   ...props
-}: React.ComponentProps<typeof ScrollAreaThumbPrimitive>) {
-  return (
-    <ScrollAreaThumbPrimitive
-      className={cx("relative flex-1 rounded-none bg-border", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ScrollAreaThumbPrimitive>) => (
+  <ScrollAreaThumbPrimitive
+    className={cx("relative flex-1 rounded-none bg-border", className)}
+    {...props}
+  />
+);
 
-function ScrollAreaCorner({
+const ScrollAreaCorner = ({
   className,
   ...props
-}: React.ComponentProps<typeof ScrollAreaCornerPrimitive>) {
-  return <ScrollAreaCornerPrimitive className={cx("", className)} {...props} />;
-}
+}: React.ComponentProps<typeof ScrollAreaCornerPrimitive>) => (
+  <ScrollAreaCornerPrimitive className={cx("", className)} {...props} />
+);
 
-function ScrollAreaScrollToEnd({
+const ScrollAreaScrollToEnd = ({
   className,
   ...props
-}: React.ComponentProps<typeof ScrollAreaScrollToEndPrimitive>) {
-  return (
-    <ScrollAreaScrollToEndPrimitive
-      className={cx(
-        "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background px-2.5 text-sm font-medium transition-[color,background-color,box-shadow] ease-out select-none motion-reduce:transition-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ScrollAreaScrollToEndPrimitive>) => (
+  <ScrollAreaScrollToEndPrimitive
+    className={cx(
+      "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background px-2.5 text-sm font-medium transition-[color,background-color,box-shadow] ease-out select-none motion-reduce:transition-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  />
+);
 
 export {
   ScrollArea,

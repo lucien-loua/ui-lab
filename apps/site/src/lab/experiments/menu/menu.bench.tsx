@@ -16,19 +16,18 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from "@/components/ui/menu";
+import { wait } from "@/lib/wait";
 
 const saveDelay = 600;
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function MenuBench({ settings, confirm, onChange }: BenchProps) {
+const MenuBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [outcome, setOutcome] = useState("Nothing yet");
   const [grid, setGrid] = useState(false);
   const [sort, setSort] = useState("name");
 
   return (
     // A sheet covers the window from its own viewport, which the lab's panels would paint over.
-    <div className="flex w-72 flex-col items-start gap-6 [&_[data-slot=menu-viewport]]:z-50">
+    <div className="flex w-72 flex-col items-start gap-6 **:data-[slot=menu-viewport]:z-50">
       <Menu
         onOpenChange={(_, details) => {
           onChange(details);
@@ -52,13 +51,24 @@ function MenuBench({ settings, confirm, onChange }: BenchProps) {
           >
             Duplicate
           </MenuItem>
-          <MenuItem disabled={settings.archived} onSelect={() => setOutcome("Archived")}>
+          <MenuItem
+            disabled={settings.archived}
+            onSelect={() => {
+              setOutcome("Archived");
+            }}
+          >
             Archive
           </MenuItem>
           <MenuSub>
             <MenuSubTrigger>Share</MenuSubTrigger>
             <MenuSubContent>
-              <MenuItem onSelect={() => setOutcome("Link emailed")}>Email link</MenuItem>
+              <MenuItem
+                onSelect={() => {
+                  setOutcome("Link emailed");
+                }}
+              >
+                Email link
+              </MenuItem>
             </MenuSubContent>
           </MenuSub>
           <MenuSeparator />
@@ -92,7 +102,13 @@ function MenuBench({ settings, confirm, onChange }: BenchProps) {
             </MenuRadioItem>
           </MenuRadioGroup>
           <MenuSeparator />
-          <MenuItem destructive data-agent-confirm={confirm} onSelect={() => setOutcome("Deleted")}>
+          <MenuItem
+            destructive
+            data-agent-confirm={confirm}
+            onSelect={() => {
+              setOutcome("Deleted");
+            }}
+          >
             Delete
           </MenuItem>
         </MenuContent>
@@ -100,6 +116,6 @@ function MenuBench({ settings, confirm, onChange }: BenchProps) {
       <Result label="Outcome" value={outcome} />
     </div>
   );
-}
+};
 
 export { MenuBench };

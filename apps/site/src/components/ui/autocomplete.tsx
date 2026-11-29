@@ -19,196 +19,166 @@ import {
 } from "@ui-sdk/react/autocomplete";
 import { cx } from "@/lib/cx";
 
-function AutocompleteLabel({
+const AutocompleteLabel = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteLabelPrimitive>) {
-  return (
-    <AutocompleteLabelPrimitive
-      className={cx(
-        "flex items-center gap-2 text-sm leading-none font-medium select-none data-disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteLabelPrimitive>) => (
+  <AutocompleteLabelPrimitive
+    className={cx(
+      "flex items-center gap-2 text-sm leading-none font-medium select-none data-disabled:opacity-50",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function AutocompleteInput({
+const AutocompleteInput = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteInputPrimitive>) {
-  return (
-    <AutocompleteInputPrimitive
-      className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteInputPrimitive>) => (
+  <AutocompleteInputPrimitive
+    className={cx(
+      "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function AutocompleteTrigger({
+const AutocompleteTrigger = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteTriggerPrimitive>) {
-  return (
-    <AutocompleteTriggerPrimitive
-      className={cx(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteTriggerPrimitive>) => (
+  <AutocompleteTriggerPrimitive
+    className={cx(
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function AutocompleteClear({
+const AutocompleteClear = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteClearPrimitive>) {
-  return (
-    <AutocompleteClearPrimitive
-      className={cx(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteClearPrimitive>) => (
+  <AutocompleteClearPrimitive
+    className={cx(
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function AutocompleteArrow({
+const AutocompleteArrow = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteArrowPrimitive>) {
-  return (
-    <AutocompleteArrowPrimitive
-      className={cx("size-2 rotate-45 bg-popover", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteArrowPrimitive>) => (
+  <AutocompleteArrowPrimitive className={cx("size-2 rotate-45 bg-popover", className)} {...props} />
+);
 
-function AutocompleteList({
+const AutocompleteList = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteListPrimitive>) {
-  return <AutocompleteListPrimitive className={cx("flex flex-col", className)} {...props} />;
-}
+}: React.ComponentProps<typeof AutocompleteListPrimitive>) => (
+  <AutocompleteListPrimitive className={cx("flex flex-col", className)} {...props} />
+);
 
-function AutocompleteItem({
+const AutocompleteItem = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteItemPrimitive>) {
-  return (
-    <AutocompleteItemPrimitive
-      className={cx(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteItemPrimitive>) => (
+  <AutocompleteItemPrimitive
+    className={cx(
+      "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function AutocompleteItemIcon({
+const AutocompleteItemIcon = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteItemIconPrimitive>) {
-  return (
-    <AutocompleteItemIconPrimitive className={cx("text-muted-foreground", className)} {...props} />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteItemIconPrimitive>) => (
+  <AutocompleteItemIconPrimitive className={cx("text-muted-foreground", className)} {...props} />
+);
 
-function AutocompleteItemText({
+const AutocompleteItemText = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteItemTextPrimitive>) {
-  return <AutocompleteItemTextPrimitive className={cx("truncate", className)} {...props} />;
-}
+}: React.ComponentProps<typeof AutocompleteItemTextPrimitive>) => (
+  <AutocompleteItemTextPrimitive className={cx("truncate", className)} {...props} />
+);
 
-function AutocompleteGroup({
+const AutocompleteGroup = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteGroupPrimitive>) {
-  return <AutocompleteGroupPrimitive className={cx("", className)} {...props} />;
-}
+}: React.ComponentProps<typeof AutocompleteGroupPrimitive>) => (
+  <AutocompleteGroupPrimitive className={cx("", className)} {...props} />
+);
 
-function AutocompleteGroupLabel({
+const AutocompleteGroupLabel = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteGroupLabelPrimitive>) {
-  return (
-    <AutocompleteGroupLabelPrimitive
-      className={cx("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteGroupLabelPrimitive>) => (
+  <AutocompleteGroupLabelPrimitive
+    className={cx("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
+    {...props}
+  />
+);
 
-function AutocompleteSeparator({
+const AutocompleteSeparator = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteSeparatorPrimitive>) {
-  return (
-    <AutocompleteSeparatorPrimitive
-      className={cx("-mx-1 my-1 h-px bg-border", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteSeparatorPrimitive>) => (
+  <AutocompleteSeparatorPrimitive
+    className={cx("-mx-1 my-1 h-px bg-border", className)}
+    {...props}
+  />
+);
 
-function AutocompleteEmpty({
+const AutocompleteEmpty = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteEmptyPrimitive>) {
-  return (
-    <AutocompleteEmptyPrimitive
-      className={cx("py-6 text-center text-sm text-muted-foreground empty:hidden", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteEmptyPrimitive>) => (
+  <AutocompleteEmptyPrimitive
+    className={cx("py-6 text-center text-sm text-muted-foreground empty:hidden", className)}
+    {...props}
+  />
+);
 
-function AutocompleteStatus({
+const AutocompleteStatus = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteStatusPrimitive>) {
-  return (
-    <AutocompleteStatusPrimitive
-      className={cx(
-        "px-1.5 py-1 text-xs font-medium text-muted-foreground empty:hidden",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteStatusPrimitive>) => (
+  <AutocompleteStatusPrimitive
+    className={cx("px-1.5 py-1 text-xs font-medium text-muted-foreground empty:hidden", className)}
+    {...props}
+  />
+);
 
-function Autocomplete(props: React.ComponentProps<typeof AutocompletePrimitive>) {
-  return <AutocompletePrimitive {...props} />;
-}
+const Autocomplete = (props: React.ComponentProps<typeof AutocompletePrimitive>) => (
+  <AutocompletePrimitive {...props} />
+);
 
-function AutocompleteItems(props: React.ComponentProps<typeof AutocompleteItemsPrimitive>) {
-  return <AutocompleteItemsPrimitive {...props} />;
-}
+const AutocompleteItems = (props: React.ComponentProps<typeof AutocompleteItemsPrimitive>) => (
+  <AutocompleteItemsPrimitive {...props} />
+);
 
-function AutocompleteContent({
+const AutocompleteContent = ({
   className,
   ...props
-}: React.ComponentProps<typeof AutocompleteContentPrimitive>) {
-  return (
-    <AutocompleteContentPrimitive
-      className={cx(
-        "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto scrollbar-none p-1",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof AutocompleteContentPrimitive>) => (
+  <AutocompleteContentPrimitive
+    className={cx(
+      "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto scrollbar-none p-1",
+      className,
+    )}
+    {...props}
+  />
+);
 
 export {
   AutocompleteLabel,

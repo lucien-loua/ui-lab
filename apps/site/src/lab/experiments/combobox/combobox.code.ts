@@ -1,9 +1,9 @@
 import type { Settings } from "@/lab/types";
 import { frameworks } from "@/lab/experiments/combobox/combobox.bench";
 
-const indent = (text: string, spaces: number) => text.replace(/^(?=.)/gm, " ".repeat(spaces));
+const indent = (text: string, spaces: number) => text.replaceAll(/^(?=.)/gmu, " ".repeat(spaces));
 
-function comboboxCode(settings: Settings) {
+const comboboxCode = (settings: Settings) => {
   const root = [
     settings.multiple && "multiple",
     settings.items && "items={frameworks}",
@@ -89,7 +89,7 @@ ${parts.map((part) => `  ${part},`).join("\n")}
 } from "@/components/ui/combobox";
 
 const frameworks = [
-${frameworks.map((f) => `  { value: "${f.value}", label: "${f.label}"${f.disabled ? ", disabled: true" : ""} },`).join("\n")}
+${frameworks.map((f) => `  { value: "${f.value}", label: "${f.label}"${f.disabled === true ? ", disabled: true" : ""} },`).join("\n")}
 ];
 
 const labelOf = (value: string) =>
@@ -104,6 +104,6 @@ ${indent(body, 4)}
 
 export { FrameworkCombobox };
 `;
-}
+};
 
 export { comboboxCode };

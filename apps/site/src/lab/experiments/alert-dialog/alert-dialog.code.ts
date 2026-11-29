@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function alertDialogCode(settings: Settings) {
+const alertDialogCode = (settings: Settings) => {
   const root = [
     "open={open}",
     settings.locked && "dismissible={false}",
@@ -87,6 +87,6 @@ ${close.map((line) => `                ${line}`).join("\n")}
 
 export { DeleteProject };
 `;
-}
+};
 
 export { alertDialogCode };

@@ -4,18 +4,16 @@ import { Input } from "@/components/ui/input";
 import { Switch, SwitchThumb } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 
-function SwitchField({ label, name }: { label: string; name: string }) {
-  return (
-    <Field className="flex-row items-center justify-between">
-      <FieldLabel>{label}</FieldLabel>
-      <Switch name={name}>
-        <SwitchThumb />
-      </Switch>
-    </Field>
-  );
-}
+const SwitchField = ({ label, name }: { label: string; name: string }) => (
+  <Field className="flex-row items-center justify-between">
+    <FieldLabel>{label}</FieldLabel>
+    <Switch name={name}>
+      <SwitchThumb />
+    </Switch>
+  </Field>
+);
 
-function TabsBench({ settings, confirm, onChange }: BenchProps) {
+const TabsBench = ({ settings, confirm, onChange }: BenchProps) => {
   const keepMounted = !settings.unmount;
   return (
     <Tabs
@@ -66,6 +64,6 @@ function TabsBench({ settings, confirm, onChange }: BenchProps) {
       </TabsPanel>
     </Tabs>
   );
-}
+};
 
 export { TabsBench };

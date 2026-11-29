@@ -7,7 +7,10 @@ const icons: Record<string, string> = {
   board: "KanbanIcon",
 };
 
-function segmentedControlCode(settings: Settings) {
+const attributes = (lines: (string | false | undefined)[]) =>
+  lines.map((line) => `          ${line}`).join("\n");
+
+const segmentedControlCode = (settings: Settings) => {
   const locks = [settings.groupDisabled && "disabled", settings.readOnly && "readOnly"].filter(
     Boolean,
   );
@@ -24,8 +27,6 @@ function segmentedControlCode(settings: Settings) {
         ]
       : ["onValueChange={setView}"]),
   ].filter(Boolean);
-  const attributes = (lines: (string | false | undefined)[]) =>
-    lines.map((line) => `          ${line}`).join("\n");
   const items = views
     .map(
       ({ value, label }) =>
@@ -83,6 +84,6 @@ ${density}
 
 export { ViewOptions };
 `;
-}
+};
 
 export { segmentedControlCode };

@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function buttonCode(settings: Settings) {
+const buttonCode = (settings: Settings) => {
   const props = [
     "disabled={!ready}",
     !settings.unfocusable && "focusableWhenDisabled",
@@ -11,7 +11,7 @@ function buttonCode(settings: Settings) {
   const failure = settings.fails
     ? `      setStatus("Couldn't publish. Try again.");
       throw new Error("Couldn't publish");`
-    : "      setStatus(`Published ${title.trim()}`);";
+    : `      setStatus(\`Published \${title.trim()}\`);`;
 
   return `import { UploadSimpleIcon } from "@phosphor-icons/react";
 import { useId, useState } from "react";
@@ -59,6 +59,6 @@ ${failure}
 
 export { PublishForm };
 `;
-}
+};
 
 export { buttonCode };

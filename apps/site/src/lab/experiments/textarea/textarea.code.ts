@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function textareaCode(settings: Settings) {
+const textareaCode = (settings: Settings) => {
   const area = [
     "value={message}",
     "required",
@@ -57,6 +57,6 @@ ${area.map((line) => `          ${String(line)}`).join("\n")}
 
 export { FeedbackForm };
 `;
-}
+};
 
 export { textareaCode };

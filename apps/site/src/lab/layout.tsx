@@ -8,7 +8,7 @@ import { InspectorSidebar } from "@/lab/inspector/inspector-sidebar";
 import { BottomPanel } from "@/lab/panel/bottom-panel";
 
 // The layout only. Each part reads what it needs from the LabProvider around it.
-function LabLayout() {
+const LabLayout = () => {
   const { actions, meta } = useLab();
   return (
     <SidebarProvider>
@@ -20,7 +20,9 @@ function LabLayout() {
           controller={meta.rows}
           autoSaveId="lab-rows"
           snapPoints={[25, 50, 75]}
-          onLayoutCommit={actions.syncPanel}
+          onLayoutCommit={() => {
+            actions.syncPanel();
+          }}
           className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
         >
           <ResizablePanel id="lab-main" minSize="160px">
@@ -41,6 +43,6 @@ function LabLayout() {
       <InspectorSidebar />
     </SidebarProvider>
   );
-}
+};
 
 export { LabLayout };

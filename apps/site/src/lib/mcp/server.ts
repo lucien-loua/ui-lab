@@ -2,7 +2,7 @@ import { createMcpHandler } from "@/lib/mcp/framework";
 import { addComponent } from "@/lib/mcp/prompts";
 import { getComponent, getSetup, listComponents } from "@/lib/mcp/tools";
 
-const instructions = `A personal lab of ui-sdk components for React, styled like shadcn with Tailwind CSS 4.
+const instructions = `UI Lab: ready-to-copy ui-sdk components, styled with Tailwind CSS 4 and tried with AI agents.
 
 To add a component to an app:
 1. Call get_setup once for the styles, helpers and packages every component relies on.

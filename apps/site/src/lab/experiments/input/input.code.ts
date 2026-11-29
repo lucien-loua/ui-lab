@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function inputCode(settings: Settings) {
+const inputCode = (settings: Settings) => {
   const field = [
     'name="website"',
     'className="w-72"',
@@ -50,6 +50,6 @@ ${input.map((line) => `          ${line}`).join("\n")}
 
 export { WebsiteField };
 `;
-}
+};
 
 export { inputCode };

@@ -1,18 +1,30 @@
 import { Hint } from "@/components/layout/hint";
 import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
+import { z } from "zod";
 import type { Run } from "@/lab/console/runs";
 
 // One line that tells runs apart: what was asked of which component.
-function describe({ mode, source }: Run) {
+const stepsSchema = z.array(
+  z.object({
+    ref: z.string().optional(),
+    action: z.string().optional(),
+    args: z.array(z.unknown()).optional(),
+  }),
+);
+
+const describe = ({ mode, source }: Run) => {
   const value: unknown = JSON.parse(source);
-  if (mode === "query" || !Array.isArray(value)) return JSON.stringify(value);
-  return (value as { ref?: string; action?: string; args?: unknown[] }[])
+  const steps = stepsSchema.safeParse(value);
+  if (mode === "query" || !steps.success) {
+    return JSON.stringify(value);
+  }
+  return steps.data
     .map((step) => `${step.ref}.${step.action}(${JSON.stringify(step.args ?? []).slice(1, -1)})`)
     .join(" → ");
-}
+};
 
-function History({
+const History = ({
   runs,
   selected,
   disabled,
@@ -26,7 +38,7 @@ function History({
   onOpen: (run: Run) => void;
   onReplay: (run: Run) => void;
   onClear: () => void;
-}) {
+}) => {
   if (runs.length === 0) {
     return <p className="p-3 text-xs text-muted-foreground">Runs you make are listed here.</p>;
   }
@@ -46,7 +58,9 @@ function History({
               <button
                 type="button"
                 aria-current={run.id === selected || undefined}
-                onClick={() => onOpen(run)}
+                onClick={() => {
+                  onOpen(run);
+                }}
                 className="flex min-w-0 flex-1 items-center gap-2 px-3 py-1.5 text-start outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-current:bg-muted"
               >
                 <span className="shrink-0 text-muted-foreground">{time}</span>
@@ -66,7 +80,9 @@ function History({
                   className="aria-disabled:opacity-50"
                   aria-disabled={disabled || undefined}
                   aria-label={`Replay ${text} from ${time}`}
-                  onClick={() => onReplay(run)}
+                  onClick={() => {
+                    onReplay(run);
+                  }}
                 >
                   <ArrowClockwiseIcon aria-hidden />
                 </Button>
@@ -77,6 +93,6 @@ function History({
       </ol>
     </div>
   );
-}
+};
 
 export { History };

@@ -1,47 +1,56 @@
 import { existsSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 import { z } from "zod";
 
 import { experiments } from "@/lab/experiments";
 import { collect, components } from "@/lib/mcp/catalog";
-import { createMcpHandler, defineTool } from "@/lib/mcp/framework";
+import { createMcpHandler, defineTool, defineToolWithoutInput } from "@/lib/mcp/framework";
 import { features, handleMcpRequest } from "@/lib/mcp/server";
 
 const url = "http://localhost:4000/mcp";
 
-async function connect(handle = handleMcpRequest) {
+const connect = async (handle = handleMcpRequest) => {
   const client = new Client({ name: "test", version: "1.0.0" });
   await client.connect(
     new StreamableHTTPClientTransport(new URL(url), {
-      fetch: (input, init) => handle(new Request(input, init)),
+      fetch: async (input, init) => await handle(new Request(input, init)),
     }),
   );
   return client;
-}
+};
 
-async function call(name: string, args?: Record<string, unknown>, handle = handleMcpRequest) {
+const textContent = z.object({ text: z.string() });
+
+const call = async (name: string, args?: Record<string, unknown>, handle = handleMcpRequest) => {
   const client = await connect(handle);
   const result = await client.callTool({ name, arguments: args });
   await client.close();
-  const [content] = result.content as { text: string }[];
+  const [content] = z.tuple([textContent]).parse(result.content);
   return { text: content.text, isError: result.isError === true };
-}
+};
 
 const example = createMcpHandler({
   name: "example",
   version: "1.0.0",
   instructions: "Greets.",
   features: [
-    defineTool({ name: "ping", title: "Ping", description: "Answers.", run: () => "pong" }),
+    defineToolWithoutInput({
+      name: "ping",
+      title: "Ping",
+      description: "Answers.",
+      run: () => "pong",
+    }),
     defineTool({
       name: "greet",
       title: "Greet",
       description: "Greets someone.",
       input: { who: z.string() },
       run: ({ who }) => {
-        if (!who) throw new Error("Nobody to greet.");
+        if (who === "") {
+          throw new Error("Nobody to greet.");
+        }
         return `Hello ${who}`;
       },
     }),
@@ -49,68 +58,76 @@ const example = createMcpHandler({
 });
 
 describe("MCP framework", () => {
-  test("describes each feature, for pages that list them", () => {
-    expect(features.map(({ kind, name }) => `${kind} ${name}`)).toEqual([
+  it("describes each feature, for pages that list them", () => {
+    expect(features.map(({ kind, name }) => `${kind} ${name}`)).toStrictEqual([
       "tool list_components",
       "tool get_component",
       "tool get_setup",
       "prompt add_component",
     ]);
-    expect(features.every((feature) => feature.description)).toBe(true);
+    const undescribed = features.filter((feature) => feature.description === "");
+    expect(undescribed).toStrictEqual([]);
   });
 
-  test("announces the server and marks its tools read-only", async () => {
+  it("announces the server and marks its tools read-only", async () => {
     const client = await connect(example);
     const { tools } = await client.listTools();
     expect(client.getServerVersion()?.name).toBe("example");
     expect(client.getInstructions()).toBe("Greets.");
-    expect(tools.map((tool) => tool.name)).toEqual(["ping", "greet"]);
-    expect(tools.every((tool) => tool.annotations?.readOnlyHint)).toBe(true);
+    expect(tools.map((tool) => tool.name)).toStrictEqual(["ping", "greet"]);
+    const writing = tools.filter((tool) => tool.annotations?.readOnlyHint !== true);
+    expect(writing).toStrictEqual([]);
   });
 
-  test("runs tools with and without an input", async () => {
-    expect((await call("ping", undefined, example)).text).toBe("pong");
-    expect((await call("greet", { who: "Ada" }, example)).text).toBe("Hello Ada");
+  it("runs tools with and without an input", async () => {
+    const pong = await call("ping", undefined, example);
+    const greeting = await call("greet", { who: "Ada" }, example);
+    expect(pong.text).toBe("pong");
+    expect(greeting.text).toBe("Hello Ada");
   });
 
-  test("turns what a tool throws into a tool error", async () => {
-    expect(await call("greet", { who: "" }, example)).toEqual({
+  it("turns what a tool throws into a tool error", async () => {
+    await expect(call("greet", { who: "" }, example)).resolves.toStrictEqual({
       text: "Nobody to greet.",
       isError: true,
     });
   });
 
-  test("refuses an input of the wrong shape", async () => {
+  it("refuses an input of the wrong shape", async () => {
     const result = await call("greet", { who: 1 }, example);
-    expect(result.isError).toBe(true);
+    expect(result).toMatchObject({ isError: true });
     expect(result.text).toContain("who");
   });
 
-  test("answers concurrent calls", async () => {
+  it("answers concurrent calls", async () => {
     const results = await Promise.all(
-      Array.from({ length: 8 }, () => call("ping", undefined, example)),
+      Array.from({ length: 8 }, async () => await call("ping", undefined, example)),
     );
-    expect(results.every((result) => result.text === "pong")).toBe(true);
+    expect(results.map((result) => result.text)).toStrictEqual(
+      Array.from({ length: 8 }, () => "pong"),
+    );
   });
 
-  test.each(["GET", "DELETE"])("refuses %s", async (method) => {
-    expect((await example(new Request(url, { method }))).status).toBe(405);
+  it.each(["GET", "DELETE"])("refuses %s", async (method) => {
+    const response = await example(new Request(url, { method }));
+    expect(response.status).toBe(405);
   });
 
-  test("refuses another site's page", async () => {
+  it("refuses another site's page", async () => {
     const request = new Request(url, {
       method: "POST",
       headers: { origin: "https://example.com" },
     });
-    expect((await example(request)).status).toBe(403);
+    const response = await example(request);
+    expect(response.status).toBe(403);
   });
 });
 
 describe("MCP tools", () => {
-  test("offers three tools and says where to start", async () => {
+  it("offers three tools and says where to start", async () => {
     const client = await connect();
     const { tools } = await client.listTools();
-    expect(tools.map((tool) => tool.name)).toEqual([
+    expect(tools.map((tool) => tool.name)).toStrictEqual([
       "list_components",
       "get_component",
       "get_setup",
@@ -119,18 +136,18 @@ describe("MCP tools", () => {
     expect(client.getInstructions()).toContain("Never file an issue without the person's yes");
   });
 
-  test("separates experiments from wrappers", async () => {
+  it("separates experiments from wrappers", async () => {
     const { text } = await call("list_components");
     expect(text).toContain("combobox: experimented");
     expect(text).toContain("tooltip: wrapper only");
   });
 
-  test("gives an experiment's files, usage and notes", async () => {
-    const { text, isError } = await call("get_component", {
+  it("gives an experiment's files, usage and notes", async () => {
+    const result = await call("get_component", {
       id: "combobox",
       settings: ["multiple", "confirm"],
     });
-    expect(isError).toBe(false);
+    expect(result).toMatchObject({ isError: false });
     for (const part of [
       "### src/components/ui/combobox.tsx",
       "### src/lib/cx.ts",
@@ -139,13 +156,14 @@ describe("MCP tools", () => {
       "<ComboboxChips>",
       "data-agent-confirm",
       "## Notes",
-    ])
-      expect(text).toContain(part);
+    ]) {
+      expect(result.text).toContain(part);
+    }
     const unchecked = await call("get_component", { id: "tabs" });
     expect(unchecked.text).not.toContain("## Checked in a browser");
   });
 
-  test("keeps what was checked in a browser apart from the tested notes", async () => {
+  it("keeps what was checked in a browser apart from the tested notes", async () => {
     const { text } = await call("get_component", { id: "dialog" });
     const notes = text.indexOf("## Notes");
     const browser = text.indexOf("## Checked in a browser");
@@ -154,7 +172,12 @@ describe("MCP tools", () => {
     expect(text.slice(browser)).toContain("not by a test");
   });
 
-  test("says when a component was never tried", async () => {
+  it("ships the calendar with the date picker, which no longer re-exports its parts", async () => {
+    const { text } = await call("get_component", { id: "date-picker" });
+    expect(text).toContain("### src/components/ui/calendar.tsx");
+  });
+
+  it("says when a component was never tried", async () => {
     const { text } = await call("get_component", { id: "sidebar" });
     expect(text).toContain("Status: wrapper only");
     expect(text).toContain("### src/components/ui/drawer.tsx");
@@ -163,28 +186,29 @@ describe("MCP tools", () => {
     expect(text).not.toContain("## Examples from the ui-sdk docs");
   });
 
-  test("warns that the ui-sdk docs' examples are styled by web.css", async () => {
-    for (const id of ["drawer", "select"]) {
+  it.each(["drawer", "select"])(
+    "warns that the ui-sdk docs' %s examples are styled by web.css",
+    async (id) => {
       const { text } = await call("get_component", { id });
       const section = text.slice(text.indexOf("## Examples from the ui-sdk docs"));
       expect(section).toContain("styled by the docs site alone");
       expect(section).toContain("min-h-0 flex-1 overflow-y-auto");
       expect(section).toContain("render={<Button");
       expect(section).toContain("CaretDownIcon");
-    }
-  });
+    },
+  );
 
-  test.each([
+  it.each([
     [{ id: "stepper" }, 'No component "stepper"'],
     [{ id: "select", settings: ["wrap"] }, "Unknown settings: wrap"],
     [{ id: "tooltip", settings: ["multiple"] }, "takes no settings"],
   ])("explains what is wrong with %o", async (args, message) => {
     const result = await call("get_component", args);
-    expect(result.isError).toBe(true);
+    expect(result).toMatchObject({ isError: true });
     expect(result.text).toContain(message);
   });
 
-  test("gives the setup with every stylesheet", async () => {
+  it("gives the setup with every stylesheet", async () => {
     const { text } = await call("get_setup");
     for (const part of [
       "### src/styles/global.css",
@@ -199,79 +223,83 @@ describe("MCP tools", () => {
       "only run at build time",
       "starter page",
       'matchMedia("(prefers-color-scheme: dark)")',
-    ])
+    ]) {
       expect(text).toContain(part);
+    }
   });
 
-  test("gives every experiment with all its settings", async () => {
-    for (const { id } of experiments) {
-      const component = components.find((candidate) => candidate.id === id);
-      const settings = component?.settings.map((setting) => setting.key);
-      expect((await call("get_component", { id, settings })).isError).toBe(false);
-    }
+  it.each(experiments.map(({ id }) => id))("gives %s with all its settings", async (id) => {
+    const component = components.find((candidate) => candidate.id === id);
+    const settings = component?.settings.map((setting) => setting.key);
+    const result = await call("get_component", { id, settings });
+    expect(result).toMatchObject({ isError: false });
   });
 });
 
-async function prompt(args: Record<string, string>) {
+const prompt = async (args: Record<string, string>) => {
   const client = await connect();
   const { messages } = await client.getPrompt({ name: "add_component", arguments: args });
   await client.close();
-  return (messages[0].content as { text: string }).text;
-}
+  const [message] = messages;
+  return textContent.parse(message?.content).text;
+};
 
 describe("add_component prompt", () => {
-  test("is offered with its arguments", async () => {
+  it("is offered with its arguments", async () => {
     const client = await connect();
     const { prompts } = await client.listPrompts();
-    expect(prompts.map((item) => item.name)).toEqual(["add_component"]);
-    expect(prompts[0].arguments?.map((item) => [item.name, item.required])).toEqual([
+    expect(prompts.map((item) => item.name)).toStrictEqual(["add_component"]);
+    expect(prompts[0].arguments?.map((item) => [item.name, item.required])).toStrictEqual([
       ["id", true],
       ["settings", false],
     ]);
   });
 
-  test("completes a component's id", async () => {
+  it("completes a component's id", async () => {
     const client = await connect();
     const { completion } = await client.complete({
       ref: { type: "ref/prompt", name: "add_component" },
       argument: { name: "id", value: "com" },
     });
-    expect(completion.values).toEqual(["combobox", "command"]);
+    expect(completion.values).toStrictEqual(["combobox", "command"]);
   });
 
-  test("completes the last setting key of the chosen component", async () => {
+  it("completes the last setting key of the chosen component", async () => {
     const client = await connect();
-    const complete = async (value: string, id = "select") =>
-      (
-        await client.complete({
-          ref: { type: "ref/prompt", name: "add_component" },
-          argument: { name: "settings", value },
-          context: { arguments: { id } },
-        })
-      ).completion.values;
-    expect(await complete("mul")).toEqual(["multiple"]);
-    expect(await complete("multiple,re")).toEqual(["multiple,readOnly", "multiple,required"]);
-    expect(await complete("required, re")).toEqual(["required,readOnly"]);
-    expect(await complete("mul", "tooltip")).toEqual([]);
+    const complete = async (value: string, id = "select") => {
+      const { completion } = await client.complete({
+        ref: { type: "ref/prompt", name: "add_component" },
+        argument: { name: "settings", value },
+        context: { arguments: { id } },
+      });
+      return completion.values;
+    };
+    await expect(complete("mul")).resolves.toStrictEqual(["multiple"]);
+    await expect(complete("multiple,re")).resolves.toStrictEqual([
+      "multiple,readOnly",
+      "multiple,required",
+    ]);
+    await expect(complete("required, re")).resolves.toStrictEqual(["required,readOnly"]);
+    await expect(complete("mul", "tooltip")).resolves.toStrictEqual([]);
   });
 
-  test("passes the settings on to the tool call", async () => {
+  it("passes the settings on to the tool call", async () => {
     const text = await prompt({ id: "combobox", settings: "multiple, confirm" });
     expect(text).toContain('{"id":"combobox","settings":["multiple","confirm"]}');
     expect(text).toContain("usage code");
   });
 
-  test("asks before reporting a ui-sdk bug", async () => {
-    expect(await prompt({ id: "select" })).toContain(
+  it("asks before reporting a ui-sdk bug", async () => {
+    await expect(prompt({ id: "select" })).resolves.toContain(
       "offer to report it; file nothing before I say yes",
     );
   });
 
-  test("warns about a component the lab never tried", async () => {
-    expect(await prompt({ id: "tooltip" })).toContain("hasn't tried this component");
+  it("warns about a component the lab never tried", async () => {
+    await expect(prompt({ id: "tooltip" })).resolves.toContain("hasn't tried this component");
   });
 
-  test.each([
+  it.each([
     [{ id: "stepper" }, 'No component "stepper"'],
     [{ id: "select", settings: "wrap" }, "Unknown settings: wrap"],
   ])("refuses %o", async (args, message) => {
@@ -280,10 +308,11 @@ describe("add_component prompt", () => {
 });
 
 describe("MCP catalog", () => {
-  test("resolves every component and finds its docs page", () => {
-    for (const { id, path, docs } of components) {
-      expect(() => collect([path]), id).not.toThrow();
-      if (docs) expect(existsSync(docs), docs).toBe(true);
-    }
+  it("resolves every component and finds its docs page", () => {
+    expect(() => components.map(({ path }) => collect([path]))).not.toThrow();
+    const missing = components.flatMap(({ docs }) =>
+      docs !== undefined && !existsSync(docs) ? [docs] : [],
+    );
+    expect(missing).toStrictEqual([]);
   });
 });

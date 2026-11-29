@@ -1,8 +1,9 @@
 import { useLab } from "@/lab/context";
+import { readRequest } from "@/lab/console/request";
+import type { Request } from "@/lab/console/request";
 import { Hint } from "@/components/layout/hint";
 import { PlayIcon, BracketsCurlyIcon, ClockIcon } from "@phosphor-icons/react";
 import { announce } from "@ui-sdk/core";
-import type { AgentStep } from "@ui-sdk/react/agent";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRef, useState } from "react";
 import { CodeBlock } from "@/components/code/code-block";
@@ -26,7 +27,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { History } from "@/lab/console/history";
-import { useRuns, type Example, type Mode, type Query, type Run } from "@/lab/console/runs";
+import { isMode, useRuns } from "@/lab/console/runs";
+import type { Example, Mode, Run } from "@/lab/console/runs";
 import { useWide } from "@/lib/use-wide";
 
 const format = (example: Example) =>
@@ -34,14 +36,18 @@ const format = (example: Example) =>
 
 const modeOf = (example: Example): Mode => ("steps" in example ? "act" : "query");
 
-function firstSource(examples: Example[], mode: Mode) {
+const firstSource = (examples: Example[], mode: Mode) => {
   const example = examples.find((item) => modeOf(item) === mode);
   return example ? format(example) : "";
-}
+};
 
-function Status({ run, running }: { run: Run | null; running: boolean }) {
-  if (running) return <p className="text-muted-foreground">Running…</p>;
-  if (!run) return <p className="text-muted-foreground">No run yet</p>;
+const Status = ({ run, running }: { run: Run | null; running: boolean }) => {
+  if (running) {
+    return <p className="text-muted-foreground">Running…</p>;
+  }
+  if (!run) {
+    return <p className="text-muted-foreground">No run yet</p>;
+  }
   return (
     <>
       <p
@@ -53,13 +59,15 @@ function Status({ run, running }: { run: Run | null; running: boolean }) {
       <p className="text-muted-foreground tabular-nums">
         {run.mode} · {run.count} · {run.duration} ms
       </p>
-      {run.error && <p className="w-full text-destructive">{run.error}</p>}
+      {run.error !== undefined && run.error !== "" && (
+        <p className="w-full text-destructive">{run.error}</p>
+      )}
     </>
   );
-}
+};
 
 // Fills the editor. It reads "Custom" once the text matches no example.
-function ExamplePicker({
+const ExamplePicker = ({
   examples,
   source,
   needs,
@@ -69,7 +77,7 @@ function ExamplePicker({
   source: string;
   needs: (example: Example) => string;
   onPick: (example: Example) => void;
-}) {
+}) => {
   const current = examples.find((example) => format(example) === source);
   return (
     <Select
@@ -77,7 +85,9 @@ function ExamplePicker({
       value={current?.label ?? null}
       onValueChange={(label) => {
         const example = examples.find((item) => item.label === label);
-        if (example) onPick(example);
+        if (example) {
+          onPick(example);
+        }
       }}
       placeholder="Custom"
     >
@@ -101,9 +111,9 @@ function ExamplePicker({
       </SelectContent>
     </Select>
   );
-}
+};
 
-function AgentConsole() {
+const AgentConsole = () => {
   const { state, actions, meta } = useLab();
   const { experiment } = meta;
   const { examples } = experiment;
@@ -120,6 +130,7 @@ function AgentConsole() {
   const [problem, setProblem] = useState("");
   const [running, setRunning] = useState(false);
   const busy = useRef(false);
+  const runButton = useRef<HTMLButtonElement>(null);
   const source = drafts[mode];
 
   const edit = (next: Mode, text: string) => {
@@ -128,18 +139,17 @@ function AgentConsole() {
     setProblem("");
   };
 
-  const send = async (kind: Mode, input: unknown) => {
-    if (kind === "act") {
-      const result = await actions.act(input as AgentStep[]);
-      const sent = Array.isArray(input) ? input.length : 0;
+  const send = async (request: Request) => {
+    if (request.kind === "act") {
+      const result = await actions.act(request.steps);
       return {
         ok: result.ok,
-        count: `${result.steps?.length ?? 0}/${sent} steps`,
+        count: `${result.steps?.length ?? 0}/${request.steps.length} steps`,
         error: result.error?.message,
         result,
       };
     }
-    const result = await actions.query(input as Query);
+    const result = await actions.query(request.query);
     const failed = "error" in result;
     return {
       ok: !failed,
@@ -151,7 +161,9 @@ function AgentConsole() {
 
   const run = async (kind: Mode, text: string) => {
     // The shortcut doesn't go through the button's disabled state.
-    if (busy.current) return;
+    if (busy.current) {
+      return;
+    }
     setProblem("");
     let input: unknown;
     try {
@@ -160,13 +172,19 @@ function AgentConsole() {
       setProblem(error instanceof Error ? error.message : "Not valid JSON.");
       return;
     }
+    const checked = readRequest(kind, input);
+    if ("problem" in checked) {
+      setProblem(checked.problem);
+      return;
+    }
     busy.current = true;
     setRunning(true);
     setView("result");
     const at = Date.now();
     const start = performance.now();
+    let failure: string | undefined;
     try {
-      const outcome = await send(kind, input);
+      const outcome = await send(checked.request);
       const done: Run = {
         id: `${at}-${Math.random().toString(36).slice(2, 7)}`,
         mode: kind,
@@ -179,14 +197,23 @@ function AgentConsole() {
       history.add(done);
       announce([done.ok ? "ok" : "failed", done.count, done.error].filter(Boolean).join(", "));
     } catch (error) {
-      setProblem(error instanceof Error ? error.message : "The bridge refused this input.");
-    } finally {
-      busy.current = false;
-      setRunning(false);
+      failure = error instanceof Error ? error.message : "The bridge refused this input.";
+    }
+    busy.current = false;
+    setRunning(false);
+    if (failure !== undefined) {
+      setProblem(failure);
     }
   };
 
-  useShortcut("mod+enter", () => void run(mode, source), { description: "Run the console input" });
+  // The shortcut presses the Run button, so both start a run the same way.
+  useShortcut(
+    "mod+enter",
+    () => {
+      runButton.current?.click();
+    },
+    { description: "Run the console input" },
+  );
 
   return (
     <div className="flex h-full flex-col">
@@ -197,8 +224,10 @@ function AgentConsole() {
           className="shrink-0"
           value={mode}
           onValueChange={(value) => {
-            if (!value) return;
-            setMode(value as Mode);
+            if (!isMode(value)) {
+              return;
+            }
+            setMode(value);
             setProblem("");
           }}
         >
@@ -214,8 +243,8 @@ function AgentConsole() {
           <ExamplePicker
             examples={examples.filter((example) => modeOf(example) === mode)}
             source={source}
-            needs={(example) => {
-              return [true, false]
+            needs={(example) =>
+              [true, false]
                 .map((on) => {
                   const labels = Object.entries(example.settings ?? {})
                     .filter(([, value]) => value === on)
@@ -227,20 +256,28 @@ function AgentConsole() {
                     ? ` Turns ${on ? "on" : "off"} ${labels.join(", ")}.`
                     : "";
                 })
-                .join("");
-            }}
+                .join("")
+            }
             onPick={(example) => {
-              if (example.settings)
+              if (example.settings) {
                 actions.setSetup({
                   settings: { ...state.settings, ...example.settings },
                   width: state.width,
                 });
+              }
               edit(mode, format(example));
             }}
           />
         </div>
         <Hint label={mode === "act" ? "Run the steps" : "Run the query"} shortcut="mod+enter">
-          <Button disabled={running} focusableWhenDisabled onClick={() => void run(mode, source)}>
+          <Button
+            ref={runButton}
+            disabled={running}
+            focusableWhenDisabled
+            onClick={async () => {
+              await run(mode, source);
+            }}
+          >
             <PlayIcon aria-hidden weight="fill" data-icon="inline-start" />
             Run
           </Button>
@@ -260,7 +297,9 @@ function AgentConsole() {
             <CodeEditor
               lang="json"
               value={source}
-              onValueChange={(text) => setDrafts((all) => ({ ...all, [mode]: text }))}
+              onValueChange={(text) => {
+                setDrafts((all) => ({ ...all, [mode]: text }));
+              }}
             />
             {problem && <FieldError className="border-t px-3 py-1.5">{problem}</FieldError>}
           </Field>
@@ -269,7 +308,11 @@ function AgentConsole() {
         <ResizablePanel id="console-result" minSize={20} className="overflow-hidden">
           <Tabs
             value={view}
-            onValueChange={(value) => value && setView(value)}
+            onValueChange={(value) => {
+              if (value !== null && value !== "") {
+                setView(value);
+              }
+            }}
             className="h-full gap-0"
           >
             <TabsList aria-label="Output" className="m-1 shrink-0">
@@ -330,7 +373,9 @@ function AgentConsole() {
                   edit(past.mode, past.source);
                   void run(past.mode, past.source);
                 }}
-                onClear={history.clear}
+                onClear={() => {
+                  history.clear();
+                }}
               />
             </TabsPanel>
           </Tabs>
@@ -338,6 +383,6 @@ function AgentConsole() {
       </Resizable>
     </div>
   );
-}
+};
 
 export { AgentConsole };

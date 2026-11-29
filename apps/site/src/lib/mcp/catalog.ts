@@ -11,22 +11,27 @@ const modules = import.meta.glob<string>(
 
 const sources = new Map(Object.entries(modules).map(([path, code]) => [path.slice(1), code]));
 
-type Component = {
+interface Component {
   id: string;
   path: string;
   docs?: string;
   experiment?: Experiment;
   settings: Control[];
-};
+  // Files it is used with but doesn't import.
+  uses: string[];
+}
 
 // Built from other components, so ui-sdk has no page for it.
 const undocumented = new Set(["sidebar"]);
 
+// A date picker's popup is built from the calendar's parts, which the app imports from the calendar.
+const usedWith: Record<string, string[]> = { "date-picker": ["src/components/ui/calendar.tsx"] };
+
 const rtl = { key: "rtl", label: 'dir="rtl"', description: "Reads right to left." };
 
 const components: Component[] = [...sources.keys()]
-  .flatMap((path) => /^src\/components\/ui\/(.+)\.tsx$/.exec(path)?.[1] ?? [])
-  .sort()
+  .flatMap((path) => /^src\/components\/ui\/(?<id>.+)\.tsx$/u.exec(path)?.groups?.id ?? [])
+  .toSorted()
   .map((id) => {
     const experiment = experiments.find((candidate) => candidate.id === id);
     return {
@@ -37,6 +42,7 @@ const components: Component[] = [...sources.keys()]
         : `node_modules/@ui-sdk/react/docs/components/${id}.md`,
       experiment,
       settings: experiment ? [...experiment.controls, ...guards, rtl] : [],
+      uses: usedWith[id] ?? [],
     };
   });
 
@@ -45,12 +51,14 @@ const versions: Record<string, string> = {
   ...manifest.dependencies,
 };
 
-function resolve(specifier: string) {
+const resolve = (specifier: string) => {
   const base = specifier.replace("@/", "src/");
   const path = [`${base}.tsx`, `${base}.ts`].find((candidate) => sources.has(candidate));
-  if (!path) throw new Error(`The MCP catalog doesn't hold ${specifier}.`);
+  if (path === undefined) {
+    throw new Error(`The MCP catalog doesn't hold ${specifier}.`);
+  }
   return path;
-}
+};
 
 const packageName = (specifier: string) =>
   specifier
@@ -58,35 +66,48 @@ const packageName = (specifier: string) =>
     .slice(0, specifier.startsWith("@") ? 2 : 1)
     .join("/");
 
-function collect(entries: string[], extraPackages: string[] = []) {
+const collect = (entries: string[], extraPackages: string[] = []) => {
   const paths = new Set(entries);
   const packages = new Set(extraPackages);
+  const files: { path: string; code: string }[] = [];
   // A Set's iteration also visits what is added during it.
   for (const path of paths) {
     const code = sources.get(path);
-    if (code === undefined) throw new Error(`The MCP catalog doesn't hold ${path}.`);
+    if (code === undefined) {
+      throw new Error(`The MCP catalog doesn't hold ${path}.`);
+    }
+    files.push({ path, code });
     const imports = path.endsWith(".css")
-      ? /^@import "([^"]+)"/gm
-      : /^(?:import|export)\s(?:[^"']*?\sfrom\s)?["']([^"']+)["']/gm;
-    for (const [, specifier] of code.matchAll(imports)) {
-      if (specifier.startsWith("@/")) paths.add(resolve(specifier));
-      else if (specifier.startsWith("./")) {
-        paths.add(path.replace(/[^/]+$/, specifier.slice(2)));
-      } else packages.add(packageName(specifier));
+      ? /^@import "(?<specifier>[^"]+)"/gmu
+      : /^(?:import|export)\s(?:[^"']*?\sfrom\s)?["'](?<specifier>[^"']+)["']/gmu;
+    for (const { groups } of code.matchAll(imports)) {
+      const specifier = groups?.specifier;
+      if (specifier === undefined) {
+        continue;
+      }
+      if (specifier.startsWith("@/")) {
+        paths.add(resolve(specifier));
+      } else if (specifier.startsWith("./")) {
+        paths.add(path.replace(/[^/]+$/u, specifier.slice(2)));
+      } else {
+        packages.add(packageName(specifier));
+      }
     }
   }
   return {
-    files: [...paths].map((path) => ({ path, code: sources.get(path)! })),
+    files,
     packages: [...packages]
       .filter((name) => name !== "react" && name !== "react-dom")
-      .sort()
+      .toSorted()
       .map((name) => {
         const version = versions[name];
-        if (!version) throw new Error(`package.json doesn't list ${name}.`);
+        if (!version) {
+          throw new Error(`package.json doesn't list ${name}.`);
+        }
         return `${name}@${version}`;
       }),
   };
-}
+};
 
 export { collect, components, resolve };
 export type { Component };

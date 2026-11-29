@@ -6,19 +6,25 @@ declare global {
 }
 globalThis.__UI_SDK_STRICT__ = true;
 
+const doNothing = () => {
+  // jsdom has no layout, popovers or scrolling: there is nothing to do.
+};
+const noRects: DOMRect[] = [];
+const emptyRects = Object.assign(noRects, { item: (): DOMRect | null => null });
+
 // jsdom lacks these, and popups need them to open.
-HTMLElement.prototype.showPopover = function () {};
-HTMLElement.prototype.hidePopover = function () {};
+HTMLElement.prototype.showPopover = doNothing;
+HTMLElement.prototype.hidePopover = doNothing;
 Element.prototype.getAnimations = () => [];
-Element.prototype.scrollIntoView = function () {};
+Element.prototype.scrollIntoView = doNothing;
 Element.prototype.checkVisibility = () => true;
-Element.prototype.getClientRects = () => [] as unknown as DOMRectList;
+Element.prototype.getClientRects = () => emptyRects;
 document.elementFromPoint = () => null;
 document.elementsFromPoint = () => [];
 globalThis.ResizeObserver ??= class {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
+  observe = doNothing;
+  unobserve = doNothing;
+  disconnect = doNothing;
 };
 document.head.append(
   Object.assign(document.createElement("style"), {

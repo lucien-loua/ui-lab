@@ -1,25 +1,23 @@
 import { SparkleIcon } from "@phosphor-icons/react";
 import { CopyButton } from "@/components/code/copy-button";
-import { logos } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 
-function PromptIcon({ className }: { className?: string }) {
-  return <SparkleIcon aria-hidden weight="fill" className={className} />;
-}
+const PromptIcon = ({ className }: { className?: string }) => (
+  <SparkleIcon aria-hidden weight="fill" className={className} />
+);
 
 // A list of one stays on its line, so every snippet fits the same height.
-function json(value: unknown) {
-  return JSON.stringify(value, null, 2).replace(/\[\s+("[^"]*")\s+\]/g, "[$1]");
-}
+const json = (value: unknown) =>
+  JSON.stringify(value, null, 2).replaceAll(/\[\s+(?<item>"[^"]*")\s+\]/gu, "[$<item>]");
 
-function clients(url: string) {
-  return [
-    {
-      id: "prompt",
-      name: "Prompt",
-      Icon: PromptIcon,
-      step: "Not sure? Paste this into your coding agent, in your app.",
-      text: `Connect this project to UI Lab, an MCP server that shares ui-sdk components.
+const clients = (url: string) => [
+  {
+    id: "prompt",
+    name: "Prompt",
+    Icon: PromptIcon,
+    step: "Not sure? Paste this into your coding agent, in your app.",
+    text: `Connect this project to UI Lab, an MCP server that shares ui-sdk components.
 
 Name: ui-lab
 URL: ${url}
@@ -28,46 +26,45 @@ Transport: Streamable HTTP, no sign-in
 1. Add it to this project's MCP configuration, the way your coding agent does it. Keep the servers already there.
 2. Tell me if I have to restart you or approve the server.
 3. Once its tools are available, call list_components and ask me which one to add.`,
-    },
-    {
-      id: "claude-code",
-      name: "Claude Code",
-      Icon: logos.claudeCode,
-      step: "Run in your app’s folder.",
-      text: `claude mcp add --transport http ui-lab ${url}`,
-    },
-    {
-      id: "cursor",
-      name: "Cursor",
-      Icon: logos.cursor,
-      step: "Add to .cursor/mcp.json in your app.",
-      text: json({ mcpServers: { "ui-lab": { url } } }),
-    },
-    {
-      id: "vs-code",
-      name: "VS Code",
-      Icon: logos.vsCode,
-      step: "Add to .mcp.json at your app’s root.",
-      text: json({ mcpServers: { "ui-lab": { type: "http", url, tools: ["*"] } } }),
-    },
-    {
-      id: "codex",
-      name: "Codex",
-      Icon: logos.codex,
-      step: "Add to .codex/config.toml in your app, once the project is trusted.",
-      text: `[mcp_servers.ui-lab]\nurl = "${url}"`,
-    },
-    {
-      id: "other",
-      name: "Others",
-      Icon: logos.mcp,
-      step: "Add a Streamable HTTP server with this URL. It needs no sign-in.",
-      text: url,
-    },
-  ];
-}
+  },
+  {
+    id: "claude-code",
+    name: "Claude Code",
+    Icon: Logo.ClaudeCode,
+    step: "Run in your app’s folder.",
+    text: `claude mcp add --transport http ui-lab ${url}`,
+  },
+  {
+    id: "cursor",
+    name: "Cursor",
+    Icon: Logo.Cursor,
+    step: "Add to .cursor/mcp.json in your app.",
+    text: json({ mcpServers: { "ui-lab": { url } } }),
+  },
+  {
+    id: "vs-code",
+    name: "VS Code",
+    Icon: Logo.VsCode,
+    step: "Add to .mcp.json at your app’s root.",
+    text: json({ mcpServers: { "ui-lab": { type: "http", url, tools: ["*"] } } }),
+  },
+  {
+    id: "codex",
+    name: "Codex",
+    Icon: Logo.Codex,
+    step: "Add to .codex/config.toml in your app, once the project is trusted.",
+    text: `[mcp_servers.ui-lab]\nurl = "${url}"`,
+  },
+  {
+    id: "other",
+    name: "Others",
+    Icon: Logo.Mcp,
+    step: "Add a Streamable HTTP server with this URL. It needs no sign-in.",
+    text: url,
+  },
+];
 
-function ConnectAgent({ url }: { url: string }) {
+const ConnectAgent = ({ url }: { url: string }) => {
   const list = clients(url);
   return (
     <Tabs
@@ -107,6 +104,6 @@ function ConnectAgent({ url }: { url: string }) {
       ))}
     </Tabs>
   );
-}
+};
 
 export { ConnectAgent };

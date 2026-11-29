@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function sliderCode(settings: Settings) {
+const sliderCode = (settings: Settings) => {
   const shared = [settings.disabled && "disabled", settings.readOnly && "readOnly"].filter(Boolean);
   const lines = (props: (string | false | undefined)[]) =>
     [...shared, ...props]
@@ -39,10 +39,10 @@ function Preferences() {
           "defaultValue={50}",
           settings.step && "step={10}",
           ...cancel,
-          "onValueCommit={(value) => setSaved(`Volume ${String(value)}`)}",
+          `onValueCommit={(value) => setSaved(\`Volume \${String(value)}\`)}`,
         ])}
         >
-          <SliderValue className="absolute end-0 top-0 leading-none" />
+          <SliderValue className="absolute inset-e-0 top-0 leading-none" />
           <SliderControl>
             <SliderTrack>
               <SliderIndicator />
@@ -62,10 +62,10 @@ function Preferences() {
           'locale="en-US"',
           'format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}',
           ...cancel,
-          'onValueCommit={(value) => setSaved(`Budget ${[value].flat().join(" to ")}`)}',
+          `onValueCommit={(value) => setSaved(\`Budget \${[value].flat().join(" to ")}\`)}`,
         ])}
         >
-          <SliderValue className="absolute end-0 top-0 leading-none" />
+          <SliderValue className="absolute inset-e-0 top-0 leading-none" />
           <SliderControl>
             <SliderTrack>
               <SliderIndicator />
@@ -85,6 +85,6 @@ function Preferences() {
 
 export { Preferences };
 `;
-}
+};
 
 export { sliderCode };

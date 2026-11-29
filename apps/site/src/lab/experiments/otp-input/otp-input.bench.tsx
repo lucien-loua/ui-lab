@@ -9,7 +9,7 @@ import {
   OTPInputSlot,
 } from "@/components/ui/otp-input";
 
-function OtpInputBench({ settings, confirm, onChange }: BenchProps) {
+const OtpInputBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [complete, setComplete] = useState(false);
   return (
     <Field
@@ -25,7 +25,9 @@ function OtpInputBench({ settings, confirm, onChange }: BenchProps) {
         readOnly={settings.readOnly}
         name="code"
         onValueChange={(value, details) => {
-          if (!onChange(details)) return;
+          if (!onChange(details)) {
+            return;
+          }
           setComplete(value.length === 6);
         }}
       >
@@ -47,6 +49,6 @@ function OtpInputBench({ settings, confirm, onChange }: BenchProps) {
       {settings.invalid && <FieldError match>That code has expired.</FieldError>}
     </Field>
   );
-}
+};
 
 export { OtpInputBench };

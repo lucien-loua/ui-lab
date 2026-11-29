@@ -6,12 +6,12 @@ import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui
 import { AgentConsole } from "@/lab/console/agent-console";
 import { Journal } from "@/lab/panel/journal";
 
-function BottomPanel() {
+const BottomPanel = () => {
   const { state, actions } = useLab();
   return (
     <Tabs
       defaultValue="console"
-      role="region"
+      render={<section />}
       aria-label="Panel"
       data-agent-hidden
       className="h-full gap-0"
@@ -32,7 +32,14 @@ function BottomPanel() {
           </TabsTab>
         </TabsList>
         <Hint label="Close panel" shortcut="mod+j">
-          <Button size="icon" variant="ghost" aria-label="Close panel" onClick={actions.closePanel}>
+          <Button
+            size="icon"
+            variant="ghost"
+            aria-label="Close panel"
+            onClick={() => {
+              actions.closePanel();
+            }}
+          >
             <XIcon aria-hidden />
           </Button>
         </Hint>
@@ -46,6 +53,6 @@ function BottomPanel() {
       </TabsPanel>
     </Tabs>
   );
-}
+};
 
 export { BottomPanel };

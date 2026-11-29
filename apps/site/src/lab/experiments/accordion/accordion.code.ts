@@ -1,8 +1,18 @@
 import type { Settings } from "@/lab/types";
 
-function accordionCode(settings: Settings) {
+const section = (attributes: string, title: string, content: string) =>
+  `      <AccordionItem ${attributes}>
+        <AccordionHeader>
+          <AccordionTrigger>${title}</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>
+${content}
+        </AccordionPanel>
+      </AccordionItem>`;
+
+const accordionCode = (settings: Settings) => {
   const root = [
-    'role="group"',
+    "render={<fieldset />}",
     'aria-label="Account settings"',
     'defaultValue={["profile"]}',
     settings.multiple && "multiple",
@@ -25,15 +35,6 @@ function accordionCode(settings: Settings) {
   ]
     .filter(Boolean)
     .join(" ");
-  const section = (attributes: string, title: string, content: string) =>
-    `      <AccordionItem ${attributes}>
-        <AccordionHeader>
-          <AccordionTrigger>${title}</AccordionTrigger>
-        </AccordionHeader>
-        <AccordionPanel>
-${content}
-        </AccordionPanel>
-      </AccordionItem>`;
 
   return `import {
   Accordion,
@@ -83,6 +84,6 @@ ${section(
 
 export { AccountSettings };
 `;
-}
+};
 
 export { accordionCode };

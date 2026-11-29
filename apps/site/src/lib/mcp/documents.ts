@@ -1,5 +1,6 @@
 import type { Settings } from "@/lab/types";
-import { collect, resolve, type Component } from "@/lib/mcp/catalog";
+import { collect, resolve } from "@/lib/mcp/catalog";
+import type { Component } from "@/lib/mcp/catalog";
 
 const block = (language: string, code: string) => `\`\`\`${language}\n${code.trimEnd()}\n\`\`\``;
 
@@ -7,7 +8,7 @@ const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 
 const fileBlocks = (files: { path: string; code: string }[]) =>
   files
-    .map(({ path, code }) => `### ${path}\n\n${block(path.split(".").at(-1)!, code)}`)
+    .map(({ path, code }) => `### ${path}\n\n${block(path.split(".").at(-1) ?? "", code)}`)
     .join("\n\n");
 
 const themeScript = `<script>
@@ -24,7 +25,7 @@ const fromTheDocs = list([
   'Their layout attributes, like `data-slot="stack"`, `"row"`, `"hint"`, `"grip"` and `"scroll"`, are styled by the docs site alone, and their `data-variant="solid"` and `"destructive"` by `@ui-sdk/core/web.css`, which this lab doesn\'t use. Here both render unstyled: lay out with Tailwind classes instead, like `flex flex-col gap-2` for a stack, `flex justify-end gap-2` for a row, and `min-h-0 flex-1 overflow-y-auto` for a scroll area. A decorative grip is an `aria-hidden` div with DrawerHandle\'s classes: `mx-auto h-1 w-24 shrink-0 rounded-full bg-muted`.',
   'For a button variant, render the lab\'s Button in the part, like `<DialogClose render={<Button variant="outline" />}>`. Get it with get_component `{"id":"button"}`.',
   "Their icons come from `lucide-react`; this lab uses `@phosphor-icons/react`. Most names match, like `XIcon` and `CheckIcon`, but not all: lucide's `ChevronDownIcon` is Phosphor's `CaretDownIcon`. Other ui-sdk parts an example imports, like Field or Input, belong to that example only: add them when the app needs them, from this lab.",
-  'An icon-only part, like a Close button, needs an `aria-label` and a place: `render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}` puts it in the top corner of a dialog with `p-4`.',
+  'An icon-only part, like a Close button, needs an `aria-label` and a place: `render={<Button variant="ghost" size="icon-sm" className="absolute inset-e-3 top-3" />}` puts it in the top corner of a dialog with `p-4`.',
 ]);
 
 const viteConfig = `import { fileURLToPath, URL } from "node:url";
@@ -34,7 +35,7 @@ import tailwindcss from "@tailwindcss/vite";
 plugins: [tailwindcss()],
 resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },`;
 
-function setupDocument() {
+const setupDocument = () => {
   const { files, packages } = collect(
     ["src/styles/global.css", "src/lib/cx.ts"],
     ["@ui-sdk/core", "@ui-sdk/react", "@tailwindcss/vite"],
@@ -78,23 +79,26 @@ ${list([
 ])}
 
 ${block("html", themeScript)}`;
-}
+};
 
-function componentDocument(
-  { id, path, docs, experiment, settings: available }: Component,
+const componentDocument = (
+  { id, path, docs, experiment, settings: available, uses }: Component,
   settings: Settings,
-) {
+) => {
   const usage = experiment?.code(settings);
   // The usage code may need a component or a package the wrapper doesn't.
-  const imported = [...(usage ?? "").matchAll(/from "(@\/[^"]+)"/g)].map((match) =>
-    resolve(match[1]),
+  const imported = [...(usage ?? "").matchAll(/from "(?<specifier>@\/[^"]+)"/gu)].flatMap(
+    ({ groups }) => {
+      const specifier = groups?.specifier;
+      return specifier === undefined ? [] : [resolve(specifier)];
+    },
   );
   const { files, packages } = collect(
-    [path, ...imported],
+    [path, ...uses, ...imported],
     [
       "@ui-sdk/core",
       "@ui-sdk/react",
-      ...(usage?.includes("@phosphor-icons/react") ? ["@phosphor-icons/react"] : []),
+      ...(usage?.includes("@phosphor-icons/react") === true ? ["@phosphor-icons/react"] : []),
     ],
   );
   const sections = [
@@ -102,11 +106,11 @@ function componentDocument(
     experiment
       ? "Status: experimented. The notes below are verified by the lab's tests, in jsdom."
       : "Status: wrapper only. It is styled, but its behaviour hasn't been tried in the lab.",
-    docs && `ui-sdk docs, in the app once the packages are installed: ${docs}`,
+    docs !== undefined && `ui-sdk docs, in the app once the packages are installed: ${docs}`,
     `## Packages\n\n${list(packages)}`,
     `## Files\n\n${fileBlocks(files)}`,
-    usage && `## Usage\n\n${block("tsx", usage)}`,
-    docs && `## Examples from the ui-sdk docs\n\n${fromTheDocs}`,
+    usage !== undefined && `## Usage\n\n${block("tsx", usage)}`,
+    docs !== undefined && `## Examples from the ui-sdk docs\n\n${fromTheDocs}`,
     experiment && `## Notes\n\n${list(experiment.notes)}`,
     experiment?.browserNotes &&
       `## Checked in a browser\n\nChecked by hand in Chromium with agent-browser, not by a test.\n\n${list(experiment.browserNotes)}`,
@@ -119,6 +123,6 @@ function componentDocument(
       )}`,
   ];
   return sections.filter(Boolean).join("\n\n");
-}
+};
 
 export { componentDocument, list, setupDocument };

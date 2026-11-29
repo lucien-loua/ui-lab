@@ -20,7 +20,7 @@ const densities = [
   { value: "roomy", label: "Roomy" },
 ];
 
-function SegmentedControlBench({ settings, confirm, onChange }: BenchProps) {
+const SegmentedControlBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [view, setView] = useState<string | null>("list");
 
   return (
@@ -33,7 +33,9 @@ function SegmentedControlBench({ settings, confirm, onChange }: BenchProps) {
           readOnly={settings.readOnly}
           data-agent-confirm={confirm}
           onValueChange={(value, details) => {
-            if (onChange(details)) setView(value);
+            if (onChange(details)) {
+              setView(value);
+            }
           }}
         >
           <SegmentedControlIndicator followHover={settings.followHover} />
@@ -69,6 +71,6 @@ function SegmentedControlBench({ settings, confirm, onChange }: BenchProps) {
       </Field>
     </div>
   );
-}
+};
 
 export { SegmentedControlBench, densities, views };

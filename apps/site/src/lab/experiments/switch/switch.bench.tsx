@@ -4,13 +4,16 @@ import type { BenchProps } from "@/lab/types";
 import { Result } from "@/lab/result";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Switch, SwitchThumb } from "@/components/ui/switch";
+import { wait } from "@/lib/wait";
 
 const saveDelay = 300;
 const slowDelay = 2000;
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const cannotCancel = () => {
+  // The app refuses a save by throwing, so there is nothing to cancel.
+};
 
-function Setting({
+const Setting = ({
   label,
   description,
   children,
@@ -18,17 +21,15 @@ function Setting({
   label: string;
   description: string;
   children: React.ReactNode;
-}) {
-  return (
-    <Field className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1">
-      <FieldLabel>{label}</FieldLabel>
-      <div className="col-start-2 row-span-2 row-start-1">{children}</div>
-      <FieldDescription>{description}</FieldDescription>
-    </Field>
-  );
-}
+}) => (
+  <Field className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1">
+    <FieldLabel>{label}</FieldLabel>
+    <div className="col-start-2 row-span-2 row-start-1">{children}</div>
+    <FieldDescription>{description}</FieldDescription>
+  </Field>
+);
 
-function SwitchBench({ settings, confirm, onChange }: BenchProps) {
+const SwitchBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [status, setStatus] = useState("Nothing yet");
 
   return (
@@ -52,11 +53,14 @@ function SwitchBench({ settings, confirm, onChange }: BenchProps) {
           readOnly={settings.readOnly}
           data-agent-confirm={confirm}
           onSave={async (checked, { source }) => {
-            if (!onChange({ source: source ?? "programmatic", cancel: () => {} }))
+            if (!onChange({ source: source ?? "programmatic", cancel: cannotCancel })) {
               throw new Error("Refused");
+            }
             setStatus("Saving");
             await wait(settings.slow ? slowDelay : saveDelay);
-            if (settings.fails) throw new Error("Couldn't save");
+            if (settings.fails) {
+              throw new Error("Couldn't save");
+            }
             setStatus(`Saved ${checked ? "on" : "off"}`);
           }}
           onSaveError={() => {
@@ -70,6 +74,6 @@ function SwitchBench({ settings, confirm, onChange }: BenchProps) {
       <Result label="Last save" value={status} />
     </div>
   );
-}
+};
 
 export { SwitchBench };

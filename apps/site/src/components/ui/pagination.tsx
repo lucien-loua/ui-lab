@@ -12,123 +12,104 @@ import {
 } from "@ui-sdk/react/pagination";
 import { cx } from "@/lib/cx";
 
-function Pagination({ className, ...props }: React.ComponentProps<typeof PaginationPrimitive>) {
-  return (
-    <PaginationPrimitive
-      className={cx("mx-auto flex w-full justify-center", className)}
-      {...props}
-    />
-  );
-}
+const Pagination = ({ className, ...props }: React.ComponentProps<typeof PaginationPrimitive>) => (
+  <PaginationPrimitive className={cx("mx-auto flex w-full justify-center", className)} {...props} />
+);
 
-function PaginationList({
+const PaginationList = ({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationListPrimitive>) {
-  return (
-    <PaginationListPrimitive className={cx("flex items-center gap-0.5", className)} {...props} />
-  );
-}
+}: React.ComponentProps<typeof PaginationListPrimitive>) => (
+  <PaginationListPrimitive className={cx("flex items-center gap-0.5", className)} {...props} />
+);
 
-function PaginationItem({
+const PaginationItem = ({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationItemPrimitive>) {
-  return <PaginationItemPrimitive className={cx("", className)} {...props} />;
-}
+}: React.ComponentProps<typeof PaginationItemPrimitive>) => (
+  <PaginationItemPrimitive className={cx("", className)} {...props} />
+);
 
-function PaginationLink({
+const PaginationLink = ({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLinkPrimitive>) {
-  return (
-    <PaginationLinkPrimitive
-      className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8 text-sm text-foreground data-current:border data-current:inset-ring-border",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof PaginationLinkPrimitive>) => (
+  <PaginationLinkPrimitive
+    className={cx(
+      "inline-flex shrink-0 items-center justify-center rounded-md transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8 text-sm text-foreground data-current:border data-current:inset-ring-border",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function PaginationFirst({
+const PaginationFirst = ({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationFirstPrimitive>) {
-  return (
-    <PaginationFirstPrimitive
-      className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof PaginationFirstPrimitive>) => (
+  <PaginationFirstPrimitive
+    className={cx(
+      "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function PaginationPrevious({
+const PaginationPrevious = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof PaginationPreviousPrimitive>) {
-  return (
-    <PaginationPreviousPrimitive
-      className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <CaretLeftIcon aria-hidden className="rtl:rotate-180" />}
-    </PaginationPreviousPrimitive>
-  );
-}
+}: React.ComponentProps<typeof PaginationPreviousPrimitive>) => (
+  <PaginationPreviousPrimitive
+    className={cx(
+      "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
+      className,
+    )}
+    {...props}
+  >
+    {children ?? <CaretLeftIcon aria-hidden className="rtl:rotate-180" />}
+  </PaginationPreviousPrimitive>
+);
 
-function PaginationNext({
+const PaginationNext = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof PaginationNextPrimitive>) {
-  return (
-    <PaginationNextPrimitive
-      className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <CaretRightIcon aria-hidden className="rtl:rotate-180" />}
-    </PaginationNextPrimitive>
-  );
-}
+}: React.ComponentProps<typeof PaginationNextPrimitive>) => (
+  <PaginationNextPrimitive
+    className={cx(
+      "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
+      className,
+    )}
+    {...props}
+  >
+    {children ?? <CaretRightIcon aria-hidden className="rtl:rotate-180" />}
+  </PaginationNextPrimitive>
+);
 
-function PaginationLast({
+const PaginationLast = ({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationLastPrimitive>) {
-  return (
-    <PaginationLastPrimitive
-      className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof PaginationLastPrimitive>) => (
+  <PaginationLastPrimitive
+    className={cx(
+      "inline-flex shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 size-8",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function PaginationEllipsis({
+const PaginationEllipsis = ({
   className,
   ...props
-}: React.ComponentProps<typeof PaginationEllipsisPrimitive>) {
-  return (
-    <PaginationEllipsisPrimitive
-      className={cx("flex size-8 items-center justify-center", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof PaginationEllipsisPrimitive>) => (
+  <PaginationEllipsisPrimitive
+    className={cx("flex size-8 items-center justify-center", className)}
+    {...props}
+  />
+);
 
 export {
   Pagination,

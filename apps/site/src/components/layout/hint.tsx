@@ -1,7 +1,7 @@
 import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@/components/ui/tooltip";
 
 // `shortcut` only shows the keys. Whoever owns the action binds them with useShortcut.
-function Hint({
+const Hint = ({
   label,
   shortcut,
   closeOnPress,
@@ -11,16 +11,14 @@ function Hint({
   shortcut?: string;
   closeOnPress?: boolean;
   children: React.ReactElement;
-}) {
-  return (
-    <Tooltip shortcut={shortcut} closeOnPress={closeOnPress}>
-      <TooltipTrigger render={children} />
-      <TooltipContent>
-        {label}
-        {shortcut && <TooltipShortcut />}
-      </TooltipContent>
-    </Tooltip>
-  );
-}
+}) => (
+  <Tooltip shortcut={shortcut} closeOnPress={closeOnPress}>
+    <TooltipTrigger render={children} />
+    <TooltipContent>
+      {label}
+      {shortcut !== undefined && shortcut !== "" && <TooltipShortcut />}
+    </TooltipContent>
+  </Tooltip>
+);
 
 export { Hint };

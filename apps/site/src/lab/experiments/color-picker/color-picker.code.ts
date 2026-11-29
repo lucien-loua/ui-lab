@@ -1,7 +1,7 @@
 import type { Settings } from "@/lab/types";
 import { initial } from "@/lab/experiments/color-picker/color-picker.bench";
 
-function colorPickerCode(settings: Settings) {
+const colorPickerCode = (settings: Settings) => {
   const props = [
     "value={value}",
     settings.inline && "inline",
@@ -31,7 +31,7 @@ function AccentColor() {
     <Field${field ? ` ${field}` : ""}>
       <FieldLabel>Accent color</FieldLabel>
       <ColorPickerPanel
-${props.map((line) => line.replace(/^/gm, "        ")).join("\n")}
+${props.map((line) => line.replaceAll(/^/gmu, "        ")).join("\n")}
       />
       <FieldDescription>Buttons and links use it.</FieldDescription>
     </Field>
@@ -40,6 +40,6 @@ ${props.map((line) => line.replace(/^/gm, "        ")).join("\n")}
 
 export { AccentColor };
 `;
-}
+};
 
 export { colorPickerCode };

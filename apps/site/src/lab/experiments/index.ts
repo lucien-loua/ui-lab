@@ -46,6 +46,6 @@ const experiments = [
   menu,
   collapsible,
   alertDialog,
-].sort((a, b) => a.name.localeCompare(b.name, "en"));
+].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

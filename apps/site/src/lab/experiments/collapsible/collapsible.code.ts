@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function collapsibleCode(settings: Settings) {
+const collapsibleCode = (settings: Settings) => {
   const root = [
     settings.disabled && "disabled",
     settings.confirm && 'data-agent-confirm="Changes the delivery options"',
@@ -41,6 +41,6 @@ function DeliveryOptions() {
 
 export { DeliveryOptions };
 `;
-}
+};
 
 export { collapsibleCode };

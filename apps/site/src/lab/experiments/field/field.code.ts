@@ -1,17 +1,21 @@
 import type { Settings } from "@/lab/types";
 
-function errors(settings: Settings) {
-  if (settings.invalid) return ["<FieldError match>This email is already taken.</FieldError>"];
-  if (settings.native) return ["<FieldError />"];
+const errors = (settings: Settings) => {
+  if (settings.invalid) {
+    return ["<FieldError match>This email is already taken.</FieldError>"];
+  }
+  if (settings.native) {
+    return ["<FieldError />"];
+  }
   return [
     '<FieldError match="valueMissing">Enter your email address.</FieldError>',
     '<FieldError match="typeMismatch">',
     "  Enter an email address like ada@example.com.",
     "</FieldError>",
   ];
-}
+};
 
-function fieldCode(settings: Settings) {
+const fieldCode = (settings: Settings) => {
   const field = [
     'name="email"',
     settings.disabled && "disabled",
@@ -62,12 +66,12 @@ import { Input } from "@/components/ui/input";
 
 function SubscribeForm() {
   return (
-${body.replace(/^/gm, "    ")}
+${body.replaceAll(/^/gmu, "    ")}
   );
 }
 
 export { SubscribeForm };
 `;
-}
+};
 
 export { fieldCode };

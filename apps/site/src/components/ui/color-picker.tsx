@@ -15,7 +15,7 @@ import {
 } from "@ui-sdk/react/color-picker";
 import { EyedropperIcon } from "@phosphor-icons/react";
 import type { ColorFormat } from "@ui-sdk/react/color";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -28,162 +28,143 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-function ColorPicker({ className, ...props }: React.ComponentProps<typeof ColorPickerPrimitive>) {
-  return <ColorPickerPrimitive className={cx("flex w-64 flex-col gap-3", className)} {...props} />;
-}
-
-function ColorPickerArea({
+const ColorPicker = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerAreaPrimitive>) {
-  return (
-    <ColorPickerAreaPrimitive
-      className={cx(
-        "relative h-40 w-full rounded-lg [background:var(--color-area-background)]",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerPrimitive>) => (
+  <ColorPickerPrimitive className={cx("flex w-64 flex-col gap-3", className)} {...props} />
+);
 
-function ColorPickerAreaCanvas({
+const ColorPickerArea = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerAreaCanvasPrimitive>) {
-  return (
-    <ColorPickerAreaCanvasPrimitive className={cx("size-full rounded-lg", className)} {...props} />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerAreaPrimitive>) => (
+  <ColorPickerAreaPrimitive
+    className={cx(
+      "relative h-40 w-full rounded-lg [background:var(--color-area-background)]",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerAreaThumb({
+const ColorPickerAreaCanvas = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerAreaThumbPrimitive>) {
-  return (
-    <ColorPickerAreaThumbPrimitive
-      className={cx(
-        "size-4 rounded-none border-2 border-transparent inset-ring-2 inset-ring-white bg-(--color-picker-color) shadow-sm ring-1 ring-black/30 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerAreaCanvasPrimitive>) => (
+  <ColorPickerAreaCanvasPrimitive className={cx("size-full rounded-lg", className)} {...props} />
+);
 
-function ColorPickerSlider({
+const ColorPickerAreaThumb = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerSliderPrimitive>) {
-  return (
-    <ColorPickerSliderPrimitive
-      className={cx(
-        "relative h-3 w-full rounded-none [background:var(--color-slider-background)]",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerAreaThumbPrimitive>) => (
+  <ColorPickerAreaThumbPrimitive
+    className={cx(
+      "size-4 rounded-none border-2 border-transparent inset-ring-2 inset-ring-white bg-(--color-picker-color) shadow-sm ring-1 ring-black/30 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerSliderThumb({
+const ColorPickerSlider = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerSliderThumbPrimitive>) {
-  return (
-    <ColorPickerSliderThumbPrimitive
-      className={cx(
-        "top-1/2 size-4 rounded-none border-2 border-transparent inset-ring-2 inset-ring-white bg-(--color-picker-color) shadow-sm ring-1 ring-black/30 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 -translate-y-1/2 translate-x-[calc(var(--color-slider-thumb-position)*-1)] rtl:translate-x-(--color-slider-thumb-position)",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerSliderPrimitive>) => (
+  <ColorPickerSliderPrimitive
+    className={cx(
+      "relative h-3 w-full rounded-none [background:var(--color-slider-background)]",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerSwatch({
+const ColorPickerSliderThumb = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerSwatchPrimitive>) {
-  return (
-    <ColorPickerSwatchPrimitive
-      className={cx(
-        "size-8 shrink-0 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/5 dark:ring-foreground/10",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerSliderThumbPrimitive>) => (
+  <ColorPickerSliderThumbPrimitive
+    className={cx(
+      "top-1/2 size-4 rounded-none border-2 border-transparent inset-ring-2 inset-ring-white bg-(--color-picker-color) shadow-sm ring-1 ring-black/30 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 -translate-y-1/2 -translate-x-(--color-slider-thumb-position) rtl:translate-x-(--color-slider-thumb-position)",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerInput({
+const ColorPickerSwatch = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerInputPrimitive>) {
-  return (
-    <ColorPickerInputPrimitive
-      className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerSwatchPrimitive>) => (
+  <ColorPickerSwatchPrimitive
+    className={cx(
+      "size-8 shrink-0 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/5 dark:ring-foreground/10",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerChannelInput({
+const ColorPickerInput = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerChannelInputPrimitive>) {
-  return (
-    <ColorPickerChannelInputPrimitive
-      className={cx(
-        "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerInputPrimitive>) => (
+  <ColorPickerInputPrimitive
+    className={cx(
+      "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerEyeDropper({
+const ColorPickerChannelInput = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerEyeDropperPrimitive>) {
-  return (
-    <ColorPickerEyeDropperPrimitive
-      className={cx(
-        "inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background text-sm font-medium transition-[color,background-color,box-shadow] ease-out select-none motion-reduce:transition-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerChannelInputPrimitive>) => (
+  <ColorPickerChannelInputPrimitive
+    className={cx(
+      "h-8 w-full min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerSwatches({
+const ColorPickerEyeDropper = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerSwatchesPrimitive>) {
-  return (
-    <ColorPickerSwatchesPrimitive className={cx("flex flex-wrap gap-2", className)} {...props} />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerEyeDropperPrimitive>) => (
+  <ColorPickerEyeDropperPrimitive
+    className={cx(
+      "inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-background text-sm font-medium transition-[color,background-color,box-shadow] ease-out select-none motion-reduce:transition-none hover:bg-muted aria-expanded:bg-muted dark:inset-ring-input dark:bg-input/30 outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function ColorPickerSwatchItem({
+const ColorPickerSwatches = ({
   className,
   ...props
-}: React.ComponentProps<typeof ColorPickerSwatchItemPrimitive>) {
-  return (
-    <ColorPickerSwatchItemPrimitive
-      className={cx(
-        "size-6 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/5 dark:ring-foreground/10 data-selected:ring-2 data-selected:ring-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof ColorPickerSwatchesPrimitive>) => (
+  <ColorPickerSwatchesPrimitive className={cx("flex flex-wrap gap-2", className)} {...props} />
+);
+
+const ColorPickerSwatchItem = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof ColorPickerSwatchItemPrimitive>) => (
+  <ColorPickerSwatchItemPrimitive
+    className={cx(
+      "size-6 rounded-md bg-(--color-picker-color) ring-1 ring-foreground/5 dark:ring-foreground/10 data-selected:ring-2 data-selected:ring-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      className,
+    )}
+    {...props}
+  />
+);
 
 const colorFormats: { label: string; value: ColorFormat }[] = [
   { label: "Hex", value: "hex" },
@@ -216,8 +197,15 @@ type ColorPickerPanelProps = Omit<
   labels?: { format?: string; color?: string; eyeDropper?: string; presets?: string };
 };
 
+const resolveLabels = (labels: ColorPickerPanelProps["labels"]) => ({
+  format: labels?.format ?? "Format",
+  color: labels?.color ?? "Color",
+  eyeDropper: labels?.eyeDropper ?? "Pick from the screen",
+  presets: labels?.presets ?? "Presets",
+});
+
 // The whole picker, in a popover by default: area, eyedropper, hue and alpha, format, value and presets.
-function ColorPickerPanel({
+const ColorPickerPanel = ({
   defaultFormat = "hex",
   formats = colorFormats,
   presets = colorPresets,
@@ -230,18 +218,19 @@ function ColorPickerPanel({
   space,
   className,
   ...props
-}: ColorPickerPanelProps) {
-  const [own] = useState(createColorPickerController);
+}: ColorPickerPanelProps) => {
+  const text = resolveLabels(labels);
+  const own = useMemo(() => createColorPickerController(), []);
   const controller = given ?? own;
   const [format, setFormat] = useState(defaultFormat);
   const [shown, setShown] = useState(value ?? defaultValue ?? "#000000");
-  const mounted = useRef(false);
+  const written = useRef(format);
   // The picker writes a new format on its next change: set the color again to rewrite it now.
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
+    if (written.current === format) {
       return;
     }
+    written.current = format;
     controller.setValue(controller.getValue());
   }, [format, controller]);
 
@@ -252,10 +241,7 @@ function ColorPickerPanel({
         <ColorPickerAreaThumb />
       </ColorPickerArea>
       <div className="flex items-center gap-2">
-        <ColorPickerEyeDropper
-          aria-label={labels?.eyeDropper ?? "Pick from the screen"}
-          className="data-unsupported:hidden"
-        >
+        <ColorPickerEyeDropper aria-label={text.eyeDropper} className="data-unsupported:hidden">
           <EyedropperIcon aria-hidden />
         </ColorPickerEyeDropper>
         <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -272,9 +258,13 @@ function ColorPickerPanel({
         <Select
           items={formats}
           value={format}
-          onValueChange={(next) => next && setFormat(next as ColorFormat)}
+          onValueChange={(next) => {
+            if (next) {
+              setFormat(next);
+            }
+          }}
         >
-          <SelectLabel className="sr-only">{labels?.format ?? "Format"}</SelectLabel>
+          <SelectLabel className="sr-only">{text.format}</SelectLabel>
           <SelectTrigger className="w-24 min-w-0 shrink-0">
             <SelectValue />
           </SelectTrigger>
@@ -287,16 +277,10 @@ function ColorPickerPanel({
             ))}
           </SelectContent>
         </Select>
-        <ColorPickerInput
-          aria-label={labels?.color ?? "Color"}
-          className="font-mono text-xs md:text-xs"
-        />
+        <ColorPickerInput aria-label={text.color} className="font-mono text-xs md:text-xs" />
       </div>
       {presets.length > 0 && (
-        <ColorPickerSwatches
-          aria-label={labels?.presets ?? "Presets"}
-          className="grid grid-cols-8 gap-2"
-        >
+        <ColorPickerSwatches aria-label={text.presets} className="grid grid-cols-8 gap-2">
           {presets.map((preset) => (
             <ColorPickerSwatchItem
               key={preset}
@@ -320,10 +304,14 @@ function ColorPickerPanel({
       className={cx(inline ? "w-80" : "w-full", className)}
       onValueChange={(next, details) => {
         onValueChange?.(next, details);
-        if (!details.canceled) setShown(next);
+        if (!details.canceled) {
+          setShown(next);
+        }
       }}
     >
-      {!inline ? (
+      {inline ? (
+        editor
+      ) : (
         <Popover>
           <PopoverTrigger className="w-full justify-start gap-2 ps-1.75 font-mono">
             <ColorPickerSwatch className="size-4" />
@@ -331,12 +319,10 @@ function ColorPickerPanel({
           </PopoverTrigger>
           <PopoverContent className="flex w-80 flex-col gap-3 p-3">{editor}</PopoverContent>
         </Popover>
-      ) : (
-        editor
       )}
     </ColorPicker>
   );
-}
+};
 
 export {
   ColorPicker,

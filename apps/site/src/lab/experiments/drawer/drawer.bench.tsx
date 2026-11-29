@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { useState } from "react";
 import type { BenchProps, Settings } from "@/lab/types";
 import { labChrome } from "@/lab/chrome";
@@ -35,10 +36,10 @@ const backdropEdges =
 // The viewport sets its inset and overflow inline, so only important classes win. Clipped, a sheet
 // that slides in or rests below the bench edge no longer covers the lab's panels.
 const viewportEdges =
-  "[&_[data-slot=drawer-viewport]]:top-[var(--bench-top,0px)]! [&_[data-slot=drawer-viewport]]:right-[var(--bench-right,0px)]! [&_[data-slot=drawer-viewport]]:bottom-[calc(var(--bench-bottom,0px)+var(--keyboard-inset,0px))]! [&_[data-slot=drawer-viewport]]:left-[var(--bench-left,0px)]! [&_[data-slot=drawer-viewport]]:overflow-hidden!";
+  "**:data-[slot=drawer-viewport]:top-[var(--bench-top,0px)]! **:data-[slot=drawer-viewport]:right-[var(--bench-right,0px)]! **:data-[slot=drawer-viewport]:bottom-[calc(var(--bench-bottom,0px)+var(--keyboard-inset,0px))]! **:data-[slot=drawer-viewport]:left-[var(--bench-left,0px)]! **:data-[slot=drawer-viewport]:overflow-hidden!";
 const liftedFooter = "translate-y-(--footer-lift)";
 
-function drawerProps(settings: Settings) {
+const drawerProps = (settings: Settings) => {
   const snaps = settings.snapPoints || settings.modalAbove;
   return {
     side: settings.bottom || snaps ? ("bottom" as const) : ("start" as const),
@@ -47,15 +48,15 @@ function drawerProps(settings: Settings) {
     modal: settings.nonModal ? false : undefined,
     dismissible: settings.locked ? false : undefined,
   };
-}
+};
 
-function DrawerBench({ settings, confirm, onChange }: BenchProps) {
+const DrawerBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [open, setOpen] = useState(false);
   const [price, setPrice] = useState<number | null>(120);
   const [draft, setDraft] = useState(price);
   const props = drawerProps(settings);
   return (
-    <div className={cx("flex w-72 flex-col gap-6", viewportEdges)}>
+    <div className={cn("flex w-72 flex-col gap-6", viewportEdges)}>
       <Field>
         <FieldLabel>Search</FieldLabel>
         <Input defaultValue="Desk lamps" />
@@ -71,9 +72,14 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
           open={open}
           persistentElements={labChrome}
           onOpenChange={(next, details) => {
-            if (!onChange(details)) return;
-            if (next) setDraft(price);
-            else if (details.returnValue === "apply") setPrice(draft);
+            if (!onChange(details)) {
+              return;
+            }
+            if (next) {
+              setDraft(price);
+            } else if (details.returnValue === "apply") {
+              setPrice(draft);
+            }
             setOpen(next);
           }}
         >
@@ -92,7 +98,9 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
                 min={0}
                 step={0.01}
                 value={draft}
-                onValueChange={(value) => setDraft(value)}
+                onValueChange={(value) => {
+                  setDraft(value);
+                }}
               >
                 <NumberInputGroup>
                   <NumberInputControl className="px-2 text-start" />
@@ -113,6 +121,6 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
       </div>
     </div>
   );
-}
+};
 
 export { DrawerBench, drawerProps };

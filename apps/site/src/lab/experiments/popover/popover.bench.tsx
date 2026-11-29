@@ -14,20 +14,24 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-function PopoverBench({ settings, confirm, onChange }: BenchProps) {
+const PopoverBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState("Nothing yet");
   const [draft, setDraft] = useState("");
 
   return (
     // A sheet covers the window from its own viewport, which the lab's panels would paint over.
-    <div className="flex w-72 flex-col items-start gap-6 [&_[data-slot=popover-viewport]]:z-50">
+    <div className="flex w-72 flex-col items-start gap-6 **:data-[slot=popover-viewport]:z-50">
       <Popover
         open={open}
         dismissible={!settings.locked}
         onOpenChange={(next, details) => {
-          if (!onChange(details)) return;
-          if (next) setDraft("");
+          if (!onChange(details)) {
+            return;
+          }
+          if (next) {
+            setDraft("");
+          }
           setOpen(next);
         }}
       >
@@ -48,7 +52,13 @@ function PopoverBench({ settings, confirm, onChange }: BenchProps) {
           >
             <Field>
               <FieldLabel>Note</FieldLabel>
-              <Input required value={draft} onValueChange={(value) => setDraft(value)} />
+              <Input
+                required
+                value={draft}
+                onValueChange={(value) => {
+                  setDraft(value);
+                }}
+              />
               <FieldError match="valueMissing">Write a note first.</FieldError>
             </Field>
             <div className="flex justify-end gap-2" data-agent-confirm={confirm}>
@@ -61,6 +71,6 @@ function PopoverBench({ settings, confirm, onChange }: BenchProps) {
       <Result label="Last saved" value={saved} />
     </div>
   );
-}
+};
 
 export { PopoverBench };

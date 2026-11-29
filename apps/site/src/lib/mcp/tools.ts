@@ -1,9 +1,9 @@
 import { components } from "@/lib/mcp/catalog";
 import { componentDocument, list, setupDocument } from "@/lib/mcp/documents";
-import { defineTool } from "@/lib/mcp/framework";
+import { defineTool, defineToolWithoutInput } from "@/lib/mcp/framework";
 import { componentId, findComponent, readSettings, settingKeys } from "@/lib/mcp/validation";
 
-const listComponents = defineTool({
+const listComponents = defineToolWithoutInput({
   name: "list_components",
   title: "List components",
   description: "Lists the lab's components and whether each one has been experimented with.",
@@ -27,7 +27,7 @@ const getComponent = defineTool({
   },
 });
 
-const getSetup = defineTool({
+const getSetup = defineToolWithoutInput({
   name: "get_setup",
   title: "Get the setup",
   description: "Returns the requirements, packages, styles and helpers every component relies on.",

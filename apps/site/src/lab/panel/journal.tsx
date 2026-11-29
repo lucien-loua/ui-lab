@@ -18,17 +18,19 @@ const filters = [
 ];
 
 // ui-sdk names how a person acted (mouse, keyboard, touch, virtual); the rest isn't a person.
-function actor(source: string) {
-  if (source === "agent") return "agent";
+const actor = (source: string) => {
+  if (source === "agent") {
+    return "agent";
+  }
   return ["app", "lab", "programmatic"].includes(source) ? "app" : "person";
-}
+};
 
 const describe = ({ time, source, text, change }: Entry) =>
   change
     ? `${time} ${source} ${change.component} ${change.key}: ${change.previous} → ${change.value} (${change.reason})`
     : `${time} ${source} ${text}`;
 
-function Row({ entry }: { entry: Entry }) {
+const Row = ({ entry }: { entry: Entry }) => {
   const { change } = entry;
   return (
     <tr className="border-b align-top hover:bg-muted/60">
@@ -62,9 +64,9 @@ function Row({ entry }: { entry: Entry }) {
       )}
     </tr>
   );
-}
+};
 
-function Journal() {
+const Journal = () => {
   const { state, actions } = useLab();
   const { journal } = state;
   const [filter, setFilter] = useState("all");
@@ -76,7 +78,11 @@ function Journal() {
         <SegmentedControl
           aria-label="Show changes from"
           value={filter}
-          onValueChange={(value) => value && setFilter(value)}
+          onValueChange={(value) => {
+            if (value !== null && value !== "") {
+              setFilter(value);
+            }
+          }}
         >
           <SegmentedControlIndicator />
           {filters.map((item) => (
@@ -92,7 +98,9 @@ function Journal() {
               variant="ghost"
               className="aria-disabled:opacity-50"
               aria-disabled={journal.length === 0 || undefined}
-              onClick={actions.clearJournal}
+              onClick={() => {
+                actions.clearJournal();
+              }}
             >
               Clear
             </Button>
@@ -127,6 +135,6 @@ function Journal() {
       </div>
     </div>
   );
-}
+};
 
 export { Journal };

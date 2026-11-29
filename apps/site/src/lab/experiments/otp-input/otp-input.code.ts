@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function otpInputCode(settings: Settings) {
+const otpInputCode = (settings: Settings) => {
   const field = [
     "w-fit",
     settings.invalid && "invalid",
@@ -64,6 +64,6 @@ ${root.map((line) => `        ${line}`).join("\n")}
 
 export { VerificationCode };
 `;
-}
+};
 
 export { otpInputCode };

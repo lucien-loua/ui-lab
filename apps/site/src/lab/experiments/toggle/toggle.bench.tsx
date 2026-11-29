@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import {
   PushPinIcon,
   TextAlignCenterIcon,
@@ -10,7 +11,6 @@ import {
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
 import { Toggle, ToggleGroup, ToggleIcon } from "@/components/ui/toggle";
-import { cx } from "@/lib/cx";
 
 const formats = [
   { value: "bold", label: "Bold", icon: TextBIcon, style: "font-bold" },
@@ -24,7 +24,7 @@ const alignments = [
   { value: "end", label: "Align end", icon: TextAlignRightIcon, style: "text-end" },
 ];
 
-function ToggleBench({ settings, confirm, onChange }: BenchProps) {
+const ToggleBench = ({ settings, confirm, onChange }: BenchProps) => {
   // Underline starts pressed, so disabling it shows that nobody can release it.
   const [format, setFormat] = useState(["underline"]);
   const [alignment, setAlignment] = useState(["start"]);
@@ -44,7 +44,9 @@ function ToggleBench({ settings, confirm, onChange }: BenchProps) {
           disabled={settings.groupDisabled}
           data-agent-confirm={confirm}
           onValueChange={(value, details) => {
-            if (onChange(details)) setFormat(value);
+            if (onChange(details)) {
+              setFormat(value);
+            }
           }}
         >
           {formats.map((item) => (
@@ -77,7 +79,7 @@ function ToggleBench({ settings, confirm, onChange }: BenchProps) {
           ))}
         </ToggleGroup>
       </div>
-      <p className={cx("border-y py-4 text-sm", styles.join(" "))}>Ship the notes before Friday.</p>
+      <p className={cn("border-y py-4 text-sm", styles.join(" "))}>Ship the notes before Friday.</p>
       <Toggle className="self-start" disabled={settings.groupDisabled}>
         <ToggleIcon>
           <PushPinIcon />
@@ -86,6 +88,6 @@ function ToggleBench({ settings, confirm, onChange }: BenchProps) {
       </Toggle>
     </div>
   );
-}
+};
 
 export { ToggleBench, alignments, formats };

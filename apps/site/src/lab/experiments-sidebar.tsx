@@ -1,11 +1,11 @@
 import { useLab } from "@/lab/context";
 import { Link } from "@tanstack/react-router";
-import { UiLabLogo } from "@/components/layout/ui-lab-logo";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Sidebar, SidebarContent, SidebarHeader } from "@/components/ui/sidebar";
 import { experiments } from "@/lab/experiments";
 
-function ExperimentsSidebar() {
+const ExperimentsSidebar = () => {
   const current = useLab().meta.experiment.id;
   return (
     <Sidebar data-agent-hidden title="Experiments">
@@ -15,7 +15,7 @@ function ExperimentsSidebar() {
           aria-label="UI Lab home"
           className="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <UiLabLogo className="h-5 w-auto shrink-0" />
+          <Logo className="h-5 w-auto shrink-0" />
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -40,6 +40,6 @@ function ExperimentsSidebar() {
       </SidebarContent>
     </Sidebar>
   );
-}
+};
 
 export { ExperimentsSidebar };

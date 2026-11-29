@@ -1,32 +1,26 @@
-import { Hint } from "@/components/layout/hint";
-import { MoonIcon } from "@phosphor-icons/react";
+import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
-import { useEffect, useState } from "react";
-import { Toggle } from "@/components/ui/toggle";
-import { setDarkTheme } from "@/lib/theme";
+import { Hint } from "@/components/layout/hint";
+import { Button } from "@/components/ui/button";
+import { outsideTypeahead } from "@/lib/outside-typeahead";
+import { useTheme } from "@/lib/theme";
 
-function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  // The class outlives route changes, so read it back when a new page mounts the toggle.
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
-  const change = (next: boolean) => {
-    setDarkTheme(next);
-    setDark(next);
+// Until someone chooses, the theme follows the system.
+const ThemeToggle = () => {
+  const { resolvedTheme, setTheme } = useTheme();
+  const toggleTheme = () => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
-  useShortcut("mod+alt+t", () => change(!dark), { description: "Toggle dark mode" });
+  useShortcut("d", toggleTheme, { description: "Toggle theme", when: outsideTypeahead });
+  const Icon = resolvedTheme === "dark" ? MoonIcon : SunIcon;
+  const label = resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme";
   return (
-    <Hint label="Dark mode" shortcut="mod+alt+t">
-      <Toggle
-        aria-label="Dark mode"
-        pressed={dark}
-        onPressedChange={change}
-        variant="ghost"
-        size="icon"
-      >
-        <MoonIcon aria-hidden weight={dark ? "fill" : "regular"} />
-      </Toggle>
+    <Hint label={label} shortcut="d">
+      <Button variant="outline" size="icon" aria-label={label} onClick={toggleTheme}>
+        <Icon aria-hidden />
+      </Button>
     </Hint>
   );
-}
+};
 
 export { ThemeToggle };

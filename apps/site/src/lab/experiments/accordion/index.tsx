@@ -80,7 +80,7 @@ const accordion: Experiment = {
     },
   ],
   notes: [
-    'The agent sees one `accordion` with `setValue`, `open`, `close`, `toggle`, `openAll` and `closeAll`, named by `aria-label` (with `role="group"` so the name is valid ARIA). A step can also name a section: `{ ref: "Alerts", action: "open" }`.',
+    'The agent sees one `accordion` with `setValue`, `open`, `close`, `toggle`, `openAll` and `closeAll`, named by `aria-label` (rendered as a `fieldset`, a group, so the name is valid ARIA). A step can also name a section: `{ ref: "Alerts", action: "open" }`.',
     "Section titles are accepted as arguments, but `query` with `within` returns each choice's value as its label (`alerts`), while the snapshot shows the title (`Alerts`) (ui-sdk 0.1.0-beta.20).",
     "Without `multiple`, `setValue` with two sections keeps the first and the step succeeds. With `multiple`, pass one array: a second argument is ignored without an error.",
     "Opening an open section, closing a closed one, and `close` or `closeAll` with `collapsible={false}` succeed and change nothing: check the accordion's value with `expect` or a snapshot.",

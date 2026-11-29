@@ -25,11 +25,11 @@ import { createTriggerGuard } from "@/lib/trigger-guard";
 const triggerGuard = createTriggerGuard();
 const subGuard = createTriggerGuard();
 
-function MenuTrigger({
+const MenuTrigger = ({
   className,
   ref,
   ...props
-}: React.ComponentProps<typeof MenuTriggerPrimitive>) {
+}: React.ComponentProps<typeof MenuTriggerPrimitive>) => {
   const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
 
   return (
@@ -46,13 +46,13 @@ function MenuTrigger({
       {...props}
     />
   );
-}
+};
 
-function MenuContextTrigger({
+const MenuContextTrigger = ({
   className,
   ref,
   ...props
-}: React.ComponentProps<typeof MenuContextTriggerPrimitive>) {
+}: React.ComponentProps<typeof MenuContextTriggerPrimitive>) => {
   const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
 
   return (
@@ -65,97 +65,90 @@ function MenuContextTrigger({
       {...props}
     />
   );
-}
+};
 
-function MenuSubContent({
+const MenuSubContent = ({
   className,
   ...props
-}: React.ComponentProps<typeof MenuSubContentPrimitive>) {
-  return (
-    <MenuSubContentPrimitive
-      className={cx(
-        "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-32 overflow-y-auto overscroll-contain scrollbar-none p-1 transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-[presentation=sheet]:mx-auto data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:bg-popover data-[presentation=sheet]:p-2 data-[presentation=sheet]:pb-[max(0.5rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:data-starting-style:scale-100 data-[presentation=sheet]:data-starting-style:opacity-100 data-[presentation=sheet]:data-ending-style:scale-100 data-[presentation=sheet]:data-ending-style:opacity-100 data-[presentation=sheet]:p-0 data-[presentation=sheet]:ring-0 data-[presentation=sheet]:shadow-none",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof MenuSubContentPrimitive>) => (
+  <MenuSubContentPrimitive
+    className={cx(
+      "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-32 overflow-y-auto overscroll-contain scrollbar-none p-1 transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-[presentation=sheet]:mx-auto data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:bg-popover data-[presentation=sheet]:p-2 data-[presentation=sheet]:pb-[max(0.5rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:data-starting-style:scale-100 data-[presentation=sheet]:data-starting-style:opacity-100 data-[presentation=sheet]:data-ending-style:scale-100 data-[presentation=sheet]:data-ending-style:opacity-100 data-[presentation=sheet]:ring-0 data-[presentation=sheet]:shadow-none",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function MenuItem({ className, ...props }: React.ComponentProps<typeof MenuItemPrimitive>) {
-  return (
-    <MenuItemPrimitive
-      className={cx(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm in-data-[presentation=sheet]:min-h-11 in-data-[presentation=sheet]:px-3 outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-destructive:text-red-200 data-destructive:data-highlighted:bg-destructive/25 data-destructive:data-highlighted:text-red-100 data-pending:cursor-progress data-pending:opacity-60",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+const MenuItem = ({ className, ...props }: React.ComponentProps<typeof MenuItemPrimitive>) => (
+  <MenuItemPrimitive
+    className={cx(
+      "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm in-data-[presentation=sheet]:min-h-11 in-data-[presentation=sheet]:px-3 outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-destructive:text-red-200 data-destructive:data-highlighted:bg-destructive/25 data-destructive:data-highlighted:text-red-100 data-pending:cursor-progress data-pending:opacity-60",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function MenuCheckboxItem({
+const MenuCheckboxItem = ({
   className,
   ...props
-}: React.ComponentProps<typeof MenuCheckboxItemPrimitive>) {
-  return (
-    <MenuCheckboxItemPrimitive
-      className={cx(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm in-data-[presentation=sheet]:min-h-11 in-data-[presentation=sheet]:px-3 outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof MenuCheckboxItemPrimitive>) => (
+  <MenuCheckboxItemPrimitive
+    className={cx(
+      "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm in-data-[presentation=sheet]:min-h-11 in-data-[presentation=sheet]:px-3 outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function MenuRadioGroup({
+const MenuRadioGroup = ({
   className,
   ...props
-}: React.ComponentProps<typeof MenuRadioGroupPrimitive>) {
-  return <MenuRadioGroupPrimitive className={cx("", className)} {...props} />;
-}
+}: React.ComponentProps<typeof MenuRadioGroupPrimitive>) => (
+  <MenuRadioGroupPrimitive className={cx("", className)} {...props} />
+);
 
-function MenuRadioItem({
+const MenuRadioItem = ({
   className,
   ...props
-}: React.ComponentProps<typeof MenuRadioItemPrimitive>) {
-  return (
-    <MenuRadioItemPrimitive
-      className={cx(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm in-data-[presentation=sheet]:min-h-11 in-data-[presentation=sheet]:px-3 outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof MenuRadioItemPrimitive>) => (
+  <MenuRadioItemPrimitive
+    className={cx(
+      "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm in-data-[presentation=sheet]:min-h-11 in-data-[presentation=sheet]:px-3 outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 pe-8",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function MenuItemIndicator({
+const MenuItemIndicator = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof MenuItemIndicatorPrimitive>) {
-  return (
-    <MenuItemIndicatorPrimitive
-      className={cx("absolute end-2 flex size-4 items-center justify-center", className)}
-      {...props}
-    >
-      {children ?? <CheckIcon aria-hidden />}
-    </MenuItemIndicatorPrimitive>
-  );
-}
+}: React.ComponentProps<typeof MenuItemIndicatorPrimitive>) => (
+  <MenuItemIndicatorPrimitive
+    className={cx("absolute inset-e-2 flex size-4 items-center justify-center", className)}
+    {...props}
+  >
+    {children ?? <CheckIcon aria-hidden />}
+  </MenuItemIndicatorPrimitive>
+);
 
-function MenuItemIcon({ className, ...props }: React.ComponentProps<typeof MenuItemIconPrimitive>) {
-  return <MenuItemIconPrimitive className={cx("text-muted-foreground", className)} {...props} />;
-}
+const MenuItemIcon = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuItemIconPrimitive>) => (
+  <MenuItemIconPrimitive className={cx("text-muted-foreground", className)} {...props} />
+);
 
-function MenuSubTrigger({
+const MenuSubTrigger = ({
   className,
   children,
   ref,
   ...props
-}: React.ComponentProps<typeof MenuSubTriggerPrimitive>) {
+}: React.ComponentProps<typeof MenuSubTriggerPrimitive>) => {
   const attach = subGuard.useTrigger(ref, false);
 
   return (
@@ -177,43 +170,40 @@ function MenuSubTrigger({
       )}
     </MenuSubTriggerPrimitive>
   );
-}
+};
 
-function MenuShortcut({ className, ...props }: React.ComponentProps<typeof MenuShortcutPrimitive>) {
-  return (
-    <MenuShortcutPrimitive
-      className={cx("ms-auto ps-4 text-xs tracking-widest text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
-
-function MenuGroup({ className, ...props }: React.ComponentProps<typeof MenuGroupPrimitive>) {
-  return <MenuGroupPrimitive className={cx("", className)} {...props} />;
-}
-
-function MenuGroupLabel({
+const MenuShortcut = ({
   className,
   ...props
-}: React.ComponentProps<typeof MenuGroupLabelPrimitive>) {
-  return (
-    <MenuGroupLabelPrimitive
-      className={cx("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof MenuShortcutPrimitive>) => (
+  <MenuShortcutPrimitive
+    className={cx("ms-auto ps-4 text-xs tracking-widest text-muted-foreground", className)}
+    {...props}
+  />
+);
 
-function MenuSeparator({
+const MenuGroup = ({ className, ...props }: React.ComponentProps<typeof MenuGroupPrimitive>) => (
+  <MenuGroupPrimitive className={cx("", className)} {...props} />
+);
+
+const MenuGroupLabel = ({
   className,
   ...props
-}: React.ComponentProps<typeof MenuSeparatorPrimitive>) {
-  return (
-    <MenuSeparatorPrimitive className={cx("-mx-1 my-1 h-px bg-border", className)} {...props} />
-  );
-}
+}: React.ComponentProps<typeof MenuGroupLabelPrimitive>) => (
+  <MenuGroupLabelPrimitive
+    className={cx("px-1.5 py-1 text-xs font-medium text-muted-foreground", className)}
+    {...props}
+  />
+);
 
-function Menu({ onOpenChange, ...props }: React.ComponentProps<typeof MenuPrimitive>) {
+const MenuSeparator = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuSeparatorPrimitive>) => (
+  <MenuSeparatorPrimitive className={cx("-mx-1 my-1 h-px bg-border", className)} {...props} />
+);
+
+const Menu = ({ onOpenChange, ...props }: React.ComponentProps<typeof MenuPrimitive>) => {
   const { triggers, guard } = triggerGuard.useGuard();
 
   return (
@@ -221,13 +211,13 @@ function Menu({ onOpenChange, ...props }: React.ComponentProps<typeof MenuPrimit
       <MenuPrimitive presentation="auto" onOpenChange={guard(onOpenChange)} {...props} />
     </triggerGuard.Triggers>
   );
-}
+};
 
-function MenuItems(props: React.ComponentProps<typeof MenuItemsPrimitive>) {
-  return <MenuItemsPrimitive {...props} />;
-}
+const MenuItems = (props: React.ComponentProps<typeof MenuItemsPrimitive>) => (
+  <MenuItemsPrimitive {...props} />
+);
 
-function MenuSub({ onOpenChange, ...props }: React.ComponentProps<typeof MenuSubPrimitive>) {
+const MenuSub = ({ onOpenChange, ...props }: React.ComponentProps<typeof MenuSubPrimitive>) => {
   const { triggers, guard } = subGuard.useGuard();
 
   return (
@@ -235,19 +225,20 @@ function MenuSub({ onOpenChange, ...props }: React.ComponentProps<typeof MenuSub
       <MenuSubPrimitive onOpenChange={guard(onOpenChange)} {...props} />
     </subGuard.Triggers>
   );
-}
+};
 
-function MenuContent({ className, ...props }: React.ComponentProps<typeof MenuContentPrimitive>) {
-  return (
-    <MenuContentPrimitive
-      className={cx(
-        "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-32 overflow-y-auto overscroll-contain scrollbar-none p-1 transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-[presentation=sheet]:mx-auto data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:bg-popover data-[presentation=sheet]:p-2 data-[presentation=sheet]:pb-[max(0.5rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:data-starting-style:scale-100 data-[presentation=sheet]:data-starting-style:opacity-100 data-[presentation=sheet]:data-ending-style:scale-100 data-[presentation=sheet]:data-ending-style:opacity-100",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+const MenuContent = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof MenuContentPrimitive>) => (
+  <MenuContentPrimitive
+    className={cx(
+      "origin-(--transform-origin) dark isolate rounded-lg border-0 inset-ring-0 bg-popover/70 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none backdrop-blur-2xl backdrop-saturate-150 max-h-(--available-height) min-w-32 overflow-y-auto overscroll-contain scrollbar-none p-1 transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-[presentation=sheet]:mx-auto data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:bg-popover data-[presentation=sheet]:p-2 data-[presentation=sheet]:pb-[max(0.5rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:data-starting-style:scale-100 data-[presentation=sheet]:data-starting-style:opacity-100 data-[presentation=sheet]:data-ending-style:scale-100 data-[presentation=sheet]:data-ending-style:opacity-100",
+      className,
+    )}
+    {...props}
+  />
+);
 
 export {
   MenuTrigger,

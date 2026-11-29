@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function popoverCode(settings: Settings) {
+const popoverCode = (settings: Settings) => {
   const root = [
     "open={open}",
     settings.locked && "dismissible={false}",
@@ -81,6 +81,6 @@ ${root.map((line) => `        ${line}`).join("\n")}
 
 export { Reminder };
 `;
-}
+};
 
 export { popoverCode };

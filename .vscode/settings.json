@@ -1,26 +1,66 @@
 {
-  "files.watcherExclude": {
-    "**/routeTree.gen.ts": true
+  "editor.quickSuggestions": {
+    "strings": "on"
   },
-  "search.exclude": {
-    "**/routeTree.gen.ts": true
+  "emmet.showExpandedAbbreviation": "never",
+
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+  "editor.formatOnPaste": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+
+  "oxc.disableNestedConfig": true,
+  "oxc.fmt.disableNestedConfig": true,
+
+  "files.associations": {
+    "*.css": "tailwindcss"
   },
   "files.readonlyInclude": {
     "**/routeTree.gen.ts": true
   },
-  "files.associations": {
-    "*.css": "tailwindcss"
+  "files.watcherExclude": {
+    "**/routeTree.gen.ts": true
   },
-  "editor.quickSuggestions": {
-    "strings": "on"
+
+  "search.exclude": {
+    "**/routeTree.gen.ts": true
   },
+
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+
   "tailwindCSS.classFunctions": ["cva", "cn"],
+
   "npm.scriptRunner": "vp",
-  "editor.defaultFormatter": "oxc.oxc-vscode",
+
+  "[css]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[handlebars]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
   "[javascript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[javascriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[scss]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescript]": {
@@ -29,11 +69,13 @@
   "[typescriptreact]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
-  "oxc.disableNestedConfig": true,
-  "oxc.fmt.disableNestedConfig": true,
-  "editor.formatOnSave": true,
-  "editor.formatOnSaveMode": "file",
-  "editor.codeActionsOnSave": {
-    "source.fixAll.oxc": "explicit"
+  "[vue]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[vue-html]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   }
 }

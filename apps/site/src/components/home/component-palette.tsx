@@ -42,31 +42,41 @@ const inOrder = (text: string, query: string) => {
   let at = 0;
   for (const letter of query) {
     at = text.indexOf(letter, at) + 1;
-    if (!at) return false;
+    if (!at) {
+      return false;
+    }
   }
   return true;
 };
 
 // Keywords only match from their start: fuzzy over them let "drw" find Select through "dropdown".
-function score(item: { label: string; keywords?: string[] }, query: string) {
+const score = (item: { label: string; keywords?: string[] }, query: string) => {
   const needle = query.trim().toLowerCase();
-  if (!needle) return 1;
+  if (!needle) {
+    return 1;
+  }
   const label = item.label.toLowerCase();
-  if (label.startsWith(needle)) return 4;
-  if (label.includes(needle)) return 3;
-  if (item.keywords?.some((word) => word.toLowerCase().startsWith(needle))) return 2;
+  if (label.startsWith(needle)) {
+    return 4;
+  }
+  if (label.includes(needle)) {
+    return 3;
+  }
+  if (item.keywords?.some((word) => word.toLowerCase().startsWith(needle)) === true) {
+    return 2;
+  }
   return inOrder(label, needle) ? 1 : 0;
-}
+};
 
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 
-function ComponentPalette({
+const ComponentPalette = ({
   experiment,
   onPick,
 }: {
   experiment: Experiment;
   onPick: (id: string) => void;
-}) {
+}) => {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -90,7 +100,7 @@ function ComponentPalette({
           <div className="relative shrink-0">
             <MagnifyingGlassIcon
               aria-hidden
-              className="pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground/60"
+              className="pointer-events-none absolute inset-s-2.5 top-1/2 size-4 -translate-y-1/2 text-foreground/60"
             />
             <CommandInput
               aria-label="Search components"
@@ -135,6 +145,6 @@ function ComponentPalette({
       </DialogContent>
     </Dialog>
   );
-}
+};
 
 export { ComponentPalette };

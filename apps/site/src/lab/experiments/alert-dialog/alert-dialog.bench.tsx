@@ -14,10 +14,9 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { wait } from "@/lib/wait";
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function AlertDialogBench({ settings, confirm, onChange }: BenchProps) {
+const AlertDialogBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [open, setOpen] = useState(false);
   const [deleted, setDeleted] = useState(false);
   return (
@@ -30,8 +29,12 @@ function AlertDialogBench({ settings, confirm, onChange }: BenchProps) {
           persistentElements={labChrome}
           pendingAnnouncement="Deleting project"
           onOpenChange={(next, details) => {
-            if (!onChange(details)) return;
-            if (!next && details.returnValue === "confirm") setDeleted(true);
+            if (!onChange(details)) {
+              return;
+            }
+            if (!next && details.returnValue === "confirm") {
+              setDeleted(true);
+            }
             setOpen(next);
           }}
         >
@@ -59,17 +62,29 @@ function AlertDialogBench({ settings, confirm, onChange }: BenchProps) {
                 )}
                 value="confirm"
                 data-agent-confirm={confirm}
-                action={settings.slow ? () => wait(1200) : undefined}
+                action={
+                  settings.slow
+                    ? async () => {
+                        await wait(1200);
+                      }
+                    : undefined
+                }
               />
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <Button variant="outline" disabled={!deleted} onClick={() => setDeleted(false)}>
+        <Button
+          variant="outline"
+          disabled={!deleted}
+          onClick={() => {
+            setDeleted(false);
+          }}
+        >
           Restore project
         </Button>
       </div>
     </div>
   );
-}
+};
 
 export { AlertDialogBench };

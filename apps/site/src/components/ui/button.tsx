@@ -1,6 +1,7 @@
 import { CircleNotchIcon } from "@phosphor-icons/react";
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
@@ -44,26 +45,24 @@ const buttonVariants = cva(
   },
 );
 
-function Button({
+const Button = ({
   className,
   variant = "default",
   size = "default",
   children,
   ...props
-}: React.ComponentProps<typeof ButtonPrimitive> & VariantProps<typeof buttonVariants>) {
-  return (
-    <ButtonPrimitive className={cn(buttonVariants({ className, size, variant }))} {...props}>
-      {(state) => (
-        <>
-          <CircleNotchIcon
-            aria-hidden="true"
-            className="hidden animate-spin group-has-data-[icon=inline-start]/button:group-data-pending/button:block motion-reduce:animate-pulse"
-          />
-          {typeof children === "function" ? children(state) : children}
-        </>
-      )}
-    </ButtonPrimitive>
-  );
-}
+}: React.ComponentProps<typeof ButtonPrimitive> & VariantProps<typeof buttonVariants>) => (
+  <ButtonPrimitive className={cn(buttonVariants({ className, size, variant }))} {...props}>
+    {(state) => (
+      <>
+        <CircleNotchIcon
+          aria-hidden="true"
+          className="hidden animate-spin group-has-data-[icon=inline-start]/button:group-data-pending/button:block motion-reduce:animate-pulse"
+        />
+        {typeof children === "function" ? children(state) : children}
+      </>
+    )}
+  </ButtonPrimitive>
+);
 
 export { Button, buttonVariants };

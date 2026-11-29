@@ -11,7 +11,7 @@ import {
   SliderValue,
 } from "@/components/ui/slider";
 
-function SliderBench({ settings, confirm, onChange }: BenchProps) {
+const SliderBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [saved, setSaved] = useState("Nothing yet");
   const shared = { disabled: settings.disabled, readOnly: settings.readOnly };
 
@@ -27,9 +27,11 @@ function SliderBench({ settings, confirm, onChange }: BenchProps) {
           onValueChange={(_, details) => {
             onChange(details);
           }}
-          onValueCommit={(value) => setSaved(`Volume ${String(value)}`)}
+          onValueCommit={(value) => {
+            setSaved(`Volume ${String(value)}`);
+          }}
         >
-          <SliderValue className="absolute end-0 top-0 leading-none" />
+          <SliderValue className="absolute inset-e-0 top-0 leading-none" />
           <SliderControl>
             <SliderTrack>
               <SliderIndicator />
@@ -52,9 +54,11 @@ function SliderBench({ settings, confirm, onChange }: BenchProps) {
           onValueChange={(_, details) => {
             onChange(details);
           }}
-          onValueCommit={(value) => setSaved(`Budget ${[value].flat().join(" to ")}`)}
+          onValueCommit={(value) => {
+            setSaved(`Budget ${[value].flat().join(" to ")}`);
+          }}
         >
-          <SliderValue className="absolute end-0 top-0 leading-none" />
+          <SliderValue className="absolute inset-e-0 top-0 leading-none" />
           <SliderControl>
             <SliderTrack>
               <SliderIndicator />
@@ -67,6 +71,6 @@ function SliderBench({ settings, confirm, onChange }: BenchProps) {
       <Result label="Last save" value={saved} />
     </div>
   );
-}
+};
 
 export { SliderBench };

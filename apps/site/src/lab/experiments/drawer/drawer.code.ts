@@ -1,6 +1,6 @@
 import type { Settings } from "@/lab/types";
 
-function drawerCode(settings: Settings) {
+const drawerCode = (settings: Settings) => {
   const snaps = settings.snapPoints || settings.modalAbove;
   const root = [
     settings.bottom || snaps ? 'side="bottom"' : 'side="start"',
@@ -84,6 +84,6 @@ ${root.map((line) => `        ${line}`).join("\n")}
 
 export { PriceFilter };
 `;
-}
+};
 
 export { drawerCode };

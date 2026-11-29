@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 import type { Settings } from "@/lab/types";
-import { components, type Component } from "@/lib/mcp/catalog";
+import { components } from "@/lib/mcp/catalog";
+import type { Component } from "@/lib/mcp/catalog";
 
 const componentId = z.string().describe("An id from list_components, such as select.");
 
@@ -10,7 +11,7 @@ const settingKeys = z
   .optional()
   .describe("Setting keys to turn on in the usage code, such as multiple.");
 
-function findComponent(id: string) {
+const findComponent = (id: string) => {
   const component = components.find((candidate) => candidate.id === id);
   if (!component) {
     throw new Error(
@@ -18,9 +19,9 @@ function findComponent(id: string) {
     );
   }
   return component;
-}
+};
 
-function readSettings({ id, settings }: Component, keys: string[] = []): Settings {
+const readSettings = ({ id, settings }: Component, keys: string[] = []): Settings => {
   const unknown = keys.filter((key) => !settings.some((setting) => setting.key === key));
   if (unknown.length) {
     throw new Error(
@@ -30,6 +31,6 @@ function readSettings({ id, settings }: Component, keys: string[] = []): Setting
     );
   }
   return Object.fromEntries(keys.map((key) => [key, true]));
-}
+};
 
 export { componentId, findComponent, readSettings, settingKeys };

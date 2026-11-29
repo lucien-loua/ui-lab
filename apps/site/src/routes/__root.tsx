@@ -6,6 +6,28 @@ import { highlightCss } from "@/lib/highlight";
 import { themeScript } from "@/lib/theme";
 import appCss from "@/styles/global.css?url";
 
+const RootDocument = ({ children }: { children: React.ReactNode }) => {
+  useFocusTitleOnNavigation();
+  // Some screen readers skip the first message of a live region added after load.
+  useEffect(() => {
+    prepareAnnouncements(document);
+  }, []);
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+        {/* Outside head(): TanStack keeps one meta per name. */}
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+};
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -27,42 +49,24 @@ export const Route = createRootRoute({
       },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
     ],
+    scripts: [{ children: themeScript }],
+    styles: [{ children: highlightCss }],
   }),
   shellComponent: RootDocument,
 });
 
-function useFocusTitleOnNavigation() {
+const useFocusTitleOnNavigation = () => {
   const router = useRouter();
   useEffect(
     () =>
       router.subscribe("onResolved", ({ pathChanged }) => {
-        if (!pathChanged) return;
+        if (!pathChanged) {
+          return;
+        }
         const title = document.querySelector<HTMLElement>("h1");
         title?.setAttribute("tabindex", "-1");
         title?.focus({ preventScroll: true });
       }),
     [router],
   );
-}
-
-function RootDocument({ children }: { children: React.ReactNode }) {
-  useFocusTitleOnNavigation();
-  // Some screen readers skip the first message of a live region added after load.
-  useEffect(() => prepareAnnouncements(document), []);
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <HeadContent />
-        {/* Outside head(): TanStack keeps one meta per name. */}
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <style dangerouslySetInnerHTML={{ __html: highlightCss }} />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
+};

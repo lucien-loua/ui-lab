@@ -1,5 +1,6 @@
 import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import { cx } from "@/lib/cx";
 import { isTypedText } from "@/lib/text-value";
 
@@ -18,26 +19,24 @@ const textareaVariants = cva(
   },
 );
 
-function Textarea({
+const Textarea = ({
   className,
   variant,
   onValueChange,
   ...props
-}: React.ComponentProps<typeof TextareaPrimitive> & VariantProps<typeof textareaVariants>) {
-  return (
-    <TextareaPrimitive
-      autoResize={variant !== "overlay"}
-      className={cx(textareaVariants({ variant }), className)}
-      onValueChange={(value, details) => {
-        if (details.reason === "imperative" && !isTypedText(value, props.maxLength)) {
-          details.cancel();
-          return;
-        }
-        onValueChange?.(value, details);
-      }}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof TextareaPrimitive> & VariantProps<typeof textareaVariants>) => (
+  <TextareaPrimitive
+    autoResize={variant !== "overlay"}
+    className={cx(textareaVariants({ variant }), className)}
+    onValueChange={(value, details) => {
+      if (details.reason === "imperative" && !isTypedText(value, props.maxLength)) {
+        details.cancel();
+        return;
+      }
+      onValueChange?.(value, details);
+    }}
+    {...props}
+  />
+);
 
 export { Textarea, textareaVariants };

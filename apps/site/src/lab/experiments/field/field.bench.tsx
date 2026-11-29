@@ -5,18 +5,22 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui
 import { Input } from "@/components/ui/input";
 import { Result } from "@/lab/result";
 
-function Errors({ settings }: Pick<BenchProps, "settings">) {
-  if (settings.invalid) return <FieldError match>This email is already taken.</FieldError>;
-  if (settings.native) return <FieldError />;
+const Errors = ({ settings }: Pick<BenchProps, "settings">) => {
+  if (settings.invalid) {
+    return <FieldError match>This email is already taken.</FieldError>;
+  }
+  if (settings.native) {
+    return <FieldError />;
+  }
   return (
     <>
       <FieldError match="valueMissing">Enter your email address.</FieldError>
       <FieldError match="typeMismatch">Enter an email address like ada@example.com.</FieldError>
     </>
   );
-}
+};
 
-function FieldBench({ settings, confirm, onChange }: BenchProps) {
+const FieldBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [sent, setSent] = useState<string | null>(null);
   return (
     <form
@@ -42,13 +46,13 @@ function FieldBench({ settings, confirm, onChange }: BenchProps) {
             onChange(details);
           }}
         />
-        <FieldDescription>We'll send you a confirmation link.</FieldDescription>
+        <FieldDescription>We&apos;ll send you a confirmation link.</FieldDescription>
         <Errors settings={settings} />
       </Field>
       <Button type="submit">Subscribe</Button>
       {sent !== null && <Result label="Subscribed" value={sent || "nothing"} />}
     </form>
   );
-}
+};
 
 export { FieldBench };

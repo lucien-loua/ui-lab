@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 const limit = 160;
 
-function TextareaBench({ settings, confirm, onChange }: BenchProps) {
+const TextareaBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState("Nothing yet");
 
@@ -30,7 +30,9 @@ function TextareaBench({ settings, confirm, onChange }: BenchProps) {
           submitShortcut="mod+enter"
           data-agent-confirm={confirm}
           onValueChange={(value, details) => {
-            if (onChange(details)) setMessage(value);
+            if (onChange(details)) {
+              setMessage(value);
+            }
           }}
         />
         <FieldDescription>
@@ -44,6 +46,6 @@ function TextareaBench({ settings, confirm, onChange }: BenchProps) {
       <Result label="Last sent" value={sent} />
     </form>
   );
-}
+};
 
 export { TextareaBench, limit };

@@ -6,17 +6,20 @@ import { getAgent, setAllow } from "@/lab/agent/bridge";
 import type { Example } from "@/lab/console/runs";
 import type { Experiment } from "@/lab/types";
 
-type Outcome = { call: string; ok: boolean; message: string; result: unknown };
-
-// A few calls that show an agent succeeding, being refused and reading.
-function picks(examples: Example[]) {
-  return [
-    ...examples.filter((example) => "steps" in example).slice(0, 3),
-    ...examples.filter((example) => "query" in example).slice(0, 1),
-  ];
+interface Outcome {
+  call: string;
+  ok: boolean;
+  message: string;
+  result: unknown;
 }
 
-async function run(example: Example): Promise<Outcome> {
+// A few calls that show an agent succeeding, being refused and reading.
+const picks = (examples: Example[]) => [
+  ...examples.filter((example) => "steps" in example).slice(0, 3),
+  ...examples.filter((example) => "query" in example).slice(0, 1),
+];
+
+const run = async (example: Example): Promise<Outcome> => {
   if ("steps" in example) {
     const result = await getAgent().act({ steps: example.steps });
     return {
@@ -33,19 +36,21 @@ async function run(example: Example): Promise<Outcome> {
   return {
     call: `query(${JSON.stringify(example.query)})`,
     ok: !failed,
-    message: failed ? String(result.error) : "The agent read the component.",
+    message: failed ? result.error : "The agent read the component.",
     result,
   };
-}
+};
 
-function AgentDemo({ experiment }: { experiment: Experiment }) {
+const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const { Bench } = experiment;
 
   useEffect(() => {
     // Only the buttons below call the agent here, so the person has already agreed.
     setAllow(() => true);
-    return () => setAllow(() => false);
+    return () => {
+      setAllow(() => false);
+    };
   }, []);
 
   return (
@@ -60,26 +65,30 @@ function AgentDemo({ experiment }: { experiment: Experiment }) {
         data-agent-hidden
         className="flex flex-col gap-3 border-t bg-background p-4 lg:min-h-0 lg:flex-3"
       >
-        <div role="group" aria-label="Run as an agent" className="flex flex-wrap gap-2">
+        <fieldset className="flex min-w-0 flex-wrap gap-2">
+          <legend className="sr-only">Run as an agent</legend>
           {picks(experiment.examples).map((example) => (
             <Button
               key={example.label}
               variant="outline"
-              onClick={() => void run(example).then(setOutcome)}
+              onClick={async () => {
+                setOutcome(await run(example));
+              }}
             >
               {example.label}
             </Button>
           ))}
-        </div>
-        <p role="status" className={outcome?.ok === false ? "text-sm text-destructive" : "text-sm"}>
+        </fieldset>
+        <output
+          className={outcome?.ok === false ? "block text-sm text-destructive" : "block text-sm"}
+        >
           {outcome?.message ?? "Use the component yourself, or pick a call for the agent to make."}
-        </p>
+        </output>
         <div className="flex h-96 flex-col overflow-hidden rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-muted/40 lg:h-auto lg:min-h-0 lg:flex-1">
           {outcome ? (
             <>
               <p className="border-b px-3 py-2 font-mono text-xs wrap-anywhere">{outcome.call}</p>
               <CodeBlock
-                role="region"
                 aria-label="What the agent gets back"
                 code={JSON.stringify(outcome.result, null, 2)}
                 lang="json"
@@ -95,6 +104,6 @@ function AgentDemo({ experiment }: { experiment: Experiment }) {
       </div>
     </div>
   );
-}
+};
 
 export { AgentDemo };

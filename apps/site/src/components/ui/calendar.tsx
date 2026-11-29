@@ -14,128 +14,118 @@ import {
 } from "@ui-sdk/react/calendar";
 import { cx } from "@/lib/cx";
 
-function Calendar({ className, ...props }: React.ComponentProps<typeof CalendarPrimitive>) {
-  return (
-    <CalendarPrimitive
-      className={cx(
-        "rounded-lg text-sm flex w-fit flex-wrap items-center justify-between gap-2 p-2",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+const Calendar = ({ className, ...props }: React.ComponentProps<typeof CalendarPrimitive>) => (
+  <CalendarPrimitive
+    className={cx(
+      "rounded-lg text-sm flex w-fit flex-wrap items-center justify-between gap-2 p-2",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function CalendarPrevious({
+const CalendarPrevious = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof CalendarPreviousPrimitive>) {
-  return (
-    <CalendarPreviousPrimitive
-      className={cx(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <CaretLeftIcon aria-hidden className="rtl:rotate-180" />}
-    </CalendarPreviousPrimitive>
-  );
-}
+}: React.ComponentProps<typeof CalendarPreviousPrimitive>) => (
+  <CalendarPreviousPrimitive
+    className={cx(
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  >
+    {children ?? <CaretLeftIcon aria-hidden className="rtl:rotate-180" />}
+  </CalendarPreviousPrimitive>
+);
 
-function CalendarNext({
+const CalendarNext = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof CalendarNextPrimitive>) {
-  return (
-    <CalendarNextPrimitive
-      className={cx(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      {...props}
-    >
-      {children ?? <CaretRightIcon aria-hidden className="rtl:rotate-180" />}
-    </CalendarNextPrimitive>
-  );
-}
+}: React.ComponentProps<typeof CalendarNextPrimitive>) => (
+  <CalendarNextPrimitive
+    className={cx(
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    )}
+    {...props}
+  >
+    {children ?? <CaretRightIcon aria-hidden className="rtl:rotate-180" />}
+  </CalendarNextPrimitive>
+);
 
-function CalendarHeading({
+const CalendarHeading = ({
   className,
   ...props
-}: React.ComponentProps<typeof CalendarHeadingPrimitive>) {
-  return <CalendarHeadingPrimitive className={cx("text-sm font-medium", className)} {...props} />;
-}
+}: React.ComponentProps<typeof CalendarHeadingPrimitive>) => (
+  <CalendarHeadingPrimitive className={cx("text-sm font-medium", className)} {...props} />
+);
 
-function CalendarGrid({ className, ...props }: React.ComponentProps<typeof CalendarGridPrimitive>) {
-  return (
-    <CalendarGridPrimitive className={cx("w-full inset-ring-collapse", className)} {...props} />
-  );
-}
-
-function CalendarWeekday({
+const CalendarGrid = ({
   className,
   ...props
-}: React.ComponentProps<typeof CalendarWeekdayPrimitive>) {
-  return (
-    <CalendarWeekdayPrimitive
-      className={cx("size-8 text-xs font-normal text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof CalendarGridPrimitive>) => (
+  <CalendarGridPrimitive className={cx("w-full inset-ring-collapse", className)} {...props} />
+);
 
-function CalendarDay({ className, ...props }: React.ComponentProps<typeof CalendarDayPrimitive>) {
-  return (
-    <CalendarDayPrimitive
-      className={cx(
-        "size-8 cursor-default text-center align-middle rounded-md text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 data-today:bg-muted data-outside:text-muted-foreground data-range-middle:rounded-none data-range-middle:bg-muted data-selected:not-data-range-middle:bg-primary data-selected:not-data-range-middle:text-primary-foreground data-unavailable:text-muted-foreground data-unavailable:line-through data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function CalendarMonthSelect({
+const CalendarWeekday = ({
   className,
   ...props
-}: React.ComponentProps<typeof CalendarMonthSelectPrimitive>) {
-  return (
-    <CalendarMonthSelectPrimitive
-      className={cx(
-        "h-8 min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 w-auto",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof CalendarWeekdayPrimitive>) => (
+  <CalendarWeekdayPrimitive
+    className={cx("size-8 text-xs font-normal text-muted-foreground", className)}
+    {...props}
+  />
+);
 
-function CalendarYearSelect({
+const CalendarDay = ({
   className,
   ...props
-}: React.ComponentProps<typeof CalendarYearSelectPrimitive>) {
-  return (
-    <CalendarYearSelectPrimitive
-      className={cx(
-        "h-8 min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 w-auto",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+}: React.ComponentProps<typeof CalendarDayPrimitive>) => (
+  <CalendarDayPrimitive
+    className={cx(
+      "size-8 cursor-default text-center align-middle rounded-md text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 data-today:bg-muted data-outside:text-muted-foreground data-range-middle:rounded-none data-range-middle:bg-muted data-selected:not-data-range-middle:bg-primary data-selected:not-data-range-middle:text-primary-foreground data-unavailable:text-muted-foreground data-unavailable:line-through data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function CalendarWeekdays(props: React.ComponentProps<typeof CalendarWeekdaysPrimitive>) {
-  return <CalendarWeekdaysPrimitive {...props} />;
-}
+const CalendarMonthSelect = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof CalendarMonthSelectPrimitive>) => (
+  <CalendarMonthSelectPrimitive
+    className={cx(
+      "h-8 min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 w-auto",
+      className,
+    )}
+    {...props}
+  />
+);
 
-function CalendarWeeks(props: React.ComponentProps<typeof CalendarWeeksPrimitive>) {
-  return <CalendarWeeksPrimitive {...props} />;
-}
+const CalendarYearSelect = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof CalendarYearSelectPrimitive>) => (
+  <CalendarYearSelectPrimitive
+    className={cx(
+      "h-8 min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 w-auto",
+      className,
+    )}
+    {...props}
+  />
+);
+
+const CalendarWeekdays = (props: React.ComponentProps<typeof CalendarWeekdaysPrimitive>) => (
+  <CalendarWeekdaysPrimitive {...props} />
+);
+
+const CalendarWeeks = (props: React.ComponentProps<typeof CalendarWeeksPrimitive>) => (
+  <CalendarWeeksPrimitive {...props} />
+);
 
 export {
   Calendar,

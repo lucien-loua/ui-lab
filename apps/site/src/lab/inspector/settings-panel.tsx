@@ -1,5 +1,6 @@
 import { useLab } from "@/lab/context";
-import { useEffect, useId, useState } from "react";
+import { useId, useMemo, useState, useSyncExternalStore } from "react";
+import { z } from "zod";
 import { Hint } from "@/components/layout/hint";
 import { PaneToolbar } from "@/components/layout/pane-toolbar";
 import {
@@ -24,6 +25,7 @@ import {
 } from "@/components/ui/number-input";
 import { Switch, SwitchThumb } from "@/components/ui/switch";
 import type { Control } from "@/lab/types";
+import { isPolicy } from "@/lab/agent/use-bridge";
 import type { Policy } from "@/lab/agent/use-bridge";
 import { widthLimits } from "@/lab/inspector/width";
 import { guards } from "@/lab/guards";
@@ -35,8 +37,56 @@ const policies: { value: Policy; label: string }[] = [
 ];
 
 const sectionsKey = "lab-settings-sections";
+const allSections = ["component", "environment", "agent"];
+const sectionsSchema = z.array(z.string());
 
-function SwitchRow({
+const sectionListeners = new Set<() => void>();
+// Where the choice lives when the browser blocks storage, until the next reload.
+let sectionsInMemory: string | null = null;
+
+const readSections = () => {
+  try {
+    return localStorage.getItem(sectionsKey) ?? sectionsInMemory;
+  } catch {
+    return sectionsInMemory;
+  }
+};
+
+const subscribeSections = (onChange: () => void) => {
+  sectionListeners.add(onChange);
+  addEventListener("storage", onChange);
+  return () => {
+    sectionListeners.delete(onChange);
+    removeEventListener("storage", onChange);
+  };
+};
+
+// An unreadable entry leaves every section open.
+const parseSections = (saved: string | null) => {
+  if (saved === null) {
+    return allSections;
+  }
+  try {
+    const parsed = sectionsSchema.safeParse(JSON.parse(saved));
+    return parsed.success ? parsed.data : allSections;
+  } catch {
+    return allSections;
+  }
+};
+
+const saveSections = (sections: string[]) => {
+  sectionsInMemory = JSON.stringify(sections);
+  try {
+    localStorage.setItem(sectionsKey, sectionsInMemory);
+  } catch {
+    // Kept in memory, see above.
+  }
+  for (const listener of sectionListeners) {
+    listener();
+  }
+};
+
+const SwitchRow = ({
   control,
   checked,
   onCheckedChange,
@@ -44,7 +94,7 @@ function SwitchRow({
   control: Control;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
-}) {
+}) => {
   const id = useId();
   return (
     <label className="flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 hover:bg-muted/60">
@@ -66,10 +116,10 @@ function SwitchRow({
       </Switch>
     </label>
   );
-}
+};
 
 // One choice among a few, named on the start side.
-function ChoiceRow({
+const ChoiceRow = ({
   label,
   value,
   options,
@@ -79,37 +129,44 @@ function ChoiceRow({
   value: string;
   options: { value: string; label: string }[];
   onValueChange: (value: string) => void;
-}) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5">
-      <span className="text-xs">{label}</span>
-      <SegmentedControl
-        aria-label={label}
-        value={value}
-        onValueChange={(next) => next && onValueChange(next)}
-      >
-        <SegmentedControlIndicator />
-        {options.map((option) => (
-          <SegmentedControlItem key={option.value} value={option.value}>
-            {option.label}
-          </SegmentedControlItem>
-        ))}
-      </SegmentedControl>
-    </div>
-  );
-}
+}) => (
+  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5">
+    <span className="text-xs">{label}</span>
+    <SegmentedControl
+      aria-label={label}
+      value={value}
+      onValueChange={(next) => {
+        if (next !== null && next !== "") {
+          onValueChange(next);
+        }
+      }}
+    >
+      <SegmentedControlIndicator />
+      {options.map((option) => (
+        <SegmentedControlItem key={option.value} value={option.value}>
+          {option.label}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  </div>
+);
 
-function WidthRow({
+const WidthRow = ({
   width,
   onWidthChange,
 }: {
   width: number | null;
   onWidthChange: (width: number | null) => void;
-}) {
+}) => {
   // What is being typed, applied once committed.
   const [draft, setDraft] = useState(width);
+  const [applied, setApplied] = useState(width);
   const [revision, setRevision] = useState(0);
-  useEffect(() => setDraft(width), [width]);
+  // A width applied from outside, like Auto or a reset, replaces what was being typed.
+  if (applied !== width) {
+    setApplied(width);
+    setDraft(width);
+  }
 
   return (
     <>
@@ -120,7 +177,9 @@ function WidthRow({
           { value: "auto", label: "Auto" },
           { value: "custom", label: "Custom" },
         ]}
-        onValueChange={(value) => onWidthChange(value === "auto" ? null : widthLimits.initial)}
+        onValueChange={(value) => {
+          onWidthChange(value === "auto" ? null : widthLimits.initial);
+        }}
       />
       {width !== null && (
         <NumberInput
@@ -131,7 +190,11 @@ function WidthRow({
           largeStep={40}
           value={draft}
           onValueChange={setDraft}
-          onValueCommit={(value) => value !== null && onWidthChange(value)}
+          onValueCommit={(value) => {
+            if (value !== null) {
+              onWidthChange(value);
+            }
+          }}
         >
           <div className="flex items-center justify-end gap-2">
             <NumberInputGroup className="w-32">
@@ -140,12 +203,14 @@ function WidthRow({
                 aria-label="Width in pixels"
                 // An emptied field shows the applied width again: Auto is the choice above.
                 onBlur={(event) => {
-                  if (event.currentTarget.value.trim()) return;
+                  if (event.currentTarget.value.trim()) {
+                    return;
+                  }
                   // The number input commits the empty text after this handler, so start over.
                   setTimeout(() => {
                     setDraft(width);
                     setRevision((count) => count + 1);
-                  });
+                  }, 0);
                 }}
               />
               <NumberInputIncrement aria-label="Wider" />
@@ -158,9 +223,9 @@ function WidthRow({
       )}
     </>
   );
-}
+};
 
-function Section({
+const Section = ({
   value,
   title,
   active,
@@ -170,47 +235,38 @@ function Section({
   title: string;
   active: number;
   children: React.ReactNode;
-}) {
-  return (
-    <AccordionItem value={value} className="last:border-b">
-      <AccordionHeader>
-        <AccordionTrigger variant="section">
-          <span className="flex-1">{title}</span>
-          {active > 0 && (
-            <span className="bg-primary px-1 text-primary-foreground tabular-nums">
-              {active}
-              <span className="sr-only"> active</span>
-            </span>
-          )}
-        </AccordionTrigger>
-      </AccordionHeader>
-      <AccordionPanel>{children}</AccordionPanel>
-    </AccordionItem>
-  );
-}
+}) => (
+  <AccordionItem value={value} className="last:border-b">
+    <AccordionHeader>
+      <AccordionTrigger variant="section">
+        <span className="flex-1">{title}</span>
+        {active > 0 && (
+          <span className="bg-primary px-1 text-primary-foreground tabular-nums">
+            {active}
+            <span className="sr-only"> active</span>
+          </span>
+        )}
+      </AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel>{children}</AccordionPanel>
+  </AccordionItem>
+);
 
-function SettingsPanel() {
+const SettingsPanel = () => {
   const { state, actions, meta } = useLab();
   const { settings, width, policy } = state;
   const { controls } = meta.experiment;
-  const [open, setOpen] = useState(["component", "environment", "agent"]);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(sectionsKey);
-      if (saved) setOpen(JSON.parse(saved) as string[]);
-    } catch {
-      // Blocked storage or an unreadable entry: every section stays open.
-    }
-  }, []);
+  const saved = useSyncExternalStore(subscribeSections, readSections, () => null);
+  const open = useMemo(() => parseSections(saved), [saved]);
 
   const count = (items: { key: string }[]) => items.filter((item) => settings[item.key]).length;
   const environment = Number(settings.rtl ?? false) + Number(width !== null);
   const active = count([...controls, ...guards]) + environment;
   const set = (key: string, on: boolean) => {
     actions.setSetup({ settings: { ...settings, [key]: on }, width });
-    if (on && controls.some((control) => control.key === key && control.needsHeight))
+    if (on && controls.some((control) => control.key === key && control.needsHeight === true)) {
       actions.closePanel();
+    }
   };
   const rows = (items: Control[]) =>
     items.map((control) => (
@@ -218,19 +274,23 @@ function SettingsPanel() {
         key={control.key}
         control={control}
         checked={settings[control.key] ?? false}
-        onCheckedChange={(on) => set(control.key, on)}
+        onCheckedChange={(on) => {
+          set(control.key, on);
+        }}
       />
     ));
 
   return (
     <>
       <PaneToolbar title={`${active} active`}>
-        <Hint label="Turn every setting off" shortcut="mod+alt+r">
+        <Hint label="Turn every setting off" shortcut="shift+r">
           <Button
             variant="ghost"
             className="aria-disabled:opacity-50"
             aria-disabled={active === 0 || undefined}
-            onClick={actions.resetSetup}
+            onClick={() => {
+              actions.resetSetup();
+            }}
           >
             Reset
           </Button>
@@ -238,19 +298,7 @@ function SettingsPanel() {
       </PaneToolbar>
       {/* relative: the switches' hidden inputs are absolute, and must scroll with this list. */}
       <div className="relative min-h-0 flex-1 overflow-y-auto scrollbar-none scroll-fade-y">
-        <Accordion
-          multiple
-          aria-label="Settings"
-          value={open}
-          onValueChange={(value) => {
-            setOpen(value);
-            try {
-              localStorage.setItem(sectionsKey, JSON.stringify(value));
-            } catch {
-              // The sections then reopen on the next reload.
-            }
-          }}
-        >
+        <Accordion multiple aria-label="Settings" value={open} onValueChange={saveSections}>
           <Section value="component" title="Component" active={count(controls)}>
             {rows(controls)}
           </Section>
@@ -262,11 +310,15 @@ function SettingsPanel() {
                 { value: "ltr", label: "LTR" },
                 { value: "rtl", label: "RTL" },
               ]}
-              onValueChange={(value) => set("rtl", value === "rtl")}
+              onValueChange={(value) => {
+                set("rtl", value === "rtl");
+              }}
             />
             <WidthRow
               width={width}
-              onWidthChange={(next) => actions.setSetup({ settings, width: next })}
+              onWidthChange={(next) => {
+                actions.setSetup({ settings, width: next });
+              }}
             />
           </Section>
           <Section value="agent" title="Agent" active={count(guards)}>
@@ -274,7 +326,11 @@ function SettingsPanel() {
               label="Agent steps"
               value={policy}
               options={policies}
-              onValueChange={(value) => actions.setPolicy(value as Policy)}
+              onValueChange={(value) => {
+                if (isPolicy(value)) {
+                  actions.setPolicy(value);
+                }
+              }}
             />
             {rows(guards)}
           </Section>
@@ -282,6 +338,6 @@ function SettingsPanel() {
       </div>
     </>
   );
-}
+};
 
 export { SettingsPanel };

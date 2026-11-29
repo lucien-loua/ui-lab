@@ -1,16 +1,15 @@
 import { useShortcut } from "@ui-sdk/react/shortcuts";
-import { createContext, use, useEffect, useState } from "react";
+import { createContext, use, useCallback, useEffect, useMemo, useState } from "react";
 import { createResizableController } from "@/components/ui/resizable";
-import {
-  useBridge,
-  type Bridge,
-  type Entry,
-  type Pending,
-  type Policy,
-} from "@/lab/agent/use-bridge";
+import { useBridge } from "@/lab/agent/use-bridge";
+import type { Bridge, Entry, Pending, Policy } from "@/lab/agent/use-bridge";
 import type { Experiment, Settings } from "@/lab/types";
+import { outsideTypeahead } from "@/lib/outside-typeahead";
 
-type Setup = { settings: Settings; width: number | null };
+interface Setup {
+  settings: Settings;
+  width: number | null;
+}
 
 type LabState = Setup & {
   policy: Policy;
@@ -33,25 +32,31 @@ type LabActions = Pick<
   syncPanel: () => void;
 };
 
-type LabMeta = {
+interface LabMeta {
   experiment: Experiment;
   rows: ReturnType<typeof createResizableController>;
-};
+}
 
 // What the parts of the lab rely on. Only the provider knows where any of it lives.
-type LabValue = { state: LabState; actions: LabActions; meta: LabMeta };
+interface LabValue {
+  state: LabState;
+  actions: LabActions;
+  meta: LabMeta;
+}
 
 const panel = "lab-panel";
 
 const LabContext = createContext<LabValue | null>(null);
 
-function useLab() {
+const useLab = () => {
   const value = use(LabContext);
-  if (!value) throw new Error("Lab parts need a LabProvider.");
+  if (!value) {
+    throw new Error("Lab parts need a LabProvider.");
+  }
   return value;
-}
+};
 
-function LabProvider({
+const LabProvider = ({
   experiment,
   settings,
   width,
@@ -61,54 +66,89 @@ function LabProvider({
   experiment: Experiment;
   onSetupChange: (setup: Setup) => void;
   children: React.ReactNode;
-}) {
-  const bridge = useBridge(JSON.stringify([settings, width]));
-  const [rows] = useState(createResizableController);
+}) => {
+  const bridge = useBridge();
+  const rows = useMemo(() => createResizableController(), []);
   const [panelOpen, setPanelOpen] = useState(true);
 
-  const syncPanel = () => setPanelOpen(!rows.isCollapsed(panel));
-  const togglePanel = () => {
-    if (rows.isCollapsed(panel)) rows.expand(panel);
-    else rows.collapse(panel);
-  };
-  const resetSetup = () => onSetupChange({ settings: {}, width: null });
+  const syncPanel = useCallback(() => {
+    setPanelOpen(!rows.isCollapsed(panel));
+  }, [rows]);
+  const togglePanel = useCallback(() => {
+    if (rows.isCollapsed(panel)) {
+      rows.expand(panel);
+    } else {
+      rows.collapse(panel);
+    }
+  }, [rows]);
+  const closePanel = useCallback(() => {
+    rows.collapse(panel);
+  }, [rows]);
+  const resetSetup = useCallback(() => {
+    onSetupChange({ settings: {}, width: null });
+  }, [onSetupChange]);
 
   // A saved layout is restored without a change event.
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setPanelOpen(!rows.isCollapsed(panel)));
-    return () => cancelAnimationFrame(frame);
+    const frame = requestAnimationFrame(() => {
+      setPanelOpen(!rows.isCollapsed(panel));
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+    };
   }, [rows]);
   // Bound here: the parts that offer these actions can be closed.
-  useShortcut("mod+alt+r", resetSetup, { description: "Reset settings" });
+  useShortcut("shift+r", resetSetup, { description: "Reset settings", when: outsideTypeahead });
   useShortcut("mod+j", togglePanel, { description: "Toggle panel" });
 
   const { snapshot, journal, policy, pending, webmcp } = bridge;
   const { act, query, log, refresh, setPolicy, clearJournal } = bridge;
 
-  return (
-    <LabContext
-      value={{
-        state: { settings, width, snapshot, journal, policy, pending, webmcp, panelOpen },
-        actions: {
-          act,
-          query,
-          log,
-          refresh,
-          setPolicy,
-          clearJournal,
-          setSetup: onSetupChange,
-          resetSetup,
-          togglePanel,
-          closePanel: () => rows.collapse(panel),
-          syncPanel,
-        },
-        meta: { experiment, rows },
-      }}
-    >
-      {children}
-    </LabContext>
+  const value = useMemo<LabValue>(
+    () => ({
+      state: { settings, width, snapshot, journal, policy, pending, webmcp, panelOpen },
+      actions: {
+        act,
+        query,
+        log,
+        refresh,
+        setPolicy,
+        clearJournal,
+        setSetup: onSetupChange,
+        resetSetup,
+        togglePanel,
+        closePanel,
+        syncPanel,
+      },
+      meta: { experiment, rows },
+    }),
+    [
+      settings,
+      width,
+      snapshot,
+      journal,
+      policy,
+      pending,
+      webmcp,
+      panelOpen,
+      act,
+      query,
+      log,
+      refresh,
+      setPolicy,
+      clearJournal,
+      onSetupChange,
+      resetSetup,
+      togglePanel,
+      closePanel,
+      syncPanel,
+      experiment,
+      rows,
+    ],
   );
-}
+
+  return <LabContext value={value}>{children}</LabContext>;
+};
 
 export { LabProvider, useLab };
 export type { Setup };
