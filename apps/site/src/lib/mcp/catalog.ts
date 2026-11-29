@@ -24,8 +24,11 @@ interface Component {
 // Built from other components, so ui-sdk has no page for it.
 const undocumented = new Set(["sidebar"]);
 
-// A date picker's popup is built from the calendar's parts, which the app imports from the calendar.
-const usedWith: Record<string, string[]> = { "date-picker": ["src/components/ui/calendar.tsx"] };
+// A date picker's popup is built from the calendar's parts, which the app imports from the calendar,
+// and its field is an input group.
+const usedWith: Record<string, string[]> = {
+  "date-picker": ["src/components/ui/calendar.tsx", "src/components/ui/input.tsx"],
+};
 
 const rtl = { key: "rtl", label: 'dir="rtl"', description: "Reads right to left." };
 

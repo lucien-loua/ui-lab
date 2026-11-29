@@ -172,9 +172,10 @@ describe("MCP tools", () => {
     expect(text.slice(browser)).toContain("not by a test");
   });
 
-  it("ships the calendar with the date picker, which no longer re-exports its parts", async () => {
+  it("ships the calendar and the input group with the date picker, which doesn't re-export them", async () => {
     const { text } = await call("get_component", { id: "date-picker" });
     expect(text).toContain("### src/components/ui/calendar.tsx");
+    expect(text).toContain("### src/components/ui/input.tsx");
   });
 
   it("says when a component was never tried", async () => {
