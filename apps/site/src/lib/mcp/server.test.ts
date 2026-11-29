@@ -142,6 +142,13 @@ describe("MCP tools", () => {
     expect(text).toContain("avatar: wrapper only");
   });
 
+  it("leaves out the sidebar, which the lab builds for itself and ui-sdk doesn't have", async () => {
+    const { text } = await call("list_components");
+    expect(text).not.toContain("sidebar");
+    const result = await call("get_component", { id: "sidebar" });
+    expect(result).toStrictEqual(expect.objectContaining({ isError: true }));
+  });
+
   it("gives an experiment's files, usage and notes", async () => {
     const result = await call("get_component", {
       id: "combobox",
@@ -179,12 +186,11 @@ describe("MCP tools", () => {
   });
 
   it("says when a component was never tried", async () => {
-    const { text } = await call("get_component", { id: "sidebar" });
+    const { text } = await call("get_component", { id: "avatar" });
     expect(text).toContain("Status: wrapper only");
-    expect(text).toContain("### src/components/ui/drawer.tsx");
+    expect(text).toContain("### src/components/ui/avatar.tsx");
     expect(text).not.toContain("## Notes");
-    expect(text).not.toContain("docs/components");
-    expect(text).not.toContain("## Examples from the ui-sdk docs");
+    expect(text).toContain("docs/components/avatar.md");
   });
 
   it.each(["drawer", "select"])(

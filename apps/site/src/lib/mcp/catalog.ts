@@ -21,8 +21,9 @@ interface Component {
   uses: string[];
 }
 
-// Built from other components, so ui-sdk has no page for it.
-const undocumented = new Set(["sidebar"]);
+// The lab's own pieces, built from other components. ui-sdk has no component of that name, so
+// the lab doesn't offer them.
+const internal = new Set(["sidebar"]);
 
 // A date picker's popup is built from the calendar's parts, which the app imports from the calendar,
 // and its field is an input group.
@@ -34,15 +35,14 @@ const rtl = { key: "rtl", label: 'dir="rtl"', description: "Reads right to left.
 
 const components: Component[] = [...sources.keys()]
   .flatMap((path) => /^src\/components\/ui\/(?<id>.+)\.tsx$/u.exec(path)?.groups?.id ?? [])
+  .filter((id) => !internal.has(id))
   .toSorted()
   .map((id) => {
     const experiment = experiments.find((candidate) => candidate.id === id);
     return {
       id,
       path: `src/components/ui/${id}.tsx`,
-      docs: undocumented.has(id)
-        ? undefined
-        : `node_modules/@ui-sdk/react/docs/components/${id}.md`,
+      docs: `node_modules/@ui-sdk/react/docs/components/${id}.md`,
       experiment,
       settings: experiment ? [...experiment.controls, ...guards, rtl] : [],
       uses: usedWith[id] ?? [],
