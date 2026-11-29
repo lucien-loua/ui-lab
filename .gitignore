@@ -29,8 +29,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# AI agent worktrees
+# AI agent worktrees and personal instructions
 .claude/worktrees/
+CLAUDE.local.md
 !.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
