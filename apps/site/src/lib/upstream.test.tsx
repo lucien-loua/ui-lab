@@ -47,6 +47,7 @@ import { Meter, MeterLabel } from "@ui-sdk/react/meter";
 import { Progress, ProgressLabel } from "@ui-sdk/react/progress";
 import { Rating, RatingItem } from "@ui-sdk/react/rating";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
+import { Resizable, ResizableHandle, ResizablePanel } from "@ui-sdk/react/resizable";
 import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import { Textarea } from "@ui-sdk/react/textarea";
@@ -628,6 +629,70 @@ describe("not reported yet", () => {
       </NavigationMenu>,
     );
     await expect(step("Main", "setValue", "careers")).resolves.toBe(false);
+  });
+
+  it.fails("a disabled ResizableHandle keeps its place against an agent", async () => {
+    const changed = vi.fn<(layout: number[]) => void>();
+    render(
+      <Resizable
+        aria-label="Workspace"
+        onLayoutChange={(layout) => {
+          changed(layout);
+        }}
+      >
+        <ResizablePanel defaultSize={30} collapsible>
+          Files
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files" disabled />
+        <ResizablePanel>Editor</ResizablePanel>
+      </Resizable>,
+    );
+    await step("Workspace", "setLayout", [60, 40]);
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("Resizable refuses sizes that aren't numbers", async () => {
+    render(
+      <Resizable aria-label="Workspace">
+        <ResizablePanel defaultSize={30} collapsible>
+          Files
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files" />
+        <ResizablePanel>Editor</ResizablePanel>
+      </Resizable>,
+    );
+    await expect(step("Workspace", "setLayout", ["wide", "narrow"])).resolves.toBe(false);
+  });
+
+  it.fails("a canceled Resizable collapse fails", async () => {
+    render(
+      <Resizable
+        aria-label="Workspace"
+        onLayoutChange={(_, details) => {
+          details.cancel();
+        }}
+      >
+        <ResizablePanel defaultSize={30} collapsible>
+          Files
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files" />
+        <ResizablePanel>Editor</ResizablePanel>
+      </Resizable>,
+    );
+    await expect(step("Workspace", "collapse", 0)).resolves.toBe(false);
+  });
+
+  it.fails("expect reads a Resizable's layout, as the snapshot does", async () => {
+    render(
+      <Resizable aria-label="Workspace">
+        <ResizablePanel defaultSize={30} collapsible>
+          Files
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files" />
+        <ResizablePanel>Editor</ResizablePanel>
+      </Resizable>,
+    );
+    await expect(step("Workspace", "expect", [30, 70])).resolves.toBe(true);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
