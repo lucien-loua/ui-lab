@@ -24,6 +24,6 @@ const experiments = [
   button,
   input,
   accordion,
-];
+].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

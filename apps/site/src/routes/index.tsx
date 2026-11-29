@@ -69,7 +69,7 @@ const lead = "max-w-prose text-pretty text-muted-foreground";
 
 function Home() {
   const { components, features } = Route.useLoaderData();
-  const [id, setId] = useState(experiments[0].id);
+  const [id, setId] = useState("select");
   const experiment = experiments.find((item) => item.id === id) ?? experiments[0];
   return (
     <div className="flex min-h-dvh flex-col">
