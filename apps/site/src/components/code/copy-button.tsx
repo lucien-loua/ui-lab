@@ -1,5 +1,6 @@
 import { Hint } from "@/components/layout/hint";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
+import { announce } from "@ui-sdk/core";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -20,13 +21,19 @@ function CopyButton({ text, label }: { text: string; label: string }) {
         aria-label={label}
         onClick={() =>
           navigator.clipboard.writeText(text).then(
-            () => setState("copied"),
-            () => setState("failed"),
+            () => {
+              setState("copied");
+              announce("Copied");
+            },
+            () => {
+              setState("failed");
+              announce("Copy failed, select the text");
+            },
           )
         }
       >
         {state === "copied" ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
-        <span role="status">
+        <span>
           {state === "copied"
             ? "Copied"
             : state === "failed"

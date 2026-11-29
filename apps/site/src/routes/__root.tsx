@@ -1,4 +1,5 @@
 import { HeadContent, Scripts, createRootRoute, useRouter } from "@tanstack/react-router";
+import { prepareAnnouncements } from "@ui-sdk/core";
 import { useEffect } from "react";
 
 import { highlightCss } from "@/lib/highlight";
@@ -45,6 +46,8 @@ function useFocusTitleOnNavigation() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   useFocusTitleOnNavigation();
+  // Some screen readers skip the first message of a live region added after load.
+  useEffect(() => prepareAnnouncements(document), []);
   return (
     <html lang="en" suppressHydrationWarning>
       <head>

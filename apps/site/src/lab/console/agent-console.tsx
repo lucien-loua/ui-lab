@@ -1,6 +1,7 @@
 import { useLab } from "@/lab/context";
 import { Hint } from "@/components/layout/hint";
 import { PlayIcon, BracketsCurlyIcon, ClockIcon } from "@phosphor-icons/react";
+import { announce } from "@ui-sdk/core";
 import type { AgentStep } from "@ui-sdk/react/agent";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { useRef, useState } from "react";
@@ -171,6 +172,7 @@ function AgentConsole() {
       };
       setShown(done);
       history.add(done);
+      announce([done.ok ? "ok" : "failed", done.count, done.error].filter(Boolean).join(", "));
     } catch (error) {
       setProblem(error instanceof Error ? error.message : "The bridge refused this input.");
     } finally {
@@ -262,10 +264,7 @@ function AgentConsole() {
               keepMounted
               className="flex min-h-0 flex-col not-data-selected:hidden"
             >
-              <div
-                role="status"
-                className="flex shrink-0 flex-wrap items-center gap-x-3 border-y px-3 py-1.5 font-mono text-xs"
-              >
+              <div className="flex shrink-0 flex-wrap items-center gap-x-3 border-y px-3 py-1.5 font-mono text-xs">
                 <Status run={shown} running={running} />
                 {shown && !running && (
                   <span className="ms-auto">

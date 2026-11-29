@@ -35,10 +35,10 @@ function BenchView() {
       {pending && (
         <div
           data-agent-hidden
-          role="alert"
           className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-transparent inset-ring bg-clip-padding inset-ring-ring bg-muted p-4 text-sm"
         >
-          <p>
+          {/* Only the text: a live region and its ancestors stay usable under a modal. */}
+          <p role="alert">
             The agent wants to run <code>{pending.step.action}</code> on{" "}
             <strong>{pending.step.label ?? pending.step.ref}</strong>
             {pending.step.args.length > 0 && <> with {JSON.stringify(pending.step.args)}</>}.
