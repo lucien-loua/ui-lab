@@ -15,7 +15,7 @@ const ToastRegion = ({
 }: React.ComponentProps<typeof ToastRegionPrimitive>) => (
   <ToastRegionPrimitive
     className={cx(
-      "m-4 h-(--toast-front-height) w-89 max-w-[calc(100vw-2rem)] data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*12px)]",
+      "m-4 data-[align=center]:mx-0 h-(--toast-front-height) w-89 max-w-[calc(100vw-2rem)] data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*12px)]",
       className,
     )}
     {...props}
@@ -25,7 +25,7 @@ const ToastRegion = ({
 const Toast = ({ className, ...props }: React.ComponentProps<typeof ToastPrimitive>) => (
   <ToastPrimitive
     className={cx(
-      "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] grid h-(--toast-height) grid-cols-[1fr_auto_auto] content-center items-center gap-x-3 gap-y-1 overflow-hidden rounded-lg p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none [--y:calc(var(--toast-index)*-12px)] scale-[calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] transition-[translate,scale,opacity,height] duration-400 select-none not-data-front:not-data-expanded:h-(--toast-front-height) data-expanded:[--y:calc(-1*(var(--toast-offset)+var(--toast-index)*12px))] data-expanded:scale-[1] data-ending-style:opacity-0 data-starting-style:opacity-0 data-starting-style:transition-none data-swiping:transition-none data-[side=top]:top-0 data-[side=top]:bottom-auto motion-reduce:transition-opacity",
+      "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] grid h-(--toast-height) grid-cols-[1fr_auto_auto] content-center items-center gap-x-3 gap-y-1 overflow-hidden rounded-lg p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none [--d:-1] in-data-[side=top]:[--d:1] [--y:calc(var(--d)*var(--toast-index)*12px)] scale-[calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] transition-[translate,scale,opacity,height] duration-300 ease-out data-ending-style:duration-150 select-none focus-visible:inset-ring-1 focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 dark:focus-visible:ring-ring/50 not-data-front:not-data-expanded:h-(--toast-front-height) data-expanded:[--y:calc(var(--d)*(var(--toast-offset)+var(--toast-index)*12px))] data-expanded:scale-[1] data-ending-style:opacity-0 motion-safe:data-ending-style:[--y:calc(var(--d)*-100%)] data-starting-style:transition-none motion-safe:data-starting-style:data-front:[--y:calc(var(--d)*-100%)] motion-reduce:data-starting-style:data-front:opacity-0 data-starting-style:not-data-front:opacity-0 data-swiping:transition-none in-data-[side=top]:top-0 in-data-[side=top]:bottom-auto motion-reduce:transition-opacity",
       className,
     )}
     {...props}
