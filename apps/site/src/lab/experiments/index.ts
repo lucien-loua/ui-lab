@@ -44,6 +44,7 @@ import { fileInput } from "@/lab/experiments/file-input";
 import { triggerMenu } from "@/lab/experiments/trigger-menu";
 import { navigationMenu } from "@/lab/experiments/navigation-menu";
 import { resizable } from "@/lab/experiments/resizable";
+import { hoverCard } from "@/lab/experiments/hover-card";
 
 const experiments = [
   select,
@@ -92,6 +93,7 @@ const experiments = [
   triggerMenu,
   navigationMenu,
   resizable,
+  hoverCard,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

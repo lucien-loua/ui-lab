@@ -16,6 +16,7 @@ import { Command, CommandInput, CommandItem, CommandList } from "@ui-sdk/react/c
 import { Dialog, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Drawer, DrawerTrigger } from "@ui-sdk/react/drawer";
 import { FileInput } from "@ui-sdk/react/file-input";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui-sdk/react/hover-card";
 import { Input } from "@ui-sdk/react/input";
 import { Listbox, ListboxItem } from "@ui-sdk/react/listbox";
 import {
@@ -693,6 +694,23 @@ describe("not reported yet", () => {
       </Resizable>,
     );
     await expect(step("Workspace", "expect", [30, 70])).resolves.toBe(true);
+  });
+
+  it.fails("a disabled HoverCard stays closed for an agent, as it does for a person", async () => {
+    const changed = vi.fn<(open: boolean) => void>();
+    render(
+      <HoverCard
+        disabled
+        onOpenChange={(open) => {
+          changed(open);
+        }}
+      >
+        <HoverCardTrigger href="#claude">Claude</HoverCardTrigger>
+        <HoverCardContent>Profile</HoverCardContent>
+      </HoverCard>,
+    );
+    await step("Claude", "setOpen", true);
+    expect(changed).not.toHaveBeenCalled();
   });
 
   it.fails("Accordion fails a canceled open", async () => {
