@@ -139,7 +139,7 @@ describe("MCP tools", () => {
   it("separates experiments from wrappers", async () => {
     const { text } = await call("list_components");
     expect(text).toContain("combobox: experimented");
-    expect(text).toContain("tooltip: wrapper only");
+    expect(text).toContain("avatar: wrapper only");
   });
 
   it("gives an experiment's files, usage and notes", async () => {
@@ -202,7 +202,7 @@ describe("MCP tools", () => {
   it.each([
     [{ id: "stepper" }, 'No component "stepper"'],
     [{ id: "select", settings: ["wrap"] }, "Unknown settings: wrap"],
-    [{ id: "tooltip", settings: ["multiple"] }, "takes no settings"],
+    [{ id: "avatar", settings: ["multiple"] }, "takes no settings"],
   ])("explains what is wrong with %o", async (args, message) => {
     const result = await call("get_component", args);
     expect(result).toStrictEqual(expect.objectContaining({ isError: true }));
@@ -281,7 +281,7 @@ describe("add_component prompt", () => {
       "multiple,required",
     ]);
     await expect(complete("required, re")).resolves.toStrictEqual(["required,readOnly"]);
-    await expect(complete("mul", "tooltip")).resolves.toStrictEqual([]);
+    await expect(complete("mul", "avatar")).resolves.toStrictEqual([]);
   });
 
   it("passes the settings on to the tool call", async () => {
@@ -297,7 +297,7 @@ describe("add_component prompt", () => {
   });
 
   it("warns about a component the lab never tried", async () => {
-    await expect(prompt({ id: "tooltip" })).resolves.toContain("hasn't tried this component");
+    await expect(prompt({ id: "avatar" })).resolves.toContain("hasn't tried this component");
   });
 
   it.each([

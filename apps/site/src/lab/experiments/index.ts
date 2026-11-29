@@ -25,6 +25,7 @@ import { switchExperiment } from "@/lab/experiments/switch";
 import { tabs } from "@/lab/experiments/tabs";
 import { textarea } from "@/lab/experiments/textarea";
 import { tree } from "@/lab/experiments/tree";
+import { tooltip } from "@/lab/experiments/tooltip";
 import { toastExperiment } from "@/lab/experiments/toast";
 import { toggle } from "@/lab/experiments/toggle";
 
@@ -58,6 +59,7 @@ const experiments = [
   passwordInput,
   listbox,
   tree,
+  tooltip,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

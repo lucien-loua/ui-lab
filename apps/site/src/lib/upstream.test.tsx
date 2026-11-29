@@ -35,6 +35,7 @@ import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import { Textarea } from "@ui-sdk/react/textarea";
 import { Tree, TreeGroup, TreeItem, TreeItemLabel } from "@ui-sdk/react/tree";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip";
 import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/toggle";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -339,6 +340,23 @@ describe("not reported yet", () => {
       </Tree>,
     );
     await step("Files", "expand", value);
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("a disabled Tooltip stays closed for an agent, as it does for a person", async () => {
+    const changed = vi.fn<(open: boolean) => void>();
+    render(
+      <Tooltip
+        disabled
+        onOpenChange={(open) => {
+          changed(open);
+        }}
+      >
+        <TooltipTrigger aria-label="Save">S</TooltipTrigger>
+        <TooltipContent>Save</TooltipContent>
+      </Tooltip>,
+    );
+    await step("Save", "setOpen", true);
     expect(changed).not.toHaveBeenCalled();
   });
 
