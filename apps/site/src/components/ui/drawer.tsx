@@ -47,7 +47,7 @@ function DrawerContent({
   return (
     <DrawerContentPrimitive
       className={cx(
-        "relative flex flex-col gap-4 overflow-y-auto p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:w-full data-[side=bottom]:rounded-t-xl data-[side=top]:max-h-[85dvh] data-[side=top]:w-full data-[side=top]:rounded-b-xl data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:max-w-sm data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:max-w-sm",
+        "relative flex flex-col gap-4 overflow-y-auto p-4 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:w-full data-[side=bottom]:max-w-lg data-[side=bottom]:mx-auto data-[side=bottom]:rounded-t-xl data-[side=top]:max-h-[85dvh] data-[side=top]:w-full data-[side=top]:max-w-lg data-[side=top]:mx-auto data-[side=top]:rounded-b-xl data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:max-w-sm data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:max-w-sm",
         className,
       )}
       {...props}
