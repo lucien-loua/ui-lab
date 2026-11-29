@@ -45,7 +45,10 @@ function EditProfile() {
   const [draft, setDraft] = useState(name);
   return (
     <div ${wrapper}>
-      <p className="text-sm font-medium">{name}</p>
+      <Field>
+        <FieldLabel>Current name</FieldLabel>
+        <Input readOnly value={name} />
+      </Field>
       <Dialog
 ${root.map((line) => `        ${line}`).join("\n")}
       >

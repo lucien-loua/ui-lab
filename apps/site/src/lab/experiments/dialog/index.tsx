@@ -31,8 +31,13 @@ const dialog: Experiment = {
     { label: "Open it", description: "Opens the dialog.", steps: [setOpen(true)] },
     {
       label: "Rename and save",
-      description: "Opens it, changes the name, presses Save.",
-      steps: [setOpen(true), rename, { ref: dialogRef, action: "press", args: ["Save"] }],
+      description: "Opens it, changes the name, presses Save, then checks the saved name.",
+      steps: [
+        setOpen(true),
+        rename,
+        { ref: dialogRef, action: "press", args: ["Save"] },
+        { ref: "Current name", action: "expect", args: ["Grace Hopper"] },
+      ],
     },
     {
       label: "Press Save while closed",
@@ -52,6 +57,7 @@ const dialog: Experiment = {
     },
   ],
   notes: [
+    'The saved name is a read-only Input named Current name, so the agent can check it with `expect`. A paragraph, `role="status"` or `<output>` shows no entry in the snapshot, and `query` text doesn\'t search values: text the agent has to verify belongs in a field.',
     "Closed, an agent sees one component with `setOpen` and `press`, named by its trigger. It opens by that name or by `dialog`.",
     "The title repeats the trigger's text, so the agent keeps one name before and after the dialog opens. Open, it lists its text (title, description and field labels), its buttons and the fields inside it. With a title that differs from the trigger, a later step that still uses the trigger's name fails.",
     "`press` with a button's text opens a closed dialog first, presses the button, and says both in the step's result.",

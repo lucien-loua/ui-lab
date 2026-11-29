@@ -47,7 +47,10 @@ function PriceFilter() {
   const [draft, setDraft] = useState(price);
   return (
     <div ${wrapper}>
-      <p className="text-sm font-medium">Under \${price}</p>
+      <Field>
+        <FieldLabel>Price limit</FieldLabel>
+        <Input readOnly value={\`$\${price}\`} />
+      </Field>
       <Drawer
 ${root.map((line) => `        ${line}`).join("\n")}
       >

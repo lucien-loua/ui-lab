@@ -51,7 +51,7 @@ describe("Dialog, as an agent sees it", () => {
   test("is one component with setOpen and press, beside the field behind it", () => {
     bench();
     const labels = agent.snapshot().map((item) => item.label);
-    expect(labels).toEqual(["Team", "Edit profile"]);
+    expect(labels).toEqual(["Team", "Current name", "Edit profile"]);
     expect(entry()?.actions).toEqual(["setOpen", "press"]);
     expect(entry()?.open).toBe(false);
   });
@@ -81,7 +81,7 @@ describe("Dialog, as an agent sees it", () => {
     bench();
     const result = await agent.act(example("Rename and save"));
     expect(result.ok, result.error?.message).toBe(true);
-    expect(result.steps.map((item) => item.step)).toEqual([0, 1, 2]);
+    expect(result.steps.map((item) => item.step)).toEqual([0, 1, 2, 3]);
   });
 
   test("renames and saves in one call, and the app reads the return value", async () => {
@@ -90,7 +90,9 @@ describe("Dialog, as an agent sees it", () => {
     const result = await agent.act(example("Rename and save"));
     expect(result.ok, result.error?.message).toBe(true);
     await waitFor(() => expect(isOpen()).toBe(false));
-    expect(screen.getByText("Grace Hopper")).toBeTruthy();
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Current name" }).value).toBe(
+      "Grace Hopper",
+    );
     expect(source).toEqual(["agent", "agent"]);
   });
 

@@ -50,7 +50,11 @@ afterEach(() => {
 describe("Drawer, as an agent sees it", () => {
   test("is one component with setOpen, setSnapPoint and press, named by its trigger", () => {
     bench();
-    expect(agent.snapshot().map((item) => item.label)).toEqual(["Search", "Filters"]);
+    expect(agent.snapshot().map((item) => item.label)).toEqual([
+      "Search",
+      "Price limit",
+      "Filters",
+    ]);
     expect(entry()).toMatchObject({
       actions: ["setOpen", "setSnapPoint", "press"],
       open: false,
@@ -83,7 +87,9 @@ describe("Drawer, as an agent sees it", () => {
     const result = await agent.act(example("Set a price and apply"));
     expect(result.ok, result.error?.message).toBe(true);
     await waitFor(() => expect(isOpen()).toBe(false));
-    expect(screen.getByText("$80")).toBeTruthy();
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Price limit" }).value).toBe(
+      "$80",
+    );
     expect(source).toEqual(["agent", "agent"]);
   });
 

@@ -2,6 +2,7 @@ import { XIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
 import { labChrome } from "@/lab/chrome";
+import { Result } from "@/lab/result";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -29,10 +30,7 @@ function DialogBench({ settings, confirm, onChange }: BenchProps) {
         <Input defaultValue="Analytical Engine" />
       </Field>
       <div className="flex items-center justify-between gap-4">
-        <p className="flex flex-col text-sm">
-          <span className="text-muted-foreground">Display name</span>
-          <span className="font-medium">{name}</span>
-        </p>
+        <Result label="Current name" value={name} className="min-w-0 flex-1" />
         <Dialog
           open={open}
           modal={modal}

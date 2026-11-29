@@ -39,16 +39,18 @@ const field: Experiment = {
     },
     {
       label: "Fill, then submit",
-      description: "Sets a valid email and sends the form.",
+      description: "Sets a valid email, sends the form, then checks what was subscribed.",
       steps: [
         { ref: "Email", action: "setValue", args: ["ada@example.com"] },
         { ref: "Subscribe", action: "press" },
+        { ref: "Subscribed", action: "expect", args: ["ada@example.com"] },
       ],
     },
     { label: "Read the field", description: "Finds it by its label.", query: { text: "Email" } },
   ],
   notes: [
     "An agent fills the Input by the field's label. The field itself shows in the snapshot only while it has errors.",
+    "After a valid submit the app shows what it subscribed in a read-only Input named Subscribed, so the agent can check it with `expect` in the same call. The same text in a paragraph would be invisible to it.",
     "Before a submit, an invalid value is taken without an error: the step succeeds and nothing shows.",
     "A press on a submit button that the form refuses still succeeds. The result's `appeared` holds the field, with its error in `text`, next to the description.",
     "Once errors show, a new value updates them without a change in the step's result: read the field again with `query` or `snapshot`.",

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { BenchProps, Settings } from "@/lab/types";
 import { labChrome } from "@/lab/chrome";
+import { Result } from "@/lab/result";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -56,10 +57,7 @@ function DrawerBench({ settings, confirm, onChange }: BenchProps) {
         <Input defaultValue="Desk lamps" />
       </Field>
       <div className="flex items-center justify-between gap-4">
-        <p className="flex flex-col text-sm">
-          <span className="text-muted-foreground">Max price</span>
-          <span className="font-medium">${price}</span>
-        </p>
+        <Result label="Price limit" value={`$${price}`} className="min-w-0 flex-1" />
         <Drawer
           {...props}
           open={open}

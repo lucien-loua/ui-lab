@@ -3,6 +3,7 @@ import type { BenchProps } from "@/lab/types";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Result } from "@/lab/result";
 
 function Errors({ settings }: Pick<BenchProps, "settings">) {
   if (settings.invalid) return <FieldError match>This email is already taken.</FieldError>;
@@ -45,9 +46,7 @@ function FieldBench({ settings, confirm, onChange }: BenchProps) {
         <Errors settings={settings} />
       </Field>
       <Button type="submit">Subscribe</Button>
-      {sent !== null && (
-        <p className="text-sm text-muted-foreground">Subscribed {sent || "nothing"}</p>
-      )}
+      {sent !== null && <Result label="Subscribed" value={sent || "nothing"} />}
     </form>
   );
 }

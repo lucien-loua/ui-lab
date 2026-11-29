@@ -41,11 +41,12 @@ const drawer: Experiment = {
     { label: "Open it", description: "Opens the drawer.", steps: [setOpen(true)] },
     {
       label: "Set a price and apply",
-      description: "Opens it, changes the price, presses Apply.",
+      description: "Opens it, changes the price, presses Apply, then checks the price.",
       steps: [
         setOpen(true),
         { ref: "Max price", action: "setValue", args: ["80"] },
         { ref: drawerRef, action: "press", args: ["Apply"] },
+        { ref: "Price limit", action: "expect", args: ["$80"] },
       ],
     },
     {
@@ -75,6 +76,7 @@ const drawer: Experiment = {
     { label: "Read the drawer", description: "Finds it by its name.", query: { text: "Filters" } },
   ],
   notes: [
+    "The applied price is a read-only Input named Price limit, so the agent can check it with `expect`. Its name avoids the words of the drawer's own Max price field, because a name is matched by whole words: Max price would otherwise name both.",
     "Closed, an agent sees one component with `setOpen`, `setSnapPoint` and `press`, named by its trigger.",
     'The title repeats the trigger\'s text, so the agent keeps one name before and after the drawer opens. Open, it lists its text (title, description and field labels), its buttons and the fields inside it. Its `snapPoint` reads `"content"` without `snapPoints`.',
     'A Close part\'s `value` reaches `onOpenChange` as `details.returnValue`, with `details.source === "agent"`, so one call can fill the drawer and apply it.',

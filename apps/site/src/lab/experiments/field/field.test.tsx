@@ -60,7 +60,7 @@ describe("Field, as an agent sees it", () => {
     bench({ required: true, messages: true });
     const result = await agent.act(press);
     expect(result.ok).toBe(true);
-    expect(screen.queryByText(/^Subscribed/)).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Subscribed" })).toBeNull();
     expect(input().getAttribute("aria-invalid")).toBe("true");
     const [appeared] = result.appeared ?? [];
     expect(appeared?.component).toBe("field");
@@ -88,7 +88,9 @@ describe("Field, as an agent sees it", () => {
     bench({ required: true });
     const result = await agent.act({ steps: [...fill("ada@example.com").steps, ...press.steps] });
     expect(result.ok, result.error?.message).toBe(true);
-    expect(screen.getByText("Subscribed ada@example.com")).toBeTruthy();
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Subscribed" }).value).toBe(
+      "ada@example.com",
+    );
   });
 
   test("an error from the app shows at once", () => {
@@ -121,7 +123,9 @@ describe("Field, as an agent sees it", () => {
   test("every console example names a part of the bench", () => {
     for (const example of field.examples) {
       if ("steps" in example) {
-        expect(example.steps.every((step) => ["Email", "Subscribe"].includes(step.ref))).toBe(true);
+        expect(
+          example.steps.every((step) => ["Email", "Subscribe", "Subscribed"].includes(step.ref)),
+        ).toBe(true);
       }
     }
   });
