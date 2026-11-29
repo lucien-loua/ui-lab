@@ -43,7 +43,7 @@ const addComponent = definePrompt({
 3. Call get_component with ${call}, then add its packages and files. Ask before overwriting a file or changing the app's tokens; a starter stylesheet the app never changed doesn't count.
 4. ${component.experiment ? "Render it from the usage code, adapted to the app's data." : "Tell me the lab hasn't tried this component, then write its usage from the ui-sdk docs installed in the app."}
 5. Run the app's type check, tests and build. Check the component in a browser if you can.
-6. Report what you changed and what you couldn't verify.`;
+6. Report what you changed and what you couldn't verify. If ui-sdk didn't do what its docs say, tell me and offer to report it; file nothing before I say yes.`;
   },
 });
 

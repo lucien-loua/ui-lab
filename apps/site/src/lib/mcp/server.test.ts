@@ -116,6 +116,7 @@ describe("MCP tools", () => {
       "get_setup",
     ]);
     expect(client.getInstructions()).toContain("get_setup");
+    expect(client.getInstructions()).toContain("Never file an issue without the person's yes");
   });
 
   test("separates experiments from wrappers", async () => {
@@ -242,6 +243,12 @@ describe("add_component prompt", () => {
     const text = await prompt({ id: "combobox", settings: "multiple, confirm" });
     expect(text).toContain('{"id":"combobox","settings":["multiple","confirm"]}');
     expect(text).toContain("usage code");
+  });
+
+  test("asks before reporting a ui-sdk bug", async () => {
+    expect(await prompt({ id: "select" })).toContain(
+      "offer to report it; file nothing before I say yes",
+    );
   });
 
   test("warns about a component the lab never tried", async () => {
