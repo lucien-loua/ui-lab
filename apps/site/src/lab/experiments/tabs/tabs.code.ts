@@ -17,7 +17,7 @@ function tabsCode(settings: Settings) {
     'className="w-80"',
   ].filter(Boolean);
   const panel = (value: string) =>
-    `<TabsPanel value="${value}"${settings.keepMounted ? " keepMounted" : ""} className="flex flex-col gap-4 pt-2 not-data-selected:hidden">`;
+    `<TabsPanel value="${value}"${settings.unmount ? "" : " keepMounted"} className="flex flex-col gap-4 pt-2 not-data-selected:hidden">`;
   const billing = settings.disabled ? " disabled" : "";
 
   return `import { Field, FieldLabel } from "@/components/ui/field";

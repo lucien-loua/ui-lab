@@ -16,7 +16,7 @@ function SwitchField({ label, name }: { label: string; name: string }) {
 }
 
 function TabsBench({ settings, confirm, onChange }: BenchProps) {
-  const keepMounted = settings.keepMounted;
+  const keepMounted = !settings.unmount;
   return (
     <Tabs
       key={`${settings.vertical}`}
