@@ -50,7 +50,7 @@ function AgentDemo({ experiment }: { experiment: Experiment }) {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-col">
-      <div className="flex min-h-64 flex-1 flex-col overflow-auto lg:min-h-52 lg:flex-2 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] p-3 sm:p-4">
+      <div className="relative flex min-h-64 flex-1 flex-col overflow-auto lg:min-h-52 lg:flex-2 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] p-3 sm:p-4">
         {/* m-auto centres the component and still lets a large one scroll. */}
         <div className="m-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
           <Bench settings={{}} onChange={() => true} />

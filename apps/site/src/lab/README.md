@@ -28,7 +28,8 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
    - `index.tsx`: the `Experiment` (see `types.ts`), with its `controls`, which arrive as
      `settings` and each take a one-line `description`, and its `examples` for the console
      menu: a `description`, with `steps` for `act()` or `query` for `query()`. Its `notes`
-     state what its tests verify.
+     state what its tests verify, and `browserNotes` what you checked by hand in a browser
+     because jsdom can't, like `inert`.
    - `<id>.test.tsx`: copy `experiments/select/select.test.tsx` and adapt it.
 2. Add it to `experiments/index.ts`.
 

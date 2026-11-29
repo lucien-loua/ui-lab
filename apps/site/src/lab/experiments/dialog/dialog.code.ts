@@ -1,0 +1,82 @@
+import type { Settings } from "@/lab/types";
+
+function dialogCode(settings: Settings) {
+  const modal = settings.nonModal ? "false" : settings.trapFocus ? '"trap-focus"' : null;
+  const root = [
+    "open={open}",
+    modal && `modal={${modal}}`,
+    settings.locked && "dismissible={false}",
+    "onOpenChange={(next, details) => {",
+    ...(settings.cancel ? ['  if (details.source === "agent") return details.cancel();'] : []),
+    "  if (next) setDraft(name);",
+    '  else if (details.returnValue === "save") setName(draft);',
+    "  setOpen(next);",
+    "}}",
+  ].filter(Boolean);
+  const wrapper = [
+    'className="flex items-center justify-between gap-4"',
+    settings.rtl && 'dir="rtl"',
+    settings.confirm && 'data-agent-confirm="Opens or closes the dialog"',
+    settings.secret && "data-agent-secret",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return `import { XIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+function EditProfile() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("Ada Lovelace");
+  const [draft, setDraft] = useState(name);
+  return (
+    <div ${wrapper}>
+      <p className="text-sm font-medium">{name}</p>
+      <Dialog
+${root.map((line) => `        ${line}`).join("\n")}
+      >
+        <DialogTrigger>Edit profile</DialogTrigger>${modal ? "" : "\n        <DialogBackdrop />"}
+        <DialogContent>
+          <div className="flex flex-col gap-2 pe-8">
+            <DialogTitle>Profile</DialogTitle>
+            <DialogDescription>Change how your name appears to your team.</DialogDescription>
+          </div>
+          <Field>
+            <FieldLabel>Display name</FieldLabel>
+            <Input value={draft} onValueChange={(value) => setDraft(value)} />
+          </Field>
+          <div className="flex justify-end gap-2">
+            <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+            <DialogClose render={<Button />} value="save">
+              Save
+            </DialogClose>
+          </div>
+          <DialogClose
+            aria-label="Close"
+            render={<Button variant="ghost" size="icon-sm" className="absolute end-3 top-3" />}
+          >
+            <XIcon aria-hidden />
+          </DialogClose>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+export { EditProfile };
+`;
+}
+
+export { dialogCode };

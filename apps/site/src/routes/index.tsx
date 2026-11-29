@@ -110,7 +110,9 @@ function Home() {
               What’s verified about {experiment.name}
             </h2>
             <p className={lead}>
-              Each note is covered by a test. The tests run in jsdom rather than a browser.
+              {experiment.browserNotes
+                ? "The first notes are covered by tests, which run in jsdom. The others were checked by hand in a browser."
+                : "Each note is covered by a test. The tests run in jsdom rather than a browser."}
             </p>
             <Button
               variant="outline"
@@ -119,18 +121,39 @@ function Home() {
               Open {experiment.name} in the lab
             </Button>
           </div>
-          <ul className="flex flex-col divide-y">
-            {experiment.notes.map((note) => (
-              <li
-                key={note}
-                className="flex flex-1 items-center px-6 py-5 text-sm text-muted-foreground lg:px-12"
-              >
-                <p className="max-w-prose">
-                  <Note text={note} />
-                </p>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col divide-y">
+            <ul className="flex flex-1 flex-col divide-y">
+              {experiment.notes.map((note) => (
+                <li
+                  key={note}
+                  className="flex flex-1 items-center px-6 py-5 text-sm text-muted-foreground lg:px-12"
+                >
+                  <p className="max-w-prose">
+                    <Note text={note} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+            {experiment.browserNotes && (
+              <div className="flex flex-col divide-y">
+                <h3 className="px-6 pt-8 pb-3 text-sm font-medium lg:px-12">
+                  Checked by hand in a browser, not by a test
+                </h3>
+                <ul className="flex flex-col divide-y">
+                  {experiment.browserNotes.map((note) => (
+                    <li
+                      key={note}
+                      className="flex items-center px-6 py-5 text-sm text-muted-foreground lg:px-12"
+                    >
+                      <p className="max-w-prose">
+                        <Note text={note} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </section>
 
         <section data-agent-hidden aria-labelledby="coverage-title" className={section}>

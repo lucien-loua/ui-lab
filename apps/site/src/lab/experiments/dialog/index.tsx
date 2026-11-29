@@ -1,0 +1,79 @@
+import type { Experiment } from "@/lab/types";
+import { DialogBench } from "@/lab/experiments/dialog/dialog.bench";
+import { dialogCode } from "@/lab/experiments/dialog/dialog.code";
+
+const dialogRef = "Profile";
+const setOpen = (open: boolean) => ({ ref: dialogRef, action: "setOpen", args: [open] });
+const rename = { ref: "Display name", action: "setValue", args: ["Grace Hopper"] };
+
+const dialog: Experiment = {
+  id: "dialog",
+  name: "Dialog",
+  confirm: "Opens or closes the dialog",
+  controls: [
+    {
+      key: "trapFocus",
+      label: 'modal="trap-focus"',
+      description: "Keeps Tab inside and leaves the page usable.",
+    },
+    {
+      key: "nonModal",
+      label: "modal={false}",
+      description: "Sits beside the page. Wins over trap-focus.",
+    },
+    {
+      key: "locked",
+      label: "dismissible={false}",
+      description: "Escape and outside presses don't close it.",
+    },
+  ],
+  examples: [
+    { label: "Open it", description: "Opens the dialog.", steps: [setOpen(true)] },
+    {
+      label: "Rename and save",
+      description: "Opens it, changes the name, presses Save.",
+      steps: [setOpen(true), rename, { ref: dialogRef, action: "press", args: ["Save"] }],
+    },
+    {
+      label: "Rename by the trigger's name",
+      description: "The same steps, naming it Edit profile.",
+      steps: [
+        { ref: "Edit profile", action: "setOpen", args: [true] },
+        rename,
+        { ref: "Edit profile", action: "press", args: ["Save"] },
+      ],
+    },
+    {
+      label: "Press Save while closed",
+      description: "One step, with the dialog closed.",
+      steps: [{ ref: dialogRef, action: "press", args: ["Save"] }],
+    },
+    {
+      label: "Edit behind it",
+      description: "Opens it, then changes the field under it.",
+      steps: [setOpen(true), { ref: "Team", action: "setValue", args: ["Difference Engine"] }],
+    },
+    { label: "Close it", description: "Closes the dialog.", steps: [setOpen(false)] },
+    { label: "Read the dialog", description: "Finds it by its name.", query: { text: "Profile" } },
+  ],
+  notes: [
+    "Closed, an agent sees one component with `setOpen` and `press`, named by its trigger. It opens by that name, by its title, or by `dialog`.",
+    "Once open, it's named by its title alone, and lists its text, its buttons and the fields inside it. A later step that still uses the trigger's name fails: refer to a dialog by its title.",
+    "`press` with a button's text opens a closed dialog first, presses the button, and says both in the step's result.",
+    'A Close part\'s `value` reaches `onOpenChange` as `details.returnValue`, with `details.source === "agent"`, so the app tells Save from Cancel.',
+    "`setOpen(false)` closes it even with `dismissible={false}`: an agent can close a form with unsaved changes without being asked.",
+    "When the app cancels the change with `details.cancel()`, the dialog stays as it was and the step fails.",
+    "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm` for each step, and a refusal leaves the dialog closed.",
+  ],
+  browserNotes: [
+    "Modal, the default: the page behind is inert. The snapshot lists the field behind as `disabled` with no actions, and a later call on it fails with `Team (c16) is behind Profile (c18), which is open. Finish that or close it first.` jsdom has no `inert`, so the tests can't see this.",
+    "A step in the same call as the one that opens the modal isn't blocked: `setOpen(true)` then `setValue` on Team changes the field behind the dialog.",
+    'With `modal="trap-focus"` or `modal={false}`, the agent can change the field behind the open dialog.',
+    "With `dismissible={false}`, Escape from a person leaves it open, and the agent's `setOpen(false)` closes it.",
+    "`persistentElements` keeps parts of the page usable under the modal, and presses on them don't close it. The lab passes its own panels, so a person can answer the agent while the dialog is open.",
+  ],
+  code: dialogCode,
+  Bench: DialogBench,
+};
+
+export { dialog };

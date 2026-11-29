@@ -121,7 +121,7 @@ describe("MCP tools", () => {
   test("separates experiments from wrappers", async () => {
     const { text } = await call("list_components");
     expect(text).toContain("combobox: experimented");
-    expect(text).toContain("dialog: wrapper only");
+    expect(text).toContain("drawer: wrapper only");
   });
 
   test("gives an experiment's files, usage and notes", async () => {
@@ -140,6 +140,16 @@ describe("MCP tools", () => {
       "## Notes",
     ])
       expect(text).toContain(part);
+    expect(text).not.toContain("## Checked in a browser");
+  });
+
+  test("keeps what was checked in a browser apart from the tested notes", async () => {
+    const { text } = await call("get_component", { id: "dialog" });
+    const notes = text.indexOf("## Notes");
+    const browser = text.indexOf("## Checked in a browser");
+    expect(notes).toBeGreaterThan(-1);
+    expect(browser).toBeGreaterThan(notes);
+    expect(text.slice(browser)).toContain("not by a test");
   });
 
   test("says when a component was never tried", async () => {
@@ -153,7 +163,7 @@ describe("MCP tools", () => {
   test.each([
     [{ id: "stepper" }, 'No component "stepper"'],
     [{ id: "select", settings: ["wrap"] }, "Unknown settings: wrap"],
-    [{ id: "dialog", settings: ["multiple"] }, "takes no settings"],
+    [{ id: "drawer", settings: ["multiple"] }, "takes no settings"],
   ])("explains what is wrong with %o", async (args, message) => {
     const result = await call("get_component", args);
     expect(result.isError).toBe(true);
@@ -225,7 +235,7 @@ describe("add_component prompt", () => {
     expect(await complete("mul")).toEqual(["multiple"]);
     expect(await complete("multiple,re")).toEqual(["multiple,readOnly", "multiple,required"]);
     expect(await complete("required, re")).toEqual(["required,readOnly"]);
-    expect(await complete("mul", "dialog")).toEqual([]);
+    expect(await complete("mul", "drawer")).toEqual([]);
   });
 
   test("passes the settings on to the tool call", async () => {
@@ -235,7 +245,7 @@ describe("add_component prompt", () => {
   });
 
   test("warns about a component the lab never tried", async () => {
-    expect(await prompt({ id: "dialog" })).toContain("hasn't tried this component");
+    expect(await prompt({ id: "drawer" })).toContain("hasn't tried this component");
   });
 
   test.each([

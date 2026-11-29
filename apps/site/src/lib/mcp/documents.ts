@@ -87,6 +87,8 @@ function componentDocument(
     `## Files\n\n${fileBlocks(files)}`,
     usage && `## Usage\n\n${block("tsx", usage)}`,
     experiment && `## Notes\n\n${list(experiment.notes)}`,
+    experiment?.browserNotes &&
+      `## Checked in a browser\n\nChecked by hand in Chromium with agent-browser, not by a test.\n\n${list(experiment.browserNotes)}`,
     experiment &&
       `## Settings\n\nPass keys in \`settings\` to change the usage code.\n\n${list(available.map((item) => `\`${item.key}\` (${item.label}): ${item.description}`))}`,
     experiment &&
