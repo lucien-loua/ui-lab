@@ -45,7 +45,8 @@ function Toggle({
 }
 
 // ui-sdk lets an agent's `setValue` and `toggle` do what a person can't: press a value no toggle
-// has, repeat one, empty a group that keeps one pressed, or unpress a disabled toggle.
+// has, repeat one, empty a group that keeps one pressed (vercel-labs/ui#1553), or unpress a
+// disabled toggle.
 function canBePressed(next: unknown[], toggles: Element[], keepsOne: boolean, multiple: boolean) {
   const values: unknown[] = toggles.map((toggle) => toggle.getAttribute("data-value"));
   const pressed = toggles.filter((toggle) => toggle.getAttribute("aria-pressed") === "true");
