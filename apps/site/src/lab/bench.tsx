@@ -1,5 +1,6 @@
 import { useLab } from "@/lab/context";
 import { Button } from "@/components/ui/button";
+import { cx } from "@/lib/cx";
 
 // The component under test, alone, with the agent's question over it when one is waiting.
 function BenchView() {
@@ -32,26 +33,33 @@ function BenchView() {
           </div>
         </div>
       </div>
-      {pending && (
-        <div
-          data-agent-hidden
-          className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-transparent inset-ring bg-clip-padding inset-ring-foreground/50 bg-muted p-4 text-sm"
-        >
-          {/* Only the text: a live region and its ancestors stay usable under a modal. */}
-          <p role="alert">
-            The agent wants to run <code>{pending.step.action}</code> on{" "}
-            <strong>{pending.step.label ?? pending.step.ref}</strong>
-            {pending.step.args.length > 0 && <> with {JSON.stringify(pending.step.args)}</>}.
-            {pending.step.confirm && <> {pending.step.confirm}.</>}
-          </p>
-          <div className="flex gap-2">
-            <Button variant="outline" onClick={() => pending?.answer(false)}>
-              Refuse
-            </Button>
-            <Button onClick={() => pending?.answer(true)}>Allow</Button>
-          </div>
-        </div>
-      )}
+      {/* Always mounted: persistentElements is read when a modal opens, so a bar that only
+          exists while a step waits would be inert under the dialog that step opened. */}
+      <div
+        data-agent-hidden
+        className={cx(
+          "absolute inset-x-4 bottom-4 flex-wrap items-center justify-between gap-3 rounded-xl border border-transparent inset-ring bg-clip-padding inset-ring-foreground/50 bg-muted p-4 text-sm",
+          pending ? "flex" : "hidden",
+        )}
+      >
+        {pending && (
+          <>
+            {/* Only the text: a live region and its ancestors stay usable under a modal. */}
+            <p role="alert">
+              The agent wants to run <code>{pending.step.action}</code> on{" "}
+              <strong>{pending.step.label ?? pending.step.ref}</strong>
+              {pending.step.args.length > 0 && <> with {JSON.stringify(pending.step.args)}</>}.
+              {pending.step.confirm && <> {pending.step.confirm}.</>}
+            </p>
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={() => pending.answer(false)}>
+                Refuse
+              </Button>
+              <Button onClick={() => pending.answer(true)}>Allow</Button>
+            </div>
+          </>
+        )}
+      </div>
     </main>
   );
 }
