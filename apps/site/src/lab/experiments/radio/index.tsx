@@ -48,7 +48,7 @@ const radio: Experiment = {
   notes: [
     "The agent sees one `radio` component, the group, named by its Field's label, with its options as `items` and one action, `setValue`. The radios aren't components, but an option's name works as the step's `ref`.",
     "`setValue` takes an option's value or label. An unknown one is refused with the choices, and a disabled one with `is disabled now`. A disabled or read-only group takes no action.",
-    'Left alone, ui-sdk\'s group stores a list (vercel-labs/ui#1547), `""` or `null`, succeeds and checks nothing. This `RadioGroup` cancels those agent changes, so the step fails with nothing changed; the app can still clear it with `null`.',
+    'Left alone, ui-sdk\'s group stores a list (vercel-labs/ui#1547), `""` (vercel-labs/ui#1554) or `null`, succeeds and checks nothing. This `RadioGroup` cancels those agent changes, so the step fails with nothing changed; the app can still clear it with `null`.',
     "`data-agent-confirm` goes on the group.",
   ],
   browserNotes: [

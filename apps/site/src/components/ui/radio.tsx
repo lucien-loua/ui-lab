@@ -5,8 +5,8 @@ import {
 } from "@ui-sdk/react/radio";
 import { cx } from "@/lib/cx";
 
-// ui-sdk lets `setValue`, which agents call, store a list (vercel-labs/ui#1547), "" or null: the
-// step succeeds and nothing is checked, which a person can't do.
+// ui-sdk lets `setValue`, which agents call, store a list (vercel-labs/ui#1547), ""
+// (vercel-labs/ui#1554) or null: the step succeeds and nothing is checked, which a person can't do.
 function RadioGroup({
   className,
   onValueChange,

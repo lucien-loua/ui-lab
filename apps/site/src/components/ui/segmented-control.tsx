@@ -16,8 +16,8 @@ const segmentedControlVariants = cva(
   },
 );
 
-// ui-sdk lets `setValue`, which agents call, store a list, "" or null: nothing is checked, which a
-// person can't do.
+// ui-sdk lets `setValue`, which agents call, store a list, "" (vercel-labs/ui#1554) or null:
+// nothing is checked, which a person can't do.
 function SegmentedControl({
   className,
   size = "default",
