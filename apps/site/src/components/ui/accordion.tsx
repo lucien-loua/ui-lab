@@ -30,14 +30,14 @@ function AccordionHeader({
 }
 
 const accordionTriggerVariants = cva(
-  "group/accordion-trigger flex flex-1 items-center justify-between gap-4 border border-transparent inset-ring bg-clip-padding inset-ring-transparent text-start font-medium transition-all outline-none focus-visible:inset-ring-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+  "group/accordion-trigger flex flex-1 items-center justify-between gap-4 text-start font-medium transition-[background-color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
   {
     defaultVariants: { variant: "default" },
     variants: {
       variant: {
         default: "rounded-lg py-2.5 text-sm hover:underline",
         // A full-width heading, for a list of sections in a panel.
-        section: "px-3 py-2 text-xs hover:bg-muted focus-visible:ring-inset",
+        section: "h-8 px-3 text-xs hover:bg-muted focus-visible:ring-inset",
       },
     },
   },
@@ -62,7 +62,7 @@ function AccordionTrigger({
           {children}
           <CaretDownIcon
             aria-hidden
-            className="size-4 shrink-0 text-muted-foreground transition-transform group-data-open/accordion-trigger:rotate-180"
+            className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out motion-reduce:transition-none group-data-open/accordion-trigger:rotate-180"
           />
         </>
       )}
@@ -77,7 +77,7 @@ function AccordionPanel({
   return (
     <AccordionPanelPrimitive
       className={cx(
-        "h-(--accordion-panel-height) overflow-hidden pb-2.5 text-sm transition-[height,padding] duration-200 data-starting-style:h-0 data-starting-style:pb-0 data-ending-style:h-0 data-ending-style:pb-0 motion-reduce:transition-none",
+        "h-(--accordion-panel-height) overflow-hidden pb-2.5 text-sm transition-[height,padding] duration-200 ease-out data-starting-style:h-0 data-starting-style:pb-0 data-ending-style:h-0 data-ending-style:pb-0 motion-reduce:transition-none",
         className,
       )}
       {...props}
