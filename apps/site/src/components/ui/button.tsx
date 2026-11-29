@@ -31,7 +31,7 @@ const buttonVariants = cva(
           "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         outline:
-          "bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:inset-ring-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground inset-ring-border",
+          "bg-background shadow-xs dark:shadow-none hover:bg-muted hover:text-foreground dark:bg-input/30 dark:inset-ring-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground inset-ring-border",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         // Like ghost, without the background while what it controls is open.
