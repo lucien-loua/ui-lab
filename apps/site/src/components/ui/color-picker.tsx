@@ -325,7 +325,7 @@ function ColorPickerPanel({
     >
       {!inline ? (
         <Popover>
-          <PopoverTrigger className="w-full justify-start gap-2 font-mono">
+          <PopoverTrigger className="w-full justify-start gap-2 ps-1.75 font-mono">
             <ColorPickerSwatch className="size-4" />
             <span className="truncate">{value ?? shown}</span>
           </PopoverTrigger>
