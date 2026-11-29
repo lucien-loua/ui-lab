@@ -28,6 +28,14 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from "@ui-sdk/react/menu";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@ui-sdk/react/navigation-menu";
 import { Pagination } from "@ui-sdk/react/pagination";
 import {
   PasswordInput,
@@ -569,6 +577,57 @@ describe("not reported yet", () => {
     );
     await step("Message", "open");
     await expect(step("Message", "press", "Codex")).resolves.toBe(true);
+  });
+
+  it.fails("an agent can press a link in a NavigationMenu panel", async () => {
+    render(
+      <NavigationMenu aria-label="Main" defaultValue="products">
+        <NavigationMenuList>
+          <NavigationMenuItem value="products">
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#billing">Billing</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+    await expect(step("Billing", "press")).resolves.toBe(true);
+  });
+
+  it.fails("press follows a NavigationMenu's top-level link", async () => {
+    const followed = vi.fn<() => void>();
+    render(
+      <NavigationMenu aria-label="Main">
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              href="#pricing"
+              onClick={() => {
+                followed();
+              }}
+            >
+              Pricing
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+    await step("Pricing", "press");
+    expect(followed).toHaveBeenCalledOnce();
+  });
+
+  it.fails("NavigationMenu refuses a value no item has", async () => {
+    render(
+      <NavigationMenu aria-label="Main">
+        <NavigationMenuList>
+          <NavigationMenuItem value="products">
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+    await expect(step("Main", "setValue", "careers")).resolves.toBe(false);
   });
 
   it.fails("Accordion fails a canceled open", async () => {
