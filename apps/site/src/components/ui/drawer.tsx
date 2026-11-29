@@ -11,13 +11,20 @@ import {
   DrawerShortcut as DrawerShortcutPrimitive,
 } from "@ui-sdk/react/drawer";
 import { cx } from "@/lib/cx";
+import { createTriggerGuard } from "@/lib/trigger-guard";
+
+const triggerGuard = createTriggerGuard();
 
 function DrawerTrigger({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof DrawerTriggerPrimitive>) {
+  const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
+
   return (
     <DrawerTriggerPrimitive
+      ref={attach}
       className={
         props.render
           ? className
@@ -136,8 +143,14 @@ function DrawerShortcut({
   );
 }
 
-function Drawer(props: React.ComponentProps<typeof DrawerPrimitive>) {
-  return <DrawerPrimitive {...props} />;
+function Drawer({ onOpenChange, ...props }: React.ComponentProps<typeof DrawerPrimitive>) {
+  const { triggers, guard } = triggerGuard.useGuard();
+
+  return (
+    <triggerGuard.Triggers value={triggers}>
+      <DrawerPrimitive onOpenChange={guard(onOpenChange)} {...props} />
+    </triggerGuard.Triggers>
+  );
 }
 
 export {

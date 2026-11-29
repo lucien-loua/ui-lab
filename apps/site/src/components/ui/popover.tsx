@@ -8,32 +8,21 @@ import {
   PopoverClose as PopoverClosePrimitive,
   PopoverShortcut as PopoverShortcutPrimitive,
 } from "@ui-sdk/react/popover";
-import { createContext, useContext, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
+import { createTriggerGuard } from "@/lib/trigger-guard";
 
-const Triggers = createContext<Set<HTMLElement> | null>(null);
-
-const isOff = (trigger: HTMLElement) =>
-  trigger.matches(':disabled, [aria-disabled="true"], [data-disabled]');
+const triggerGuard = createTriggerGuard();
 
 function PopoverTrigger({
   className,
   ref,
   ...props
 }: React.ComponentProps<typeof PopoverTriggerPrimitive>) {
-  const triggers = useContext(Triggers);
-  const own = useRef<HTMLButtonElement>(null);
-  useImperativeHandle(ref, () => own.current as HTMLButtonElement);
-  useEffect(() => {
-    const trigger = own.current;
-    if (!trigger) return;
-    triggers?.add(trigger);
-    return () => void triggers?.delete(trigger);
-  }, [triggers]);
+  const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
 
   return (
     <PopoverTriggerPrimitive
-      ref={own}
+      ref={attach}
       className={
         props.render
           ? className
@@ -117,26 +106,18 @@ function PopoverShortcut({
   );
 }
 
-// ui-sdk lets an agent's `setOpen` open a popover whose trigger is disabled, then use what's in it.
 function Popover({ onOpenChange, ...props }: React.ComponentProps<typeof PopoverPrimitive>) {
-  const [triggers] = useState(() => new Set<HTMLElement>());
+  const { triggers, guard } = triggerGuard.useGuard();
 
   return (
-    <Triggers value={triggers}>
+    <triggerGuard.Triggers value={triggers}>
       <PopoverPrimitive
-        // `auto` throws where there is no matchMedia, like jsdom: vercel-labs/ui#1541.
+        // "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
         presentation={typeof matchMedia === "function" ? "auto" : undefined}
-        onOpenChange={(open, details) => {
-          const locked = triggers.size > 0 && [...triggers].every(isOff);
-          if (details.source === "agent" && open && locked) {
-            details.cancel();
-            return;
-          }
-          onOpenChange?.(open, details);
-        }}
+        onOpenChange={guard(onOpenChange)}
         {...props}
       />
-    </Triggers>
+    </triggerGuard.Triggers>
   );
 }
 

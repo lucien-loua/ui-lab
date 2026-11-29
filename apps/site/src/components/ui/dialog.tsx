@@ -9,13 +9,20 @@ import {
   DialogShortcut as DialogShortcutPrimitive,
 } from "@ui-sdk/react/dialog";
 import { cx } from "@/lib/cx";
+import { createTriggerGuard } from "@/lib/trigger-guard";
+
+const triggerGuard = createTriggerGuard();
 
 function DialogTrigger({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof DialogTriggerPrimitive>) {
+  const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
+
   return (
     <DialogTriggerPrimitive
+      ref={attach}
       className={
         props.render
           ? className
@@ -124,13 +131,18 @@ function DialogShortcut({
   );
 }
 
-// "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
-function Dialog(props: React.ComponentProps<typeof DialogPrimitive>) {
+function Dialog({ onOpenChange, ...props }: React.ComponentProps<typeof DialogPrimitive>) {
+  const { triggers, guard } = triggerGuard.useGuard();
+
   return (
-    <DialogPrimitive
-      presentation={typeof matchMedia === "function" ? "auto" : undefined}
-      {...props}
-    />
+    <triggerGuard.Triggers value={triggers}>
+      <DialogPrimitive
+        // "auto" throws where `matchMedia` is missing, as in jsdom: vercel-labs/ui#1541.
+        presentation={typeof matchMedia === "function" ? "auto" : undefined}
+        onOpenChange={guard(onOpenChange)}
+        {...props}
+      />
+    </triggerGuard.Triggers>
   );
 }
 

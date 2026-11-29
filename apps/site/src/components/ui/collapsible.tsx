@@ -4,17 +4,38 @@ import {
   CollapsiblePanel as CollapsiblePanelPrimitive,
 } from "@ui-sdk/react/collapsible";
 import { cx } from "@/lib/cx";
+import { createTriggerGuard } from "@/lib/trigger-guard";
 
-function Collapsible({ className, ...props }: React.ComponentProps<typeof CollapsiblePrimitive>) {
-  return <CollapsiblePrimitive className={cx("flex flex-col gap-2", className)} {...props} />;
+const triggerGuard = createTriggerGuard();
+
+function Collapsible({
+  className,
+  onOpenChange,
+  ...props
+}: React.ComponentProps<typeof CollapsiblePrimitive>) {
+  const { triggers, guard } = triggerGuard.useGuard();
+
+  return (
+    <triggerGuard.Triggers value={triggers}>
+      <CollapsiblePrimitive
+        className={cx("flex flex-col gap-2", className)}
+        onOpenChange={guard(onOpenChange)}
+        {...props}
+      />
+    </triggerGuard.Triggers>
+  );
 }
 
 function CollapsibleTrigger({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof CollapsibleTriggerPrimitive>) {
+  const attach = triggerGuard.useTrigger(ref, false);
+
   return (
     <CollapsibleTriggerPrimitive
+      ref={attach}
       className={
         props.render
           ? className

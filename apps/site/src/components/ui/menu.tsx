@@ -20,10 +20,21 @@ import {
   MenuSeparator as MenuSeparatorPrimitive,
 } from "@ui-sdk/react/menu";
 import { cx } from "@/lib/cx";
+import { createTriggerGuard } from "@/lib/trigger-guard";
 
-function MenuTrigger({ className, ...props }: React.ComponentProps<typeof MenuTriggerPrimitive>) {
+const triggerGuard = createTriggerGuard();
+const subGuard = createTriggerGuard();
+
+function MenuTrigger({
+  className,
+  ref,
+  ...props
+}: React.ComponentProps<typeof MenuTriggerPrimitive>) {
+  const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
+
   return (
     <MenuTriggerPrimitive
+      ref={attach}
       className={
         props.render
           ? className
@@ -39,10 +50,14 @@ function MenuTrigger({ className, ...props }: React.ComponentProps<typeof MenuTr
 
 function MenuContextTrigger({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof MenuContextTriggerPrimitive>) {
+  const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
+
   return (
     <MenuContextTriggerPrimitive
+      ref={attach}
       className={cx(
         "flex min-h-32 items-center justify-center rounded-lg border border-dashed text-sm select-none outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
@@ -138,10 +153,14 @@ function MenuItemIcon({ className, ...props }: React.ComponentProps<typeof MenuI
 function MenuSubTrigger({
   className,
   children,
+  ref,
   ...props
 }: React.ComponentProps<typeof MenuSubTriggerPrimitive>) {
+  const attach = subGuard.useTrigger(ref, false);
+
   return (
     <MenuSubTriggerPrimitive
+      ref={attach}
       className={cx(
         "relative flex w-full cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-none select-none data-highlighted:bg-foreground/10 data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-open:bg-accent",
         className,
@@ -194,16 +213,28 @@ function MenuSeparator({
   );
 }
 
-function Menu(props: React.ComponentProps<typeof MenuPrimitive>) {
-  return <MenuPrimitive {...props} />;
+function Menu({ onOpenChange, ...props }: React.ComponentProps<typeof MenuPrimitive>) {
+  const { triggers, guard } = triggerGuard.useGuard();
+
+  return (
+    <triggerGuard.Triggers value={triggers}>
+      <MenuPrimitive onOpenChange={guard(onOpenChange)} {...props} />
+    </triggerGuard.Triggers>
+  );
 }
 
 function MenuItems(props: React.ComponentProps<typeof MenuItemsPrimitive>) {
   return <MenuItemsPrimitive {...props} />;
 }
 
-function MenuSub(props: React.ComponentProps<typeof MenuSubPrimitive>) {
-  return <MenuSubPrimitive {...props} />;
+function MenuSub({ onOpenChange, ...props }: React.ComponentProps<typeof MenuSubPrimitive>) {
+  const { triggers, guard } = subGuard.useGuard();
+
+  return (
+    <subGuard.Triggers value={triggers}>
+      <MenuSubPrimitive onOpenChange={guard(onOpenChange)} {...props} />
+    </subGuard.Triggers>
+  );
 }
 
 function MenuContent({ className, ...props }: React.ComponentProps<typeof MenuContentPrimitive>) {

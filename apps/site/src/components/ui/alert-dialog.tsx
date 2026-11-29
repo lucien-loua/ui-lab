@@ -9,13 +9,20 @@ import {
   AlertDialogShortcut as AlertDialogShortcutPrimitive,
 } from "@ui-sdk/react/alert-dialog";
 import { cx } from "@/lib/cx";
+import { createTriggerGuard } from "@/lib/trigger-guard";
+
+const triggerGuard = createTriggerGuard();
 
 function AlertDialogTrigger({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof AlertDialogTriggerPrimitive>) {
+  const attach = triggerGuard.useTrigger(ref, props.controller !== undefined);
+
   return (
     <AlertDialogTriggerPrimitive
+      ref={attach}
       className={
         props.render
           ? className
@@ -134,8 +141,17 @@ function AlertDialogShortcut({
   );
 }
 
-function AlertDialog(props: React.ComponentProps<typeof AlertDialogPrimitive>) {
-  return <AlertDialogPrimitive {...props} />;
+function AlertDialog({
+  onOpenChange,
+  ...props
+}: React.ComponentProps<typeof AlertDialogPrimitive>) {
+  const { triggers, guard } = triggerGuard.useGuard();
+
+  return (
+    <triggerGuard.Triggers value={triggers}>
+      <AlertDialogPrimitive onOpenChange={guard(onOpenChange)} {...props} />
+    </triggerGuard.Triggers>
+  );
 }
 
 export {
