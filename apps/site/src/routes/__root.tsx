@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 import { focusTitle } from "@/lib/site/focus-title";
 import { highlightCss } from "@/lib/site/highlight";
+import { platformScript } from "@/lib/site/platform";
 import { themeScript } from "@/lib/site/theme";
 import appCss from "@/styles/global.css?url";
 
@@ -48,7 +49,7 @@ export const Route = createRootRoute({
       },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
     ],
-    scripts: [{ children: themeScript }],
+    scripts: [{ children: themeScript }, { children: platformScript }],
     styles: [{ children: highlightCss }],
   }),
   shellComponent: RootDocument,

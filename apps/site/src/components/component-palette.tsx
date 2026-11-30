@@ -1,4 +1,5 @@
 import { CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { formatShortcut } from "@ui-sdk/react/shortcuts";
 import { useState } from "react";
 
 import {
@@ -31,6 +32,8 @@ const keywords: Record<string, string[]> = {
   drawer: ["sheet", "panel", "slide", "bottom sheet"],
   "color-picker": ["color", "colour", "hex", "swatch", "accent"],
 };
+
+const shortcut = "mod+k";
 
 const hints = [
   ["↑↓", "Move"],
@@ -79,7 +82,7 @@ const ComponentPalette = ({
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger shortcut="mod+k">
+      <DialogTrigger shortcut={shortcut}>
         {experiment === null ? (
           "Choose a component"
         ) : (
@@ -88,7 +91,10 @@ const ComponentPalette = ({
             {experiment.name}
           </>
         )}
-        <DialogShortcut className="ps-2 max-sm:hidden" />
+        <DialogShortcut className="ps-2 max-sm:hidden">
+          <span className="in-data-apple:hidden">{formatShortcut(shortcut, false)}</span>
+          <span className="not-in-data-apple:hidden">{formatShortcut(shortcut, true)}</span>
+        </DialogShortcut>
       </DialogTrigger>
       <DialogBackdrop />
       <DialogContent
