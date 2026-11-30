@@ -61,7 +61,7 @@ const resizable: Experiment = {
     'An agent sees a `resizable` named by its `aria-label`, with its `layout` in percent, its `step`, and `setLayout`, `collapse` and `expand`. The handle isn\'t listed, and there is no `resize`. `setLayout` takes a list or text like `"35,65"`.',
     "`setLayout` past a panel's bounds moves to the nearest layout and then fails, as `took [50,50], not [90,10]: it moves in steps of 1`. Below half a collapsible panel's minimum it collapses.",
     "`setLayout` with sizes that aren't numbers reads ok and gives the panels equal shares, within their bounds. `null` fails with a raw error, and a list of the wrong length fails.",
-    "`collapse` and `expand` take a panel's `id` or index. For a panel that can't collapse, or an unknown one, they read ok with `result: false`. So does a `collapse` the app cancels.",
+    "`collapse` and `expand` take a panel's `id` or index. For a panel that can't collapse, or an unknown one, they read ok with `result: false` (vercel-labs/ui#1618). So does a `collapse` the app cancels.",
     "A button in a collapsed panel is listed as disabled.",
     "The open files panel stays at 112 px or more, 56 px high when stacked, so its button is never cut. A `minSize` in percent cuts it in a narrow group.",
     "`expect` reads `null`, so it can't check the layout: read `layout` from the snapshot.",

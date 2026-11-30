@@ -27,8 +27,8 @@ const relabel = (items: readonly Span[], label: (item: Span) => string): Span[] 
   }));
 
 // Left alone, an agent's `setValue` selects a span that doesn't exist, a number or a list
-// (vercel-labs/ui#1606), and its `setExpanded` keeps unknown spans, or the letters of a name sent as
-// text. Both are canceled.
+// (vercel-labs/ui#1606), and its `setExpanded` keeps unknown spans (vercel-labs/ui#1617), or the
+// letters of a name sent as text. Both are canceled.
 const Waterfall = ({
   className,
   items,

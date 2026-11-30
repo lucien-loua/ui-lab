@@ -159,6 +159,34 @@ const spans = [
   },
 ];
 
+const renderSource = (changed: (values: unknown) => void) => {
+  render(
+    <Tree
+      aria-label="Files"
+      mode="none"
+      checkable
+      onExpandedChange={(expanded) => {
+        changed(expanded);
+      }}
+      onCheckedChange={(checked) => {
+        changed(checked);
+      }}
+    >
+      <TreeItem value="src">
+        <TreeItemLabel>Source</TreeItemLabel>
+        <TreeGroup>
+          <TreeItem value="src/page.tsx">
+            <TreeItemLabel>page.tsx</TreeItemLabel>
+          </TreeItem>
+        </TreeGroup>
+      </TreeItem>
+      <TreeItem value="readme.md">
+        <TreeItemLabel>readme.md</TreeItemLabel>
+      </TreeItem>
+    </Tree>,
+  );
+};
+
 describe("a disabled trigger keeps an agent out", () => {
   it.fails.each([
     ["Popover", Popover, PopoverTrigger],
@@ -376,10 +404,10 @@ describe("other components", () => {
   });
 
   it.fails.each([
-    ["expand", "a file", "readme.md"],
-    ["expand", "a list", ["docs"]],
-    ["setExpanded", "a text", "docs"],
-  ] as const)("a Tree's %s refuses %s", async (action, _, value) => {
+    ["expand", "a file", " (vercel-labs/ui#1618)", "readme.md"],
+    ["expand", "a list", " (vercel-labs/ui#1618)", ["docs"]],
+    ["setExpanded", "a text", "", "docs"],
+  ] as const)("a Tree's %s refuses %s%s", async (action, _, __, value) => {
     const changed = vi.fn<(expanded: unknown) => void>();
     render(
       <Tree
@@ -404,6 +432,26 @@ describe("other components", () => {
     await step("Files", action, value);
     expect(changed).not.toHaveBeenCalled();
   });
+
+  it.fails.each(["setExpanded", "setChecked"])(
+    "a Tree's %s reads a label as its item's value (vercel-labs/ui#1617)",
+    async (action) => {
+      const changed = vi.fn<(values: unknown) => void>();
+      renderSource(changed);
+      await step("Files", action, ["Source"]);
+      expect(changed).toHaveBeenCalledWith(["src"]);
+    },
+  );
+
+  it.fails.each(["setExpanded", "setChecked"])(
+    "a Tree's %s refuses a name no item has (vercel-labs/ui#1617)",
+    async (action) => {
+      const changed = vi.fn<(values: unknown) => void>();
+      renderSource(changed);
+      await step("Files", action, ["nope"]);
+      expect(changed).not.toHaveBeenCalled();
+    },
+  );
 
   it.fails.each([
     ["true", true],
@@ -688,6 +736,22 @@ describe("other components", () => {
     await expect(step("Workspace", "collapse", 0)).resolves.toBe(false);
   });
 
+  it.fails.each([
+    ["a panel that can't collapse", 1],
+    ["a panel it doesn't have", 5],
+  ] as const)("a Resizable's collapse of %s fails (vercel-labs/ui#1618)", async (_, panel) => {
+    render(
+      <Resizable aria-label="Workspace">
+        <ResizablePanel defaultSize={30} minSize={20} collapsible>
+          Files
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files" />
+        <ResizablePanel>Editor</ResizablePanel>
+      </Resizable>,
+    );
+    await expect(step("Workspace", "collapse", panel)).resolves.toBe(false);
+  });
+
   it.fails("a disabled HoverCard stays closed for an agent, as it does for a person", async () => {
     const changed = vi.fn<(open: boolean) => void>();
     render(
@@ -737,9 +801,17 @@ describe("other components", () => {
     await expect(step("Trace", "setValue", "lint")).resolves.toBe(false);
   });
 
-  it.fails("Waterfall refuses to expand a span it doesn't have", async () => {
+  it.fails("Waterfall refuses to expand a span it doesn't have (vercel-labs/ui#1617)", async () => {
     render(<Waterfall aria-label="Trace" items={spans} />);
     await expect(step("Trace", "setExpanded", ["lint"])).resolves.toBe(false);
+  });
+
+  it.fails.each([
+    ["a span with no children", "types"],
+    ["a list", ["build"]],
+  ] as const)("Waterfall fails to expand %s (vercel-labs/ui#1618)", async (_, value) => {
+    render(<Waterfall aria-label="Trace" items={spans} />);
+    await expect(step("Trace", "expand", value)).resolves.toBe(false);
   });
 
   it.fails("a canceled Waterfall expand fails (vercel-labs/ui#1600)", async () => {
