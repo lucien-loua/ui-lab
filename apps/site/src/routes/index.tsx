@@ -11,6 +11,7 @@ import { experiments } from "@/lab/experiments";
 import { defaultHome, readHomeSearch } from "@/lib/site/home-search";
 import type { HomeSearch } from "@/lib/site/home-search";
 import { getOrigin, seo, siteName } from "@/lib/site/seo";
+import { useWide } from "@/lib/site/use-wide";
 
 const homeTitle = "UI Lab · An open-source playground for ui-sdk";
 const homeDescription =
@@ -27,6 +28,7 @@ const Home = () => {
     });
   };
   const experiment = experiments.find((item) => item.id === component) ?? experiments[0];
+  const wide = useWide();
   return (
     <div className="flex min-h-dvh flex-col">
       <header data-agent-hidden className="sticky top-0 z-10 shrink-0 border-b bg-background">
@@ -43,10 +45,10 @@ const Home = () => {
           </div>
         </div>
       </header>
-      <main className="mx-auto grid w-full max-w-480 min-[1921px]:border-x lg:min-h-[calc(100dvh-3.5rem-1px)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-1 xl:h-[calc(100dvh-3.5rem-1px)] xl:max-[1399px]:min-h-176 min-[1400px]:min-h-160">
+      <main className="mx-auto grid h-[calc(100dvh-3.5rem-1px)] min-h-152 w-full max-w-480 grid-rows-1 min-[1921px]:border-x lg:min-h-166 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div
           data-agent-hidden
-          className="flex flex-col gap-8 border-b px-6 py-12 lg:border-e lg:border-b-0 lg:px-12 lg:pt-12 lg:pb-16"
+          className="flex min-h-0 min-w-0 flex-col gap-6 px-6 py-8 lg:gap-8 lg:border-e lg:px-12 lg:pt-12 lg:pb-16"
         >
           <div className="flex flex-col gap-4">
             <HeroTitle />
@@ -73,9 +75,9 @@ const Home = () => {
           </div>
           <section
             aria-label="Connect an agent"
-            className="relative -mx-6 -mt-8 -mb-12 flex min-h-0 min-w-0 flex-1 flex-col justify-end px-6 pt-8 pb-12 lg:-mx-12 lg:-mb-16 lg:px-12 lg:pb-12"
+            className="relative -mx-6 -mt-6 -mb-8 flex min-h-0 min-w-0 flex-1 flex-col px-6 pt-6 pb-8 lg:-mx-12 lg:-mt-8 lg:-mb-16 lg:justify-end lg:px-12 lg:pt-8 lg:pb-12"
           >
-            <DitherField className="absolute inset-0 hidden lg:block" />
+            <DitherField className="absolute inset-0" />
             <div className="relative flex min-h-0 flex-col bg-background">
               <ConnectAgent
                 url={`${getOrigin()}/mcp`}
@@ -87,7 +89,11 @@ const Home = () => {
             </div>
           </section>
         </div>
-        <AgentDemo key={experiment.id} experiment={experiment} />
+        {wide && (
+          <div className="min-h-0 min-w-0 max-lg:hidden">
+            <AgentDemo key={experiment.id} experiment={experiment} />
+          </div>
+        )}
       </main>
     </div>
   );

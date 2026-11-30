@@ -131,21 +131,11 @@ const ConnectAgent = ({
           {client.step !== undefined && (
             <p className="min-h-13 px-3 pt-3 text-sm text-muted-foreground">{client.step}</p>
           )}
-          <ScrollArea
-            className={
-              client.step === undefined
-                ? "min-h-0 xl:h-79 xl:min-h-24"
-                : "min-h-0 xl:h-66 xl:min-h-24"
-            }
-          >
+          <ScrollArea className={client.step === undefined ? "h-79 min-h-24" : "h-66 min-h-11"}>
             <ScrollAreaViewport
               render={<section />}
               aria-label={`${client.name} setup`}
-              className={
-                client.step === undefined
-                  ? "min-h-79 scroll-fade xl:min-h-0"
-                  : "min-h-66 scroll-fade xl:min-h-0"
-              }
+              className="scroll-fade"
             >
               {client.markdown === true ? (
                 <div className="flex flex-col gap-3 p-3 text-sm/6">

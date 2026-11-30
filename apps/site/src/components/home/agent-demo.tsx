@@ -46,7 +46,7 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
     <Resizable
       orientation="vertical"
       controller={rows}
-      className="h-176 min-h-0 min-w-0 rounded-none border-0 inset-ring-0 lg:h-full"
+      className="h-full min-h-0 min-w-0 rounded-none border-0 inset-ring-0"
     >
       <ResizablePanel id="home-bench" defaultSize={60} minSize="240px" className="overflow-hidden">
         <ScrollArea className="size-full bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem]">
