@@ -21,7 +21,7 @@ const Runner = () => {
           autoSaveId="lab-console"
           storage={layoutStorage}
           snapPoints={[25, 50, 75]}
-          className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
+          className="min-h-0 flex-1 rounded-none border-0 inset-ring-0 max-lg:flex-col! max-lg:*:data-[slot=resizable-handle]:h-px max-lg:*:data-[slot=resizable-handle]:w-full"
         >
           <ResizablePanel
             id="console-steps"
