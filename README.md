@@ -31,7 +31,6 @@ Then ask it: “Add the dialog from UI Lab to this app.” Using another agent? 
 - **Play with a component.** Open `/lab/<id>`, turn on `disabled`, switch to right to left, set a narrow width, and see what happens.
 - **See what the agent sees.** Read its snapshot, run `act()` and `query()` yourself, and follow each change in the journal.
 - **Take the code.** Copy it from the page, or let your agent fetch the files, packages and notes over MCP. The components are in [`apps/site/src/components/ui`](apps/site/src/components/ui): ui-sdk with Tailwind CSS 4, plus extra safeguards for agent actions.
-- **Trust the notes, or check them.** Each one comes from an automated test or from a manual check in a browser, and says which. Components without an experiment are styled but not verified yet: a good place to start contributing.
 
 ## Connect your coding agent
 
