@@ -1,6 +1,13 @@
 import { Hint } from "@/components/hint";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@/components/ui/scroll-area";
 import { isPolicy } from "@/lab/agent/use-bridge";
 import type { Policy } from "@/lab/agent/use-bridge";
 import { useLab } from "@/lab/context";
@@ -60,52 +67,59 @@ const Settings = () => {
           </Button>
         </Hint>
       </PaneHeader>
-      <div className="relative min-h-0 flex-1 overflow-y-auto scrollbar-none scroll-fade-y">
-        <Accordion
-          multiple
-          aria-label="Settings"
-          defaultValue={["component", "environment", "agent"]}
-        >
-          <Section value="component" title="Component" active={count(controls)}>
-            {rows(controls)}
-          </Section>
-          <Section value="environment" title="Environment" active={environment}>
-            <ChoiceRow
-              label="Direction"
-              value={settings.rtl ? "rtl" : "ltr"}
-              options={[
-                { value: "ltr", label: "LTR" },
-                { value: "rtl", label: "RTL" },
-              ]}
-              onValueChange={(value) => {
-                set("rtl", value === "rtl");
-              }}
-            />
-            <WidthRow
-              width={width}
-              onWidthChange={(next) => {
-                actions.setSetup({ settings, width: next });
-              }}
-              onWidthPreview={(next) => {
-                actions.previewWidth(next);
-              }}
-            />
-          </Section>
-          <Section value="agent" title="Agent" active={count(guards)}>
-            <ChoiceRow
-              label="Agent steps"
-              value={policy}
-              options={policies}
-              onValueChange={(value) => {
-                if (isPolicy(value)) {
-                  actions.setPolicy(value);
-                }
-              }}
-            />
-            {rows(guards)}
-          </Section>
-        </Accordion>
-      </div>
+      <ScrollArea className="min-h-0 flex-1">
+        <ScrollAreaViewport className="scroll-fade-y">
+          <ScrollAreaContent>
+            <Accordion
+              multiple
+              aria-label="Settings"
+              defaultValue={["component", "environment", "agent"]}
+            >
+              <Section value="component" title="Component" active={count(controls)}>
+                {rows(controls)}
+              </Section>
+              <Section value="environment" title="Environment" active={environment}>
+                <ChoiceRow
+                  label="Direction"
+                  value={settings.rtl ? "rtl" : "ltr"}
+                  options={[
+                    { value: "ltr", label: "LTR" },
+                    { value: "rtl", label: "RTL" },
+                  ]}
+                  onValueChange={(value) => {
+                    set("rtl", value === "rtl");
+                  }}
+                />
+                <WidthRow
+                  width={width}
+                  onWidthChange={(next) => {
+                    actions.setSetup({ settings, width: next });
+                  }}
+                  onWidthPreview={(next) => {
+                    actions.previewWidth(next);
+                  }}
+                />
+              </Section>
+              <Section value="agent" title="Agent" active={count(guards)}>
+                <ChoiceRow
+                  label="Agent steps"
+                  value={policy}
+                  options={policies}
+                  onValueChange={(value) => {
+                    if (isPolicy(value)) {
+                      actions.setPolicy(value);
+                    }
+                  }}
+                />
+                {rows(guards)}
+              </Section>
+            </Accordion>
+          </ScrollAreaContent>
+        </ScrollAreaViewport>
+        <ScrollAreaScrollbar orientation="vertical">
+          <ScrollAreaThumb />
+        </ScrollAreaScrollbar>
+      </ScrollArea>
     </>
   );
 };
