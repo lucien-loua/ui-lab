@@ -16,7 +16,7 @@ apps/site/src/
 ├── components/
 │   ├── ui/            # the components the lab delivers, copied by the MCP server: flat, their name is their id
 │   ├── primitives/    # the site's own ui-sdk primitives (`definePrimitive`): dot field, text rotator
-│   ├── home/          # the home page: its header and sections
+│   ├── home/          # the home page: its title, the agent setups and the agent demo
 │   ├── code/          # what shows code: block, editor, copy
 │   └── *.tsx          # generic, for the whole site: command palette, sidebar, logo, theme toggle, hint
 ├── lab/               # the lab, a module built on components/: elements/, agent/, lib/ and experiments/ (read lab/README.md)
