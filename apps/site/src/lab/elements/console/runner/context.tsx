@@ -1,18 +1,20 @@
 import { announce } from "@ui-sdk/core";
-import { createContext, use, useRef, useState } from "react";
+import { createContext, use, useReducer } from "react";
 import { useLab } from "@/lab/context";
 import { firstSource } from "@/lab/elements/console/shared/examples";
 import { readRequest } from "@/lab/elements/console/shared/request";
 import type { Request } from "@/lab/elements/console/shared/request";
 import { useRuns } from "@/lab/elements/console/shared/runs";
 import type { Run } from "@/lab/elements/console/shared/runs";
+import { initialState, problemOf, transition } from "@/lab/elements/console/runner/transitions";
+import type { Output } from "@/lab/elements/console/runner/transitions";
 import type { Mode } from "@/lab/lib/search";
 
 interface RunnerState {
   mode: Mode;
   source: string;
   shown: Run | null;
-  view: string;
+  output: Output;
   problem: string;
   running: boolean;
   runs: Run[];
@@ -21,9 +23,10 @@ interface RunnerState {
 interface RunnerActions {
   setMode: (mode: Mode) => void;
   setSource: (source: string) => void;
-  setView: (view: string) => void;
+  setOutput: (output: Output) => void;
   edit: (mode: Mode, source: string) => void;
   open: (run: Run) => void;
+  replay: (run: Run) => Promise<void>;
   run: (mode: Mode, source: string) => Promise<void>;
   clear: () => void;
 }
@@ -45,27 +48,26 @@ const useRunner = () => {
 
 const useRunnerState = (): RunnerValue => {
   const { state: lab, actions, meta } = useLab();
-  const { mode } = lab;
   const { id, examples } = meta.experiment;
+  const { mode } = lab;
   const history = useRuns(id);
-  const [drafts, setDrafts] = useState(() => ({
-    act: firstSource(examples, "act"),
-    query: firstSource(examples, "query"),
-  }));
-  const [shown, setShown] = useState<Run | null>(null);
-  const [view, setView] = useState("result");
-  const [problem, setProblem] = useState("");
-  const [running, setRunning] = useState(false);
-  const busy = useRef(false);
+  const [state, dispatch] = useReducer(
+    transition,
+    {
+      act: firstSource(examples, "act"),
+      query: firstSource(examples, "query"),
+    },
+    initialState,
+  );
+  const running = state.phase.status === "running";
 
   const setMode = (next: Mode) => {
     actions.setView({ mode: next });
   };
 
-  const edit = (next: Mode, text: string) => {
+  const edit = (next: Mode, source: string) => {
     setMode(next);
-    setDrafts((all) => ({ ...all, [next]: text }));
-    setProblem("");
+    dispatch({ type: "edited", mode: next, source });
   };
 
   const send = async (request: Request) => {
@@ -88,70 +90,80 @@ const useRunnerState = (): RunnerValue => {
     };
   };
 
-  const run = async (kind: Mode, text: string) => {
-    if (busy.current) {
+  const reject = (kind: Mode, problem: string) => {
+    dispatch({ type: "rejected", mode: kind, problem });
+  };
+
+  const run = async (kind: Mode, source: string) => {
+    if (running) {
       return;
     }
-    setProblem("");
     let input: unknown;
     try {
-      input = JSON.parse(text);
+      input = JSON.parse(source);
     } catch (error) {
-      setProblem(error instanceof Error ? error.message : "Not valid JSON.");
+      reject(kind, error instanceof Error ? error.message : "Not valid JSON.");
       return;
     }
     const checked = readRequest(kind, input);
     if ("problem" in checked) {
-      setProblem(checked.problem);
+      reject(kind, checked.problem);
       return;
     }
-    busy.current = true;
-    setRunning(true);
-    setView("result");
+    dispatch({ type: "started" });
     const at = Date.now();
     const start = performance.now();
-    let failure: string | undefined;
+    let done: Run;
     try {
       const outcome = await send(checked.request);
-      const done: Run = {
+      done = {
         id: `${at}-${Math.random().toString(36).slice(2, 7)}`,
         mode: kind,
-        source: text,
+        source,
         at,
         duration: Math.round(performance.now() - start),
         ...outcome,
       };
-      setShown(done);
-      history.add(done);
-      announce([done.ok ? "ok" : "failed", done.count, done.error].filter(Boolean).join(", "));
     } catch (error) {
-      failure = error instanceof Error ? error.message : "The bridge refused this input.";
+      reject(kind, error instanceof Error ? error.message : "The bridge refused this input.");
+      return;
     }
-    busy.current = false;
-    setRunning(false);
-    if (failure !== undefined) {
-      setProblem(failure);
-    }
+    dispatch({ type: "finished", run: done });
+    history.add(done);
+    announce([done.ok ? "ok" : "failed", done.count, done.error].filter(Boolean).join(", "));
   };
 
   return {
-    state: { mode, source: drafts[mode], shown, view, problem, running, runs: history.runs },
+    state: {
+      mode,
+      source: state.drafts[mode],
+      shown: state.shown,
+      output: state.output,
+      problem: problemOf(state, mode),
+      running,
+      runs: history.runs,
+    },
     actions: {
-      setMode: (next) => {
-        setMode(next);
-        setProblem("");
+      setMode,
+      setSource: (source) => {
+        dispatch({ type: "edited", mode, source });
       },
-      setSource: (text) => {
-        setDrafts((all) => ({ ...all, [mode]: text }));
+      setOutput: (output) => {
+        dispatch({ type: "switched", output });
       },
-      setView,
       edit,
       open: (past) => {
-        edit(past.mode, past.source);
-        setShown(past);
-        setView("result");
+        setMode(past.mode);
+        dispatch({ type: "opened", run: past });
       },
       run,
+      replay: async (past) => {
+        if (running) {
+          return;
+        }
+        edit(past.mode, past.source);
+        await run(past.mode, past.source);
+      },
       clear: history.clear,
     },
   };

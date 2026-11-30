@@ -35,9 +35,9 @@ const memory = new Map<string, string>();
 
 const readSaved = (key: string) => {
   try {
-    return localStorage.getItem(key) ?? memory.get(key) ?? null;
+    return memory.get(key) ?? localStorage.getItem(key);
   } catch {
-    return memory.get(key) ?? null;
+    return null;
   }
 };
 
@@ -82,8 +82,11 @@ const useRuns = (experiment: string) => {
 
   const save = (next: Run[]) => {
     const value = JSON.stringify(next);
-    memory.set(key, value);
-    store(value);
+    if (store(value)) {
+      memory.delete(key);
+    } else {
+      memory.set(key, value);
+    }
     for (const listener of listeners) {
       listener();
     }
@@ -92,7 +95,7 @@ const useRuns = (experiment: string) => {
   return {
     runs,
     add: (run: Run) => {
-      save([run, ...runs].slice(0, limit));
+      save([run, ...parseRuns(readSaved(key))].slice(0, limit));
     },
     clear: () => {
       save([]);

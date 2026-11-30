@@ -24,12 +24,12 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
 
 ## Where state lives
 
-| State                                                         | Place                          | Why                              |
-| ------------------------------------------------------------- | ------------------------------ | -------------------------------- |
-| What someone else should see: settings, width, tabs, policy   | The link (`lib/search.ts`)     | Survives a reload, can be shared |
-| What a person prefers: theme, panel sizes                     | Storage or a cookie            | Theirs, on every page            |
-| What a person did: past runs                                  | `localStorage`, per experiment | Too long for a link              |
-| What is happening now: a run, a question, the journal, drafts | Memory                         | Means nothing after a reload     |
+| State                                                         | Place                           | Why                              |
+| ------------------------------------------------------------- | ------------------------------- | -------------------------------- |
+| What someone else should see: settings, width, tabs, policy   | The link (`lib/search.ts`)      | Survives a reload, can be shared |
+| What a person prefers: theme, panel sizes                     | Storage or a cookie             | Theirs, on every page            |
+| What a person did: past runs                                  | `localStorage`, per experiment  | Too long for a link              |
+| What is happening now: a run, a question, the journal, drafts | Memory, in one explicit machine | Means nothing after a reload     |
 
 | In the link | Values                                | On the way to another component |
 | ----------- | ------------------------------------- | ------------------------------- |
@@ -42,6 +42,9 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
 
 A default is left out of the link, and an unknown value reads as the default. `readSearch` returns
 every key, since TanStack Router hands the page the raw value of a key it omits.
+
+The machines: `agent/approvals.ts` (one question at a time, each settled once) and
+`console/runner/transitions.ts` (idle, running or rejected).
 
 ## Add an experiment
 

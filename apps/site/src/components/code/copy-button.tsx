@@ -36,7 +36,7 @@ const CopyButton = ({
   }, [state]);
 
   return (
-    <Hint label={state === "copied" ? "Copied" : label} closeOnPress={false}>
+    <Hint label={state === "idle" ? label : captions[state]} closeOnPress={false}>
       <Button
         variant="ghost"
         size={iconOnly === true ? "icon" : undefined}

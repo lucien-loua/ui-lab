@@ -64,8 +64,7 @@ const History = () => {
                   aria-disabled={running || undefined}
                   aria-label={`Replay ${text} from ${time}`}
                   onClick={async () => {
-                    actions.edit(run.mode, run.source);
-                    await actions.run(run.mode, run.source);
+                    await actions.replay(run);
                   }}
                 >
                   <ArrowClockwiseIcon aria-hidden />

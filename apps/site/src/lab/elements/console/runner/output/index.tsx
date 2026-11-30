@@ -13,17 +13,18 @@ import {
 import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui/tabs";
 import { useRunner } from "@/lab/elements/console/runner/context";
 import { History } from "@/lab/elements/console/runner/output/history";
+import { isOutput } from "@/lab/elements/console/runner/transitions";
 import { RunResult } from "@/lab/elements/console/runner/output/run-result";
 
 const Output = () => {
   const { state, actions } = useRunner();
-  const { view, shown, running, runs } = state;
+  const { output, shown, running, runs } = state;
   return (
     <Tabs
-      value={view}
+      value={output}
       onValueChange={(value) => {
-        if (value !== null && value !== "") {
-          actions.setView(value);
+        if (isOutput(value)) {
+          actions.setOutput(value);
         }
       }}
       className="relative h-full gap-0"
@@ -42,7 +43,7 @@ const Output = () => {
           History ({runs.length})
         </TabsTab>
       </TabsList>
-      {view === "result" && shown && !running && (
+      {output === "result" && shown && !running && (
         <CopyButton
           text={JSON.stringify(shown.result, null, 2)}
           label="Copy the result"
@@ -50,7 +51,7 @@ const Output = () => {
           className="absolute inset-e-1 top-1"
         />
       )}
-      {view === "history" && runs.length > 0 && (
+      {output === "history" && runs.length > 0 && (
         <Hint label="Forget every past run">
           <Button
             size="icon"
