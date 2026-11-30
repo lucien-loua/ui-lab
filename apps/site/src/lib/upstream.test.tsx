@@ -55,6 +55,7 @@ import { Progress, ProgressLabel } from "@ui-sdk/react/progress";
 import { Rating, RatingItem } from "@ui-sdk/react/rating";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { Resizable, ResizableHandle, ResizablePanel } from "@ui-sdk/react/resizable";
+import { ScrollArea, ScrollAreaScrollToEnd, ScrollAreaViewport } from "@ui-sdk/react/scroll-area";
 import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider";
 import { Textarea } from "@ui-sdk/react/textarea";
@@ -819,6 +820,16 @@ describe("not reported yet", () => {
       />,
     );
     await expect(step("Trace", "expand", "build")).resolves.toBe(false);
+  });
+
+  it.fails("an agent can reach a ScrollAreaScrollToEnd", () => {
+    render(
+      <ScrollArea>
+        <ScrollAreaViewport aria-label="Notes">Notes</ScrollAreaViewport>
+        <ScrollAreaScrollToEnd>Jump to end</ScrollAreaScrollToEnd>
+      </ScrollArea>,
+    );
+    expect(agent.snapshot().map((item) => item.label)).toContain("Jump to end");
   });
 
   it.fails("Accordion fails a canceled open", async () => {
