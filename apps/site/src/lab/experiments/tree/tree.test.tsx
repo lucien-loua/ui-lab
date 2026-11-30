@@ -166,6 +166,15 @@ describe("Tree, as an agent sees it", () => {
     expect(disabled.error?.message).toContain("is disabled now");
   });
 
+  it.each([[true], [3], ["app/layout.tsx"]])("checks nothing when given %j", async (value) => {
+    const source: string[] = [];
+    bench({ checkable: true }, source);
+    const result = await act({ ref, action: "setChecked", args: [value] });
+    expect(result.error?.message).toContain("didn't take: it is still []");
+    expect(entry()?.checked).toStrictEqual([]);
+    expect(source).toStrictEqual([]);
+  });
+
   it("can't open a file: there is no press, and Opened file stays as it was", async () => {
     bench();
     const result = await act({ ref, action: "press", args: ["package.json"] });

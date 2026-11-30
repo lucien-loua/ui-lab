@@ -9,10 +9,22 @@ import {
   TreeItemCheckbox as TreeItemCheckboxPrimitive,
 } from "@ui-sdk/react/tree";
 import { cx } from "@/lib/cx";
+import { isTextList } from "@/lib/text-list";
 
-const Tree = ({ className, ...props }: React.ComponentProps<typeof TreePrimitive>) => (
+const Tree = ({
+  className,
+  onCheckedChange,
+  ...props
+}: React.ComponentProps<typeof TreePrimitive>) => (
   <TreePrimitive
     className={cx("flex w-full flex-col text-sm **:data-[slot=tree-group]:ms-5", className)}
+    onCheckedChange={(checked, details) => {
+      if (details.source === "agent" && !isTextList(checked)) {
+        details.cancel();
+        return;
+      }
+      onCheckedChange?.(checked, details);
+    }}
     {...props}
   />
 );
