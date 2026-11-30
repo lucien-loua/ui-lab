@@ -31,7 +31,7 @@ const AvatarFallback = ({
 }: React.ComponentProps<typeof AvatarFallbackPrimitive>) => (
   <AvatarFallbackPrimitive
     className={cx(
-      "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground",
+      "flex size-full items-center justify-center rounded-full bg-muted text-xs text-muted-foreground",
       className,
     )}
     {...props}
