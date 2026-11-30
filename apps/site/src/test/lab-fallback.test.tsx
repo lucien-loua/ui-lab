@@ -43,7 +43,7 @@ describe("The lab's fallback pages", () => {
 
   it("shows the not-found page in the sidebar layout, with no current experiment", async () => {
     const title = await show("nope", <LabNotFound id="nope" />);
-    expect(title.textContent).toBe("No experiment called “nope”");
+    expect(title.textContent).toBe("No component called “nope”");
     expect(screen.getByRole("navigation", { name: "Experiments" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Back to home" }).getAttribute("href")).toBe("/");
     expect(screen.queryByRole("link", { current: "page" })).toBeNull();
@@ -54,6 +54,18 @@ describe("The lab's fallback pages", () => {
     expect(screen.getByRole("link", { name: "Open Select" }).getAttribute("href")).toBe(
       "/lab/select",
     );
+  });
+
+  it("suggests a component by another name people give it", async () => {
+    await show("modal", <LabNotFound id="modal" />);
+    expect(screen.getByRole("link", { name: "Open Dialog" }).getAttribute("href")).toBe(
+      "/lab/dialog",
+    );
+  });
+
+  it.each(["  ", "a".repeat(41)])("keeps %j out of the title", async (id) => {
+    const title = await show("nope", <LabNotFound id={id} />);
+    expect(title.textContent).toBe("Component not found");
   });
 
   it("shows the error page in the sidebar layout, focused on its title", async () => {

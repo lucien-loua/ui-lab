@@ -19,19 +19,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { experiments } from "@/lab/experiments";
+import { keywords } from "@/lib/site/keywords";
 import type { Experiment } from "@/lab/types";
-
-const keywords: Record<string, string[]> = {
-  select: ["dropdown", "picker", "listbox", "option"],
-  combobox: ["autocomplete", "search", "typeahead", "multiselect"],
-  field: ["form", "input", "validation", "error", "label"],
-  tabs: ["panels", "tablist", "navigation"],
-  "number-input": ["stepper", "spinner", "quantity", "counter"],
-  "otp-input": ["code", "pin", "verification", "2fa"],
-  dialog: ["modal", "popup", "overlay"],
-  drawer: ["sheet", "panel", "slide", "bottom sheet"],
-  "color-picker": ["color", "colour", "hex", "swatch", "accent"],
-};
 
 const shortcut = "mod+k";
 

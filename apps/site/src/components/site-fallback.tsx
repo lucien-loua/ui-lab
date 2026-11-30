@@ -6,6 +6,7 @@ import { Message } from "@/components/message";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { focusTitle } from "@/lib/site/focus-title";
+import { usePageTitle } from "@/lib/site/use-page-title";
 
 const SiteFallback = (props: React.ComponentProps<typeof Message>) => {
   const navigate = useNavigate();
@@ -37,21 +38,25 @@ const SiteFallback = (props: React.ComponentProps<typeof Message>) => {
   );
 };
 
-const SiteNotFound = () => (
-  <SiteFallback
-    word="404"
-    title="Page not found"
-    description="Check the address, choose a component, or go back to the home page."
-  >
-    <Button variant="outline" render={<Link to="/" />}>
-      Back to home
-    </Button>
-  </SiteFallback>
-);
+const SiteNotFound = () => {
+  usePageTitle("Page not found");
+  return (
+    <SiteFallback
+      word="404"
+      title="Page not found"
+      description="Check the address, choose a component, or go back to the home page."
+    >
+      <Button variant="outline" render={<Link to="/" />}>
+        Back to home
+      </Button>
+    </SiteFallback>
+  );
+};
 
 const SiteError = () => {
   const router = useRouter();
   useEffect(focusTitle, []);
+  usePageTitle("Unable to show this page");
   return (
     <SiteFallback
       word="error"

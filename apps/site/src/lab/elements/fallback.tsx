@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { experiments } from "@/lab/experiments";
 import { closest } from "@/lib/site/closest";
 import { focusTitle } from "@/lib/site/focus-title";
+import { keywords } from "@/lib/site/keywords";
+import { usePageTitle } from "@/lib/site/use-page-title";
 import { Explorer } from "@/lab/elements/explorer";
 
 const leftSide: ["left"] = ["left"];
@@ -36,23 +38,30 @@ const LabFallback = ({ id, ...message }: React.ComponentProps<typeof Message> & 
   );
 };
 
+const longest = 40;
+
 const LabNotFound = ({ id }: { id: string }) => {
+  usePageTitle("Component not found");
   const near = closest(
     id,
-    experiments.map((item) => item.id),
+    experiments.map((item) => ({ id: item.id, words: keywords[item.id] })),
   );
   return (
     <LabFallback
       id={id}
       word="404"
       title={
-        <>
-          No experiment called “<bdi>{id}</bdi>”
-        </>
+        id.trim() === "" || id.length > longest ? (
+          "Component not found"
+        ) : (
+          <>
+            No component called “<bdi>{id}</bdi>”
+          </>
+        )
       }
       description={
         near.length > 0
-          ? "Open the closest component, or choose another one."
+          ? "Open a close match, or choose another component."
           : "Choose another component, or go back to the home page."
       }
     >
@@ -63,7 +72,7 @@ const LabNotFound = ({ id }: { id: string }) => {
           <Button
             key={item.id}
             render={<Link to="/lab/$component" params={{ component: item.id }} />}
-            variant={item.id === near[0] ? "default" : "outline"}
+            variant={near.length === 1 ? "default" : "outline"}
           >
             Open {item.name}
           </Button>
@@ -80,6 +89,7 @@ const LabError = ({ id, changed }: { id: string; changed: boolean }) => {
   const navigate = useNavigate();
   useEffect(focusTitle, []);
   const name = experiments.find((item) => item.id === id)?.name ?? id;
+  usePageTitle(`Unable to show ${name}`);
   return (
     <LabFallback
       id={id}

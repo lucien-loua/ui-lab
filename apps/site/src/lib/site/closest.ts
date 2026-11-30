@@ -16,14 +16,25 @@ const distance = (from: string, to: string): number => {
   return previous[to.length];
 };
 
-const closest = (typed: string, ids: string[], limit = 3): string[] => {
+const furthest = (from: string, to: string) => Math.floor(Math.max(from.length, to.length) / 3);
+
+const closest = (
+  typed: string,
+  choices: { id: string; words?: string[] }[],
+  limit = 3,
+): string[] => {
   const needle = typed.toLowerCase();
-  return ids
-    .map((id) => ({
-      id,
-      away: needle.length > 2 && id.includes(needle) ? 0 : distance(needle, id),
-    }))
-    .filter(({ away, id }) => away <= Math.floor(Math.max(needle.length, id.length) / 3))
+  return choices
+    .flatMap(({ id, words = [] }) => {
+      const near = [id, ...words]
+        .map((word) => ({ away: distance(needle, word), most: furthest(needle, word) }))
+        .filter(({ away, most }) => away <= most)
+        .map(({ away }) => away);
+      if (needle.length > 2 && id.includes(needle)) {
+        near.push(0);
+      }
+      return near.length > 0 ? [{ id, away: Math.min(...near) }] : [];
+    })
     .toSorted((a, b) => a.away - b.away)
     .slice(0, limit)
     .map(({ id }) => id);

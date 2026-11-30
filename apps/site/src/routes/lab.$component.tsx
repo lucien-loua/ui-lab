@@ -64,7 +64,7 @@ export const Route = createFileRoute("/lab/$component")({
     const experiment = experiments.find((item) => item.id === params.component);
     if (!experiment) {
       return {
-        meta: [{ title: "No experiment · UI Lab" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Component not found · UI Lab" }, { name: "robots", content: "noindex" }],
       };
     }
     return seo({
