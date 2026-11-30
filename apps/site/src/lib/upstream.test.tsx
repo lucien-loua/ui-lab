@@ -859,6 +859,22 @@ describe("not reported yet", () => {
     expect(JSON.stringify(agent.snapshot())).toContain("error");
   });
 
+  it.fails("an agent tells two buttons apart by the labelled region each sits in", () => {
+    render(
+      <>
+        <section aria-label="Draft">
+          <button type="button">Keep</button>
+          <Toggle>Pin</Toggle>
+        </section>
+        <section aria-label="Account">
+          <Toggle>Pin</Toggle>
+        </section>
+      </>,
+    );
+    const pins = agent.snapshot().filter((item) => item.offPage !== true && item.label === "Pin");
+    expect(pins.map((item) => item.section)).toStrictEqual(["Draft", "Account"]);
+  });
+
   it.fails("Accordion fails a canceled open", async () => {
     renderAccordion((_, details) => {
       details.cancel();

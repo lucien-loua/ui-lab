@@ -1,13 +1,21 @@
 import { existsSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { z } from "zod";
 
 import { experiments } from "@/lab/experiments";
+import type { Experiment } from "@/lab/types";
 import { collect, components } from "@/lib/mcp/catalog";
 import { createMcpHandler, defineTool, defineToolWithoutInput } from "@/lib/mcp/framework";
 import { features, handleMcpRequest } from "@/lib/mcp/server";
+
+// Every component has its experiment, so one is taken away: what the server says of a component
+// the lab never tried stays covered.
+vi.mock(import("@/lab/experiments"), async (importOriginal) => {
+  const actual = await importOriginal<{ experiments: Experiment[] }>();
+  return { experiments: actual.experiments.filter((experiment) => experiment.id !== "separator") };
+});
 
 const url = "http://localhost:4000/mcp";
 

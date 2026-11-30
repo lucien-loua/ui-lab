@@ -51,6 +51,7 @@ import { waterfall } from "@/lab/experiments/waterfall";
 import { scrollArea } from "@/lab/experiments/scroll-area";
 import { avatar } from "@/lab/experiments/avatar";
 import { label } from "@/lab/experiments/label";
+import { separator } from "@/lab/experiments/separator";
 
 const experiments = [
   select,
@@ -106,6 +107,7 @@ const experiments = [
   scrollArea,
   avatar,
   label,
+  separator,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };
