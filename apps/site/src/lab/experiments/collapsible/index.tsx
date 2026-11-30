@@ -23,12 +23,12 @@ const collapsible: Experiment = {
   ],
   examples: [
     {
-      label: "setOpen",
+      label: "Open it",
       description: "Opens the panel.",
       steps: [{ ref, action: "setOpen", args: [true] }],
     },
     {
-      label: "Close it",
+      label: "Open, then close it",
       description: "Opens the panel, then closes it.",
       steps: [
         { ref, action: "setOpen", args: [true] },
@@ -36,7 +36,7 @@ const collapsible: Experiment = {
       ],
     },
     {
-      label: "press",
+      label: "Press the trigger",
       description: "Presses the trigger, as a person would.",
       steps: [{ ref, action: "press" }],
     },

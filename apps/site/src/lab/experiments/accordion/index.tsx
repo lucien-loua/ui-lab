@@ -22,17 +22,17 @@ const accordion: Experiment = {
   ],
   examples: [
     {
-      label: "setValue",
+      label: "Open Alerts only",
       description: "Sets the open sections by their titles.",
       steps: [{ ref: "Account settings", action: "setValue", args: [["Alerts"]] }],
     },
     {
-      label: "open",
+      label: "Open Alerts",
       description: "Opens a section by naming it.",
       steps: [{ ref: "Alerts", action: "open" }],
     },
     {
-      label: "close",
+      label: "Open, then close Alerts",
       description: "Opens Alerts, then closes it.",
       settings: { keepOpen: false },
       steps: [
