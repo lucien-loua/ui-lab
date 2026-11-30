@@ -23,7 +23,7 @@ const Console = () => {
       render={<section />}
       aria-label="Panel"
       data-agent-hidden
-      className="h-full gap-0"
+      className="h-full gap-0 bg-sidebar text-sidebar-foreground"
     >
       <div className="flex shrink-0 items-center justify-between gap-2 border-b px-3 py-1.5">
         <TabsList aria-label="Panel">
