@@ -49,6 +49,7 @@ import { toolbar } from "@/lab/experiments/toolbar";
 import { imageCropper } from "@/lab/experiments/image-cropper";
 import { waterfall } from "@/lab/experiments/waterfall";
 import { scrollArea } from "@/lab/experiments/scroll-area";
+import { avatar } from "@/lab/experiments/avatar";
 
 const experiments = [
   select,
@@ -102,6 +103,7 @@ const experiments = [
   imageCropper,
   waterfall,
   scrollArea,
+  avatar,
 ].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 
 export { experiments };

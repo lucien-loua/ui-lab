@@ -139,7 +139,7 @@ describe("MCP tools", () => {
   it("separates experiments from wrappers", async () => {
     const { text } = await call("list_components");
     expect(text).toContain("combobox: experimented");
-    expect(text).toContain("avatar: wrapper only");
+    expect(text).toContain("separator: wrapper only");
   });
 
   it("leaves out the sidebar, which the lab builds for itself and ui-sdk doesn't have", async () => {
@@ -186,11 +186,11 @@ describe("MCP tools", () => {
   });
 
   it("says when a component was never tried", async () => {
-    const { text } = await call("get_component", { id: "avatar" });
+    const { text } = await call("get_component", { id: "separator" });
     expect(text).toContain("Status: wrapper only");
-    expect(text).toContain("### src/components/ui/avatar.tsx");
+    expect(text).toContain("### src/components/ui/separator.tsx");
     expect(text).not.toContain("## Notes");
-    expect(text).toContain("docs/components/avatar.md");
+    expect(text).toContain("docs/components/separator.md");
   });
 
   it.each(["drawer", "select"])(
@@ -208,7 +208,7 @@ describe("MCP tools", () => {
   it.each([
     [{ id: "stepper" }, 'No component "stepper"'],
     [{ id: "select", settings: ["wrap"] }, "Unknown settings: wrap"],
-    [{ id: "avatar", settings: ["multiple"] }, "takes no settings"],
+    [{ id: "separator", settings: ["multiple"] }, "takes no settings"],
   ])("explains what is wrong with %o", async (args, message) => {
     const result = await call("get_component", args);
     expect(result).toStrictEqual(expect.objectContaining({ isError: true }));
@@ -287,7 +287,7 @@ describe("add_component prompt", () => {
       "multiple,required",
     ]);
     await expect(complete("required, re")).resolves.toStrictEqual(["required,readOnly"]);
-    await expect(complete("mul", "avatar")).resolves.toStrictEqual([]);
+    await expect(complete("mul", "separator")).resolves.toStrictEqual([]);
   });
 
   it("passes the settings on to the tool call", async () => {
@@ -303,7 +303,7 @@ describe("add_component prompt", () => {
   });
 
   it("warns about a component the lab never tried", async () => {
-    await expect(prompt({ id: "avatar" })).resolves.toContain("hasn't tried this component");
+    await expect(prompt({ id: "separator" })).resolves.toContain("hasn't tried this component");
   });
 
   it.each([

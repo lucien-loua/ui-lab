@@ -8,6 +8,7 @@ import {
 } from "@ui-sdk/react/accordion";
 import { createAgent } from "@ui-sdk/react/agent";
 import { AlertDialog, AlertDialogTrigger } from "@ui-sdk/react/alert-dialog";
+import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar";
 import { Calendar } from "@ui-sdk/react/calendar";
 import { Carousel, CarouselViewport } from "@ui-sdk/react/carousel";
 import { Checkbox, CheckboxGroup } from "@ui-sdk/react/checkbox";
@@ -830,6 +831,32 @@ describe("not reported yet", () => {
       </ScrollArea>,
     );
     expect(agent.snapshot().map((item) => item.label)).toContain("Jump to end");
+  });
+
+  it.fails("an agent reads the name hidden in an Avatar's fallback", () => {
+    render(
+      <Avatar>
+        <AvatarFallback>
+          <span aria-hidden="true">CL</span>
+          <span>Claude</span>
+        </AvatarFallback>
+      </Avatar>,
+    );
+    expect(JSON.stringify(agent.snapshot())).toContain("Claude");
+  });
+
+  it.fails("an agent learns that an Avatar's image failed", async () => {
+    render(
+      <Avatar>
+        <AvatarImage src="/claude.png" alt="Claude" />
+        <AvatarFallback>CL</AvatarFallback>
+      </Avatar>,
+    );
+    await act(async () => {
+      fireEvent.error(screen.getByAltText("Claude"));
+      await Promise.resolve();
+    });
+    expect(JSON.stringify(agent.snapshot())).toContain("error");
   });
 
   it.fails("Accordion fails a canceled open", async () => {
