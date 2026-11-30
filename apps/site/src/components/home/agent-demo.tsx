@@ -50,7 +50,11 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
     >
       <ResizablePanel id="home-bench" defaultSize={60} minSize="240px" className="overflow-hidden">
         <ScrollArea className="size-full bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem]">
-          <ScrollAreaViewport aria-label="Component" render={<section />}>
+          <ScrollAreaViewport
+            aria-label="Component"
+            render={<section />}
+            className="has-data-[slot$=-backdrop]:static"
+          >
             <ScrollAreaContent className="flex min-h-full flex-col p-3 sm:p-4">
               <div className="m-auto *:h-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
                 <Bench

@@ -25,7 +25,11 @@ const BenchView = () => {
   return (
     <main ref={main} aria-label="Bench" className="relative h-full">
       <ScrollArea className="h-full">
-        <ScrollAreaViewport aria-label="Component" render={<section />} className="scroll-fade-y">
+        <ScrollAreaViewport
+          aria-label="Component"
+          render={<section />}
+          className="scroll-fade-y has-data-[slot$=-backdrop]:static has-data-[slot$=-backdrop]:mask-none"
+        >
           <ScrollAreaContent className="flex min-h-full min-w-fit p-6">
             <div className="m-auto">
               <div
