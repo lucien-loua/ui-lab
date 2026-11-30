@@ -69,6 +69,8 @@ const Home = () => {
                       An open-source playground for{" "}
                       <a
                         href="https://ui-sdk.dev"
+                        target="_blank"
+                        rel="noreferrer"
                         className="rounded-sm text-foreground underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-3 focus-visible:ring-ring"
                       >
                         ui-sdk
