@@ -71,6 +71,7 @@ const resizable: Experiment = {
   browserNotes: [
     "Dragging the handle toward the files stops at 112 px (29 % of 384 px), with the whole button visible, and dragging past half of that collapses the panel. Home collapses it and an arrow opens it at its minimum, 56 px high when stacked.",
     "With `snapPoints`, a handle dropped at about 48 % settles at 50 %. A disabled handle leaves the tab order and a drag does nothing.",
+    "Grabbed again 120 ms after a drop, with pointer events sent by a script, a handle that was still settling follows the pointer: the transition is gone during the second drag, and the layout ends where it was let go.",
     "The examples that were run matched the tests, with and without cancel.",
     "Checked in dark, light, right to left, vertical and at 390 px, where nothing scrolls sideways. A focused handle shows a 3 px ring.",
     "The handle at rest is a 1 px line in the border colour, faint in both themes. With `grip`, a 4 by 24 px bar in `foreground/45` sits in its middle, turns to the text colour on hover and while dragging, and goes away when the handle is disabled. Not checked: touch, a screen reader, saved layouts and nested groups.",

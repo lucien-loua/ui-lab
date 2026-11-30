@@ -32,6 +32,24 @@ const movesDisabledHandle = (group: HTMLElement | null, next: readonly number[])
   );
 };
 
+const snapTo = (element: HTMLElement, move: () => void) => {
+  element.dataset.settling = "";
+  const frame = requestAnimationFrame(move);
+  const timer = setTimeout(() => {
+    delete element.dataset.settling;
+  }, settleTime * 2);
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    delete element.dataset.settling;
+  };
+};
+
+const stopSnap = (snap: React.RefObject<(() => void) | null>) => {
+  snap.current?.();
+  snap.current = null;
+};
+
 const Resizable = ({
   className,
   snapPoints,
@@ -45,9 +63,13 @@ const Resizable = ({
 }) => {
   const own = useMemo(() => createResizableController(), []);
   const group = useRef<HTMLDivElement>(null);
+  const snap = useRef<(() => void) | null>(null);
   const resize = controller ?? own;
   const keep = useCallback((node: HTMLDivElement) => {
     group.current = node;
+    return () => {
+      stopSnap(snap);
+    };
   }, []);
   const attach = useMergedRef(ref, keep);
 
@@ -65,13 +87,10 @@ const Resizable = ({
     if (point === undefined || point === layout[0] || !element) {
       return;
     }
-    element.dataset.settling = "";
-    requestAnimationFrame(() => {
+    stopSnap(snap);
+    snap.current = snapTo(element, () => {
       resize.setLayout([point, 100 - point]);
     });
-    setTimeout(() => {
-      delete element.dataset.settling;
-    }, settleTime * 2);
   };
 
   return (
@@ -86,6 +105,9 @@ const Resizable = ({
         if (details.source === "agent" && movesDisabledHandle(group.current, layout)) {
           details.cancel();
           return;
+        }
+        if (details.reason === "drag" || details.reason === "step-key") {
+          stopSnap(snap);
         }
         onLayoutChange?.(layout, details);
       }}
