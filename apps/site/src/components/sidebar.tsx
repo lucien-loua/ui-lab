@@ -73,11 +73,14 @@ const SidebarProvider = ({
   const [open, setOpen] = useState({ left: saved.left !== 0, right: saved.right !== 0 });
   const [drawer, setDrawer] = useState<Side | null>(null);
 
+  if (desktop && drawer !== null) {
+    setDrawer(null);
+  }
+
   const read = useCallback(() => {
-    setOpen({
-      left: !controller.isCollapsed(panelId("left")),
-      right: !controller.isCollapsed(panelId("right")),
-    });
+    const left = !controller.isCollapsed(panelId("left"));
+    const right = !controller.isCollapsed(panelId("right"));
+    setOpen((shown) => (shown.left === left && shown.right === right ? shown : { left, right }));
   }, [controller]);
   useEffect(() => {
     const frame = desktop ? requestAnimationFrame(read) : undefined;
@@ -86,7 +89,7 @@ const SidebarProvider = ({
         cancelAnimationFrame(frame);
       }
     };
-  });
+  }, [desktop, read]);
 
   const toggle = useCallback(
     (side: Side) => {
@@ -127,6 +130,7 @@ const SidebarProvider = ({
         controller={controller}
         autoSaveId={columns}
         storage={layoutStorage}
+        onLayoutChange={read}
         onLayoutCommit={read}
         data-slot="sidebar-provider"
         className={cx("relative h-svh rounded-none border-0 inset-ring-0", className)}
