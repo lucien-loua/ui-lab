@@ -72,7 +72,7 @@ export const Route = createFileRoute("/lab/$component")({
     }
     return seo({
       title: `${experiment.name} · ui-sdk experiment · UI Lab`,
-      description: `How ui-sdk's ${experiment.name} behaves for a person and an AI agent: ${experiment.notes.length} verified notes, its settings, agent examples and the code to copy.`,
+      description: `How ui-sdk's ${experiment.name} behaves for a person and an AI agent: its settings, agent examples and the code to copy.`,
       path: `/lab/${experiment.id}`,
     });
   },
