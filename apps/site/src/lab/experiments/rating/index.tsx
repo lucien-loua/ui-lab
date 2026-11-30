@@ -79,7 +79,7 @@ const rating: Experiment = {
   ],
   browserNotes: [
     "In Chrome, the five stars are 16 px, with 19 radios over them and one tab stop on the checked one. With half stars the arrow keys step by half: 3, 3.5, 4, then back to 3.5, and the readout follows each key.",
-    "The lab's `Rate four stars` example ends in 46 ms with `2/2 steps` and `4 of 5`, `Rate 4.5` fails with `didn't take`, and `A score above the maximum` fails with `takes a number of 5 or less, not 6`. A step this wrapper cancels took about a second to answer, where the library's own refusal took 23 ms.",
+    "The lab's `Rate four stars` example ends in 46 ms with `2/2 steps` and `4 of 5`, `Rate 4.5` fails with `didn't take`, and `A score above the maximum` fails with `takes a number of 5 or less, not 6`. A step that fails with `didn't take` takes about a second to answer, where a score above the maximum took 23 ms.",
     "In right to left the stars fill from the right, and the readout `3 of 5` reads `of 5 3`. At 390 px the rating stays 256 px wide and nothing scrolls sideways.",
     "Not checked: the light theme, a touch screen, and the pointer preview over the stars.",
   ],

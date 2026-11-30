@@ -43,7 +43,7 @@ const meter: Experiment = {
     },
     {
       label: "Expect a value",
-      description: "Asks to check the value with expect, which reads null. The run ends failed.",
+      description: "Checks the value it starts with.",
       steps: [{ ref, action: "expect", args: [68] }],
     },
     {
@@ -67,7 +67,7 @@ const meter: Experiment = {
   ],
   browserNotes: [
     "In Chrome, the indicator is as wide as the value: 196 px of a 288 px track at 68, 225 px at 78 after `Add 10 GB`, and the full 288 px when the value is 120. With the unit format the page reads `68 GB used of 100 GB` and shows `68 GB`.",
-    "The lab's `Expect a value` example fails with `is null, not 68`, and `Add 10 GB` ends in a few milliseconds with `1/1 steps`.",
+    "The lab's `Expect a value` example ends with `1/1 steps`, and `Add 10 GB` ends in a few milliseconds with `1/1 steps`.",
     "In right to left the bar fills from the right and the buttons mirror, and `68 GB` reads `GB 68`. At 390 px the meter stays 288 px wide and nothing scrolls sideways.",
     "Not checked: the light theme, a touch screen, and a screen reader's announcement.",
   ],

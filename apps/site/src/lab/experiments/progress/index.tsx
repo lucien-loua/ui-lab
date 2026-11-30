@@ -38,7 +38,7 @@ const progress: Experiment = {
     },
     {
       label: "Expect a value",
-      description: "Asks to check the value with expect, which reads null. The run ends failed.",
+      description: "Checks the value it starts with.",
       steps: [{ ref, action: "expect", args: [0] }],
     },
     {
@@ -61,7 +61,7 @@ const progress: Experiment = {
   ],
   browserNotes: [
     "In Chrome, the indicator is as wide as the value: 142 px of a 288 px track at 6 of 12. The page reads `6 of 12 files` through `aria-valuetext` while the visible value shows `6`. While the progress is unknown, `aria-valuenow` is absent and the indicator pulses.",
-    "The lab's `Start the export` example ends in about 60 ms with `1/1 steps`, and `Read the bar` returns `value: 100` once it is done. `Expect a value` fails with `is null, not 0`.",
+    "The lab's `Start the export` example ends in about 60 ms with `1/1 steps`, and `Read the bar` returns `value: 100` once it is done. `Expect a value` ends with `1/1 steps`.",
     "In right to left the bar fills from the right and the label and buttons mirror. At 390 px the bar stays 288 px wide and nothing scrolls sideways.",
     "Not checked: the light theme, a touch screen, and a screen reader's announcement while the value rises.",
   ],

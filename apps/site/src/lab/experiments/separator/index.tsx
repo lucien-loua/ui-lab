@@ -48,7 +48,7 @@ const separator: Experiment = {
     "Under `data-agent-confirm` on one of them, the bridge's `allow` receives `step.confirm` for that one.",
   ],
   browserNotes: [
-    'Through WebMCP, of five buttons named `Delete` in a labelled `<section>`, a `<section>` with `aria-labelledby`, one with a heading, a `<fieldset>` and a `role="group"`, only the last was listed with a `section`.',
+    "In Chrome, `Draft > Delete` pressed the right button with the groups in a labelled `<section>`, a `<section>` with `aria-labelledby` and a `<fieldset>` with its `<legend>`. In a `<section>` with only a heading it was refused.",
     "The line is 1 px in the border colour, horizontal or the height of its row. `Draft > Delete` pressed the right button, and an unnamed group was refused.",
     "Checked in dark, light, right to left, vertical and at 390 px, where nothing scrolls sideways. Not checked: a screen reader.",
   ],

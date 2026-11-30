@@ -48,7 +48,7 @@ const menu: Experiment = {
     },
     {
       label: "A failing action",
-      description: "The press succeeds although the request rejects. Read Outcome next.",
+      description: "The press waits for the request, then fails with its error.",
       settings: { ...working, fails: true },
       steps: [press("Duplicate")],
     },
