@@ -3,6 +3,14 @@ import { CopyButton } from "@/components/code/copy-button";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaCorner,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@/components/ui/scroll-area";
+import {
   SegmentedControl,
   SegmentedControlIndicator,
   SegmentedControlItem,
@@ -73,32 +81,43 @@ const Journal = () => {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="relative min-h-0 flex-1 overflow-auto">
-        {shown.length === 0 ? (
-          <p className="p-3 text-xs text-muted-foreground">
-            {journal.length === 0
-              ? "No changes yet. Use the component, or run a step."
-              : "Nothing from this source yet."}
-          </p>
-        ) : (
-          <table className="w-full text-start font-mono text-xs">
-            <thead className="sr-only">
-              <tr>
-                {["Time", "Source", "Component", "Change", "Reason"].map((name) => (
-                  <th key={name} scope="col">
-                    {name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((entry) => (
-                <Row key={entry.id} entry={entry} />
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
+      <ScrollArea className="min-h-0 flex-1">
+        <ScrollAreaViewport aria-label="Changes" render={<section />}>
+          <ScrollAreaContent>
+            {shown.length === 0 ? (
+              <p className="p-3 text-xs text-muted-foreground">
+                {journal.length === 0
+                  ? "No changes yet. Use the component, or run a step."
+                  : "Nothing from this source yet."}
+              </p>
+            ) : (
+              <table className="w-full text-start font-mono text-xs">
+                <thead className="sr-only">
+                  <tr>
+                    {["Time", "Source", "Component", "Change", "Reason"].map((name) => (
+                      <th key={name} scope="col">
+                        {name}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {shown.map((entry) => (
+                    <Row key={entry.id} entry={entry} />
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </ScrollAreaContent>
+        </ScrollAreaViewport>
+        <ScrollAreaScrollbar orientation="vertical">
+          <ScrollAreaThumb />
+        </ScrollAreaScrollbar>
+        <ScrollAreaScrollbar orientation="horizontal">
+          <ScrollAreaThumb />
+        </ScrollAreaScrollbar>
+        <ScrollAreaCorner />
+      </ScrollArea>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-3 py-1.5">
         <SegmentedControl
           aria-label="Show changes from"

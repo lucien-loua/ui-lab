@@ -4,6 +4,13 @@ import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { createContext, use, useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@/components/ui/scroll-area";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { cx } from "@/lib/cx";
 import { outsideTypeahead } from "@/lib/site/outside-typeahead";
@@ -172,12 +179,17 @@ const SidebarHeader = ({ className, ...props }: React.ComponentProps<"header">) 
   />
 );
 
-const SidebarContent = ({ className, ...props }: React.ComponentProps<"div">) => (
-  <div
-    data-slot="sidebar-content"
-    className={cn("relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3", className)}
-    {...props}
-  />
+const SidebarContent = ({ className, children, ...props }: React.ComponentProps<"div">) => (
+  <ScrollArea data-slot="sidebar-content" className="min-h-0 flex-1" {...props}>
+    <ScrollAreaViewport>
+      <ScrollAreaContent className={cn("flex flex-col gap-4 p-3", className)}>
+        {children}
+      </ScrollAreaContent>
+    </ScrollAreaViewport>
+    <ScrollAreaScrollbar orientation="vertical">
+      <ScrollAreaThumb />
+    </ScrollAreaScrollbar>
+  </ScrollArea>
 );
 
 const SidebarInset = ({ className, ...props }: React.ComponentProps<"div">) => (
