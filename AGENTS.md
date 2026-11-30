@@ -24,7 +24,7 @@ apps/site/src/
 Run from `apps/site` unless noted. The dev server runs on http://localhost:4000: use the one already running instead of starting another. After adding files, a 500 means `touch apps/site/src/routes/__root.tsx` once. After a dependency change, it has to be restarted.
 
 ```sh
-bun run check      # vp check src, tsc, then the tests. 29 expected failures are `test.fails`
+bun run check      # vp check src, tsc, then the tests. The expected failures are `test.fails`
 bun run build
 vp check --fix     # from the root: fix format and lint
 vp lint            # from the root
