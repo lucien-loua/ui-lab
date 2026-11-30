@@ -6,6 +6,7 @@ import { ComponentPalette } from "@/components/component-palette";
 import { ConnectAgent } from "@/components/home/connect-agent";
 import { DitherField } from "@/components/primitives/dither";
 import { HeroTitle } from "@/components/home/hero-title";
+import { GithubLink } from "@/components/github-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,7 @@ const Home = () => {
                 change({ component: id });
               }}
             />
+            <GithubLink />
             <ThemeToggle />
           </div>
         </div>

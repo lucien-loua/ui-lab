@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { ComponentPalette } from "@/components/component-palette";
 import { Logo } from "@/components/logo";
 import { Message } from "@/components/message";
+import { GithubLink } from "@/components/github-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { focusTitle } from "@/lib/site/focus-title";
@@ -30,6 +31,7 @@ const SiteFallback = (props: React.ComponentProps<typeof Message>) => {
               await navigate({ to: "/lab/$component", params: { component } });
             }}
           />
+          <GithubLink />
           <ThemeToggle />
         </div>
       </header>

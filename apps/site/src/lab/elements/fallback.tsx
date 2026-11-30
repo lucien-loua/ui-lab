@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { ComponentPalette } from "@/components/component-palette";
 import { Message } from "@/components/message";
 import { SidebarHeader, SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/sidebar";
+import { GithubLink } from "@/components/github-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { experiments } from "@/lab/experiments";
@@ -30,7 +31,10 @@ const LabFallback = ({ id, ...message }: React.ComponentProps<typeof Message> & 
               }}
             />
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <GithubLink />
+            <ThemeToggle />
+          </div>
         </SidebarHeader>
         <Message {...message} />
       </SidebarInset>

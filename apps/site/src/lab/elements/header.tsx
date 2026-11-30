@@ -5,6 +5,7 @@ import { CopyButton } from "@/components/code/copy-button";
 import { ComponentPalette } from "@/components/component-palette";
 import { Hint } from "@/components/hint";
 import { SidebarHeader, SidebarTrigger } from "@/components/sidebar";
+import { GithubLink } from "@/components/github-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -130,6 +131,7 @@ const LabHeader = () => {
         {state.webmcp !== true && (
           <WebMcpOff className={state.webmcp === null ? "sm:not-in-data-webmcp:flex" : "sm:flex"} />
         )}
+        <GithubLink />
         <ThemeToggle />
         <Hint label="Toggle panel" shortcut="mod+j">
           <Button
