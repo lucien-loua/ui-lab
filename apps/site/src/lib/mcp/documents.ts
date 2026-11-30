@@ -20,7 +20,6 @@ const themeScript = `<script>
   }
 </script>`;
 
-// The ui-sdk docs write their examples for @ui-sdk/core/web.css, which the lab doesn't load.
 const fromTheDocs = list([
   'Their layout attributes, like `data-slot="stack"`, `"row"`, `"hint"`, `"grip"` and `"scroll"`, are styled by the docs site alone, and their `data-variant="solid"` and `"destructive"` by `@ui-sdk/core/web.css`, which this lab doesn\'t use. Here both render unstyled: lay out with Tailwind classes instead, like `flex flex-col gap-2` for a stack, `flex justify-end gap-2` for a row, and `min-h-0 flex-1 overflow-y-auto` for a scroll area. A decorative grip is an `aria-hidden` div with DrawerHandle\'s classes: `mx-auto h-1 w-24 shrink-0 rounded-full bg-muted`.',
   'For a button variant, render the lab\'s Button in the part, like `<DialogClose render={<Button variant="outline" />}>`. Get it with get_component `{"id":"button"}`.',
@@ -86,7 +85,6 @@ const componentDocument = (
   settings: Settings,
 ) => {
   const usage = experiment?.code(settings);
-  // The usage code may need a component or a package the wrapper doesn't.
   const imported = [...(usage ?? "").matchAll(/from "(?<specifier>@\/[^"]+)"/gu)].flatMap(
     ({ groups }) => {
       const specifier = groups?.specifier;

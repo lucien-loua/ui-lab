@@ -17,7 +17,6 @@ const NumberInput = ({
   <NumberInputPrimitive className={cx("flex w-full flex-col gap-2", className)} {...props} />
 );
 
-// One field: the group draws the border and focus ring, with the step buttons inside.
 const NumberInputGroup = ({
   className,
   ...props

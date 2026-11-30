@@ -81,7 +81,6 @@ const TreeItemCheckbox = ({
   />
 );
 
-// The library only spots its own TreeGroup to make an item a branch, so it isn't wrapped.
 const TreeGroup = TreeGroupPrimitive;
 
 const TreeItems = (props: React.ComponentProps<typeof TreeItemsPrimitive>) => (

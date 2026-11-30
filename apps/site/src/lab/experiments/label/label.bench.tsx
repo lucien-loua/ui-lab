@@ -9,7 +9,6 @@ const LabelBench = ({ settings, confirm, onChange }: BenchProps) => (
     <div className="flex flex-col gap-2">
       <Label htmlFor="label-email">
         {settings.overlap ? "Email" : "Personal email"}
-        {/* The field says it is required: the star is for the eyes. */}
         <span aria-hidden>*</span>
         {settings.hintInside && (
           <span className="font-normal text-muted-foreground">we never share it</span>
@@ -36,7 +35,6 @@ const LabelBench = ({ settings, confirm, onChange }: BenchProps) => (
       />
     </div>
     <div className="flex items-center gap-4">
-      {/* A plain `<label>` can't name a group: this one does. */}
       <Label htmlFor="label-plan">Plan</Label>
       <RadioGroup
         id="label-plan"

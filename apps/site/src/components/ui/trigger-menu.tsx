@@ -17,10 +17,6 @@ import {
 import { cx } from "@/lib/cx";
 import { isTypedText } from "@/lib/text-value";
 
-// An input is a `Textarea` unless `render` says otherwise, so an agent can write in it. Left alone,
-// its `open` and `insert` also write into a read-only field, so that `Textarea` cancels the change,
-// and text from a script that a person couldn't type, such as past `maxLength`.
-// An element of your own passed to `render` has to do the same.
 const TriggerMenuInput = ({
   className,
   readOnly,

@@ -7,7 +7,6 @@ import type { Settings } from "@/lab/types";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
-// The bridge has no destroy, so the file shares one.
 const agent = createAgent({
   allow: (step) => {
     asked.push(step.confirm);
@@ -128,7 +127,6 @@ describe("Drawer, as an agent sees it", () => {
   });
 
   it.fails("refuses a snap point that isn't in snapPoints", async () => {
-    // ui-sdk takes 0.75 and reports it, though the sheet doesn't move.
     bench({ snapPoints: true });
     await agent.act(example("Open it"));
     await agent.act(example("Snap to all"));

@@ -4,8 +4,6 @@ import {
 } from "@ui-sdk/react/date-input";
 import { cx } from "@/lib/cx";
 
-// The segments are the library's inputs, as wide as the browser makes a size=2 input: they render
-// through DateInputSegment, which sets their width in characters.
 const DateInput = ({
   className,
   children,

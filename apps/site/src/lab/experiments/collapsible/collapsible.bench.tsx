@@ -4,7 +4,6 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 
 const CollapsibleBench = ({ settings, confirm, onChange }: BenchProps) => (
-  // A fixed height keeps the trigger in place while the centred bench changes size.
   <div className="h-48 w-80">
     <Collapsible
       disabled={settings.disabled}

@@ -31,12 +31,9 @@ const useGuard = () => {
   return { triggers, guard };
 };
 
-// ui-sdk lets an agent's `setOpen` open what only a disabled trigger leads to, then use what's
-// inside. One guard per component, so a trigger never counts for another component's root.
 const createTriggerGuard = () => {
   const Triggers = createContext<Set<HTMLElement> | null>(null);
 
-  // A trigger connected through a controller belongs elsewhere, wherever it renders.
   const useTrigger = <T extends HTMLElement>(ref: React.Ref<T> | undefined, outside: boolean) => {
     const triggers = use(Triggers);
     const register = useCallback(

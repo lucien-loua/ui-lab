@@ -66,8 +66,6 @@ const ToolbarGroup = ({
   />
 );
 
-// Left alone, an agent sees no toolbar field, so it is a ui-sdk `Input` unless `render` says
-// otherwise. That `Input` takes from a script only what a person could type.
 const ToolbarInput = ({
   className,
   render,

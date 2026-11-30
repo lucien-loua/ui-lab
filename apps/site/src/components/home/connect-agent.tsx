@@ -7,7 +7,6 @@ const PromptIcon = ({ className }: { className?: string }) => (
   <SparkleIcon aria-hidden weight="fill" className={className} />
 );
 
-// A list of one stays on its line, so every snippet fits the same height.
 const json = (value: unknown) =>
   JSON.stringify(value, null, 2).replaceAll(/\[\s+(?<item>"[^"]*")\s+\]/gu, "[$<item>]");
 

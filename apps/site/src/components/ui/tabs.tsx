@@ -27,7 +27,6 @@ const tabsListVariants = cva(
   },
 );
 
-// The list draws the indicator itself: without it, the selected tab has no background.
 const TabsList = ({
   className,
   children,

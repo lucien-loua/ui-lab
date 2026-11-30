@@ -32,7 +32,6 @@ const Section = ({
 );
 
 const AccordionBench = ({ settings, confirm, onChange }: BenchProps) => (
-  // A fixed height keeps the titles in place while the centred bench changes size.
   <div className="h-80">
     <Accordion
       key={`${settings.multiple}${settings.keepOpen}`}

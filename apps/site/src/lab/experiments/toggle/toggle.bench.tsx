@@ -25,10 +25,8 @@ const alignments = [
 ];
 
 const ToggleBench = ({ settings, confirm, onChange }: BenchProps) => {
-  // Underline starts pressed, so disabling it shows that nobody can release it.
   const [format, setFormat] = useState(["underline"]);
   const [alignment, setAlignment] = useState(["start"]);
-  // A disabled Underline is shown pressed, even if it was released while enabled.
   const shown = settings.disabled ? [...new Set([...format, "underline"])] : format;
   const styles = [...formats, ...alignments]
     .filter(({ value }) => shown.includes(value) || alignment.includes(value))

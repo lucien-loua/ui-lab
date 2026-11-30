@@ -7,7 +7,6 @@ import type { Settings } from "@/lab/types";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
-// The bridge has no destroy, so the file shares one.
 const agent = createAgent({
   allow: (step) => {
     asked.push(step.confirm);

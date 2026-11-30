@@ -10,8 +10,6 @@ import { cx } from "@/lib/cx";
 
 type Source = Parameters<typeof withSource>[0];
 
-// With `onSave`, the new state shows once it resolves. A flag lets our own commit through: it
-// keeps the person's or agent's source, so neither the reason nor the source can tell it apart.
 const Switch = ({
   className,
   onSave,

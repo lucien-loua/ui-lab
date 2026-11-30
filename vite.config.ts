@@ -32,7 +32,10 @@ export default defineConfig({
     extends: [core, react, tanstack, vitest, exactBooleans],
     ignorePatterns: core.ignorePatterns,
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
+      "eslint/no-empty-function": "off",
+    },
     options: { typeAware: true, typeCheck: true },
   },
   run: {

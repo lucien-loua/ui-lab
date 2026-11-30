@@ -28,7 +28,6 @@ const Input = ({
   />
 );
 
-// One field: the group draws the border and focus ring, with its text and Clear button inside.
 const InputGroup = ({ className, ...props }: React.ComponentProps<typeof InputGroupPrimitive>) => (
   <InputGroupPrimitive
     className={cx(

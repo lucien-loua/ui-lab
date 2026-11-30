@@ -11,7 +11,6 @@ const textareaVariants = cva(
     variants: {
       variant: {
         default: "field-sizing-content h-auto max-h-48 min-h-16 py-2",
-        // Sits over highlighted code: only the caret and the selection show.
         overlay:
           "field-sizing-fixed h-full resize-none overflow-hidden rounded-none border-0 inset-ring-0 text-transparent caret-foreground selection:bg-primary/15 selection:text-transparent focus-visible:ring-1 focus-visible:ring-inset md:text-xs bg-transparent",
       },

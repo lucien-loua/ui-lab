@@ -39,7 +39,6 @@ const HoverCardArrow = ({
   <HoverCardArrowPrimitive className={cx("size-2 rotate-45 bg-popover", className)} {...props} />
 );
 
-// `disabled` stops a person, but not an agent's `setOpen`.
 const HoverCard = ({
   disabled,
   onOpenChange,

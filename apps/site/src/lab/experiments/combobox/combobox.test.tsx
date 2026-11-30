@@ -6,7 +6,6 @@ import { ComboboxBench } from "@/lab/experiments/combobox/combobox.bench";
 import type { Settings } from "@/lab/types";
 
 let approve = false;
-// The bridge has no destroy, so the file shares one.
 const agent = createAgent({
   allow: (step) => step.confirm === undefined || step.confirm === "" || approve,
 });

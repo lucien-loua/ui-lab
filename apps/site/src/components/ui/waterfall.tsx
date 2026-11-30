@@ -37,8 +37,6 @@ const Waterfall = ({
   onExpandedChange,
   ...props
 }: React.ComponentProps<typeof WaterfallPrimitive> & {
-  // What an agent reads for each span, which otherwise is its name alone: put the times in it. It
-  // also becomes the span's `label`, so keep the name first for typeahead, and render the rows.
   agentLabel?: (item: Span) => string;
 }) => (
   <WaterfallPrimitive
@@ -102,7 +100,6 @@ const WaterfallAxis = ({
   ...props
 }: React.ComponentProps<typeof WaterfallAxisPrimitive>) => (
   <WaterfallAxisPrimitive
-    // The axis renders its own ticks, so they are placed from here.
     className={cx(
       "relative h-full w-full *:absolute *:inset-s-(--waterfall-tick) *:top-1/2 *:-translate-y-1/2 *:whitespace-nowrap *:tabular-nums",
       className,

@@ -7,7 +7,6 @@ import {
 } from "@ui-sdk/react/tooltip";
 import { cx } from "@/lib/cx";
 
-// `disabled` stops a person, but not an agent's `setOpen`.
 const Tooltip = ({
   disabled,
   onOpenChange,

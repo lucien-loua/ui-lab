@@ -12,8 +12,6 @@ import {
 } from "@ui-sdk/react/carousel";
 import { cx } from "@/lib/cx";
 
-// Left alone, ui-sdk's setPage takes a page between two, like 2.5, which no control can pick. An
-// agent's change to one is canceled.
 const Carousel = ({
   className,
   onPageChange,

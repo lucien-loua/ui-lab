@@ -6,7 +6,6 @@ import { NumberInputBench } from "@/lab/experiments/number-input/number-input.be
 import type { Settings } from "@/lab/types";
 
 let approve = false;
-// The bridge has no destroy, so the file shares one.
 const agent = createAgent({
   allow: (step) => step.confirm === undefined || step.confirm === "" || approve,
 });

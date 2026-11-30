@@ -190,9 +190,7 @@ type ColorPickerPanelProps = Omit<
 > & {
   defaultFormat?: ColorFormat;
   formats?: { label: string; value: ColorFormat }[];
-  // An empty list hides the presets.
   presets?: string[];
-  // Shows the editor in the page instead of in a popover opened from a button.
   inline?: boolean;
   labels?: { format?: string; color?: string; eyeDropper?: string; presets?: string };
 };
@@ -204,7 +202,6 @@ const resolveLabels = (labels: ColorPickerPanelProps["labels"]) => ({
   presets: labels?.presets ?? "Presets",
 });
 
-// The whole picker, in a popover by default: area, eyedropper, hue and alpha, format, value and presets.
 const ColorPickerPanel = ({
   defaultFormat = "hex",
   formats = colorFormats,
@@ -225,7 +222,6 @@ const ColorPickerPanel = ({
   const [format, setFormat] = useState(defaultFormat);
   const [shown, setShown] = useState(value ?? defaultValue ?? "#000000");
   const written = useRef(format);
-  // The picker writes a new format on its next change: set the color again to rewrite it now.
   useEffect(() => {
     if (written.current === format) {
       return;

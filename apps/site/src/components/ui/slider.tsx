@@ -8,7 +8,6 @@ import {
 } from "@ui-sdk/react/slider";
 import { cx } from "@/lib/cx";
 
-// ui-sdk lets `setValue` hand a single slider's `onValueChange` NaN for an object.
 const Slider = ({
   className,
   onValueChange,
@@ -30,8 +29,6 @@ const Slider = ({
   />
 );
 
-// A range of numbers reads backwards in a right-to-left page, so its text alone is isolated:
-// `dir` on the part would also flip the side it's placed on.
 const SliderValue = ({
   className,
   children,
@@ -90,7 +87,6 @@ const SliderThumb = ({
 }: React.ComponentProps<typeof SliderThumbPrimitive>) => (
   <SliderThumbPrimitive
     className={cx(
-      // The invisible square around the thumb makes a 24px target.
       "size-3 rounded-none border border-transparent inset-ring bg-clip-padding inset-ring-foreground/60 bg-white ring-ring/50 transition-shadow duration-150 ease-out after:absolute after:-inset-1.5 hover:ring-3 has-focus-visible:inset-ring-foreground has-focus-visible:ring-3 data-dragging:ring-3 motion-reduce:transition-none",
       className,
     )}

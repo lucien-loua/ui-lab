@@ -24,7 +24,6 @@ const toggleVariants = cva(
       variant: {
         default:
           "not-data-disabled:hover:bg-muted data-pressed:bg-primary data-pressed:text-primary-foreground data-pressed:not-data-disabled:hover:bg-primary/80 data-pressed:focus-visible:inset-ring-2 data-pressed:focus-visible:inset-ring-background",
-        // No background once pressed: the icon or label has to show the state.
         ghost: "not-data-disabled:hover:bg-muted dark:not-data-disabled:hover:bg-muted/50",
       },
     },
@@ -64,7 +63,6 @@ const canBePressed = (
   if (keepsOne && next.length === 0 && pressed.length > 0) {
     return false;
   }
-  // With one choice, pressing another toggle releases a disabled one for a person too.
   if (!multiple && next.length > 0) {
     return true;
   }

@@ -30,7 +30,6 @@ const bench = (settings: Settings = {}, sources: string[] = []) =>
     />,
   );
 
-// All channels, Email, Push, SMS.
 const boxes = () => screen.getAllByRole("checkbox").map((box) => box.getAttribute("aria-checked"));
 const start = ["mixed", "true", "false", "false"];
 

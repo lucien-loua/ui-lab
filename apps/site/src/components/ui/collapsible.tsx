@@ -63,8 +63,6 @@ const CollapsibleTrigger = ({
   );
 };
 
-// The padding sits inside the animated element: on it, the measured height leaves the padding
-// out and the panel jumps at the end. The side room keeps focus rings from being clipped.
 const CollapsiblePanel = ({
   className,
   children,

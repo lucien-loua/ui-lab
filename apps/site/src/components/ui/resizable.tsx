@@ -21,8 +21,6 @@ const partsOf = (group: HTMLElement | null, slot: string) =>
     (child): child is HTMLElement => child instanceof HTMLElement && child.dataset.slot === slot,
   );
 
-// A disabled handle stops a person, but not an agent's `setLayout` or `collapse`. The controller
-// already holds the new layout when the change is announced, so the old one is read off the panels.
 const movesDisabledHandle = (group: HTMLElement | null, next: readonly number[]) => {
   const shown = partsOf(group, "resizable-panel").map((panel) =>
     Number(panel.style.getPropertyValue("--resizable-panel-size").replace("%", "")),
@@ -43,7 +41,6 @@ const Resizable = ({
   ref,
   ...props
 }: React.ComponentProps<typeof ResizablePrimitive> & {
-  // Where a dragged handle settles, in percent. For groups of two panels.
   snapPoints?: number[];
 }) => {
   const own = useMemo(() => createResizableController(), []);
@@ -68,7 +65,6 @@ const Resizable = ({
     if (point === undefined || point === layout[0] || !element) {
       return;
     }
-    // The transition exists only while settling, so a drag stays under the pointer.
     element.dataset.settling = "";
     requestAnimationFrame(() => {
       resize.setLayout([point, 100 - point]);
@@ -116,7 +112,6 @@ const ResizableHandle = ({
   grip = false,
   ...props
 }: React.ComponentProps<typeof ResizableHandlePrimitive> & {
-  // Shows a bar in the middle of the line, so it can be seen to move.
   grip?: boolean;
 }) => (
   <ResizableHandlePrimitive

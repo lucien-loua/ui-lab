@@ -35,7 +35,6 @@ const accordionTriggerVariants = cva(
     variants: {
       variant: {
         default: "-mx-2 rounded-lg px-2 py-2.5 text-sm hover:underline",
-        // A full-width heading, for a list of sections in a panel.
         section: "h-8 px-3 text-xs hover:bg-muted focus-visible:ring-inset",
       },
     },
@@ -67,8 +66,6 @@ const AccordionTrigger = ({
   </AccordionTriggerPrimitive>
 );
 
-// The padding sits inside the animated element: on it, the measured height leaves the padding
-// out and the panel jumps at the end. The side room keeps focus rings from being clipped.
 const AccordionPanel = ({
   className,
   children,

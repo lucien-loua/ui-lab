@@ -7,7 +7,6 @@ import type { Settings } from "@/lab/types";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
-// The bridge has no destroy, so the file shares one.
 const agent = createAgent({
   allow: (step) => {
     asked.push(step.confirm);
@@ -80,7 +79,6 @@ describe("Color Picker, as an agent sees it", () => {
     }
     const result = await agent.act({ steps: step.steps });
     expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
-    // The color is rewritten by an effect, a tick after the format changes.
     await waitFor(() => {
       expect(picker()?.value).toMatch(/^oklch\(/u);
     });
@@ -102,7 +100,6 @@ describe("Color Picker, as an agent sees it", () => {
   });
 
   it.fails("takes the color it already has, written another way", async () => {
-    // ui-sdk compares the text it was given with the value, so "rebeccapurple" fails at #663399.
     bench();
     await agent.act(set("rebeccapurple"));
     const result = await agent.act(set("rebeccapurple"));

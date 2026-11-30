@@ -30,7 +30,6 @@ const Codex = ({ className }: LogoProps) => (
   </svg>
 );
 
-// Each copy needs its own ids, or its masks and gradient would point at another copy's.
 const VsCode = ({ className }: LogoProps) => {
   const id = useId();
   return (
@@ -141,7 +140,6 @@ const Mcp = ({ className }: LogoProps) => (
   </svg>
 );
 
-// The wordmark from ui-sdk.dev, with LAB set in Geist Bold where it says SDK.
 const UiLab = (props: React.ComponentProps<"svg">) => (
   <svg viewBox="7 3.5 304 84" fill="none" role="img" aria-label="UI Lab" {...props}>
     <path
@@ -156,7 +154,6 @@ const UiLab = (props: React.ComponentProps<"svg">) => (
   </svg>
 );
 
-// The lab's own wordmark is the component, and the agents' marks hang from it.
 const Logo = Object.assign(UiLab, { ClaudeCode, Cursor, Codex, VsCode, Mcp });
 
 export { Logo };

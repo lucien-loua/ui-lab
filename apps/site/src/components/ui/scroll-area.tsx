@@ -64,8 +64,6 @@ const ScrollAreaCorner = ({
   <ScrollAreaCornerPrimitive className={cx("", className)} {...props} />
 );
 
-// Left alone, an agent can't scroll. Wrapped in a ui-sdk `Button`, this one is listed and can be
-// pressed.
 const ScrollAreaScrollToEnd = ({
   className,
   ...props

@@ -294,8 +294,6 @@ const ComboboxContent = ({
   />
 );
 
-// One field: it draws the border and focus ring, with the clear and open buttons inside.
-// Pass it to ComboboxContent as `anchor`, so the list takes its width.
 const ComboboxField = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     data-slot="combobox-field"

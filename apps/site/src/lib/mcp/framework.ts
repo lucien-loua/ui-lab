@@ -17,7 +17,6 @@ interface ToolInfo {
 
 interface Tool<Input extends z.ZodRawShape> extends ToolInfo {
   input: Input;
-  // Returns Markdown. What it throws reaches the agent as a tool error, with its message.
   run: (input: z.output<z.ZodObject<Input>>) => string;
 }
 
@@ -43,7 +42,6 @@ const defineTool = <Input extends z.ZodRawShape>({ name, input, run, ...info }: 
   return { kind: "tool", name, description: info.description, register } satisfies Feature;
 };
 
-// The SDK calls a tool that has no input schema with the request's details only.
 const defineToolWithoutInput = ({ name, run, ...info }: ToolWithoutInput) => {
   const register = (server: McpServer) => {
     server.registerTool(name, toolOptions(info), () => reply(run()));
@@ -51,7 +49,6 @@ const defineToolWithoutInput = ({ name, run, ...info }: ToolWithoutInput) => {
   return { kind: "tool", name, description: info.description, register } satisfies Feature;
 };
 
-// MCP sends every prompt argument as a string.
 type PromptShape = Record<string, z.ZodType<string> | z.ZodOptional<z.ZodType<string>>>;
 
 interface Prompt<Args extends PromptShape> {
@@ -88,16 +85,13 @@ interface Definition {
 const createMcpHandler =
   ({ features, instructions, ...info }: Definition) =>
   async (request: Request): Promise<Response> => {
-    // The MCP spec asks servers to check Origin, so another site's page can't call this one.
     const origin = request.headers.get("origin");
     if (origin !== null && origin !== "" && origin !== new URL(request.url).origin) {
       return new Response("Forbidden origin", { status: 403 });
     }
-    // Without sessions there is no stream to open with GET, nor anything to DELETE.
     if (request.method !== "POST") {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
     }
-    // A server holds a single connection, so requests can't share one.
     const server = new McpServer(info, { instructions });
     for (const feature of features) {
       feature.register(server);
