@@ -103,6 +103,17 @@ describe("Progress, as an agent sees it", () => {
     expect(text).toBe(`${String(value)} of 12 files`);
   });
 
+  it("stays within its limits when the total changes halfway", async () => {
+    const { rerender } = bench();
+    await act(start);
+    await waitFor(1100);
+    rerender(<ProgressBench settings={{ files: true }} onChange={() => true} />);
+    const entry = bar("Uploading files");
+    expect(entry?.max).toBe(12);
+    expect(Number(entry?.value)).toBeGreaterThan(0);
+    expect(Number(entry?.value)).toBeLessThan(12);
+  });
+
   it("reads null while the progress is unknown", async () => {
     bench({ indeterminate: true });
     await act(start);

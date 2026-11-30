@@ -14,19 +14,15 @@ const tick = 250;
 const ProgressBench = ({ settings, confirm }: BenchProps) => {
   const total = settings.files ? 12 : 100;
   const step = settings.files ? 1 : 10;
-  const [value, setValue] = useState(0);
-  const [running, setRunning] = useState(false);
+  const [done, setDone] = useState(0);
+  const [started, setStarted] = useState(false);
+  const value = Math.round(done * total);
+  const running = started && value < total;
 
   useEffect(() => {
     const timer = running
       ? setInterval(() => {
-          setValue((current) => {
-            const next = Math.min(total, current + step);
-            if (next >= total) {
-              setRunning(false);
-            }
-            return next;
-          });
+          setDone((current) => Math.min(1, current + step / total));
         }, tick)
       : undefined;
     return () => {
@@ -59,8 +55,8 @@ const ProgressBench = ({ settings, confirm }: BenchProps) => {
           data-agent-confirm={confirm}
           disabled={running}
           onClick={() => {
-            setValue(0);
-            setRunning(true);
+            setDone(0);
+            setStarted(true);
           }}
         >
           Start export
@@ -68,8 +64,8 @@ const ProgressBench = ({ settings, confirm }: BenchProps) => {
         <Button
           variant="outline"
           onClick={() => {
-            setRunning(false);
-            setValue(0);
+            setStarted(false);
+            setDone(0);
           }}
         >
           Reset
