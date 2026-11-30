@@ -66,7 +66,14 @@ const TooltipShortcut = ({
   className,
   ...props
 }: React.ComponentProps<typeof TooltipShortcutPrimitive>) => (
-  <TooltipShortcutPrimitive className={cx("opacity-70", className)} {...props} />
+  <TooltipShortcutPrimitive
+    render={<kbd />}
+    className={cx(
+      "-my-0.5 ms-0.5 -me-2 inline-flex h-5 min-w-5 shrink-0 items-center justify-center bg-background px-1.5 font-mono text-xs font-medium whitespace-nowrap text-foreground empty:hidden",
+      className,
+    )}
+    {...props}
+  />
 );
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipArrow, TooltipShortcut };
