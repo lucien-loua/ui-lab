@@ -56,7 +56,7 @@ const progress: Experiment = {
     "An agent sees a `progress` with its `value`, `min` and `max`, and no action: it can read the bar, never set it. `setValue` fails with `takes no setValue now`.",
     "The value is the raw number, not the percentage and not the text a screen reader hears: with `getValueLabel`, the page says `6 of 12 files` and the agent reads `6` of `12`. While it is unknown, the value is `null`.",
     "The step that starts the work ends at once, with `Pressed` and no change: the bar moves afterwards, and no step reports it. Read it again with `snapshot()` or `query`, as many times as needed, to see the value rise to its maximum.",
-    "`expect` can't check it: it reads `null` for a bar that is at 0, at 60 or at 100, so `expect` fails with `is null, not 0` whatever the value. Read the value from the snapshot instead.",
+    "`expect` checks the value, and fails with what it is: `is 0, not 50`.",
     "While the work runs, the start button is disabled, so the agent has nothing to press until it is done. Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",
   ],
   browserNotes: [

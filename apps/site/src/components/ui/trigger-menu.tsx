@@ -15,7 +15,6 @@ import {
   TriggerMenuStatus as TriggerMenuStatusPrimitive,
 } from "@ui-sdk/react/trigger-menu";
 import { cx } from "@/lib/cx";
-import { isTypedText } from "@/lib/text-value";
 
 const TriggerMenuInput = ({
   className,
@@ -36,9 +35,8 @@ const TriggerMenuInput = ({
       render ?? (
         <TextareaPrimitive
           onValueChange={(value, details) => {
-            const untypable =
-              details.reason === "imperative" && !isTypedText(value, props.maxLength);
-            if (readOnly === true || untypable) {
+            const tooLong = props.maxLength !== undefined && value.length > props.maxLength;
+            if (readOnly === true || (details.reason === "imperative" && tooLong)) {
               details.cancel();
               return;
             }

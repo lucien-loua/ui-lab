@@ -81,13 +81,13 @@ const accordion: Experiment = {
   ],
   notes: [
     'The agent sees one `accordion` with `setValue`, `open`, `close`, `toggle`, `openAll` and `closeAll`, named by `aria-label` (rendered as a `fieldset`, a group, so the name is valid ARIA). A step can also name a section: `{ ref: "Alerts", action: "open" }`.',
-    "Section titles are accepted as arguments, but `query` with `within` returns each choice's value as its label (`alerts`), while the snapshot shows the title (`Alerts`) (ui-sdk 0.1.0-beta.20).",
+    "Section titles are accepted as arguments, but `query` with `within` returns each choice's value as its label (`alerts`), while the snapshot shows the title (`Alerts`) (ui-sdk 0.1.0-beta.23).",
     "Without `multiple`, `setValue` with two sections keeps the first and the step succeeds. With `multiple`, pass one array: a second argument is ignored without an error.",
     "Opening an open section, closing a closed one, and `close` or `closeAll` with `collapsible={false}` succeed and change nothing: check the accordion's value with `expect` or a snapshot.",
     'To reach a field in a closed section, the bridge opens sections until it finds it, and `onValueChange` receives each change with `source: "agent"`. With `keepMounted={false}`, what was set is lost once the section closes.',
     "A disabled section stays closed to an agent, its fields included.",
     "A section marked with `data-agent-confirm`, on its item or its trigger, stays closed: a step on its field fails without asking. A step that opens it by name asks the person.",
-    "When the app cancels a change, `setValue` and `toggle` fail the step, but `open`, `close`, `openAll` and `closeAll` report success with nothing changed: follow them with `expect` or a snapshot.",
+    "When the app cancels a change, the step fails and the sections stay as they were.",
     "`openAll` skips a disabled section, and a step that opens it fails with `is disabled now`.",
   ],
   browserNotes: [

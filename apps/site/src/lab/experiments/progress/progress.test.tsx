@@ -85,11 +85,12 @@ describe("Progress, as an agent sees it", () => {
     expect(result.error?.message).toBe("progress c1 takes no setValue now. It takes: nothing.");
   });
 
-  it("reads null for expect, whatever the value is", async () => {
+  it("checks its value with expect", async () => {
     bench();
-    const result = await act({ ref: "Exporting video", action: "expect", args: [0] });
-    expect(result.ok).toBe(false);
-    expect(result.error?.message).toContain("is null, not 0");
+    const right = await act({ ref: "Exporting video", action: "expect", args: [0] });
+    expect(right).toStrictEqual(expect.objectContaining({ ok: true }));
+    const wrong = await act({ ref: "Exporting video", action: "expect", args: [50] });
+    expect(wrong.error?.message).toContain("is 0, not 50");
   });
 
   it("gives the raw value, and keeps the value label for screen readers", async () => {

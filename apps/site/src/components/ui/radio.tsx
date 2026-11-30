@@ -5,8 +5,6 @@ import {
 } from "@ui-sdk/react/radio";
 import { cx } from "@/lib/cx";
 
-// ui-sdk lets `setValue`, which agents call, store a list (vercel-labs/ui#1547), ""
-// (vercel-labs/ui#1554) or null: the step succeeds and nothing is checked, which a person can't do.
 const RadioGroup = ({
   className,
   onValueChange,
@@ -15,8 +13,7 @@ const RadioGroup = ({
   <RadioGroupPrimitive
     className={cx("grid gap-2", className)}
     onValueChange={(value, details) => {
-      const emptied = Array.isArray(value) || value === null || value === "";
-      if (details.source === "agent" && emptied) {
+      if (details.source === "agent" && value === null) {
         details.cancel();
         return;
       }

@@ -79,7 +79,7 @@ const listbox: Experiment = {
     "An agent's `setValue` takes a topic's label, and `onValueChange` then receives `details.source === \"agent\"`. With `multiple` it takes a list of labels, and a single label becomes a one-item list.",
     "`setValue` fails and changes nothing for a topic that isn't listed, for a number, and for a disabled topic, and the message lists the topics. In a list, one bad label fails the whole step.",
     "A single listbox that isn't `deselectable` can still be emptied by an agent, with `setValue` null or with `clear`: only a person pressing the selected topic is held back. `selectAll` selects every topic that isn't disabled with `multiple`, and does nothing in a single listbox.",
-    'A single listbox takes a list: `setValue` with `["Comments"]` selects Comments, and the snapshot\'s value then reads `["comments"]`, a list, not a string.',
+    "A single listbox refuses a list, with `takes one item, not a list`.",
     "There is no `press` for a topic. Manual activation changes nothing for an agent.",
     "While it is `disabled` or `readOnly`, it offers no action, and `setValue` fails with `takes no setValue now`. When the app cancels the agent's change with `details.cancel()`, `setValue` fails with `didn't take` and the selection stays.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",

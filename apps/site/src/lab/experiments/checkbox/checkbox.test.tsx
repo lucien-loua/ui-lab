@@ -38,11 +38,11 @@ describe("Checkbox, as an agent sees it", () => {
     bench();
     const entries = agent.snapshot().filter((entry) => entry.offPage !== true);
     expect(entries.map((entry) => [entry.label, entry.actions])).toStrictEqual([
+      [group, ["setValue", "setAll"]],
       ["All channels", ["setChecked"]],
       ["Email", ["setChecked"]],
       ["Push", ["setChecked"]],
       ["SMS", ["setChecked"]],
-      [group, ["setValue", "setAll"]],
     ]);
   });
 

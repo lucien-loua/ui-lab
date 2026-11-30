@@ -17,8 +17,6 @@ const segmentedControlVariants = cva(
   },
 );
 
-// ui-sdk lets `setValue`, which agents call, store a list, "" (vercel-labs/ui#1554) or null:
-// nothing is checked, which a person can't do.
 const SegmentedControl = ({
   className,
   size = "default",
@@ -30,7 +28,7 @@ const SegmentedControl = ({
     data-size={size}
     className={cx(segmentedControlVariants({ size }), className)}
     onValueChange={(value, details) => {
-      if (details.source === "agent" && (typeof value !== "string" || value === "")) {
+      if (details.source === "agent" && value === null) {
         details.cancel();
         return;
       }

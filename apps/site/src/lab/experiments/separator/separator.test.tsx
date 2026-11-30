@@ -75,7 +75,7 @@ describe("Separator, as an agent sees it", () => {
     expect(result.ok).toBe(false);
   });
 
-  it("gets no section from a labelled section, a fieldset or a heading", async () => {
+  it("gets a section from a labelled section and a fieldset, not from a heading", async () => {
     render(
       <>
         <section aria-label="Draft">
@@ -92,7 +92,7 @@ describe("Separator, as an agent sees it", () => {
       </>,
     );
     await settle();
-    expect(listed().map((item) => item.section)).toStrictEqual([undefined, undefined, undefined]);
+    expect(listed().map((item) => item.section)).toStrictEqual(["Draft", "Account", undefined]);
   });
 
   it("waits for approval under data-agent-confirm", async () => {

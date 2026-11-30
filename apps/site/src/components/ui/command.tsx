@@ -15,25 +15,13 @@ import {
   CommandStatus as CommandStatusPrimitive,
 } from "@ui-sdk/react/command";
 import { cx } from "@/lib/cx";
-import { isTextList } from "@/lib/text-list";
 
-const Command = ({
-  className,
-  onPagesChange,
-  ...props
-}: React.ComponentProps<typeof CommandPrimitive>) => (
+const Command = ({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) => (
   <CommandPrimitive
     className={cx(
       "flex w-full flex-col overflow-hidden rounded-xl p-1 border-0 inset-ring-0 bg-popover text-sm text-popover-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 outline-none",
       className,
     )}
-    onPagesChange={(pages, details) => {
-      if (details.source === "agent" && !isTextList(pages)) {
-        details.cancel();
-        return;
-      }
-      onPagesChange?.(pages, details);
-    }}
     {...props}
   />
 );

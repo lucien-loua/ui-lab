@@ -9,7 +9,6 @@ import {
   ToolbarSeparator as ToolbarSeparatorPrimitive,
 } from "@ui-sdk/react/toolbar";
 import { cx } from "@/lib/cx";
-import { isTypedText } from "@/lib/text-value";
 
 const Toolbar = ({ className, ...props }: React.ComponentProps<typeof ToolbarPrimitive>) => (
   <ToolbarPrimitive
@@ -79,19 +78,7 @@ const ToolbarInput = ({
       "min-w-0 rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-transparent bg-input/50 px-2.5 py-1 text-base transition-colors placeholder:text-foreground/60 md:text-sm dark:bg-input/30 outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:inset-ring-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:inset-ring-destructive data-disabled:pointer-events-none data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50 h-8 w-32",
       className,
     )}
-    render={
-      render ?? (
-        <InputPrimitive
-          onValueChange={(value, details) => {
-            if (details.reason === "imperative" && !isTypedText(value, props.maxLength)) {
-              details.cancel();
-              return;
-            }
-            onValueChange?.(value, details);
-          }}
-        />
-      )
-    }
+    render={render ?? <InputPrimitive onValueChange={onValueChange} />}
     {...props}
   />
 );

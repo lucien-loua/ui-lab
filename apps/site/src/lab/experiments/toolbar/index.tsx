@@ -60,7 +60,7 @@ const toolbar: Experiment = {
     "An agent sees a `toolbar` named by its `aria-label`, with `press` and its `buttons`. A button is pressed by its own name, or with `press` on the toolbar and the name as its argument.",
     "A `Toggle` inside is listed on its own with `setPressed`, and a toggle group with `setValue` and `toggle`.",
     "Left alone, ui-sdk lists neither a `ToolbarInput` nor a `ToolbarLink`. This `ToolbarInput` is an `input` with `setValue` and `clear`, and this `ToolbarLink` a `button` with `press` that stays a link.",
-    "In the field, a `setValue` past `maxLength`, a list or `true` fails. A number is written as text, and `null` or an object empties it, reading ok. An element passed to `render` has to guard itself.",
+    "In the field, a `setValue` past `maxLength`, a list, an object, `true` or `null` fails. A number is written as text.",
     "When the app cancels the agent's change with `details.cancel()` in the field's or a toggle's callback, the step fails. A press can't be canceled.",
     "A disabled toolbar or group offers no action on its items, links and fields included.",
     "Under `data-agent-confirm` on the `Toolbar`, the bridge's `allow` receives `step.confirm` for every item.",

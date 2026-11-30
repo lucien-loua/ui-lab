@@ -48,9 +48,9 @@ const waterfall: Experiment = {
   notes: [
     "An agent sees a `waterfall` named by its `aria-label`, with its selected `value`, its `expanded` spans, every span as `items`, and `setValue`, `setExpanded`, `expand`, `collapse`, `expandAll` and `collapseAll`. There is no `press` and no zoom.",
     "Left alone, an item is a span's name alone: no start, no duration, no nesting. This `Waterfall` takes `agentLabel`, the text an agent reads for each span.",
-    "Collapsed spans are listed too, and `setValue` can select one. `expand` or `collapse` of an unknown span, or of one with no children, reads ok with `result: false` (vercel-labs/ui#1618).",
-    "Left alone, ui-sdk's `setValue` selects an unknown span, a number or a list, and `setExpanded` keeps unknown names (vercel-labs/ui#1617), or the letters of a name sent as text. This `Waterfall` cancels both, and the step fails. Text naming what is already expanded reads ok and changes nothing.",
-    "When the app cancels with `details.cancel()`, `setValue` and `setExpanded` fail, and `expand` and `collapse` read ok with `result: false`.",
+    "Collapsed spans are listed too, and `setValue` can select one. A step on an unknown span fails, and so does `expand` or `collapse` of one with no children.",
+    "`setExpanded` takes text as a list of one. Left alone, ui-sdk's also keeps a span with no children: this `Waterfall` cancels that, and the step fails.",
+    "When the app cancels with `details.cancel()`, the step fails.",
     "Under `data-agent-confirm` on the `Waterfall`, the bridge's `allow` receives `step.confirm`. Under `data-agent-secret` the value and expanded spans read `[redacted]`, and the items still show.",
   ],
   browserNotes: [

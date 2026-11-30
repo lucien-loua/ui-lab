@@ -52,10 +52,10 @@ const navigationMenu: Experiment = {
     },
   ],
   notes: [
-    "An agent sees a `navigation-menu` named by its `aria-label`, with the open `value`, its `items`, `setValue` and `close`. A top-level link is among the items, under a generated value.",
-    "Left alone, ui-sdk lists no link: an agent can't press one in a panel, and `press` with a top-level link's name reads ok without following it. This `NavigationMenuLink` is also a `button` to an agent, with `press`, and stays a link.",
+    "An agent sees a `navigation-menu` named by its `aria-label`, with the open `value`, its `items`, `setValue` and `close`. The items are the ones that open a panel.",
+    "Left alone, ui-sdk lists no link: an agent can't press one, in a panel or at the top level. This `NavigationMenuLink` is also a `button` to an agent, with `press`, and stays a link.",
     "A link in a closed panel isn't listed. A `press` by its name opens panels until it finds it, so `onValueChange` runs several times, and a refused step can leave a panel open.",
-    "`setValue` takes a value no item has, and a number, and reads ok with no panel open. A disabled trigger's item is refused.",
+    "`setValue` refuses a value no item has, a number and a disabled trigger's item.",
     "When the app cancels the agent's change with `details.cancel()`, opening a panel fails, and so does a link inside it. A top-level link still follows.",
     "Under `data-agent-confirm` on the `NavigationMenu`, the bridge's `allow` receives `step.confirm` to open a panel and to press a link.",
   ],

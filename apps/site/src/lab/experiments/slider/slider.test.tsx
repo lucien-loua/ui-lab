@@ -103,10 +103,10 @@ describe("Slider, as an agent sees it", () => {
     },
   );
 
-  it("keeps an object from a single slider's app, though the step succeeds", async () => {
+  it("keeps an object from a single slider's app, and fails the step", async () => {
     const sources: string[] = [];
     bench({}, sources);
-    await expect(set("Volume", {})).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
+    await expect(set("Volume", {})).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     expect(values()).toStrictEqual(start);
     expect(sources).toStrictEqual([]);
   });

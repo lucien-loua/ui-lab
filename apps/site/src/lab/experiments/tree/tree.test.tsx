@@ -136,14 +136,15 @@ describe("Tree, as an agent sees it", () => {
     expect(entry()?.expanded).toStrictEqual([]);
   });
 
-  it("stores a file, an unknown name or a list as an open folder", async () => {
+  it("refuses to expand a file, reads text as a list of one, and keeps an unknown name", async () => {
     bench();
-    await act(expand("package.json"));
-    expect(entry()?.expanded).toStrictEqual(["app", "package.json"]);
+    const file = await act(expand("package.json"));
+    expect(file.ok).toBe(false);
+    expect(entry()?.expanded).toStrictEqual(["app"]);
+    await act({ ref, action: "setExpanded", args: ["components"] });
+    expect(entry()?.expanded).toStrictEqual(["components"]);
     await act({ ref, action: "setExpanded", args: [["Nope"]] });
     expect(entry()?.expanded).toStrictEqual(["Nope"]);
-    await act({ ref, action: "setExpanded", args: ["app"] });
-    expect(entry()?.expanded).toStrictEqual(["a", "p"]);
   });
 
   it("selects a list of files when multiple, and a single label as a list", async () => {
@@ -156,21 +157,27 @@ describe("Tree, as an agent sees it", () => {
     expect(unknown.ok).toBe(false);
   });
 
-  it("checks values, and refuses a disabled one, but keeps a label as typed and takes an unknown", async () => {
+  it("checks values and labels, and refuses a disabled one, but takes an unknown", async () => {
     bench({ checkable: true });
     await act({ ref, action: "setChecked", args: [["app/layout.tsx"]] });
     expect(entry()?.checked).toStrictEqual(["app/layout.tsx"]);
     await act({ ref, action: "setChecked", args: [["layout.tsx", "Nope"]] });
-    expect(entry()?.checked).toStrictEqual(["layout.tsx", "Nope"]);
+    expect(entry()?.checked).toStrictEqual(["app/layout.tsx", "Nope"]);
     const disabled = await act({ ref, action: "setChecked", args: [[".env"]] });
     expect(disabled.error?.message).toContain("is disabled now");
   });
 
-  it.each([[true], [3], ["app/layout.tsx"]])("checks nothing when given %j", async (value) => {
+  it("checks one file when given its text", async () => {
+    bench({ checkable: true });
+    await act({ ref, action: "setChecked", args: ["app/layout.tsx"] });
+    expect(entry()?.checked).toStrictEqual(["app/layout.tsx"]);
+  });
+
+  it.each([true, 3])("checks nothing when given %j", async (value) => {
     const source: string[] = [];
     bench({ checkable: true }, source);
     const result = await act({ ref, action: "setChecked", args: [value] });
-    expect(result.error?.message).toContain("didn't take: it is still []");
+    expect(result.error?.message).toContain("takes a list");
     expect(entry()?.checked).toStrictEqual([]);
     expect(source).toStrictEqual([]);
   });
@@ -197,13 +204,12 @@ describe("Tree, as an agent sees it", () => {
     expect(selected()).toStrictEqual(["page.tsx"]);
   });
 
-  it("fails a canceled selection, but reports a canceled expand as ok with result false", async () => {
+  it("fails a canceled selection, and a canceled expand", async () => {
     bench({ cancel: true });
     const selection = await act(select("layout.tsx"));
     expect(selection.error?.message).toContain("didn't take");
     const opened = await act(expand("components"));
-    expect(opened.ok).toBe(true);
-    expect(opened.steps[0]).toStrictEqual(expect.objectContaining({ result: false }));
+    expect(opened.ok).toBe(false);
     expect(entry()?.expanded).toStrictEqual(["app"]);
   });
 

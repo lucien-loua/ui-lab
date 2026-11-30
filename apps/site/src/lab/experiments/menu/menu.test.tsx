@@ -91,22 +91,10 @@ describe("Menu, as an agent sees it", () => {
     expect(outcome()).toBe("Nothing yet");
   });
 
-  it("reports a failing action as done, while the app shows the failure", async () => {
-    bench({ fails: true });
-    await expect(press("Duplicate")).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
-    await waitFor(
-      () => {
-        expect(outcome()).toBe("Couldn't duplicate. Try again.");
-      },
-      {
-        timeout: 2000,
-      },
-    );
-  });
-
-  it.fails("fails the step of a failing action (vercel-labs/ui#1561)", async () => {
+  it("waits for an item's action, and fails the step when it rejects", async () => {
     bench({ fails: true });
     await expect(press("Duplicate")).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    expect(outcome()).toBe("Couldn't duplicate. Try again.");
   });
 
   it("waits for a person before the marked item", async () => {
@@ -143,7 +131,7 @@ describe("Menu, as an agent sees it", () => {
       const result = await agent.act({ steps: example.steps });
       expect(result).toStrictEqual(
         expect.objectContaining({
-          ok: !["Disabled item", "Disabled trigger"].includes(example.label),
+          ok: !["Disabled item", "Disabled trigger", "A failing action"].includes(example.label),
         }),
       );
     },

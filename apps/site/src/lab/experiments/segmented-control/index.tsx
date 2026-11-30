@@ -59,7 +59,7 @@ const segmentedControl: Experiment = {
   notes: [
     "The agent sees one `segmented-control` component per control, named by its Field's label or `aria-label`, with its options as `items` and one action, `setValue`. An option's name works as the step's `ref`.",
     "`setValue` takes an option's value or label. An unknown one is refused with the choices, and a disabled one with `is disabled now`. A disabled or read-only control, or one in a disabled `fieldset`, takes no action.",
-    'Left alone, ui-sdk\'s control stores a list, `""` (vercel-labs/ui#1554) or `null`, succeeds and checks nothing. This `SegmentedControl` cancels those agent changes, so the step fails with nothing changed; the app can still clear it with `null`.',
+    "A list and an empty text are refused. Left alone, ui-sdk's control takes `null` and checks nothing: this `SegmentedControl` cancels that from an agent, so the step fails; the app can still clear it with `null`.",
     "`data-agent-confirm` goes on the control.",
   ],
   browserNotes: [

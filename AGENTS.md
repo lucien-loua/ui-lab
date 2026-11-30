@@ -8,7 +8,7 @@ This file is the single source of instructions for every coding agent. Claude Co
 
 ## Stack
 
-Vite+ (`vp`) and Bun workspaces. Use `bun` and `vp`, never `npm`, `npx` or `pnpm`. The app is `apps/site`: TanStack Start (Vite, file routes), React 19 with React Compiler, Tailwind 4, `@ui-sdk/react` 0.1.0-beta.20, deployed to Cloudflare. The site text, the code and the docs are in English.
+Vite+ (`vp`) and Bun workspaces. Use `bun` and `vp`, never `npm`, `npx` or `pnpm`. The app is `apps/site`: TanStack Start (Vite, file routes), React 19 with React Compiler, Tailwind 4, `@ui-sdk/react` 0.1.0-beta.23, deployed to Cloudflare. The site text, the code and the docs are in English.
 
 ```
 apps/site/src/

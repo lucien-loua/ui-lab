@@ -11,25 +11,12 @@ import {
 } from "@ui-sdk/react/image-cropper";
 import { cx } from "@/lib/cx";
 
-// Left alone, ui-sdk's `setCrop` takes an incomplete crop from an agent and turns it into `NaN`
-// (vercel-labs/ui#1597). A canceled change reads as success (vercel-labs/ui#1600), so this throws:
-// the step fails with this sentence and the crop stays.
 const ImageCropper = ({
   className,
-  onCropChange,
   ...props
 }: React.ComponentProps<typeof ImageCropperPrimitive>) => (
   <ImageCropperPrimitive
     className={cx("flex w-full flex-col items-center gap-3", className)}
-    onCropChange={(crop, details) => {
-      if (
-        details.source === "agent" &&
-        ![crop.x, crop.y, crop.width, crop.height].every(Number.isFinite)
-      ) {
-        throw new TypeError("A crop needs x, y, width and height as numbers.");
-      }
-      onCropChange?.(crop, details);
-    }}
     {...props}
   />
 );

@@ -134,11 +134,17 @@ describe("Command, as an agent sees it", () => {
     expect(commands()).toStrictEqual(["back"]);
   });
 
-  it.each([["theme"], [3], [true]])("stays on its page when given %j as pages", async (value) => {
+  it("takes text as a list of one page", async () => {
+    await bench();
+    await act(step("setPages", "theme"));
+    expect(entry()?.pages).toStrictEqual(["theme"]);
+  });
+
+  it.each([3, true])("stays on its page when given %j as pages", async (value) => {
     const source: string[] = [];
     await bench({}, source);
     const result = await act(step("setPages", value));
-    expect(result.error?.message).toContain("didn't take: it is still []");
+    expect(result.error?.message).toContain("takes a list");
     expect(commands()).toStrictEqual(["new-document", "share", "theme", "publish", "delete"]);
     expect(source).toStrictEqual([]);
   });

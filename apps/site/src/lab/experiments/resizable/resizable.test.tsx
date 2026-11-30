@@ -47,7 +47,6 @@ const bench = async (settings: Settings = {}) => {
 const entry = () => agent.snapshot().find((item) => item.component === "resizable");
 const layout = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Layout" }).value;
 const done = { ok: true };
-const nothing = { ok: true, steps: [expect.objectContaining({ result: false })] };
 
 describe("Resizable, as an agent sees it", () => {
   beforeEach(() => {
@@ -114,10 +113,10 @@ describe("Resizable, as an agent sees it", () => {
     expect(layout()).toBe("35 / 65");
   });
 
-  it.each(["editor", "nope", 9])("does nothing to collapse %j", async (panel) => {
+  it.each(["editor", "nope", 9])("refuses to collapse %j", async (panel) => {
     await bench();
     const result = await act("collapse", panel);
-    expect(result).toStrictEqual(expect.objectContaining(nothing));
+    expect(result.ok).toBe(false);
     expect(layout()).toBe("35 / 65");
   });
 
@@ -146,7 +145,7 @@ describe("Resizable, as an agent sees it", () => {
     const set = await act("setLayout", [45, 55]);
     expect(set.ok).toBe(false);
     const collapsed = await act("collapse", "files");
-    expect(collapsed).toStrictEqual(expect.objectContaining(nothing));
+    expect(collapsed.ok).toBe(false);
     expect(layout()).toBe("35 / 65");
   });
 
@@ -155,7 +154,7 @@ describe("Resizable, as an agent sees it", () => {
     const set = await act("setLayout", [45, 55]);
     expect(set.ok).toBe(false);
     const collapsed = await act("collapse", "files");
-    expect(collapsed).toStrictEqual(expect.objectContaining(nothing));
+    expect(collapsed.ok).toBe(false);
     expect(layout()).toBe("35 / 65");
   });
 

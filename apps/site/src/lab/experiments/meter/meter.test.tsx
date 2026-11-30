@@ -67,11 +67,12 @@ describe("Meter, as an agent sees it", () => {
     expect(result.error?.message).toBe("meter c1 takes no setValue now. It takes: nothing.");
   });
 
-  it("reads null for expect, whatever the value is", async () => {
+  it("checks its value with expect", async () => {
     bench();
-    const result = await act({ ref, action: "expect", args: [68] });
-    expect(result.ok).toBe(false);
-    expect(result.error?.message).toContain("is null, not 68");
+    const right = await act({ ref, action: "expect", args: [68] });
+    expect(right).toStrictEqual(expect.objectContaining({ ok: true }));
+    const wrong = await act({ ref, action: "expect", args: [10] });
+    expect(wrong.error?.message).toContain("is 68, not 10");
   });
 
   it("reads a value above the maximum as given, while the page shows the maximum", async () => {

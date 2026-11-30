@@ -64,7 +64,7 @@ const passwordInput: Experiment = {
     "With default settings, `snapshot()` lists it once, under its label, with `setValue`, `clear`, `setVisible` and `toggleVisible`.",
     "An agent's `setValue` fills the field, and `onValueChange` then receives `details.source === \"agent\"`. The agent reads the password back as `[redacted]`, with no `data-agent-secret` needed, and that holds while the password is shown. `expect` on it fails with `is private, so expect can't check it`.",
     "The show button isn't something to `press`: it finds nothing. `setVisible` takes `true` or `false` and refuses anything else, `toggleVisible` flips it, and the snapshot's `visible` follows.",
-    'A number or a list becomes text: `3` gives `3`, and `["a", "b"]` gives `a,b`.',
+    "A number becomes text: `3` gives `3`. A list fails, and the password stays.",
     "While it is `disabled` or `readOnly`, it offers no action, not even `setVisible`, and `setValue` fails with `takes no setValue now`. ui-sdk's docs say a read-only field can still be shown, and a person can: the agent can't.",
     "A change the app cancels leaves the password as it was, yet the step reads `ok: true` with `result: false` in the step. A canceled `setVisible` or `toggleVisible` reads the same. Don't rely on `ok` alone: read `visible` from the snapshot.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",

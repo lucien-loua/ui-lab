@@ -95,18 +95,14 @@ describe("Toolbar, as an agent sees it", () => {
     expect(last()).toBe("Find title");
   });
 
-  it.each([
-    [3, "3"],
-    [null, ""],
-    [{}, ""],
-  ])("reads ok for %j in the field, which then holds %j", async (value, held) => {
+  it("writes a number as text in the field", async () => {
     await bench();
-    const result = await act("Find", "setValue", value);
+    const result = await act("Find", "setValue", 3);
     expect(result).toStrictEqual(expect.objectContaining(done));
-    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Find" }).value).toBe(held);
+    expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Find" }).value).toBe("3");
   });
 
-  it.each(["a".repeat(21), true, ["a"]])("refuses %j in the field", async (value) => {
+  it.each(["a".repeat(21), true, ["a"], null, {}])("refuses %j in the field", async (value) => {
     await bench();
     const result = await act("Find", "setValue", value);
     expect(result.ok).toBe(false);

@@ -43,23 +43,14 @@ const Toggle = ({
   />
 );
 
-// ui-sdk lets an agent's `setValue` and `toggle` do what a person can't: press a value no toggle
-// has, repeat one, empty a group that keeps one pressed (vercel-labs/ui#1553), or unpress a
-// disabled toggle.
+// Left alone, ui-sdk lets an agent empty a group that keeps one pressed: vercel-labs/ui#1553.
 const canBePressed = (
   next: unknown[],
   toggles: HTMLElement[],
   keepsOne: boolean,
   multiple: boolean,
 ) => {
-  const values = new Set<unknown>(toggles.map((toggle) => toggle.dataset.value));
   const pressed = toggles.filter((toggle) => toggle.getAttribute("aria-pressed") === "true");
-  if (new Set(next).size !== next.length) {
-    return false;
-  }
-  if (next.some((value) => !values.has(value))) {
-    return false;
-  }
   if (keepsOne && next.length === 0 && pressed.length > 0) {
     return false;
   }

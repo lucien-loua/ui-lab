@@ -72,7 +72,7 @@ const rating: Experiment = {
   notes: [
     "An agent sees a `rating` named by its `Field`'s label, which wins over an `aria-label`, with `setValue` only, its `max` and its score as text: `\"3\"`, not `3`. A press changes the app's readout in the same step, and the step lists both changes.",
     '`setValue` takes a number, or text that is one (`"4"` gives 4), and refuses other text, a list and `null`. A score above the maximum fails with `takes a number of 5 or less, not 6`.',
-    "Left alone, ui-sdk's `setValue` takes a score no star can show: `4.5` with whole stars, `4.3` with half stars, and `-1`. This `Rating` cancels them when the agent sets them, so the step fails with `didn't take`.",
+    "`setValue` refuses a score no star can show, with `didn't take`: `4.5` with whole stars, `4.3` with half stars, and `-1`.",
     "`0` is taken: it leaves no star checked, and the readout says `0 of 5`. `null` is refused even with `deselectable`, and there is no `clear`: an agent can't remove a score a person can.",
     "Setting the score it already has reads `ok: true` with `result: false`. A read-only rating shows a score such as `4.2` as text and offers no action, like a disabled one.",
     "When the app cancels the agent's change with `details.cancel()`, `setValue` fails with `didn't take` and the score stays. Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",

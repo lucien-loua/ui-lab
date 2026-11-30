@@ -52,7 +52,6 @@ const labels = () => {
 const rows = () => screen.getAllByRole("rowheader").map((header) => header.textContent);
 const selected = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Selected" }).value;
 const done = { ok: true };
-const nothing = { ok: true, steps: [expect.objectContaining({ result: false })] };
 
 describe("Waterfall, as an agent sees it", () => {
   afterEach(() => {
@@ -108,20 +107,17 @@ describe("Waterfall, as an agent sees it", () => {
     expect(rows()).toStrictEqual(["build", "install", "compile", "types", "deploy"]);
   });
 
-  it.each(["deploy", "lint"])("does nothing to expand %s", async (value) => {
+  it.each(["deploy", "lint"])("refuses to expand %s", async (value) => {
     await bench();
     const result = await act("expand", value);
-    expect(result).toStrictEqual(expect.objectContaining(nothing));
+    expect(result.ok).toBe(false);
   });
 
-  it.each([
-    ["compile", false],
-    ["build", true],
-  ])("keeps the rows for setExpanded sent as the text %s", async (value, ok) => {
+  it.each(["compile", "build"])("reads setExpanded %s as a list of one", async (value) => {
     await bench();
     const result = await act("setExpanded", value);
-    expect(result.ok).toBe(ok);
-    expect(entry()?.expanded).toStrictEqual(["build"]);
+    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
+    expect(entry()?.expanded).toStrictEqual([value]);
   });
 
   it.each([[["lint"]], [["deploy"]]])(
@@ -134,12 +130,12 @@ describe("Waterfall, as an agent sees it", () => {
     },
   );
 
-  it("fails or does nothing when the app cancels", async () => {
+  it("fails when the app cancels", async () => {
     await bench({ cancel: true });
     const set = await act("setValue", "compile");
     expect(set.ok).toBe(false);
     const expanded = await act("expand", "compile");
-    expect(expanded).toStrictEqual(expect.objectContaining(nothing));
+    expect(expanded.ok).toBe(false);
     expect(rows()).not.toContain("types");
   });
 

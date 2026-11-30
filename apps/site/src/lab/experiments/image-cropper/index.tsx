@@ -55,9 +55,9 @@ const imageCropper: Experiment = {
     "An agent sees an `image-cropper` named by its `aria-label`, with its `crop` in image pixels (`x`, `y`, `width`, `height`, `rotation`, `flipX`, `flipY`), and `setCrop`, `setZoom`, `rotate` and `flip`. It isn't told the image's size: `setZoom` with 1 gives the largest crop.",
     "While the image loads, and while `disabled`, it offers no action. The `ImageCropperZoom`, `ImageCropperRotate` and `ImageCropperFlip` are not listed on their own.",
     "`setCrop` outside the image, or smaller than `maxZoom` allows, is fitted and reads ok: read the `crop` back. `setZoom` past 1 or `maxZoom` is fitted too, and text instead of a number reads ok with `result: false`.",
-    'Left alone, ui-sdk turns an incomplete crop, text or a list into `NaN`, reads ok, and keeps it. This `ImageCropper` throws for an agent\'s change, and the step fails with "A crop needs x, y, width and height as numbers."',
+    'An incomplete crop, text or a list fails with "A crop has a number for each of x, y, width and height." and the crop stays.',
     '`rotate` takes any number, and `flip` with a word other than `"horizontal"` flips vertically.',
-    "A change the app cancels reads ok with `result: false`: check the crop after it. `expect` reads `null`.",
+    "A change the app cancels fails the step and the crop stays. `expect` reads `null`.",
     "Under `data-agent-confirm` on the `ImageCropper`, the bridge's `allow` receives `step.confirm`. Under `data-agent-secret` the crop reads `[redacted]`.",
   ],
   browserNotes: [

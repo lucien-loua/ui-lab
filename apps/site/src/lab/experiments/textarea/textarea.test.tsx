@@ -70,6 +70,7 @@ describe("Textarea, as an agent sees it", () => {
     ["null", null],
     ["a list", ["a", "b"]],
     ["a boolean", true],
+    ["an object", { a: 1 }],
   ])("refuses %s and keeps its text", async (_, value) => {
     const sources: string[] = [];
     bench({}, sources);
@@ -77,13 +78,6 @@ describe("Textarea, as an agent sees it", () => {
     await expect(set(value)).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     expect(area().value).toBe("kept");
     expect(sources).toStrictEqual(["agent"]);
-  });
-
-  it("keeps its text for an object, yet the step succeeds", async () => {
-    bench();
-    await set("kept");
-    await expect(set({ a: 1 })).resolves.toStrictEqual(expect.objectContaining({ ok: true }));
-    expect(area().value).toBe("kept");
   });
 
   it("takes text up to maxLength, and a number as text", async () => {

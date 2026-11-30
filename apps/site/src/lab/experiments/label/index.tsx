@@ -52,7 +52,7 @@ const label: Experiment = {
     "Anything written in the label joins the name, a hint included. Keep hints outside. A star under `aria-hidden` stays out.",
     "Give each name a word the others lack: `Email` fits both `Email` and `Work email`, so the step fails and asks for a `ref`, even on the exact name.",
     "A control with its own `aria-label` keeps that name instead of the label's.",
-    "Put `data-agent-confirm` and `data-agent-secret` on the control: on its `Label` they do nothing.",
+    "Put `data-agent-confirm` and `data-agent-secret` on the control. On its `Label`, the first does nothing, and the second leaves the control without a name and its value readable.",
   ],
   browserNotes: [
     "A press on `Plan` focused the checked radio, and a press on `Product updates` turned the switch on without selecting text.",

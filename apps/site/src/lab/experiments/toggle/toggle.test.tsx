@@ -43,14 +43,14 @@ describe("Toggle, as an agent sees it", () => {
     bench();
     const entries = agent.snapshot().filter((entry) => entry.offPage !== true);
     expect(entries.map((entry) => [entry.label, entry.actions.join(",")])).toStrictEqual([
+      ["Formatting", "setValue,toggle"],
       ["Bold", "setPressed"],
       ["Italic", "setPressed"],
       ["Underline", "setPressed"],
-      ["Formatting", "setValue,toggle"],
+      ["Alignment", "setValue,toggle"],
       ["Align start", "setPressed"],
       ["Align center", "setPressed"],
       ["Align end", "setPressed"],
-      ["Alignment", "setValue,toggle"],
       ["Pin", "setPressed"],
     ]);
   });
@@ -83,13 +83,16 @@ describe("Toggle, as an agent sees it", () => {
     expect(pressed()).toContain("Pin");
   });
 
-  it.each([
-    ["an unknown value", ["strike"]],
-    ["a repeated value", ["bold", "bold"]],
-  ])("refuses %s", async (_, value) => {
+  it("keeps a repeated value once", async () => {
+    bench();
+    await format(["bold", "bold"]);
+    expect(pressed()).toStrictEqual(["Bold", "Align start"]);
+  });
+
+  it("refuses an unknown value", async () => {
     const sources: string[] = [];
     bench({}, sources);
-    await expect(format(value)).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
+    await expect(format(["strike"])).resolves.toStrictEqual(expect.objectContaining({ ok: false }));
     expect(pressed()).toStrictEqual(["Underline", "Align start"]);
     expect(sources).toStrictEqual([]);
   });

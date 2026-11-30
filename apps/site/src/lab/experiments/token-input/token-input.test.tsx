@@ -111,7 +111,7 @@ describe("Token Input, as an agent sees it", () => {
     await bench();
     const result = await act(action, value);
     expect(result.error?.message).toBe(
-      "A part must be text, or a token with a type, a value and a label.",
+      "A token input's value is a list of text and tokens, each token with a type, a value and a label.",
     );
     expect(sends()).toBe(draft);
   });
@@ -131,6 +131,7 @@ describe("Token Input, as an agent sees it", () => {
   });
 
   it.each([
+    ["setValue", ["x"]],
     ["insert", ["x"]],
     ["clear", []],
     ["removeToken", ["draft-claude"]],
@@ -138,18 +139,6 @@ describe("Token Input, as an agent sees it", () => {
     await bench({ cancel: true });
     const result = await act(action, ...args);
     expect(result.ok).toBe(false);
-    expect(sends()).toBe(draft);
-  });
-
-  it("reads ok for a canceled setValue, which changes nothing", async () => {
-    await bench({ cancel: true });
-    const result = await act("setValue", "x");
-    expect(result).toStrictEqual(
-      expect.objectContaining({
-        ok: true,
-        steps: [expect.objectContaining({ result: false })],
-      }),
-    );
     expect(sends()).toBe(draft);
   });
 

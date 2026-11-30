@@ -49,34 +49,8 @@ const TokenInputTokenRemove = ({
   </TokenInputTokenRemovePrimitive>
 );
 
-// Left alone, ui-sdk takes from an agent a part that is neither text nor a token, and rendering it
-// crashes the field (vercel-labs/ui#1598). A canceled `setValue` reads as success once the value
-// holds a token (vercel-labs/ui#1600), so this throws instead: the step fails with this sentence and
-// nothing changes.
-const isPart = (part: unknown) =>
-  typeof part === "string" ||
-  (typeof part === "object" &&
-    part !== null &&
-    "type" in part &&
-    typeof part.type === "string" &&
-    "value" in part &&
-    typeof part.value === "string" &&
-    "label" in part &&
-    typeof part.label === "string");
-
-const TokenInput = ({
-  onValueChange,
-  ...props
-}: React.ComponentProps<typeof TokenInputPrimitive>) => (
-  <TokenInputPrimitive
-    onValueChange={(value, details) => {
-      if (details.source === "agent" && !value.every(isPart)) {
-        throw new TypeError("A part must be text, or a token with a type, a value and a label.");
-      }
-      onValueChange?.(value, details);
-    }}
-    {...props}
-  />
+const TokenInput = (props: React.ComponentProps<typeof TokenInputPrimitive>) => (
+  <TokenInputPrimitive {...props} />
 );
 
 export { TokenInputEditor, TokenInputToken, TokenInputTokenRemove, TokenInput };

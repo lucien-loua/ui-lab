@@ -105,10 +105,10 @@ describe("Label, as an agent sees it", () => {
     expect(names()).toStrictEqual(["Address"]);
   });
 
-  it("does nothing with confirm and secret marks", async () => {
+  it("does nothing with a confirm mark", async () => {
     render(
       <>
-        <Label htmlFor="marked" data-agent-confirm="Sure" data-agent-secret="">
+        <Label htmlFor="marked" data-agent-confirm="Sure">
           Email
         </Label>
         <Input id="marked" defaultValue="ada@example.com" />
@@ -119,6 +119,21 @@ describe("Label, as an agent sees it", () => {
     const result = await act("Email", "setValue", "x@example.com");
     expect(result).toStrictEqual(expect.objectContaining(done));
     expect(screen.getByRole<HTMLInputElement>("textbox").value).toBe("x@example.com");
+  });
+
+  it("names nothing with a secret mark, and leaves the value readable", async () => {
+    render(
+      <>
+        <Label htmlFor="marked" data-agent-secret="">
+          Email
+        </Label>
+        <Input id="marked" defaultValue="ada@example.com" />
+      </>,
+    );
+    await settle();
+    expect(listed()[0]).toStrictEqual(expect.objectContaining({ value: "ada@example.com" }));
+    const result = await act("Email", "setValue", "x@example.com");
+    expect(result.error?.message).toContain('No component "Email"');
   });
 
   it("fails a change the app cancels", async () => {

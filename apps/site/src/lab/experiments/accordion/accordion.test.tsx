@@ -162,13 +162,13 @@ describe("Accordion, as an agent sees it", () => {
     },
   );
 
-  it("fails a canceled setValue, yet reports a canceled open as done", async () => {
+  it("fails a canceled setValue, and a canceled open", async () => {
     bench({ cancel: true });
     await expect(act("setValue", ["alerts"])).resolves.toStrictEqual(
       expect.objectContaining({ ok: false }),
     );
     await expect(act("open", "alerts")).resolves.toStrictEqual(
-      expect.objectContaining({ ok: true }),
+      expect.objectContaining({ ok: false }),
     );
     expect(open()).toStrictEqual(["Profile"]);
   });
@@ -179,7 +179,7 @@ describe("Accordion, as an agent sees it", () => {
     expect(result.error?.message).toContain("Its items: profile, alerts, payment.");
   });
 
-  it.fails("query lists the sections by their titles (ui-sdk 0.1.0-beta.20)", async () => {
+  it.fails("query lists the sections by their titles (ui-sdk 0.1.0-beta.23)", async () => {
     bench();
     const found = await agent.query({ within: root });
     if ("error" in found) {

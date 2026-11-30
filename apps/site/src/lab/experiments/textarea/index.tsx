@@ -46,7 +46,7 @@ const textarea: Experiment = {
     "A press on the form's Send button submits it, and the sent text can be checked with `expect` in the same call. The read-only Input that shows it is one line, so the app turns line breaks into spaces: left as they are, an input drops them and joins the words.",
     "There is no action for the submit shortcut: press Send.",
     "A press on Send that the form refuses still succeeds. The result's `appeared` holds the field with its error.",
-    "Left alone, ui-sdk's Textarea and Input hand `onValueChange` null, objects, lists and booleans, and text past `maxLength`, while the step succeeds (vercel-labs/ui#1546). These components cancel them, so the text stays. The step fails, except for an object, which it reports as done: check with `expect`. A number is stored as text.",
+    "`setValue` refuses null, an object, a list, a boolean and text past `maxLength`, and the text stays. A number is stored as text.",
     "A disabled or read-only field takes no action.",
   ],
   browserNotes: [

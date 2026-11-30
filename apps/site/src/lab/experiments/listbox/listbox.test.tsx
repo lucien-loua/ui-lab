@@ -102,12 +102,12 @@ describe("Listbox, as an agent sees it", () => {
     expect(selected()).toStrictEqual([]);
   });
 
-  it("takes a list in a single listbox, and the snapshot then shows the list", async () => {
+  it("refuses a list in a single listbox", async () => {
     bench();
+    const before = selected();
     const result = await act(setTopic(["Comments"]));
-    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
-    expect(entry()?.value).toStrictEqual(["comments"]);
-    expect(selected()).toStrictEqual(["Comments"]);
+    expect(result.error?.message).toContain("takes one item, not a list");
+    expect(selected()).toStrictEqual(before);
   });
 
   it("selects a list of labels when multiple, and a single label as a list", async () => {

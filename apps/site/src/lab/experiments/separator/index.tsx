@@ -44,7 +44,7 @@ const separator: Experiment = {
   notes: [
     "An agent doesn't see a `Separator`: it isn't listed, a name given to it names nothing, and it groups nothing, `decorative` or not.",
     'Two buttons of one name need a `ref`, unless their groups are named: with `role="group"` and an `aria-label`, each is listed with its `section`, and `Draft > Delete` presses the right one.',
-    "A labelled `<section>`, a `<fieldset>` with its `<legend>` and a heading gave no `section` to two buttons of one name.",
+    "A labelled `<section>` and a `<fieldset>` with its `<legend>` give a `section` too. A heading doesn't.",
     "Under `data-agent-confirm` on one of them, the bridge's `allow` receives `step.confirm` for that one.",
   ],
   browserNotes: [

@@ -60,7 +60,7 @@ const meter: Experiment = {
   notes: [
     "An agent sees a `meter` with its `value`, `min` and `max`, and no action: it can read it, never set it. `setValue` fails with `takes no setValue now`.",
     "A press that moves the meter reports nothing: its step reads `Pressed` with no change and `values` stays empty. The new value shows on the next `snapshot()` or `query`, up and down.",
-    "`expect` can't check it: it reads `null` for any value, so `expect` fails with `is null, not 68`. Read the value from the snapshot.",
+    "`expect` checks the value, and fails with what it is: `is 68, not 10`.",
     "A value above the maximum reads as given, `120` then `130`, while the page shows the maximum: `aria-valuenow` and the text say `100`, and the fill is full. An agent that compares the value with `max` sees an overflow a person can't.",
     "The agent gets the raw number, not the unit or the text a screen reader hears: with `getValueLabel` the page says `68 GB used of 100 GB` and the agent reads `68`.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",

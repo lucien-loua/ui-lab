@@ -99,7 +99,7 @@ describe("Image Cropper, as an agent sees it", () => {
     async (value) => {
       await bench();
       const result = await act("setCrop", value);
-      expect(result.error?.message).toBe("A crop needs x, y, width and height as numbers.");
+      expect(result.error?.message).toBe("A crop has a number for each of x, y, width and height.");
       expect(crop()).toBe(start);
     },
   );
@@ -143,10 +143,10 @@ describe("Image Cropper, as an agent sees it", () => {
     ["setZoom", [2]],
     ["rotate", []],
     ["flip", []],
-  ])("reads ok for a canceled %s, which changes nothing", async (action, args) => {
+  ])("fails a canceled %s and keeps the crop", async (action, args) => {
     await bench({ cancel: true });
     const result = await act(action, ...args);
-    expect(result).toStrictEqual(expect.objectContaining(nothing));
+    expect(result.ok).toBe(false);
     expect(crop()).toBe(start);
   });
 

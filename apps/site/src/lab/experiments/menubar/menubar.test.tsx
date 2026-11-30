@@ -96,7 +96,7 @@ describe("Menubar, as an agent sees it", () => {
   it("opens a submenu as a menu of its own, and presses an item in it", async () => {
     bench();
     await act(press("File", "Open recent"));
-    expect(menus()).toStrictEqual(["File:open", "Edit:closed", "View:closed", "Open recent:open"]);
+    expect(menus()).toStrictEqual(["File:open", "Open recent:open", "Edit:closed", "View:closed"]);
     const result = await act(press("Open recent", "Q3 roadmap"));
     expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
     expect(read("Last action")).toBe("Open Q3 roadmap");
@@ -126,7 +126,7 @@ describe("Menubar, as an agent sees it", () => {
     const item = await act(press("File", "Nope"));
     expect(item.error?.message).toContain("Buttons: New document, Open recent, Delete document.");
     const menu = await act(open("Nope"));
-    expect(menu.error?.message).toContain("Its labels: File, Edit, View, Application");
+    expect(menu.error?.message).toContain("Its labels: Application, File, Open recent, Edit, View");
   });
 
   it("closes the open menu from the bar, and says so when nothing was open", async () => {

@@ -69,7 +69,6 @@ describe("Navigation Menu, as an agent sees it", () => {
       "Products",
       "Resources",
       "Enterprise",
-      "Pricing",
     ]);
     expect(buttons()).toStrictEqual(["Pricing"]);
   });
@@ -104,10 +103,10 @@ describe("Navigation Menu, as an agent sees it", () => {
     expect(opened).toStrictEqual(["agent", "agent"]);
   });
 
-  it.each(["careers", 3])("reads ok for setValue %j, which opens nothing", async (value) => {
+  it.each(["careers", 3])("refuses setValue %j, which opens nothing", async (value) => {
     await bench();
     const result = await act("Main", "setValue", value);
-    expect(result).toStrictEqual(expect.objectContaining(done));
+    expect(result.ok).toBe(false);
     expect(buttons()).toStrictEqual(["Pricing"]);
   });
 

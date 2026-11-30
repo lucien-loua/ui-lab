@@ -114,12 +114,13 @@ describe("Password Input, as an agent sees it", () => {
     });
   });
 
-  it("turns a number or a list into text", async () => {
+  it("turns a number into text, and refuses a list", async () => {
     bench();
     await act(setPassword(3));
     expect(field().value).toBe("3");
-    await act(setPassword(["a", "b"]));
-    expect(field().value).toBe("a,b");
+    const list = await act(setPassword(["a", "b"]));
+    expect(list.ok).toBe(false);
+    expect(field().value).toBe("3");
   });
 
   it("clears the password", async () => {
