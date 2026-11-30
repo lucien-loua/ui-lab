@@ -73,7 +73,7 @@ const resizable: Experiment = {
     "With `snapPoints`, a handle dropped at about 48 % settles at 50 %. A disabled handle leaves the tab order and a drag does nothing.",
     "The examples that were run matched the tests, with and without cancel.",
     "Checked in dark, light, right to left, vertical and at 390 px, where nothing scrolls sideways. A focused handle shows a 3 px ring.",
-    "The handle at rest is a 1 px line in the border colour, faint in both themes. Not checked: touch, a screen reader, saved layouts and nested groups.",
+    "The handle at rest is a 1 px line in the border colour, faint in both themes. With `grip`, a 4 by 24 px bar in `foreground/45` sits in its middle, turns to the text colour on hover and while dragging, and goes away when the handle is disabled. Not checked: touch, a screen reader, saved layouts and nested groups.",
   ],
   code: resizableCode,
   Bench: ResizableBench,

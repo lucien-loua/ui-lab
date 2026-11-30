@@ -5,6 +5,7 @@ import {
   ResizableHandle as ResizableHandlePrimitive,
 } from "@ui-sdk/react/resizable";
 import { scrubTo } from "@ui-sdk/core/number";
+import { cn } from "cn";
 import { useCallback, useMemo, useRef } from "react";
 import { cx } from "@/lib/cx";
 import { useMergedRef } from "@/lib/use-merged-ref";
@@ -112,11 +113,19 @@ const ResizablePanel = ({
 
 const ResizableHandle = ({
   className,
+  grip = false,
   ...props
-}: React.ComponentProps<typeof ResizableHandlePrimitive>) => (
+}: React.ComponentProps<typeof ResizableHandlePrimitive> & {
+  // Shows a bar in the middle of the line, so it can be seen to move.
+  grip?: boolean;
+}) => (
   <ResizableHandlePrimitive
     className={cx(
-      "bg-border transition-colors data-dragging:bg-ring data-hovering:bg-ring data-[orientation=horizontal]:w-px data-[orientation=vertical]:h-px outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      cn(
+        "bg-border transition-colors data-dragging:bg-ring data-hovering:bg-ring data-[orientation=horizontal]:w-px data-[orientation=vertical]:h-px outline-none focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+        grip &&
+          "relative before:absolute before:top-1/2 before:left-1/2 before:-translate-1/2 before:bg-foreground/45 before:transition-colors data-disabled:before:hidden data-dragging:before:bg-foreground data-hovering:before:bg-foreground data-[orientation=horizontal]:before:h-6 data-[orientation=horizontal]:before:w-1 data-[orientation=vertical]:before:h-1 data-[orientation=vertical]:before:w-6",
+      ),
       className,
     )}
     {...props}

@@ -38,7 +38,7 @@ ${indent(root.join("\n"), 8)}
             </Button>
           </div>
         </ResizablePanel>
-        <ResizableHandle aria-label="Resize files"${settings.lockedHandle ? " disabled" : ""} />
+        <ResizableHandle grip aria-label="Resize files"${settings.lockedHandle ? " disabled" : ""} />
         <ResizablePanel id="editor" minSize={30}>
           <p className="p-3 text-sm text-muted-foreground">Editor</p>
         </ResizablePanel>

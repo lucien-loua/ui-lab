@@ -37,7 +37,7 @@ const ResizableBench = ({ settings, confirm, onChange }: BenchProps) => {
               </Button>
             </div>
           </ResizablePanel>
-          <ResizableHandle aria-label="Resize files" disabled={settings.lockedHandle} />
+          <ResizableHandle grip aria-label="Resize files" disabled={settings.lockedHandle} />
           <ResizablePanel id="editor" minSize={30}>
             <p className="p-3 text-sm text-muted-foreground">Editor</p>
           </ResizablePanel>
