@@ -2,13 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 
 import { AgentChat } from "@/components/home/agent-chat";
 import {
-  ScrollArea,
-  ScrollAreaContent,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-  ScrollAreaViewport,
-} from "@/components/ui/scroll-area";
-import {
   Resizable,
   ResizableHandle,
   ResizablePanel,
@@ -49,26 +42,17 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
       className="h-full min-h-0 min-w-0 rounded-none border-0 inset-ring-0"
     >
       <ResizablePanel id="home-bench" defaultSize={60} minSize="240px" className="overflow-hidden">
-        <ScrollArea className="size-full bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem]">
-          <ScrollAreaViewport
-            aria-label="Component"
-            render={<section />}
-            className="has-data-[slot$=-backdrop]:static"
-          >
-            <ScrollAreaContent className="flex min-h-full flex-col p-3 sm:p-4">
-              <div className="m-auto *:h-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
-                <Bench
-                  key={`${session} ${enabled(settings).join(" ")}`}
-                  settings={settings}
-                  onChange={() => true}
-                />
-              </div>
-            </ScrollAreaContent>
-          </ScrollAreaViewport>
-          <ScrollAreaScrollbar orientation="vertical" className="inset-e-3">
-            <ScrollAreaThumb />
-          </ScrollAreaScrollbar>
-        </ScrollArea>
+        <div className="size-full overflow-auto bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] scrollbar-thin scrollbar-thumb-foreground/45 scrollbar-track-transparent">
+          <div className="flex min-h-full flex-col p-3 sm:p-4">
+            <div className="m-auto *:h-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
+              <Bench
+                key={`${session} ${enabled(settings).join(" ")}`}
+                settings={settings}
+                onChange={() => true}
+              />
+            </div>
+          </div>
+        </div>
       </ResizablePanel>
       <ResizableHandle
         aria-label="Resize the chat"
