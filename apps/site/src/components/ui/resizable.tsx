@@ -132,9 +132,12 @@ const ResizablePanel = ({
 const ResizableHandle = ({
   className,
   grip = false,
+  onReset,
+  onDoubleClick,
   ...props
 }: React.ComponentProps<typeof ResizableHandlePrimitive> & {
   grip?: boolean;
+  onReset?: () => void;
 }) => (
   <ResizableHandlePrimitive
     className={cx(
@@ -145,6 +148,17 @@ const ResizableHandle = ({
       ),
       className,
     )}
+    onDoubleClick={(event) => {
+      onDoubleClick?.(event);
+      if (
+        onReset &&
+        !event.defaultPrevented &&
+        event.currentTarget.dataset.disabled === undefined
+      ) {
+        event.preventDefault();
+        onReset();
+      }
+    }}
     {...props}
   />
 );

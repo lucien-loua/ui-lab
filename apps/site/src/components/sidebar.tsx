@@ -32,9 +32,12 @@ interface SidebarState {
   drawer: Side | null;
   setDrawer: (side: Side | null) => void;
   toggle: (side: Side) => void;
+  reset: (side: Side) => void;
 }
 
 const panelId = (side: Side) => `sidebar-${side}`;
+
+const defaultSizes: Record<Side, `${number}px`> = { left: "224px", right: "360px" };
 
 const columns = "sidebar-columns";
 const bothSides: Side[] = ["left", "right"];
@@ -104,6 +107,13 @@ const SidebarProvider = ({
     [desktop, controller],
   );
 
+  const reset = useCallback(
+    (side: Side) => {
+      controller.resize(panelId(side), defaultSizes[side]);
+    },
+    [controller],
+  );
+
   useShortcut(
     "mod+b",
     () => {
@@ -120,8 +130,8 @@ const SidebarProvider = ({
   );
 
   const value = useMemo(
-    () => ({ desktop, saved, open, drawer, setDrawer, toggle }),
-    [desktop, saved, open, drawer, toggle],
+    () => ({ desktop, saved, open, drawer, setDrawer, toggle, reset }),
+    [desktop, saved, open, drawer, toggle, reset],
   );
 
   return (
@@ -147,8 +157,8 @@ const Sidebar = ({
   children,
   ...props
 }: Omit<React.ComponentProps<"aside">, "ref"> & { side?: Side; title: string }) => {
-  const { desktop, saved, drawer, setDrawer } = useSidebar();
-  const firstSize = useFirstSize(saved[side], side === "left" ? "224px" : "360px");
+  const { desktop, saved, drawer, setDrawer, reset } = useSidebar();
+  const firstSize = useFirstSize(saved[side], defaultSizes[side]);
   if (!desktop) {
     return (
       <Drawer
@@ -169,6 +179,9 @@ const Sidebar = ({
     <ResizableHandle
       aria-label={`Resize ${title.toLowerCase()}`}
       data-agent-hidden
+      onReset={() => {
+        reset(side);
+      }}
       className="max-lg:hidden"
     />
   );

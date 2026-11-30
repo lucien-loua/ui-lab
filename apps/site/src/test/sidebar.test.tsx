@@ -50,6 +50,23 @@ describe(SidebarProvider, () => {
     vi.unstubAllGlobals();
   });
 
+  it("resets its size on a double-click, without collapsing", async () => {
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ width: 500, height: 700 }),
+    );
+    await show();
+    const handle = screen.getByRole("separator", { name: "Resize experiments" });
+    const first = handle.getAttribute("aria-valuenow");
+    fireEvent.keyDown(handle, { key: "End" });
+    fireEvent.keyUp(handle, { key: "End" });
+    expect(handle.getAttribute("aria-valuenow")).not.toBe(first);
+    fireEvent.doubleClick(handle);
+    await settle();
+    expect(handle.getAttribute("aria-valuenow")).toBe(first);
+    expect(expanded()).toBe("true");
+    vi.restoreAllMocks();
+  });
+
   it("rests once its panels are read", async () => {
     await show();
     const request = vi.spyOn(globalThis, "requestAnimationFrame");

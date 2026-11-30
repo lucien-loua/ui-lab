@@ -9,10 +9,12 @@ import { Explorer } from "@/lab/elements/explorer";
 import { LabHeader } from "@/lab/elements/header";
 import { Inspector } from "@/lab/elements/inspector";
 
+const panelSize = "320px";
+
 const LabShell = () => {
   const { actions, meta } = useLab();
   const savedPanel = useMemo(() => readSavedLayout("lab-rows", ["lab-main", "lab-panel"])?.[1], []);
-  const firstSize = useFirstSize(savedPanel, "320px");
+  const firstSize = useFirstSize(savedPanel, panelSize);
   return (
     <SidebarProvider>
       <Explorer current={meta.experiment.id} />
@@ -32,7 +34,13 @@ const LabShell = () => {
           <ResizablePanel id="lab-main" minSize="160px">
             <BenchView />
           </ResizablePanel>
-          <ResizableHandle aria-label="Resize panel" data-agent-hidden />
+          <ResizableHandle
+            aria-label="Resize panel"
+            data-agent-hidden
+            onReset={() => {
+              meta.rows.resize("lab-panel", panelSize);
+            }}
+          />
           <ResizablePanel
             id="lab-panel"
             defaultSize={firstSize}
