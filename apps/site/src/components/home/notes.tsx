@@ -16,11 +16,11 @@ const NoteCode = (props: MarkdownComponentProps<"code">) => (
 const components = { p: NoteParagraph, code: NoteCode };
 
 const Notes = ({ notes }: { notes: string[] }) => (
-  <ul className="flex flex-1 flex-col divide-y min-[1920px]:flex-none min-[1920px]:border-b">
+  <ul className="flex flex-1 flex-col divide-y">
     {notes.map((note) => (
       <li
         key={note}
-        className="flex flex-1 items-center px-6 py-5 text-sm text-muted-foreground lg:px-12"
+        className="flex flex-1 items-center px-6 py-5 min-[1920px]:flex-none text-sm text-muted-foreground lg:px-12"
       >
         <Markdown components={components}>{note}</Markdown>
       </li>
