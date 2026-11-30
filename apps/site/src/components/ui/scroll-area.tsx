@@ -20,7 +20,7 @@ const ScrollAreaViewport = ({
 }: React.ComponentProps<typeof ScrollAreaViewportPrimitive>) => (
   <ScrollAreaViewportPrimitive
     className={cx(
-      "size-full rounded-[inherit] outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+      "relative size-full rounded-[inherit] outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50",
       className,
     )}
     {...props}

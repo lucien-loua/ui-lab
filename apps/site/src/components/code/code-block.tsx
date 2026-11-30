@@ -1,5 +1,12 @@
-import { ScrollArea, ScrollAreaViewport } from "@/components/ui/scroll-area";
-import { cx } from "@/lib/cx";
+import { cn } from "cn";
+import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaCorner,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@/components/ui/scroll-area";
 import { highlighter } from "@/lib/site/highlight";
 
 type Language = "json" | "tsx";
@@ -18,24 +25,36 @@ const Tokens = ({ code, lang }: { code: string; lang: Language }) =>
 const CodeBlock = ({
   code,
   lang,
-  className,
+  wrap = false,
   ...props
-}: Omit<React.ComponentProps<typeof ScrollAreaViewport>, "children"> & {
+}: Omit<React.ComponentProps<typeof ScrollAreaViewport>, "children" | "className"> & {
   code: string;
   lang: Language;
+  wrap?: boolean;
 }) => (
-  <ScrollArea data-slot="code-block" className="min-h-0 flex-1">
-    <ScrollAreaViewport
-      render={<section />}
-      className={cx("p-3 font-mono text-xs whitespace-pre scrollbar-none scroll-fade", className)}
-      {...props}
-    >
-      <pre className="m-0 [white-space:inherit]">
+  <ScrollArea className="min-h-0 flex-1">
+    <ScrollAreaViewport render={<section />} className="scroll-fade" {...props}>
+      <ScrollAreaContent
+        render={<pre />}
+        className={cn(
+          "p-3 font-mono text-xs",
+          wrap ? "wrap-anywhere whitespace-pre-wrap" : "whitespace-pre",
+        )}
+      >
         <code>
           <Tokens code={code} lang={lang} />
         </code>
-      </pre>
+      </ScrollAreaContent>
     </ScrollAreaViewport>
+    <ScrollAreaScrollbar orientation="vertical">
+      <ScrollAreaThumb />
+    </ScrollAreaScrollbar>
+    {!wrap && (
+      <ScrollAreaScrollbar orientation="horizontal">
+        <ScrollAreaThumb />
+      </ScrollAreaScrollbar>
+    )}
+    <ScrollAreaCorner />
   </ScrollArea>
 );
 

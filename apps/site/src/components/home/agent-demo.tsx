@@ -88,7 +88,7 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
                 aria-label="What the agent gets back"
                 code={JSON.stringify(outcome.result, null, 2)}
                 lang="json"
-                className="whitespace-pre-wrap wrap-anywhere"
+                wrap
               />
             </>
           ) : (

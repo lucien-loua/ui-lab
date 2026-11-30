@@ -23,7 +23,7 @@ const AgentView = () => {
           </Button>
         </Hint>
       </PaneHeader>
-      <CodeBlock code={json} lang="json" aria-label="Snapshot" className="whitespace-pre-wrap" />
+      <CodeBlock code={json} lang="json" aria-label="Snapshot" wrap />
     </>
   );
 };

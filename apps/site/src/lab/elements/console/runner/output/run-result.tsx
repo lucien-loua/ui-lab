@@ -39,11 +39,10 @@ const RunResult = () => {
           code={JSON.stringify(shown.result, null, 2)}
           lang="json"
           aria-label="Result"
-          data-slot="console-result"
-          className="whitespace-pre-wrap"
+          wrap
         />
       ) : (
-        <p data-slot="console-result" className="p-3 font-mono text-xs">
+        <p className="p-3 font-mono text-xs">
           Run a step or a query to see what the agent gets back.
         </p>
       )}
