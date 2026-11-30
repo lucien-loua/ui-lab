@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
 import { ColorPickerPanel } from "@/components/ui/color-picker";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 const initial = "#0ea5e9";
 
@@ -25,7 +25,6 @@ const ColorPickerBench = ({ settings, confirm, onChange }: BenchProps) => {
             setValue(next);
           }}
         />
-        <FieldDescription>Buttons and links use it.</FieldDescription>
       </Field>
     </div>
   );

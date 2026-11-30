@@ -23,7 +23,7 @@ const colorPickerCode = (settings: Settings) => {
 
   return `import { useState } from "react";
 import { ColorPickerPanel } from "@/components/ui/color-picker";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 function AccentColor() {
   const [value, setValue] = useState("${initial}");
@@ -33,7 +33,6 @@ function AccentColor() {
       <ColorPickerPanel
 ${props.map((line) => line.replaceAll(/^/gmu, "        ")).join("\n")}
       />
-      <FieldDescription>Buttons and links use it.</FieldDescription>
     </Field>
   );
 }
