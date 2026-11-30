@@ -65,7 +65,7 @@ const dialog: Experiment = {
     "`setOpen(false)` closes it even with `dismissible={false}`: an agent can close a form with unsaved changes without being asked.",
     "When the app cancels the change with `details.cancel()`, the dialog stays as it was and the step fails.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm` for each step, and a refusal leaves the dialog closed.",
-    "Left alone, ui-sdk's `setOpen` opens a dialog whose trigger is disabled. This `Dialog` cancels that while every `DialogTrigger` inside it is disabled. A trigger outside it, connected by a controller, isn't checked.",
+    "Left alone, ui-sdk's `setOpen` opens a dialog whose trigger is disabled (vercel-labs/ui#1656). This `Dialog` cancels that while every `DialogTrigger` inside it is disabled. A trigger outside it, connected by a controller, isn't checked.",
   ],
   browserNotes: [
     "The `Dialog` presents as `auto`: centred on a desktop, a full-width bottom sheet on a small touch screen. The bench raises the sheet viewport over the lab panels, which an app has no need to do. Checked with touch emulation at 390 px.",

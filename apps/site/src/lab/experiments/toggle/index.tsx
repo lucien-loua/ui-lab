@@ -60,9 +60,9 @@ const toggle: Experiment = {
     "The agent sees every toggle as a `toggle` with `setPressed`, and each group as one more `toggle` with `setValue` and `toggle`, named by its `aria-label`. Give each toggle in a group a `value`.",
     "A single toggle takes only `true` or `false`: the text `false` is refused.",
     "A disabled toggle or group, or a disabled `fieldset` around it, takes no action. `data-agent-confirm` on a group covers its toggles.",
-    "A group refuses a value no toggle has and keeps a repeated one once. Left alone, ui-sdk's lets an agent empty a `deselectable={false}` group with `[]`, as its docs say, or release a disabled toggle with it. This `ToggleGroup` cancels those agent changes; the app's own controller calls pass.",
+    "A group refuses a value no toggle has and keeps a repeated one once. Left alone, ui-sdk's lets an agent empty a `deselectable={false}` group with `[]`, as its docs say, or release a disabled toggle with it (vercel-labs/ui#1659). This `ToggleGroup` cancels those agent changes; the app's own controller calls pass.",
     "A refused or cancelled `setValue` or `toggle` fails the step.",
-    "A group's `setValue` and `toggle` don't run a toggle's own `onPressedChange`, so cancel in the group's `onValueChange`.",
+    "A group's `setValue` and `toggle` don't run a toggle's own `onPressedChange` (vercel-labs/ui#1660), so cancel in the group's `onValueChange`.",
     "Without `multiple`, `setValue` keeps the first value of a longer list.",
   ],
   browserNotes: [

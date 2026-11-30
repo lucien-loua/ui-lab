@@ -39,6 +39,7 @@ const HoverCardArrow = ({
   <HoverCardArrowPrimitive className={cx("size-2 rotate-45 bg-popover", className)} {...props} />
 );
 
+// Left alone, an agent's `setOpen` opens a `disabled` card: vercel-labs/ui#1656.
 const HoverCard = ({
   disabled,
   onOpenChange,

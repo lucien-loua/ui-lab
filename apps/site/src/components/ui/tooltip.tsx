@@ -7,6 +7,7 @@ import {
 } from "@ui-sdk/react/tooltip";
 import { cx } from "@/lib/cx";
 
+// Left alone, an agent's `setOpen` opens a `disabled` tooltip: vercel-labs/ui#1656.
 const Tooltip = ({
   disabled,
   onOpenChange,

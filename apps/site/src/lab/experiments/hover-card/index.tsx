@@ -51,7 +51,7 @@ const hoverCard: Experiment = {
     "An agent sees a `hover-card` named by its trigger's text, with `open`, `setOpen` and `press`. `press` follows the link without opening the card. An `aria-label` on the content names nothing.",
     "Closed, nothing says what the card holds. Open, its `text` and `buttons` are listed, and its `Button`s can be pressed. A plain link in it is listed as text only: render it as a `Button` to let an agent follow it.",
     "A card an agent opens stays open until something closes it, as no pointer leaves it.",
-    "Left alone, ui-sdk lets `setOpen(true)` open a `disabled` card. This `HoverCard` cancels that, and the step fails.",
+    "Left alone, ui-sdk lets `setOpen(true)` open a `disabled` card (vercel-labs/ui#1656). This `HoverCard` cancels that, and the step fails.",
     "When the app cancels the opening with `details.cancel()`, the step fails.",
     "Under `data-agent-confirm` on the `HoverCardTrigger`, the bridge's `allow` receives `step.confirm` to open the card and to follow the link. On the content, opening asks nothing and each button inside does.",
   ],

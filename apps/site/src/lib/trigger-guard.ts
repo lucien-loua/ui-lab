@@ -16,6 +16,7 @@ const track = (triggers: Set<HTMLElement> | null, trigger: HTMLElement) => {
   };
 };
 
+// Left alone, an agent's `setOpen` opens a popup whose triggers are all disabled: vercel-labs/ui#1656.
 const useGuard = () => {
   const triggers = useMemo(() => new Set<HTMLElement>(), []);
   const guard =

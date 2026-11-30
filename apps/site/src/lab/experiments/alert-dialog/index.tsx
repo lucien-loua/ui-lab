@@ -62,7 +62,7 @@ const alertDialog: Experiment = {
     '`press` with the confirming button\'s text opens a closed dialog first. The app sees `imperative`, then `close-press` with `details.returnValue === "confirm"`, both with `details.source === "agent"`.',
     'The result of the answer is a read-only Input named Project status, so the agent can check it with `expect`: a paragraph or `role="status"` shows no entry in the snapshot.',
     "`setOpen(false)` closes it even with `dismissible={false}`: an agent can dismiss the question without answering it.",
-    "When the app cancels a change, the step fails and the dialog stays as it was. A disabled trigger can't be opened by `setOpen`: `AlertDialog` cancels it, as `Dialog` does.",
+    "When the app cancels a change, the step fails and the dialog stays as it was. A disabled trigger can't be opened by `setOpen`: `AlertDialog` cancels it, as `Dialog` does (vercel-labs/ui#1656).",
     "`data-agent-confirm` goes on the confirming `AlertDialogClose`, not on the trigger or the content: opening the dialog and pressing Cancel ask nobody, and pressing `Delete forever` waits for a person. When it is refused with the dialog closed, the dialog the step opened closes again; with the dialog already open, it stays open.",
     "With an `action` that returns a Promise, a press on the confirming button reports success while the action is still running: the dialog is open, its buttons are disabled and the status unchanged. Check the status afterwards with `expect` or a snapshot.",
   ],

@@ -51,7 +51,7 @@ const triggerMenu: Experiment = {
     "`insert` replaces the trigger and what follows with the text given. While the menu is closed it reads ok and writes nothing.",
     "An agent can't choose a suggestion: `press` finds no button, and `insert` and `setValue` never call `onSelect`. A command written as text doesn't run.",
     "`query` within the `trigger-menu` lists the suggestions of an open menu.",
-    "Left alone, ui-sdk lets `open` and `insert` write into a read-only field. This `TriggerMenuInput` cancels it: `open` fails and nothing changes. An element passed to `render` has to cancel it too.",
+    "Left alone, ui-sdk lets `open` and `insert` write into a read-only field (vercel-labs/ui#1658). This `TriggerMenuInput` cancels it: `open` fails and nothing changes. An element passed to `render` has to cancel it too.",
     "While `disabled`, neither offers an action. A `setValue` past `maxLength` fails.",
     "To refuse what an agent writes, cancel in the `onValueChange` of the `TriggerMenuInput`: it stops `setValue`, `open` and `insert`.",
     "Under `data-agent-confirm` on the `TriggerMenuInput`, the bridge's `allow` receives `step.confirm`.",

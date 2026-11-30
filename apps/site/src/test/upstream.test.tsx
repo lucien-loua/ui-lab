@@ -119,7 +119,7 @@ const renderSource = (changed: (values: unknown) => void) => {
   );
 };
 
-describe("a disabled trigger keeps an agent out", () => {
+describe("a disabled trigger keeps an agent out (vercel-labs/ui#1656)", () => {
   it.fails.each([
     ["Popover", Popover, PopoverTrigger],
     ["Dialog", Dialog, DialogTrigger],
@@ -179,7 +179,7 @@ describe("a disabled trigger keeps an agent out", () => {
 });
 
 describe(ToggleGroup, () => {
-  it.fails("keeps a disabled toggle pressed", async () => {
+  it.fails("keeps a disabled toggle pressed (vercel-labs/ui#1659)", async () => {
     render(
       <ToggleGroup multiple aria-label="Formats" defaultValue={["a"]}>
         <Toggle value="a" disabled>
@@ -191,22 +191,25 @@ describe(ToggleGroup, () => {
     expect(attribute(screen.getByRole("button"), "aria-pressed")).toBe("true");
   });
 
-  it.fails.each(["setValue", "toggle"])("runs a toggle's own cancel on %s", async (action) => {
-    render(
-      <ToggleGroup multiple aria-label="Formats">
-        <Toggle
-          value="a"
-          onPressedChange={(_, details) => {
-            details.cancel();
-          }}
-        >
-          A
-        </Toggle>
-      </ToggleGroup>,
-    );
-    await step("Formats", action, action === "toggle" ? "a" : ["a"]);
-    expect(attribute(screen.getByRole("button"), "aria-pressed")).toBe("false");
-  });
+  it.fails.each(["setValue", "toggle"])(
+    "runs a toggle's own cancel on %s (vercel-labs/ui#1660)",
+    async (action) => {
+      render(
+        <ToggleGroup multiple aria-label="Formats">
+          <Toggle
+            value="a"
+            onPressedChange={(_, details) => {
+              details.cancel();
+            }}
+          >
+            A
+          </Toggle>
+        </ToggleGroup>,
+      );
+      await step("Formats", action, action === "toggle" ? "a" : ["a"]);
+      expect(attribute(screen.getByRole("button"), "aria-pressed")).toBe("false");
+    },
+  );
 });
 
 describe("text and numbers", () => {
@@ -283,7 +286,7 @@ describe("other components", () => {
     expect(changed).toHaveBeenCalledWith(["a"]);
   });
 
-  it.fails("a disabled Tooltip stays closed for an agent, as it does for a person", async () => {
+  it.fails("a disabled Tooltip stays closed for an agent, as it does for a person (vercel-labs/ui#1656)", async () => {
     const changed = vi.fn<(open: boolean) => void>();
     render(
       <Tooltip
@@ -300,7 +303,7 @@ describe("other components", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it.fails("TriggerMenu leaves a read-only field as it is", async () => {
+  it.fails("TriggerMenu leaves a read-only field as it is (vercel-labs/ui#1658)", async () => {
     render(
       <TriggerMenu triggers={[{ char: "@" }]}>
         <TriggerMenuInput aria-label="Message" readOnly defaultValue="Hi " />
@@ -372,7 +375,7 @@ describe("other components", () => {
     expect(followed).toHaveBeenCalledOnce();
   });
 
-  it.fails("a disabled ResizableHandle keeps its place against an agent", async () => {
+  it.fails("a disabled ResizableHandle keeps its place against an agent (vercel-labs/ui#1657)", async () => {
     const changed = vi.fn<(layout: number[]) => void>();
     render(
       <Resizable
@@ -392,7 +395,7 @@ describe("other components", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it.fails("a disabled HoverCard stays closed for an agent, as it does for a person", async () => {
+  it.fails("a disabled HoverCard stays closed for an agent, as it does for a person (vercel-labs/ui#1656)", async () => {
     const changed = vi.fn<(open: boolean) => void>();
     render(
       <HoverCard

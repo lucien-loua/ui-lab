@@ -74,7 +74,7 @@ const tooltip: Experiment = {
     "`press` without a text presses the trigger the tooltip names, and a text fails with `Buttons: none`. It closes the tooltip, so `setOpen` can open it again.",
     "A trigger marked `aria-disabled` refuses `press` with `is disabled now`, while `setOpen` still opens its explanation.",
     "The agent doesn't read the shortcut: `text` leaves it out, and the trigger's `aria-keyshortcuts` isn't in the snapshot.",
-    "Left alone, ui-sdk lets an agent open a tooltip with `disabled`, which never opens for a person. This `Tooltip` cancels that, without telling the app's `onOpenChange`: the step fails, and the button keeps working.",
+    "Left alone, ui-sdk lets an agent open a tooltip with `disabled`, which never opens for a person (vercel-labs/ui#1656). This `Tooltip` cancels that, without telling the app's `onOpenChange`: the step fails, and the button keeps working.",
     "When the app cancels the agent's opening with `details.cancel()`, `setOpen` fails with `didn't take` and the tooltip stays closed.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm`. Return false until a person approves.",
   ],

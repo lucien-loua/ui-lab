@@ -50,6 +50,7 @@ const stopSnap = (snap: React.RefObject<(() => void) | null>) => {
   snap.current = null;
 };
 
+// Left alone, an agent moves a disabled handle: vercel-labs/ui#1657.
 const Resizable = ({
   className,
   snapPoints,

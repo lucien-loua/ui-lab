@@ -65,7 +65,7 @@ const resizable: Experiment = {
     "A button in a collapsed panel is listed as disabled.",
     "The open files panel stays at 112 px or more, 56 px high when stacked, so its button is never cut. A `minSize` in percent cuts it in a narrow group.",
     "`expect` reads `null`, so it can't check the layout: read `layout` from the snapshot.",
-    "While the `Resizable` is `disabled`, it offers no action. Left alone, ui-sdk lets `setLayout` and `collapse` move a disabled handle. This `Resizable` cancels that, and the step fails.",
+    "While the `Resizable` is `disabled`, it offers no action. Left alone, ui-sdk lets `setLayout` and `collapse` move a disabled handle (vercel-labs/ui#1657). This `Resizable` cancels that, and the step fails.",
     "Under `data-agent-confirm` on the `Resizable`, the bridge's `allow` receives `step.confirm`. Under `data-agent-secret` the layout reads `[redacted]`, and a layout past the bounds reads ok.",
   ],
   browserNotes: [

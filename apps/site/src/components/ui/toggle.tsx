@@ -43,6 +43,7 @@ const Toggle = ({
   />
 );
 
+// Left alone, an agent's `setValue([])` releases a disabled toggle: vercel-labs/ui#1659.
 const canBePressed = (
   next: unknown[],
   toggles: HTMLElement[],

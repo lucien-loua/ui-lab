@@ -65,7 +65,7 @@ const menu: Experiment = {
     "Items show as the menu's `buttons`, checkbox and radio items included, with no checked state: a press toggles blind. Show the state somewhere the agent can read, like a read-only field.",
     "A disabled item is refused with `is disabled now`.",
     "`press` waits for an item's async action, and fails when it rejects.",
-    "Left alone, ui-sdk's `setOpen` opens a menu whose trigger is disabled, or a submenu or context area that is. This `Menu` and `MenuSub` cancel that. A trigger outside the menu, connected by a controller, isn't checked.",
+    "Left alone, ui-sdk's `setOpen` opens a menu whose trigger is disabled, or a submenu or context area that is (vercel-labs/ui#1656). This `Menu` and `MenuSub` cancel that. A trigger outside the menu, connected by a controller, isn't checked.",
     "`data-agent-confirm` goes on the item that needs a person: a refusal leaves the menu closed.",
   ],
   browserNotes: [

@@ -60,7 +60,7 @@ const popover: Experiment = {
     "The fields inside are listed only while it's open. `press` with a button's text opens a closed popover first, then presses the button.",
     "Save submits a form, as the ui-sdk docs show, so an empty required note stays open. The saved note is a read-only Input, which `expect` can check.",
     "`setOpen` takes only `true` or `false`. An app that cancels the change in `onOpenChange` fails the step.",
-    "Left alone, ui-sdk's `setOpen` opens a popover whose trigger is disabled, and the agent then fills and presses what's inside. This `Popover` cancels that while every `PopoverTrigger` inside it is disabled. A trigger outside it, connected by a controller, isn't checked.",
+    "Left alone, ui-sdk's `setOpen` opens a popover whose trigger is disabled (vercel-labs/ui#1656), and the agent then fills and presses what's inside. This `Popover` cancels that while every `PopoverTrigger` inside it is disabled. A trigger outside it, connected by a controller, isn't checked.",
     "`setOpen(false)` closes it even with `dismissible={false}`.",
     "`data-agent-confirm` goes on the trigger and around the buttons.",
   ],

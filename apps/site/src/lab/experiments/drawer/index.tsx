@@ -88,7 +88,7 @@ const drawer: Experiment = {
     "`setOpen(false)` closes it even with `dismissible={false}`.",
     "When the app cancels the change with `details.cancel()`, the drawer stays closed and the step fails.",
     "Under `data-agent-confirm`, the bridge's `allow` receives `step.confirm` for each step, and a refusal leaves the drawer closed.",
-    "Left alone, ui-sdk's `setOpen` opens a drawer whose trigger is disabled. This `Drawer` cancels that while every `DrawerTrigger` inside it is disabled. A trigger outside it, connected by a controller, isn't checked.",
+    "Left alone, ui-sdk's `setOpen` opens a drawer whose trigger is disabled (vercel-labs/ui#1656). This `Drawer` cancels that while every `DrawerTrigger` inside it is disabled. A trigger outside it, connected by a controller, isn't checked.",
   ],
   browserNotes: [
     'It opens at the first of its `snapPoints`, when the sheet is at least that large: a point can\'t be larger than the sheet, so the bench sizes it to its own height minus 3rem (`100dvh-3rem` in an app). jsdom, which measures nothing, reports `"content"`.',
