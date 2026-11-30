@@ -339,7 +339,7 @@ describe("agent results", () => {
   });
 });
 
-describe("not reported yet", () => {
+describe("other components", () => {
   it.fails("CheckboxGroup doesn't check a value twice", async () => {
     const changed = vi.fn<(value: string[]) => void>();
     render(
@@ -414,6 +414,50 @@ describe("not reported yet", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
+  it.fails.each([
+    ["true", true],
+    ["a number", 3],
+  ] as const)(
+    "a Tree's checked stays a list when given %s (vercel-labs/ui#1601)",
+    async (...row) => {
+      const changed = vi.fn<(checked: unknown) => void>();
+      render(
+        <Tree
+          aria-label="Files"
+          mode="none"
+          checkable
+          onCheckedChange={(checked, details) => {
+            changed(checked);
+            details.cancel();
+          }}
+        >
+          <TreeItem value="docs">
+            <TreeItemLabel>docs</TreeItemLabel>
+          </TreeItem>
+          <TreeItem value="readme.md">
+            <TreeItemLabel>readme.md</TreeItemLabel>
+          </TreeItem>
+        </Tree>,
+      );
+      await step("Files", "setChecked", row[1]);
+      expect(changed.mock.calls.flat().every(Array.isArray)).toBe(true);
+    },
+  );
+
+  it.fails("a Tree that shows one item keeps its own name (vercel-labs/ui#1602)", () => {
+    render(
+      <Tree aria-label="Files">
+        <TreeItem value="docs">
+          <TreeItemLabel>docs</TreeItemLabel>
+        </TreeItem>
+      </Tree>,
+    );
+    const shown = agent
+      .snapshot()
+      .find((item) => item.component === "tree" && item.offPage !== true);
+    expect(shown?.label).toBe("Files");
+  });
+
   it.fails("a disabled Tooltip stays closed for an agent, as it does for a person", async () => {
     const changed = vi.fn<(open: boolean) => void>();
     render(
@@ -431,7 +475,7 @@ describe("not reported yet", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it.fails("expect reads a Progress's value, as the snapshot does", async () => {
+  it.fails("expect reads a Progress's value, as the snapshot does (vercel-labs/ui#1604)", async () => {
     render(
       <Progress value={60}>
         <ProgressLabel>Exporting</ProgressLabel>
@@ -442,7 +486,7 @@ describe("not reported yet", () => {
     await expect(step("Exporting", "expect", 60)).resolves.toBe(true);
   });
 
-  it.fails("expect reads a Meter's value, as the snapshot does", async () => {
+  it.fails("expect reads a Meter's value, as the snapshot does (vercel-labs/ui#1604)", async () => {
     render(
       <Meter value={60}>
         <MeterLabel>Storage</MeterLabel>
@@ -457,7 +501,7 @@ describe("not reported yet", () => {
     ["a score between two stars", 4.5, 1],
     ["a score between two half stars", 4.3, 0.5],
     ["a negative score", -1, 1],
-  ] as const)("a Rating refuses %s", async (_, value, increment) => {
+  ] as const)("a Rating refuses %s (vercel-labs/ui#1605)", async (_, value, increment) => {
     const changed = vi.fn<(score: number | null) => void>();
     render(
       <Rating
@@ -512,6 +556,31 @@ describe("not reported yet", () => {
     await step("Commands", "setPages", ["nope"]);
     expect(changed).not.toHaveBeenCalled();
   });
+
+  it.fails.each([
+    ["a text", "theme"],
+    ["a number", 3],
+  ] as const)(
+    "a Command's pages stay a list when given %s (vercel-labs/ui#1601)",
+    async (...row) => {
+      const changed = vi.fn<(pages: unknown) => void>();
+      render(
+        <Command
+          onPagesChange={(pages, details) => {
+            changed(pages);
+            details.cancel();
+          }}
+        >
+          <CommandInput aria-label="Commands" />
+          <CommandList>
+            <CommandItem value="share">Share</CommandItem>
+          </CommandList>
+        </Command>,
+      );
+      await step("Commands", "setPages", row[1]);
+      expect(changed.mock.calls.flat().every(Array.isArray)).toBe(true);
+    },
+  );
 
   it.fails("expect reads a Pagination's page, as the snapshot does", async () => {
     render(<Pagination aria-label="Results" pageCount={20} defaultPage={5} />);
@@ -568,7 +637,7 @@ describe("not reported yet", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it.fails("TokenInput fails a canceled setValue when the value holds a token", async () => {
+  it.fails("TokenInput fails a canceled setValue when the value holds a token (vercel-labs/ui#1600)", async () => {
     render(
       <TokenInput
         defaultValue={[{ type: "mention", value: "ines", label: "Ines", id: "ines" }]}
@@ -710,7 +779,7 @@ describe("not reported yet", () => {
     await expect(step("Workspace", "setLayout", ["wide", "narrow"])).resolves.toBe(false);
   });
 
-  it.fails("a canceled Resizable collapse fails", async () => {
+  it.fails("a canceled Resizable collapse fails (vercel-labs/ui#1600)", async () => {
     render(
       <Resizable
         aria-label="Workspace"
@@ -789,7 +858,7 @@ describe("not reported yet", () => {
     expect(sent).not.toHaveBeenCalled();
   });
 
-  it.fails("a canceled ImageCropper change fails", async () => {
+  it.fails("a canceled ImageCropper change fails (vercel-labs/ui#1600)", async () => {
     await renderCropper((_, source) => source === "agent");
     await expect(step("Cover", "rotate")).resolves.toBe(false);
   });
@@ -800,7 +869,7 @@ describe("not reported yet", () => {
     expect(JSON.stringify(snapshot?.items)).toContain("240");
   });
 
-  it.fails("Waterfall refuses to select a span it doesn't have", async () => {
+  it.fails("Waterfall refuses to select a span it doesn't have (vercel-labs/ui#1606)", async () => {
     render(<Waterfall aria-label="Trace" items={spans} />);
     await expect(step("Trace", "setValue", "lint")).resolves.toBe(false);
   });
@@ -810,7 +879,7 @@ describe("not reported yet", () => {
     await expect(step("Trace", "setExpanded", ["lint"])).resolves.toBe(false);
   });
 
-  it.fails("a canceled Waterfall expand fails", async () => {
+  it.fails("a canceled Waterfall expand fails (vercel-labs/ui#1600)", async () => {
     render(
       <Waterfall
         aria-label="Trace"
@@ -859,7 +928,7 @@ describe("not reported yet", () => {
     expect(JSON.stringify(agent.snapshot())).toContain("error");
   });
 
-  it.fails("an agent tells two buttons apart by the labelled region each sits in", () => {
+  it.fails("an agent tells two buttons apart by the labelled region each sits in (vercel-labs/ui#1603)", () => {
     render(
       <>
         <section aria-label="Draft">
@@ -875,7 +944,7 @@ describe("not reported yet", () => {
     expect(pins.map((item) => item.section)).toStrictEqual(["Draft", "Account"]);
   });
 
-  it.fails("Accordion fails a canceled open", async () => {
+  it.fails("Accordion fails a canceled open (vercel-labs/ui#1600)", async () => {
     renderAccordion((_, details) => {
       details.cancel();
     });

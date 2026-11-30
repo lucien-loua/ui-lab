@@ -26,8 +26,9 @@ const relabel = (items: readonly Span[], label: (item: Span) => string): Span[] 
     children: item.children === undefined ? undefined : relabel(item.children, label),
   }));
 
-// Left alone, an agent's `setValue` selects a span that doesn't exist, a number or a list, and its
-// `setExpanded` keeps unknown spans, or the letters of a name sent as text. Both are canceled.
+// Left alone, an agent's `setValue` selects a span that doesn't exist, a number or a list
+// (vercel-labs/ui#1606), and its `setExpanded` keeps unknown spans, or the letters of a name sent as
+// text. Both are canceled.
 const Waterfall = ({
   className,
   items,

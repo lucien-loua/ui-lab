@@ -2,7 +2,7 @@ import { Rating as RatingPrimitive, RatingItem as RatingItemPrimitive } from "@u
 import { cx } from "@/lib/cx";
 
 // Left alone, ui-sdk's setValue takes a score no star can show: a negative one, or one between two
-// steps. A person can't pick those, so an agent's change is canceled.
+// steps (vercel-labs/ui#1605). A person can't pick those, so an agent's change is canceled.
 const reachable = (value: number, step: number) =>
   value >= 0 && Math.abs(value / step - Math.round(value / step)) < 1e-9;
 
