@@ -26,6 +26,7 @@ const relabel = (items: readonly Span[], label: (item: Span) => string): Span[] 
     children: item.children === undefined ? undefined : relabel(item.children, label),
   }));
 
+// Left alone, an agent's `setExpanded` keeps a span with no children: vercel-labs/ui#1654.
 const Waterfall = ({
   className,
   items,

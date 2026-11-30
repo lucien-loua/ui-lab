@@ -12,6 +12,7 @@ import {
 } from "@ui-sdk/react/carousel";
 import { cx } from "@/lib/cx";
 
+// Left alone, an agent's `setPage(2.5)` reads ok and no slide moves: vercel-labs/ui#1652.
 const Carousel = ({
   className,
   onPageChange,

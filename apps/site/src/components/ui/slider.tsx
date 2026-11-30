@@ -8,6 +8,7 @@ import {
 } from "@ui-sdk/react/slider";
 import { cx } from "@/lib/cx";
 
+// Left alone, an agent's `setValue` hands the app `NaN` for an object: vercel-labs/ui#1653.
 const Slider = ({
   className,
   onValueChange,

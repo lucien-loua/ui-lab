@@ -210,22 +210,63 @@ describe(ToggleGroup, () => {
 });
 
 describe("text and numbers", () => {
-  it.fails("a single Slider refuses an object", async () => {
-    const changed = vi.fn<() => void>();
-    render(
-      <Slider aria-label="Volume" defaultValue={50} onValueChange={changed}>
-        <SliderControl>
-          <SliderTrack />
-          <SliderThumb />
-        </SliderControl>
-      </Slider>,
-    );
-    await step("Volume", "setValue", {});
-    expect(changed).not.toHaveBeenCalled();
-  });
+  it.fails.each([[{}], [true], [[]]])(
+    "a single Slider refuses %j (vercel-labs/ui#1653)",
+    async (value) => {
+      const changed = vi.fn<() => void>();
+      render(
+        <Slider aria-label="Volume" defaultValue={50} onValueChange={changed}>
+          <SliderControl>
+            <SliderTrack />
+            <SliderThumb />
+          </SliderControl>
+        </Slider>,
+      );
+      await step("Volume", "setValue", value);
+      expect(changed).not.toHaveBeenCalled();
+    },
+  );
 });
 
 describe("other components", () => {
+  it.fails("an agent can write in a ToolbarInput (vercel-labs/ui#1655)", async () => {
+    render(
+      <Toolbar aria-label="Text">
+        <ToolbarInput aria-label="Find" />
+      </Toolbar>,
+    );
+    await expect(step("Find", "setValue", "title")).resolves.toBe(true);
+  });
+
+  it.fails("an agent can write in a TriggerMenuInput (vercel-labs/ui#1655)", async () => {
+    render(
+      <TriggerMenu triggers={[{ char: "@" }]}>
+        <TriggerMenuInput aria-label="Message" />
+      </TriggerMenu>,
+    );
+    await expect(step("Message", "setValue", "Hi")).resolves.toBe(true);
+  });
+
+  it.fails("an agent can reach a ScrollAreaScrollToEnd (vercel-labs/ui#1655)", () => {
+    render(
+      <ScrollArea>
+        <ScrollAreaViewport aria-label="Notes">Notes</ScrollAreaViewport>
+        <ScrollAreaScrollToEnd>Jump to end</ScrollAreaScrollToEnd>
+      </ScrollArea>,
+    );
+    expect(agent.snapshot().map((item) => item.label)).toContain("Jump to end");
+  });
+
+  it.fails("Waterfall refuses to expand a span with no children in setExpanded (vercel-labs/ui#1654)", async () => {
+    render(
+      <Waterfall
+        aria-label="Trace"
+        items={[...spans, { value: "deploy", label: "deploy", start: 900, duration: 120 }]}
+      />,
+    );
+    await expect(step("Trace", "setExpanded", ["deploy"])).resolves.toBe(false);
+  });
+
   it.fails("CheckboxGroup doesn't check a value twice", async () => {
     const changed = vi.fn<(value: string[]) => void>();
     render(
@@ -518,29 +559,10 @@ describe("not promised by the docs", () => {
     await expect(step("Workspace", "expect", [30, 70])).resolves.toBe(true);
   });
 
-  it.fails("an agent can write in a ToolbarInput", async () => {
-    render(
-      <Toolbar aria-label="Text">
-        <ToolbarInput aria-label="Find" />
-      </Toolbar>,
-    );
-    await expect(step("Find", "setValue", "title")).resolves.toBe(true);
-  });
-
   it.fails("an agent reads how long a Waterfall's span lasts", () => {
     render(<Waterfall aria-label="Trace" items={spans} />);
     const snapshot = agent.snapshot().find((item) => item.label === "Trace");
     expect(JSON.stringify(snapshot?.items)).toContain("240");
-  });
-
-  it.fails("an agent can reach a ScrollAreaScrollToEnd", () => {
-    render(
-      <ScrollArea>
-        <ScrollAreaViewport aria-label="Notes">Notes</ScrollAreaViewport>
-        <ScrollAreaScrollToEnd>Jump to end</ScrollAreaScrollToEnd>
-      </ScrollArea>,
-    );
-    expect(agent.snapshot().map((item) => item.label)).toContain("Jump to end");
   });
 
   it.fails("an agent reads the name hidden in an Avatar's fallback", () => {

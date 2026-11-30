@@ -48,7 +48,7 @@ const scrollArea: Experiment = {
   ],
   notes: [
     "An agent sees a `scroll-area` named by the viewport's `aria-label`, with no action and none of its text: `query` finds nothing in it. Give an agent what it has to read some other way.",
-    "It can't scroll the area. Left alone, ui-sdk's `ScrollAreaScrollToEnd` isn't listed. This one is also a `button` to an agent, with `press`.",
+    "It can't scroll the area. Left alone, ui-sdk's `ScrollAreaScrollToEnd` isn't listed (vercel-labs/ui#1655). This one is also a `button` to an agent, with `press`.",
     "A button in the area can be pressed by an agent whether or not it is in view. Disable what must wait until the end was reached.",
     "Under `data-agent-confirm` on the `ScrollArea`, the bridge's `allow` receives `step.confirm` for the buttons inside.",
   ],

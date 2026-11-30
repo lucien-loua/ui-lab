@@ -65,6 +65,7 @@ const ToolbarGroup = ({
   />
 );
 
+// Left alone, an agent sees no `ToolbarInput`: vercel-labs/ui#1655.
 const ToolbarInput = ({
   className,
   render,

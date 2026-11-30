@@ -64,6 +64,7 @@ const ScrollAreaCorner = ({
   <ScrollAreaCornerPrimitive className={cx("", className)} {...props} />
 );
 
+// Left alone, an agent can't press a `ScrollAreaScrollToEnd`: vercel-labs/ui#1655.
 const ScrollAreaScrollToEnd = ({
   className,
   ...props

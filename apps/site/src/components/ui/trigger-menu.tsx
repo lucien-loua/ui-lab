@@ -16,6 +16,7 @@ import {
 } from "@ui-sdk/react/trigger-menu";
 import { cx } from "@/lib/cx";
 
+// Left alone, an agent can't write in a `TriggerMenuInput`: vercel-labs/ui#1655.
 const TriggerMenuInput = ({
   className,
   readOnly,

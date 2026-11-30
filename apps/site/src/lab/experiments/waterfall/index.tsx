@@ -49,7 +49,7 @@ const waterfall: Experiment = {
     "An agent sees a `waterfall` named by its `aria-label`, with its selected `value`, its `expanded` spans, every span as `items`, and `setValue`, `setExpanded`, `expand`, `collapse`, `expandAll` and `collapseAll`. There is no `press` and no zoom.",
     "Left alone, an item is a span's name alone: no start, no duration, no nesting. This `Waterfall` takes `agentLabel`, the text an agent reads for each span.",
     "Collapsed spans are listed too, and `setValue` can select one. A step on an unknown span fails, and so does `expand` or `collapse` of one with no children.",
-    "`setExpanded` takes text as a list of one. Left alone, ui-sdk's also keeps a span with no children: this `Waterfall` cancels that, and the step fails.",
+    "`setExpanded` takes text as a list of one. Left alone, ui-sdk's also keeps a span with no children (vercel-labs/ui#1654): this `Waterfall` cancels that, and the step fails.",
     "When the app cancels with `details.cancel()`, the step fails.",
     "Under `data-agent-confirm` on the `Waterfall`, the bridge's `allow` receives `step.confirm`. Under `data-agent-secret` the value and expanded spans read `[redacted]`, and the items still show.",
   ],

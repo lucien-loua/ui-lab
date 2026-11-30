@@ -60,7 +60,7 @@ const carousel: Experiment = {
   browserNotes: [
     'jsdom lays nothing out, so paging was checked in Chrome. `next`, `previous` and `setPage` scroll the slides, and a number in text such as `"4"` works.',
     "`setPage` out of range fails and still moves to the nearest page: `99` gives `took 5, not 99` with page 5 shown, and `0` goes to 1. `next` on the last page and `previous` on the first fail with `changed nothing`. With `loop` they wrap around.",
-    "Left alone, ui-sdk's `setPage` takes `2.5`: the step reads ok, the page reads 2.5 and the slides don't move. This `Carousel`, which cancels a page that isn't a whole number from an agent, fails the step.",
+    "Left alone, ui-sdk's `setPage` takes `2.5`: the step reads ok, the page reads 2.5 and the slides don't move. This `Carousel`, which cancels a page that isn't a whole number from an agent, fails the step (vercel-labs/ui#1652).",
     "With two slides to a page, `setPage(3)` works and `setPage(4)` fails with `didn't take`. After `play`, the page advanced by itself and `pause` kept it.",
     "The previous and next buttons are 32 px, the indicators 8 px squares with a 24 px target. The viewport and the buttons show a 3 px ring and a 1 px inner line, which the viewport lacked and the buttons' dark border replaced.",
     "In right to left the slides run from the right and the arrows turn around. At 390 px the carousel stays inside the frame (35 to 355 px) and nothing scrolls sideways.",

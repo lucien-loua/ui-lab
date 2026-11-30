@@ -46,7 +46,7 @@ const triggerMenu: Experiment = {
   ],
   notes: [
     "An agent sees two components named by the label: a `textarea` with `setValue` and `clear`, and a `trigger-menu` with `open`, `setOpen`, `insert` and `press`. `setValue` and `insert` find the right one by name. `expect` and `press` need a `ref`.",
-    "Rendered as a plain `textarea`, a `TriggerMenuInput` gives an agent no way to write. This one renders a `Textarea` unless `render` says otherwise.",
+    "Rendered as a plain `textarea`, a `TriggerMenuInput` gives an agent no way to write (vercel-labs/ui#1655). This one renders a `Textarea` unless `render` says otherwise.",
     "`open` types the first trigger at the caret and reads ok with `pending`, whatever its argument, so it can't open the `/` commands. Right after a word it types it and fails. `setOpen(true)` doesn't open it.",
     "`insert` replaces the trigger and what follows with the text given. While the menu is closed it reads ok and writes nothing.",
     "An agent can't choose a suggestion: `press` finds no button, and `insert` and `setValue` never call `onSelect`. A command written as text doesn't run.",
