@@ -100,11 +100,20 @@ describe("Tooltip, as an agent sees it", () => {
     );
   });
 
-  it("opens a tooltip that is disabled, which a person can't open", async () => {
-    bench({ quiet: true });
-    const result = await act({ ref: add, action: "setOpen", args: [true] });
-    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
-    expect(entry()).toStrictEqual(expect.objectContaining({ open: true, text: [add] }));
+  it.each([
+    ["setOpen", [true]],
+    ["open", []],
+    ["toggle", []],
+  ])("keeps a disabled tooltip closed on %s, and its button working", async (action, args) => {
+    const source: string[] = [];
+    bench({ quiet: true }, source);
+    const opened = await act({ ref: add, action, args });
+    expect(opened.ok).toBe(false);
+    expect(entry()).toStrictEqual(expect.objectContaining({ open: false }));
+    expect(source).toStrictEqual([]);
+    const pressed = await act({ ref: add, action: "press" });
+    expect(pressed).toStrictEqual(expect.objectContaining({ ok: true }));
+    expect(library()).toBe("Saved");
   });
 
   it("closes when the agent presses the button, so setOpen can open it again", async () => {

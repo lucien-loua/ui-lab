@@ -7,9 +7,25 @@ import {
 } from "@ui-sdk/react/tooltip";
 import { cx } from "@/lib/cx";
 
-const Tooltip = ({ ...props }: React.ComponentProps<typeof TooltipPrimitive>) => (
-  <TooltipPrimitive {...props} />
+// `disabled` stops a person, but not an agent's `setOpen`.
+const Tooltip = ({
+  disabled,
+  onOpenChange,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive>) => (
+  <TooltipPrimitive
+    disabled={disabled}
+    onOpenChange={(open, details) => {
+      if (disabled === true && open && details.source === "agent") {
+        details.cancel();
+        return;
+      }
+      onOpenChange?.(open, details);
+    }}
+    {...props}
+  />
 );
+
 const TooltipTrigger = ({
   className,
   ...props
