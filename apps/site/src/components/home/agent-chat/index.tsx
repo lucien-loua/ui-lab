@@ -1,5 +1,5 @@
 import { RobotIcon } from "@phosphor-icons/react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ask } from "@/components/home/agent-chat/ask";
 import type { Outcome } from "@/components/home/agent-chat/ask";
 import { AgentMessage, UserMessage } from "@/components/home/agent-chat/messages";
@@ -21,11 +21,24 @@ interface Turn {
   outcome: Outcome | null;
 }
 
+const stop = (run: React.RefObject<AbortController | null>) => {
+  run.current?.abort();
+  run.current = null;
+};
+
 const AgentChat = ({ examples, onNewChat }: { examples: Example[]; onNewChat: () => void }) => {
   const [turns, setTurns] = useState<Turn[]>([]);
   const next = useRef(0);
+  const run = useRef<AbortController | null>(null);
   const log = useMemo(() => createScrollAreaController(), []);
   const busy = turns.some((turn) => turn.outcome === null);
+
+  useEffect(
+    () => () => {
+      stop(run);
+    },
+    [],
+  );
 
   const send = async (example: Example) => {
     if (busy) {
@@ -35,7 +48,9 @@ const AgentChat = ({ examples, onNewChat }: { examples: Example[]; onNewChat: ()
     next.current += 1;
     setTurns((all) => [...all, { id, request: example.label, outcome: null }]);
     log.scrollToEnd({ behavior: "smooth" });
-    const [outcome] = await Promise.all([ask(example), wait(650)]);
+    const controller = new AbortController();
+    run.current = controller;
+    const [outcome] = await Promise.all([ask(example, controller.signal), wait(650)]);
     setTurns((all) => all.map((turn) => (turn.id === id ? { ...turn, outcome } : turn)));
   };
 
@@ -55,6 +70,7 @@ const AgentChat = ({ examples, onNewChat }: { examples: Example[]; onNewChat: ()
             if (turns.length === 0) {
               return;
             }
+            stop(run);
             setTurns([]);
             onNewChat();
           }}

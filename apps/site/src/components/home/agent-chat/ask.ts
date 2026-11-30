@@ -12,12 +12,12 @@ interface Outcome {
 
 const elapsed = (start: number) => Math.max(1, Math.round(performance.now() - start));
 
-const ask = async (example: Example): Promise<Outcome> => {
+const ask = async (example: Example, signal: AbortSignal): Promise<Outcome> => {
   const call = describeCall(example);
   const start = performance.now();
   try {
     if ("steps" in example) {
-      const result = await getAgent().act({ steps: example.steps });
+      const result = await getAgent().act({ steps: example.steps }, { signal });
       return { ok: result.ok, call, reply: describeAct(result), result, ms: elapsed(start) };
     }
     const result = await getAgent().query(example.query);
