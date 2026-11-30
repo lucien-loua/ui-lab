@@ -15,15 +15,23 @@ import {
   createResizableController,
 } from "@/components/ui/resizable";
 import { setAllow } from "@/lab/agent/bridge";
-import type { Example, Experiment } from "@/lab/types";
+import { wait } from "@/lab/lib/wait";
+import type { Example, Experiment, Settings } from "@/lab/types";
+
+const settleTime = 100;
 
 const picks = (examples: Example[]) => [
   ...examples.filter((example) => "steps" in example).slice(0, 3),
   ...examples.filter((example) => "query" in example).slice(0, 1),
 ];
 
+const none: Settings = {};
+
+const enabled = (settings: Settings) => Object.keys(settings).filter((key) => settings[key]);
+
 const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
   const [session, setSession] = useState(0);
+  const [settings, setSettings] = useState(none);
   const { Bench } = experiment;
   const rows = useMemo(() => createResizableController(), []);
 
@@ -45,7 +53,11 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
           <ScrollAreaViewport aria-label="Component" render={<section />}>
             <ScrollAreaContent className="flex min-h-full flex-col p-3 sm:p-4">
               <div className="m-auto *:h-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
-                <Bench key={session} settings={{}} onChange={() => true} />
+                <Bench
+                  key={`${session} ${enabled(settings).join(" ")}`}
+                  settings={settings}
+                  onChange={() => true}
+                />
               </div>
             </ScrollAreaContent>
           </ScrollAreaViewport>
@@ -65,8 +77,17 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
       <ResizablePanel id="home-chat" defaultSize={40} minSize="280px" className="overflow-hidden">
         <AgentChat
           examples={picks(experiment.examples)}
+          controls={experiment.controls}
+          onPrepare={async (example) => {
+            const next = example.settings ?? none;
+            if (enabled(next).join(" ") !== enabled(settings).join(" ")) {
+              setSettings(next);
+              await wait(settleTime);
+            }
+          }}
           onNewChat={() => {
             setSession((count) => count + 1);
+            setSettings(none);
           }}
         />
       </ResizablePanel>
@@ -74,4 +95,4 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
   );
 };
 
-export { AgentDemo };
+export { AgentDemo, picks };

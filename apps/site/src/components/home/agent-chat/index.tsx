@@ -13,11 +13,12 @@ import {
   createScrollAreaController,
 } from "@/components/ui/scroll-area";
 import { wait } from "@/lab/lib/wait";
-import type { Example } from "@/lab/types";
+import type { Control, Example } from "@/lab/types";
 
 interface Turn {
   id: number;
   request: string;
+  settings: string[];
   outcome: Outcome | null;
 }
 
@@ -26,7 +27,17 @@ const stop = (run: React.RefObject<AbortController | null>) => {
   run.current = null;
 };
 
-const AgentChat = ({ examples, onNewChat }: { examples: Example[]; onNewChat: () => void }) => {
+const AgentChat = ({
+  examples,
+  controls,
+  onPrepare,
+  onNewChat,
+}: {
+  examples: Example[];
+  controls: Control[];
+  onPrepare: (example: Example) => Promise<void>;
+  onNewChat: () => void;
+}) => {
   const [turns, setTurns] = useState<Turn[]>([]);
   const next = useRef(0);
   const run = useRef<AbortController | null>(null);
@@ -46,11 +57,18 @@ const AgentChat = ({ examples, onNewChat }: { examples: Example[]; onNewChat: ()
     }
     const id = next.current;
     next.current += 1;
-    setTurns((all) => [...all, { id, request: example.label, outcome: null }]);
+    const settings = controls
+      .filter((control) => example.settings?.[control.key] === true)
+      .map((control) => control.label);
+    setTurns((all) => [...all, { id, request: example.label, settings, outcome: null }]);
     log.scrollToEnd({ behavior: "smooth" });
     const controller = new AbortController();
     run.current = controller;
-    const [outcome] = await Promise.all([ask(example, controller.signal), wait(650)]);
+    const answer = async () => {
+      await onPrepare(example);
+      return await ask(example, controller.signal);
+    };
+    const [outcome] = await Promise.all([answer(), wait(650)]);
     setTurns((all) => all.map((turn) => (turn.id === id ? { ...turn, outcome } : turn)));
   };
 
@@ -98,7 +116,7 @@ const AgentChat = ({ examples, onNewChat }: { examples: Example[]; onNewChat: ()
             ) : (
               turns.map((turn) => (
                 <div key={turn.id} className="flex flex-col gap-4">
-                  <UserMessage text={turn.request} />
+                  <UserMessage text={turn.request} settings={turn.settings} />
                   <AgentMessage outcome={turn.outcome} />
                 </div>
               ))

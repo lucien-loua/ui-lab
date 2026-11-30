@@ -7,11 +7,16 @@ import type { Outcome } from "@/components/home/agent-chat/ask";
 const enter =
   "transition-[opacity,translate] duration-200 ease-out starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none";
 
-const UserMessage = ({ text }: { text: string }) => (
-  <article aria-label="You" className={cn("flex justify-end", enter)}>
+const UserMessage = ({ text, settings }: { text: string; settings: string[] }) => (
+  <article aria-label="You" className={cn("flex flex-col items-end gap-1", enter)}>
     <p className="max-w-[85%] bg-primary px-3 py-2 text-sm text-primary-foreground wrap-anywhere">
       {text}
     </p>
+    {settings.length > 0 && (
+      <p className="max-w-[85%] text-xs text-muted-foreground wrap-anywhere">
+        Settings: {settings.join(", ")}
+      </p>
+    )}
   </article>
 );
 
