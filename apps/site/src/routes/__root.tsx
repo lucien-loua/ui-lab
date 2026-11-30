@@ -2,6 +2,7 @@ import { HeadContent, Scripts, createRootRoute, useRouter } from "@tanstack/reac
 import { prepareAnnouncements } from "@ui-sdk/core";
 import { useEffect } from "react";
 
+import { focusTitle } from "@/lib/site/focus-title";
 import { highlightCss } from "@/lib/site/highlight";
 import { themeScript } from "@/lib/site/theme";
 import appCss from "@/styles/global.css?url";
@@ -61,9 +62,7 @@ const useFocusTitleOnNavigation = () => {
         if (!pathChanged) {
           return;
         }
-        const title = document.querySelector<HTMLElement>("h1");
-        title?.setAttribute("tabindex", "-1");
-        title?.focus({ preventScroll: true });
+        focusTitle();
       }),
     [router],
   );

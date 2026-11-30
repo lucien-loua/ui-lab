@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { experiments } from "@/lab/experiments";
 import { LabProvider } from "@/lab/context";
+import { LabError, LabNotFound } from "@/lab/elements/fallback";
 import { LabShell } from "@/lab/elements/shell";
 import { readWidth } from "@/lab/lib/width";
 import { seo } from "@/lib/site/seo";
@@ -37,6 +38,17 @@ const Experiment = () => {
   );
 };
 
+const NotFound = () => {
+  const { component } = Route.useParams();
+  return <LabNotFound id={component} />;
+};
+
+const Failed = () => {
+  const { component } = Route.useParams();
+  const { on, width } = Route.useSearch();
+  return <LabError id={component} changed={on !== undefined || width !== undefined} />;
+};
+
 export const Route = createFileRoute("/lab/$component")({
   validateSearch: (search: Record<string, unknown>): { on?: string; width?: number } => {
     const on = typeof search.on === "string" && search.on ? search.on : undefined;
@@ -62,5 +74,6 @@ export const Route = createFileRoute("/lab/$component")({
     });
   },
   component: Experiment,
-  notFoundComponent: () => <p className="p-6 text-sm">No experiment by that name.</p>,
+  notFoundComponent: NotFound,
+  errorComponent: Failed,
 });

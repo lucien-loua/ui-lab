@@ -73,15 +73,21 @@ const ComponentPalette = ({
   experiment,
   onPick,
 }: {
-  experiment: Experiment;
+  experiment: Experiment | null;
   onPick: (id: string) => void | Promise<void>;
 }) => {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger shortcut="mod+k">
-        <span className="text-muted-foreground max-sm:sr-only">Component:</span>
-        {experiment.name}
+        {experiment === null ? (
+          "Choose a component"
+        ) : (
+          <>
+            <span className="text-muted-foreground max-sm:sr-only">Component:</span>
+            {experiment.name}
+          </>
+        )}
         <DialogShortcut className="ps-2 max-sm:hidden" />
       </DialogTrigger>
       <DialogBackdrop />
@@ -96,7 +102,7 @@ const ComponentPalette = ({
           className="min-h-0 shadow-none ring-0"
           onAction={async (id) => {
             setOpen(false);
-            if (id !== experiment.id) {
+            if (id !== experiment?.id) {
               await onPick(id);
             }
           }}
@@ -123,7 +129,7 @@ const ComponentPalette = ({
                   {count(item.controls.length, "setting")} ·{" "}
                   {count(item.examples.length, "example")}
                 </span>
-                {item.id === experiment.id ? (
+                {item.id === experiment?.id ? (
                   <>
                     <CheckIcon aria-hidden className="max-sm:ms-auto" />
                     <span className="sr-only">(shown now)</span>

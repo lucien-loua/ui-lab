@@ -11,7 +11,7 @@ const LabShell = () => {
   const { actions, meta } = useLab();
   return (
     <SidebarProvider>
-      <Explorer />
+      <Explorer current={meta.experiment.id} />
       <SidebarInset>
         <LabHeader />
         <Resizable

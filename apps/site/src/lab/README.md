@@ -6,7 +6,7 @@ One experiment per ui-sdk component, at `/lab/<id>`.
 
 | Folder                | Holds                                                                                          |
 | --------------------- | ---------------------------------------------------------------------------------------------- |
-| `elements/`           | The shell, which assembles the zones, and the header                                           |
+| `elements/`           | The shell, which assembles the zones, the header, and the not-found and error pages            |
 | `elements/bench/`     | The component under test, and the agent's question over it                                     |
 | `elements/console/`   | The bottom panel: `act()` and `query()` with their history, and the journal                    |
 | `elements/explorer/`  | The left sidebar: the experiments                                                              |
