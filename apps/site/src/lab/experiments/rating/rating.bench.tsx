@@ -39,7 +39,9 @@ const StayRating = ({ settings, confirm, onChange }: BenchProps) => {
           {({ fill }) => <StarIcon aria-hidden weight={fill === 1 ? "fill" : "regular"} />}
         </RatingItem>
       </Rating>
-      <FieldDescription>Tap a star to rate. Half stars count.</FieldDescription>
+      <FieldDescription>
+        {settings.half ? "Tap a star to rate. Half stars count." : "Tap a star to rate."}
+      </FieldDescription>
       <Result label="Your score" value={readout()} className="mt-2" />
     </Field>
   );

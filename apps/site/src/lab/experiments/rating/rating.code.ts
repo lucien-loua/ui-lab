@@ -37,7 +37,7 @@ ${indent(root.join("\n"), 8)}
           {({ fill }) => <StarIcon aria-hidden weight={fill === 1 ? "fill" : "regular"} />}
         </RatingItem>
       </Rating>
-      <FieldDescription>Tap a star to rate. Half stars count.</FieldDescription>
+      <FieldDescription>Tap a star to rate.${settings.half ? " Half stars count." : ""}</FieldDescription>
       <Field>
         <FieldLabel>Your score</FieldLabel>
         <Input readOnly value={score === null ? "None" : \`\${score} of ${max}\`} />
