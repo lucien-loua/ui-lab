@@ -30,16 +30,13 @@ const total = ${total};
 
 function ExportProgress() {
   const [value, setValue] = useState(0);
-  const [running, setRunning] = useState(false);
+  const [started, setStarted] = useState(false);
+  const running = started && value < total;
 
   useEffect(() => {
     if (!running) return;
     const timer = setInterval(() => {
-      setValue((current) => {
-        const next = Math.min(total, current + ${step});
-        if (next >= total) setRunning(false);
-        return next;
-      });
+      setValue((current) => Math.min(total, current + ${step}));
     }, 250);
     return () => clearInterval(timer);
   }, [running]);
@@ -60,7 +57,7 @@ function ExportProgress() {
           disabled={running}
           onClick={() => {
             setValue(0);
-            setRunning(true);
+            setStarted(true);
           }}
         >
           Start export
@@ -68,7 +65,7 @@ function ExportProgress() {
         <Button
           variant="outline"
           onClick={() => {
-            setRunning(false);
+            setStarted(false);
             setValue(0);
           }}
         >

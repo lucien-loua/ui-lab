@@ -121,6 +121,12 @@ describe("Progress, as an agent sees it", () => {
     expect(bar("Exporting video")?.value).toBeNull();
   });
 
+  it("generates code that knows when the work ends from its value alone", () => {
+    const code = progress.code({});
+    expect(code).toContain("const running = started && value < total;");
+    expect(code).not.toContain("setRunning");
+  });
+
   it("waits for a person before the export starts", async () => {
     bench({ confirm: true });
     const unasked = await act(start);
