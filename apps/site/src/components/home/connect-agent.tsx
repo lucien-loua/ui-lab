@@ -92,7 +92,7 @@ const ConnectAgent = ({ url }: { url: string }) => {
   return (
     <Tabs
       defaultValue={list[0].id}
-      className="min-h-0 min-w-0 gap-0 border border-transparent inset-ring inset-ring-border"
+      className="relative min-h-0 min-w-0 gap-0 border border-transparent after:pointer-events-none after:absolute after:-inset-px after:inset-ring after:inset-ring-border"
     >
       <TabsList
         aria-label="Setup"
