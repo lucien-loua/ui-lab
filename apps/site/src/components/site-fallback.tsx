@@ -18,7 +18,7 @@ const SiteFallback = (props: React.ComponentProps<typeof Message>) => {
         <Link
           to="/"
           aria-label="UI Lab home"
-          className="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="-m-1 p-1 outline-none focus-visible:inset-ring focus-visible:inset-ring-foreground/50 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <Logo className="h-5 w-auto" />
         </Link>
