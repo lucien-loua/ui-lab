@@ -79,8 +79,8 @@ const NavigationMenuContent = ({
   />
 );
 
-// Left alone, an agent sees none of these links. Wrapped in a ui-sdk `Button`, each one is listed and
-// can be pressed, and stays a link.
+// Left alone, an agent sees none of these links (vercel-labs/ui#1467). Wrapped in a ui-sdk
+// `Button`, each one is listed and can be pressed, and stays a link.
 const NavigationMenuLink = ({
   className,
   ...props

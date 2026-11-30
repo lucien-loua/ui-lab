@@ -34,8 +34,8 @@ const ToolbarButton = ({
   />
 );
 
-// Left alone, an agent sees no toolbar link. Wrapped in a ui-sdk `Button`, it is listed and can be
-// pressed, and stays a link.
+// Left alone, an agent sees no toolbar link (vercel-labs/ui#1467). Wrapped in a ui-sdk `Button`, it
+// is listed and can be pressed, and stays a link.
 const ToolbarLink = ({
   className,
   ...props

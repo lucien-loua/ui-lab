@@ -11,9 +11,9 @@ import {
 } from "@ui-sdk/react/image-cropper";
 import { cx } from "@/lib/cx";
 
-// Left alone, ui-sdk's `setCrop` takes an incomplete crop from an agent and turns it into `NaN`.
-// A canceled change reads as success, so this throws: the step fails with this sentence and the
-// crop stays.
+// Left alone, ui-sdk's `setCrop` takes an incomplete crop from an agent and turns it into `NaN`
+// (vercel-labs/ui#1597). A canceled change reads as success, so this throws: the step fails with
+// this sentence and the crop stays.
 const ImageCropper = ({
   className,
   onCropChange,

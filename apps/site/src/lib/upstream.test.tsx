@@ -552,7 +552,7 @@ describe("not reported yet", () => {
     await expect(step("Featured", "expect", 1)).resolves.toBe(true);
   });
 
-  it.fails("TokenInput refuses a part that is neither text nor a token", async () => {
+  it.fails("TokenInput refuses a part that is neither text nor a token (vercel-labs/ui#1598)", async () => {
     const changed = vi.fn<() => void>();
     render(
       <TokenInput
@@ -602,7 +602,7 @@ describe("not reported yet", () => {
     expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("Hi ");
   });
 
-  it.fails("an insert on a closed TriggerMenu fails", async () => {
+  it.fails("an insert on a closed TriggerMenu fails (vercel-labs/ui#972)", async () => {
     render(
       <TriggerMenu triggers={[{ char: "@" }]}>
         <TriggerMenuInput aria-label="Message" />
@@ -611,7 +611,7 @@ describe("not reported yet", () => {
     await expect(step("Message", "insert", "x")).resolves.toBe(false);
   });
 
-  it.fails("press chooses a suggestion of a TriggerMenu", async () => {
+  it.fails("press chooses a suggestion of a TriggerMenu (vercel-labs/ui#972)", async () => {
     render(
       <TriggerMenu triggers={[{ char: "@" }]}>
         <TriggerMenuInput aria-label="Message" />
@@ -626,7 +626,7 @@ describe("not reported yet", () => {
     await expect(step("Message", "press", "Codex")).resolves.toBe(true);
   });
 
-  it.fails("an agent can press a link in a NavigationMenu panel", async () => {
+  it.fails("an agent can press a link in a NavigationMenu panel (vercel-labs/ui#1467)", async () => {
     render(
       <NavigationMenu aria-label="Main" defaultValue="products">
         <NavigationMenuList>
@@ -642,7 +642,7 @@ describe("not reported yet", () => {
     await expect(step("Billing", "press")).resolves.toBe(true);
   });
 
-  it.fails("press follows a NavigationMenu's top-level link", async () => {
+  it.fails("press follows a NavigationMenu's top-level link (vercel-labs/ui#1599)", async () => {
     const followed = vi.fn<() => void>();
     render(
       <NavigationMenu aria-label="Main">
@@ -664,7 +664,7 @@ describe("not reported yet", () => {
     expect(followed).toHaveBeenCalledOnce();
   });
 
-  it.fails("NavigationMenu refuses a value no item has", async () => {
+  it.fails("NavigationMenu refuses a value no item has (vercel-labs/ui#1599)", async () => {
     render(
       <NavigationMenu aria-label="Main">
         <NavigationMenuList>
@@ -767,7 +767,7 @@ describe("not reported yet", () => {
     await expect(step("Find", "setValue", "title")).resolves.toBe(true);
   });
 
-  it.fails("an agent can press a ToolbarLink", async () => {
+  it.fails("an agent can press a ToolbarLink (vercel-labs/ui#1467)", async () => {
     render(
       <Toolbar aria-label="Text">
         <ToolbarLink href="#help">Help</ToolbarLink>
@@ -776,7 +776,7 @@ describe("not reported yet", () => {
     await expect(step("Help", "press")).resolves.toBe(true);
   });
 
-  it.fails("ImageCropper refuses an incomplete crop", async () => {
+  it.fails("ImageCropper refuses an incomplete crop (vercel-labs/ui#1597)", async () => {
     const sent = vi.fn<(x: number) => void>();
     await renderCropper((x, source) => {
       if (source !== "agent") {

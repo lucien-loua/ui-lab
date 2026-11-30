@@ -50,8 +50,8 @@ const TokenInputTokenRemove = ({
 );
 
 // Left alone, ui-sdk takes from an agent a part that is neither text nor a token, and rendering it
-// crashes the field. A canceled `setValue` reads as success once the value holds a token, so this
-// throws instead: the step fails with this sentence and nothing changes.
+// crashes the field (vercel-labs/ui#1598). A canceled `setValue` reads as success once the value
+// holds a token, so this throws instead: the step fails with this sentence and nothing changes.
 const isPart = (part: unknown) =>
   typeof part === "string" ||
   (typeof part === "object" &&
