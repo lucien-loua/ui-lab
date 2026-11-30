@@ -41,4 +41,4 @@ One subject per commit, in the form `feat(site): …`, `fix(site): …`, `docs(s
 
 If a component doesn't do what its ui-sdk docs say, reproduce it with ui-sdk alone, search the [existing issues](https://github.com/vercel-labs/ui/issues), then report it there and link the issue beside the workaround.
 
-Don't report a security problem in a public issue. Send it to the library's maintainers privately.
+A security problem doesn't go in a public issue: [SECURITY.md](SECURITY.md) says where it goes, and which agent bugs count.
