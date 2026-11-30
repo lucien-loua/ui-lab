@@ -47,7 +47,7 @@ const LabHeader = () => {
             <TerminalWindowIcon aria-hidden />
           </Button>
         </Hint>
-        <SidebarTrigger side="right" label="Toggle observation" />
+        <SidebarTrigger side="right" label="Toggle inspector" />
       </div>
     </SidebarHeader>
   );
