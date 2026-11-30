@@ -9,17 +9,20 @@ const darkQuery = "(prefers-color-scheme: dark)";
 const themeScript = `try{var t=localStorage.getItem("${storageKey}");if(t==="dark"||(t!=="light"&&matchMedia("${darkQuery}").matches))document.documentElement.classList.add("dark")}catch{}`;
 
 const listeners = new Set<() => void>();
-let stored: Theme = "system";
+let memory: Theme | null = null;
 
 const isTheme = (value: unknown): value is Theme =>
   value === "light" || value === "dark" || value === "system";
 
 const readStored = (): Theme => {
+  if (memory !== null) {
+    return memory;
+  }
   try {
     const value = localStorage.getItem(storageKey);
     return isTheme(value) ? value : "system";
   } catch {
-    return stored;
+    return "system";
   }
 };
 
@@ -61,8 +64,7 @@ const store = (theme: Theme) => {
 };
 
 const setTheme = (theme: Theme) => {
-  stored = theme;
-  store(theme);
+  memory = store(theme) ? null : theme;
   apply(theme);
   notify();
 };
