@@ -3,7 +3,13 @@ import { Button } from "@/components/ui/button";
 import { useLab } from "@/lab/context";
 
 const Approval = () => {
-  const { pending } = useLab().state;
+  const { state, actions } = useLab();
+  const { pending } = state;
+  const answer = (event: React.MouseEvent, yes: boolean) => {
+    if (pending !== null && event.detail <= 1) {
+      actions.answer(pending.id, yes);
+    }
+  };
   return (
     <div
       data-agent-hidden
@@ -25,15 +31,15 @@ const Approval = () => {
           <div className="flex gap-2">
             <Button
               variant="outline"
-              onClick={() => {
-                pending.answer(false);
+              onClick={(event) => {
+                answer(event, false);
               }}
             >
               Refuse
             </Button>
             <Button
-              onClick={() => {
-                pending.answer(true);
+              onClick={(event) => {
+                answer(event, true);
               }}
             >
               Allow

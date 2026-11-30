@@ -1,6 +1,8 @@
 import { registerTools } from "@ui-sdk/react/agent";
-import type { AgentAction, AgentComponent, AgentStep } from "@ui-sdk/react/agent";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { AgentComponent, AgentStep } from "@ui-sdk/react/agent";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createApprovals } from "@/lab/agent/approvals";
+import type { Verdict } from "@/lab/agent/approvals";
 import { getAgent, setAllow } from "@/lab/agent/bridge";
 import type { Policy } from "@/lab/lib/search";
 import type { Query } from "@/lab/types";
@@ -21,10 +23,12 @@ interface Entry {
   change?: Change;
 }
 
-interface Pending {
-  step: AgentAction;
-  answer: (yes: boolean) => void;
-}
+const outcomes: Record<Verdict, string> = {
+  allowed: "Allowed",
+  refused: "Refused",
+  expired: "Stopped waiting for an answer to",
+  abandoned: "Left without an answer to",
+};
 
 const show = (value: unknown) => JSON.stringify(value) ?? "undefined";
 
@@ -32,6 +36,7 @@ const unchanged = () => {};
 const subscribeNothing = () => unchanged;
 const hasModelContext = () => "modelContext" in document;
 const unknownOnServer = () => null;
+const nothingPending = () => null;
 
 const noComponents: AgentComponent[] = [];
 let components = noComponents;
@@ -77,7 +82,8 @@ const emptySnapshot = () => noComponents;
 const useBridge = (policy: Policy) => {
   const snapshot = useSyncExternalStore(subscribeSnapshot, readSnapshot, emptySnapshot);
   const [journal, setJournal] = useState<Entry[]>([]);
-  const [pending, setPending] = useState<Pending | null>(null);
+  const approvals = useMemo(() => createApprovals(), []);
+  const pending = useSyncExternalStore(approvals.subscribe, approvals.get, nothingPending);
   const webmcp = useSyncExternalStore(subscribeNothing, hasModelContext, unknownOnServer);
   const nextId = useRef(0);
 
@@ -105,23 +111,27 @@ const useBridge = (policy: Policy) => {
       if (policy === "allow" && (step.confirm === undefined || step.confirm === "")) {
         return true;
       }
-      const { promise, resolve } = Promise.withResolvers<boolean>();
-      const answer = (yes: boolean) => {
-        setPending(null);
-        log("lab", `${yes ? "Allowed" : "Refused"} ${name}`);
-        resolve(yes);
-      };
-      signal.addEventListener(
-        "abort",
-        () => {
-          answer(false);
-        },
-        { once: true },
-      );
-      setPending({ step, answer });
-      return await promise;
+      const verdict = await approvals.ask(step, signal);
+      log("lab", `${outcomes[verdict]} ${name}`);
+      if (verdict === "abandoned") {
+        throw new Error(`The person left this component before answering, so ${name} didn't run.`);
+      }
+      return verdict === "allowed";
     });
-  }, [policy, log]);
+    if (policy === "refuse") {
+      approvals.refuse();
+    }
+    return () => {
+      setAllow(() => false);
+    };
+  }, [policy, log, approvals]);
+
+  useEffect(
+    () => () => {
+      approvals.abandon();
+    },
+    [approvals],
+  );
 
   useEffect(() => {
     const agent = getAgent();
@@ -180,6 +190,7 @@ const useBridge = (policy: Policy) => {
     act,
     query,
     pending,
+    answer: approvals.answer,
     webmcp,
   };
 };

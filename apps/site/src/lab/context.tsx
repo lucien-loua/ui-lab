@@ -19,7 +19,7 @@ type LabState = View & {
   panelOpen: boolean;
 };
 
-type LabActions = Pick<Bridge, "act" | "query" | "log" | "refresh" | "clearJournal"> & {
+type LabActions = Pick<Bridge, "act" | "query" | "log" | "refresh" | "answer" | "clearJournal"> & {
   setView: (changes: Partial<View>) => void;
   setSettings: (changes: Settings) => void;
   setWidth: (width: number | null) => void;
@@ -128,7 +128,7 @@ const LabProvider = ({
   useShortcut("mod+j", togglePanel, { description: "Toggle panel" });
 
   const { snapshot, journal, pending, webmcp } = bridge;
-  const { act, query, log, refresh, clearJournal } = bridge;
+  const { act, query, log, refresh, answer, clearJournal } = bridge;
 
   const value = useMemo<LabValue>(
     () => ({
@@ -150,6 +150,7 @@ const LabProvider = ({
         query,
         log,
         refresh,
+        answer,
         clearJournal,
         setView,
         setSettings,
@@ -178,6 +179,7 @@ const LabProvider = ({
       query,
       log,
       refresh,
+      answer,
       clearJournal,
       setView,
       setSettings,
