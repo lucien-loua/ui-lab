@@ -22,8 +22,14 @@ const colorPicker: Experiment = {
     { label: "Set rebeccapurple", description: "A named CSS color.", steps: set("rebeccapurple") },
     {
       label: "Set an OKLCH color",
-      description: "Another space than the picker's.",
-      steps: set("oklch(0.7 0.15 150)"),
+      description: "Switches Format to OKLCH, then sets the color.",
+      settings: { inline: false },
+      steps: [
+        { ref: "Accent color > popover", action: "setOpen", args: [true] },
+        { ref: "Format", action: "setValue", args: ["OKLCH"] },
+        ...set("oklch(0.7 0.15 150)"),
+        { ref: "Accent color > popover", action: "setOpen", args: [false] },
+      ],
     },
     { label: "Set a preset", description: "The green preset, as hex.", steps: set("#22c55e") },
     {

@@ -84,6 +84,19 @@ describe("Color Picker, as an agent sees it", () => {
     });
   });
 
+  it("keeps an OKLCH color in OKLCH when the agent switches Format first", async () => {
+    bench();
+    const step = colorPicker.examples.find((item) => item.label === "Set an OKLCH color");
+    if (!step || !("steps" in step)) {
+      throw new Error("No Set an OKLCH color example");
+    }
+    const result = await agent.act({ steps: step.steps });
+    expect(result).toStrictEqual(expect.objectContaining({ ok: true }));
+    await waitFor(() => {
+      expect(picker()?.value).toMatch(/^oklch\(0\.7 0\.15 150\)$/u);
+    });
+  });
+
   it("fails on text that isn't a color, and keeps the color", async () => {
     bench();
     const result = await agent.act(set("brand blue"));
