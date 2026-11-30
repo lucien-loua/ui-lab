@@ -213,7 +213,10 @@ const Sidebar = ({
 const SidebarHeader = ({ className, ...props }: React.ComponentProps<"header">) => (
   <header
     data-slot="sidebar-header"
-    className={cn("flex h-14 shrink-0 items-center gap-2 border-b px-4", className)}
+    className={cn(
+      "flex h-14 shrink-0 items-center gap-2 border-b px-4 in-data-[slot=sidebar-inset]:bg-sidebar in-data-[slot=sidebar-inset]:text-sidebar-foreground",
+      className,
+    )}
     {...props}
   />
 );
