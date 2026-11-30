@@ -5,10 +5,18 @@ import {
   Switch as SwitchPrimitive,
   SwitchThumb as SwitchThumbPrimitive,
 } from "@ui-sdk/react/switch";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 
 type Source = Parameters<typeof withSource>[0];
+
+type Phase =
+  | { status: "idle" }
+  | { status: "saving" }
+  | { status: "showing" }
+  | { status: "saved"; checked: boolean; source: Source };
+
+const idle: Phase = { status: "idle" };
 
 const Switch = ({
   className,
@@ -23,33 +31,42 @@ const Switch = ({
 }) => {
   const own = useMemo(() => createSwitchController(), []);
   const [saving, setSaving] = useState(false);
-  const pending = useRef(false);
-  const committing = useRef(false);
+  const phase = useRef<Phase>(idle);
   const target = controller ?? own;
+
+  const show = (checked: boolean, source: Source) => {
+    phase.current = { status: "showing" };
+    withSource(source, () => target.setChecked(checked));
+    if (phase.current.status === "showing") {
+      const shown = target.getChecked();
+      phase.current =
+        shown === undefined || shown === checked ? idle : { status: "saved", checked, source };
+    }
+  };
 
   const save = async (checked: boolean, source: Source) => {
     if (!onSave) {
       return;
     }
-    pending.current = true;
+    phase.current = { status: "saving" };
     setSaving(true);
-    let failed = false;
-    let reason: unknown;
     try {
       await onSave(checked, { source });
-      committing.current = true;
-      withSource(source, () => target.setChecked(checked));
     } catch (error) {
-      failed = true;
-      reason = error;
+      phase.current = idle;
+      setSaving(false);
+      onSaveError?.(error);
+      return;
     }
-    committing.current = false;
-    pending.current = false;
     setSaving(false);
-    if (failed) {
-      onSaveError?.(reason);
-    }
+    show(checked, source);
   };
+
+  useEffect(() => {
+    if (phase.current.status === "saved") {
+      show(phase.current.checked, phase.current.source);
+    }
+  });
 
   return (
     <SwitchPrimitive
@@ -61,12 +78,17 @@ const Switch = ({
       {...props}
       controller={target}
       onCheckedChange={(checked, details) => {
-        if (!onSave || committing.current || details.reason === "reset") {
+        if (phase.current.status === "showing") {
+          phase.current = idle;
+          onCheckedChange?.(checked, details);
+          return;
+        }
+        if (!onSave || details.reason === "reset") {
           onCheckedChange?.(checked, details);
           return;
         }
         details.cancel();
-        if (!pending.current) {
+        if (phase.current.status !== "saving") {
           void save(checked, details.source);
         }
       }}

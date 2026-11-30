@@ -1,10 +1,12 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { switchExperiment } from "@/lab/experiments/switch";
 import { SwitchBench } from "@/lab/experiments/switch/switch.bench";
 import { Switch } from "@/components/ui/switch";
 import type { Settings } from "@/lab/types";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const agent = createAgent({
@@ -30,6 +32,22 @@ const bench = (settings: Settings = {}, sources: string[] = []) =>
       }}
     />,
   );
+
+const LockedWhileSaving = ({ onSaveError }: { onSaveError: () => void }) => {
+  const [locked, setLocked] = useState(false);
+  return (
+    <Switch
+      aria-label="Sync"
+      disabled={locked}
+      onSave={async () => {
+        setLocked(true);
+        await wait(50);
+        setLocked(false);
+      }}
+      onSaveError={onSaveError}
+    />
+  );
+};
 
 const checked = (name = backups) =>
   screen.getByRole("switch", { name }).getAttribute("aria-checked");
@@ -143,6 +161,38 @@ describe("Switch, as an agent sees it", () => {
       expect(changes).toHaveBeenCalledWith(true, "agent");
     });
     expect(changes).toHaveBeenCalledOnce();
+  });
+
+  it("shows what was saved even when the app disables it while it saves", async () => {
+    const failed = vi.fn<() => void>();
+    render(<LockedWhileSaving onSaveError={failed} />);
+    fireEvent.click(screen.getByRole("switch", { name: "Sync" }));
+    await waitFor(() => {
+      expect(checked("Sync")).toBe("true");
+    });
+    expect(failed).not.toHaveBeenCalled();
+  });
+
+  it("asks the app once to show a saved change it cancels", async () => {
+    const changes = vi.fn<(on: boolean) => void>();
+    const props = {
+      "aria-label": "Sync",
+      onSave: async () => {
+        await wait(10);
+      },
+      onCheckedChange: (on: boolean, details: { cancel: () => void }) => {
+        changes(on);
+        details.cancel();
+      },
+    };
+    const { rerender } = render(<Switch {...props} />);
+    fireEvent.click(screen.getByRole("switch", { name: "Sync" }));
+    await waitFor(() => {
+      expect(changes).toHaveBeenCalledOnce();
+    });
+    rerender(<Switch {...props} className="later" />);
+    expect(changes).toHaveBeenCalledOnce();
+    expect(checked("Sync")).toBe("false");
   });
 
   it.each(switchExperiment.examples.filter((example) => "steps" in example))(

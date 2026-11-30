@@ -43,8 +43,9 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
 A default is left out of the link, and an unknown value reads as the default. `readSearch` returns
 every key, since TanStack Router hands the page the raw value of a key it omits.
 
-The machines: `agent/approvals.ts` (one question at a time, each settled once) and
-`console/runner/transitions.ts` (idle, running or rejected).
+The machines: `agent/approvals.ts` (one question at a time, each settled once),
+`console/runner/transitions.ts` (idle, running or rejected) and the save of `components/ui/switch.tsx`
+(idle, saving, showing, or saved but not shown yet).
 
 ## Add an experiment
 

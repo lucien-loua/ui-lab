@@ -53,6 +53,7 @@ const switchExperiment: Experiment = {
     "The ui-sdk docs' Saving on Toggle example lets `imperative` changes through without saving, and an agent's change is one: the step succeeds, the switch turns on and nothing is saved. This `Switch` saves it.",
     "`toggle` also saves, but its step succeeds before the save ends.",
     "`onSave` receives the change's `source`, and `onCheckedChange` keeps it when the saved state shows.",
+    "An app that disables the switch while it saves gets the saved state once it enables it again. A saved change the app cancels in `onCheckedChange` is asked for once, and the switch stays as it was.",
     "Put `data-agent-confirm` on the switch whose change needs a person.",
   ],
   browserNotes: [
