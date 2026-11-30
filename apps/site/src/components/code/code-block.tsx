@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/scroll-area";
 import { highlighter } from "@/lib/site/highlight";
 
-type Language = "json" | "tsx";
+type Language = "json" | "shell" | "toml" | "tsx";
 
 const Tokens = ({ code, lang }: { code: string; lang: Language }) =>
   highlighter.tokenize(code, { lang }).tokens.map((token, index) =>

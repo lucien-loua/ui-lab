@@ -31,7 +31,6 @@ In Claude Code the prompt is the `/mcp__ui-lab__add_component` command.
 | `catalog.ts`    | What the lab holds: components, source files and packages   |
 | `documents.ts`  | The Markdown the tools answer with                          |
 | `framework.ts`  | `defineTool`, `definePrompt` and the HTTP handler           |
-| `overview.ts`   | What the home page shows of the server                      |
 
 `framework.ts` knows nothing about the lab. The catalog reads the real files of
 `components/`, `lib/` and `styles/`, so there is no copy to keep up to date.

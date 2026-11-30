@@ -23,7 +23,6 @@ import {
   createScrollAreaController,
 } from "@/components/ui/scroll-area";
 import { experiments } from "@/lab/experiments";
-import { getMcpOverview } from "@/lib/mcp/overview";
 import { useKeyboardScroll } from "@/lib/site/use-keyboard-scroll";
 import { getOrigin, seo, siteName } from "@/lib/site/seo";
 
@@ -32,7 +31,6 @@ const homeDescription =
   "See how each ui-sdk component behaves for you and for an AI agent, then add it to your app, by hand or through your coding agent over MCP.";
 
 const Home = () => {
-  const { features } = Route.useLoaderData();
   const [pickedId, setPickedId] = useState("select");
   const experiment = experiments.find((item) => item.id === pickedId) ?? experiments[0];
   const header = useHiddenOnScroll();
@@ -64,7 +62,7 @@ const Home = () => {
           <ScrollAreaContent className="max-lg:pt-14">
             <main className="mx-auto w-full max-w-480 min-[1921px]:border-x">
               <div
-                className={`${section} lg:h-[calc(100dvh-3.5rem)] lg:max-h-225 lg:min-h-144 lg:grid-rows-1`}
+                className={`${section} lg:min-h-[min(calc(100dvh-3.5rem-1px),56.25rem)] lg:grid-rows-1 xl:h-[min(calc(100dvh-3.5rem-1px),56.25rem)] xl:max-[1399px]:min-h-176 min-[1400px]:min-h-160`}
               >
                 <div data-agent-hidden className={`${intro} gap-8 lg:pt-12`}>
                   <div className="flex flex-col gap-4">
@@ -91,17 +89,23 @@ const Home = () => {
                     <Button
                       size="lg"
                       variant="outline"
-                      render={<a href="#connect">Connect an agent</a>}
+                      render={
+                        <a href="#notes">
+                          See what’s verified
+                          <CaretDownIcon aria-hidden data-icon="inline-end" />
+                        </a>
+                      }
                     />
                   </div>
-                  <a
-                    href="#notes"
-                    className="flex w-fit items-center gap-1 rounded-sm text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+                  <section
+                    aria-label="Connect an agent"
+                    className="relative -mx-6 -mt-8 -mb-12 flex min-h-0 min-w-0 flex-1 flex-col justify-end px-6 pt-8 pb-12 lg:-mx-12 lg:-mb-16 lg:px-12 lg:pb-12"
                   >
-                    See what’s verified
-                    <CaretDownIcon aria-hidden className="size-4" />
-                  </a>
-                  <DotField className="-mx-12 -mt-8 -mb-16 hidden min-h-0 flex-1 lg:block" />
+                    <DotField className="absolute inset-0 hidden lg:block" />
+                    <div className="relative flex min-h-0 flex-col bg-background">
+                      <ConnectAgent url={`${getOrigin()}/mcp`} />
+                    </div>
+                  </section>
                 </div>
                 <AgentDemo key={experiment.id} experiment={experiment} />
               </div>
@@ -153,40 +157,6 @@ const Home = () => {
                   )}
                 </div>
               </section>
-
-              <section
-                data-agent-hidden
-                id="connect"
-                aria-labelledby="connect-title"
-                className={section}
-              >
-                <div className={`${intro} min-w-0`}>
-                  <h2 id="connect-title" className={title}>
-                    Connect an agent
-                  </h2>
-                  <p className={lead}>
-                    Add the lab to the coding agent of the app that needs a component, or let the
-                    agent set it up from a prompt.
-                  </p>
-                  <ConnectAgent url={`${getOrigin()}/mcp`} />
-                </div>
-                <dl className="flex flex-col min-[1920px]:grid min-[1920px]:grid-cols-2 min-[1920px]:content-start">
-                  {features.map((feature) => (
-                    <div
-                      key={feature.name}
-                      className="flex flex-1 flex-col justify-center gap-1 border-b px-6 py-5 last:border-b-0 lg:px-12 sm:max-[1920px]:flex-row sm:max-[1920px]:items-center sm:max-[1920px]:justify-start sm:max-[1920px]:gap-6 min-[1920px]:justify-start min-[1920px]:gap-2 min-[1920px]:py-8 min-[1920px]:last:border-b min-[1920px]:odd:border-e"
-                    >
-                      <dt className="flex shrink-0 items-baseline gap-2 sm:max-[1920px]:w-56">
-                        <code className="font-mono text-sm">{feature.name}</code>
-                        <span className="text-xs text-muted-foreground">{feature.kind}</span>
-                      </dt>
-                      <dd className="max-w-prose text-sm text-muted-foreground">
-                        {feature.description}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
             </main>
           </ScrollAreaContent>
         </ScrollAreaViewport>
@@ -213,7 +183,6 @@ const Home = () => {
 };
 
 export const Route = createFileRoute("/")({
-  loader: async () => await getMcpOverview(),
   head: () => {
     const head = seo({ title: homeTitle, description: homeDescription, path: "/" });
     return {
