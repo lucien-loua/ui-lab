@@ -386,7 +386,7 @@ describe("not promised by the docs", () => {
   });
 
   it.fails.each(["setExpanded", "setChecked"])(
-    "a Tree's %s refuses a name no item has (vercel-labs/ui#1617)",
+    "a Tree written as parts refuses a name no item has in %s",
     async (action) => {
       const changed = vi.fn<(values: unknown) => void>();
       renderSource(changed);
