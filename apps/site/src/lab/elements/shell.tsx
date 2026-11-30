@@ -33,7 +33,7 @@ const LabShell = () => {
             defaultSize="320px"
             minSize="120px"
             collapsible
-            className="overflow-hidden"
+            className="relative overflow-hidden"
           >
             <Console />
           </ResizablePanel>
