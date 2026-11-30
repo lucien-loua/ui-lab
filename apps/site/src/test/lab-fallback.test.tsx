@@ -1,0 +1,60 @@
+import {
+  RouterProvider,
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from "@tanstack/react-router";
+import { render, screen } from "@testing-library/react";
+import { beforeAll, describe, expect, it } from "vite-plus/test";
+import { LabError, LabNotFound } from "@/lab/elements/fallback";
+
+const show = async (id: string, page: React.ReactElement) => {
+  const root = createRootRoute();
+  const lab = createRoute({
+    getParentRoute: () => root,
+    path: "/lab/$component",
+    component: () => page,
+  });
+  const router = createRouter({
+    routeTree: root.addChildren([lab]),
+    history: createMemoryHistory({ initialEntries: [`/lab/${id}`] }),
+  });
+  render(<RouterProvider router={router} />);
+  return await screen.findByRole("heading", { level: 1 });
+};
+
+describe("The lab's fallback pages", () => {
+  beforeAll(() => {
+    globalThis.matchMedia = (media) =>
+      Object.assign(new EventTarget(), {
+        media,
+        matches: media.includes("min-width"),
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+      });
+  });
+
+  it("shows the not-found page in the sidebar layout, with no current experiment", async () => {
+    const title = await show("nope", <LabNotFound id="nope" />);
+    expect(title.textContent).toBe("No experiment called “nope”");
+    expect(screen.getByRole("navigation", { name: "Experiments" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Back to home" }).getAttribute("href")).toBe("/");
+    expect(screen.queryByRole("link", { current: "page" })).toBeNull();
+  });
+
+  it("shows the error page in the sidebar layout, focused on its title", async () => {
+    const title = await show("select", <LabError id="select" changed={false} />);
+    expect(title.textContent).toBe("Unable to show Select");
+    expect(document.activeElement).toBe(title);
+    expect(screen.getByRole("link", { current: "page" }).textContent).toBe("Select");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Reset settings" })).toBeNull();
+  });
+
+  it("offers to reset the settings when the URL has some", async () => {
+    await show("select", <LabError id="select" changed />);
+    expect(screen.getByRole("button", { name: "Reset settings" })).toBeTruthy();
+  });
+});
