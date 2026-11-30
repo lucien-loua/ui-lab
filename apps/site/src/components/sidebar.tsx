@@ -178,7 +178,7 @@ const Sidebar = ({
       <ResizablePanel
         id={panelId(side)}
         defaultSize={firstSize}
-        minSize={side === "left" ? "176px" : "280px"}
+        minSize={side === "left" ? "200px" : "280px"}
         maxSize={side === "left" ? "400px" : "640px"}
         collapsible
         className="overflow-hidden max-lg:hidden"
