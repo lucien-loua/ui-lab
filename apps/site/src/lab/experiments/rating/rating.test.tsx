@@ -124,6 +124,16 @@ describe("Rating, as an agent sees it", () => {
     expect(checked()).toStrictEqual([]);
   });
 
+  it("keeps the readout with the score when the number of stars changes", async () => {
+    const { rerender } = render(<RatingBench settings={{}} onChange={() => true} />);
+    await act(rate(5));
+    rerender(<RatingBench settings={{ ten: true }} onChange={() => true} />);
+    expect({ readout: readout(), value: entry()?.value }).toStrictEqual({
+      readout: "3 of 10",
+      value: "3",
+    });
+  });
+
   it("reads the same score again as ok, with result false", async () => {
     bench();
     const result = await act(rate(3));

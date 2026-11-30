@@ -164,6 +164,17 @@ describe("Calendar, as an agent sees it", () => {
     expect(entry()?.value).toStrictEqual(["2026-10-22"]);
   });
 
+  it("forgets the booked date with the mode it was picked in", async () => {
+    const { rerender } = render(<CalendarBench settings={{}} onChange={() => true} />);
+    await act(pick("2026-10-20"));
+    expect(booked()).toBe("2026-10-20");
+    rerender(<CalendarBench settings={{ range: true }} onChange={() => true} />);
+    expect({ booked: booked(), value: entry()?.value ?? null }).toStrictEqual({
+      booked: "None",
+      value: null,
+    });
+  });
+
   it("reads the picked date again as ok with result false, and doesn't deselect it", async () => {
     await bench({ deselectable: true });
     await act(pick("2026-10-20"));

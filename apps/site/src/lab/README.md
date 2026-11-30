@@ -47,6 +47,10 @@ The machines: `agent/approvals.ts` (one question at a time, each settled once),
 `console/runner/transitions.ts` (idle, running or rejected) and the save of `components/ui/switch.tsx`
 (idle, saving, showing, or saved but not shown yet).
 
+A bench whose state starts from a setting is keyed by that setting, around all its state, not around
+the ui-sdk part alone: `MeterBench` renders `StorageUsed` with a `key`. `test/bench-settings.test.tsx`
+checks that a setting turned on later reads the same as one that was on from the start.
+
 ## Add an experiment
 
 1. Create `experiments/<id>/` with:

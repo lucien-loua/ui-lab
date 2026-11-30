@@ -10,6 +10,7 @@ const PasswordInputBench = ({ settings, confirm, onChange }: BenchProps) => (
   <Field name="password" className="w-72" disabled={settings.disabled}>
     <FieldLabel>Password</FieldLabel>
     <PasswordInput
+      key={settings.shown ? "shown" : "hidden"}
       autoComplete="new-password"
       defaultVisible={settings.shown}
       readOnly={settings.readOnly}

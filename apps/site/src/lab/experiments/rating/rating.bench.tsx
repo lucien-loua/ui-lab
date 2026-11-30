@@ -5,7 +5,7 @@ import { Rating, RatingItem } from "@/components/ui/rating";
 import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
-const RatingBench = ({ settings, confirm, onChange }: BenchProps) => {
+const StayRating = ({ settings, confirm, onChange }: BenchProps) => {
   const [score, setScore] = useState<number | null>(3);
   const max = settings.ten ? 10 : 5;
   const readout = () => {
@@ -18,7 +18,6 @@ const RatingBench = ({ settings, confirm, onChange }: BenchProps) => {
     <Field className="w-64 in-data-sized:w-full" disabled={settings.disabled}>
       <FieldLabel>How was your stay?</FieldLabel>
       <Rating
-        key={`${max}-${String(settings.half)}`}
         aria-label="Stay rating"
         max={max}
         step={settings.half ? 0.5 : 1}
@@ -45,5 +44,12 @@ const RatingBench = ({ settings, confirm, onChange }: BenchProps) => {
     </Field>
   );
 };
+
+const RatingBench = (props: BenchProps) => (
+  <StayRating
+    key={[props.settings.ten, props.settings.half, props.settings.readOnly].join("-")}
+    {...props}
+  />
+);
 
 export { RatingBench };

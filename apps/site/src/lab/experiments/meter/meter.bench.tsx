@@ -3,12 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@/components/ui/meter";
 import type { BenchProps } from "@/lab/types";
 
-const MeterBench = ({ settings, confirm }: BenchProps) => {
+const StorageUsed = ({ settings, confirm }: BenchProps) => {
   const [used, setUsed] = useState(settings.overflow ? 120 : 68);
   return (
     <div className="flex w-72 flex-col gap-4 in-data-sized:w-full">
       <Meter
-        key={settings.overflow ? "over" : "within"}
         value={used}
         min={0}
         max={100}
@@ -42,5 +41,9 @@ const MeterBench = ({ settings, confirm }: BenchProps) => {
     </div>
   );
 };
+
+const MeterBench = (props: BenchProps) => (
+  <StorageUsed key={props.settings.overflow ? "over" : "within"} {...props} />
+);
 
 export { MeterBench };

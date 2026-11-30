@@ -35,14 +35,13 @@ const triggers = [
 const isOption = (item: unknown): item is { value: string; label: string; disabled?: boolean } =>
   typeof item === "object" && item !== null && "value" in item && "label" in item;
 
-const TriggerMenuBench = ({ settings, confirm, onChange }: BenchProps) => {
+const Message = ({ settings, confirm, onChange }: BenchProps) => {
   const [text, setText] = useState(settings.readOnly ? "Release notes are ready." : "");
   const [chosen, setChosen] = useState("Nothing");
   return (
     <Field className="w-72 in-data-sized:w-full" disabled={settings.disabled}>
       <FieldLabel>Message</FieldLabel>
       <TriggerMenu
-        key={String(settings.readOnly)}
         triggers={triggers}
         onSelect={(value) => {
           setChosen(value);
@@ -88,5 +87,9 @@ const TriggerMenuBench = ({ settings, confirm, onChange }: BenchProps) => {
     </Field>
   );
 };
+
+const TriggerMenuBench = (props: BenchProps) => (
+  <Message key={String(props.settings.readOnly ?? false)} {...props} />
+);
 
 export { TriggerMenuBench };

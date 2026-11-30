@@ -20,7 +20,7 @@ const draft = () => [
 
 const names = (files: readonly File[]) => files.map((file) => file.name).join(", ");
 
-const FileInputBench = ({ settings, confirm, onChange }: BenchProps) => {
+const Documents = ({ settings, confirm, onChange }: BenchProps) => {
   const [files, setFiles] = useState(() => (settings.single ? draft().slice(0, 1) : draft()));
   const [refused, setRefused] = useState("");
   return (
@@ -71,5 +71,9 @@ const FileInputBench = ({ settings, confirm, onChange }: BenchProps) => {
     </Field>
   );
 };
+
+const FileInputBench = (props: BenchProps) => (
+  <Documents key={props.settings.single ? "single" : "multiple"} {...props} />
+);
 
 export { draft, FileInputBench };

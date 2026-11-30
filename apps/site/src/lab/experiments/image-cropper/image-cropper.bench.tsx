@@ -35,12 +35,11 @@ const read = ({ x, y, width, height, rotation, flipX }: Crop) =>
     .filter(Boolean)
     .join(", ");
 
-const ImageCropperBench = ({ settings, confirm, onChange }: BenchProps) => {
+const CoverPhoto = ({ settings, confirm, onChange }: BenchProps) => {
   const [crop, setCrop] = useState("Loading");
   return (
     <div className="flex w-72 flex-col gap-3 in-data-sized:w-full">
       <ImageCropper
-        key={`${settings.square}-${settings.frame}`}
         aria-label="Cover photo"
         src={photo}
         aspectRatio={settings.square ? 1 : undefined}
@@ -79,5 +78,9 @@ const ImageCropperBench = ({ settings, confirm, onChange }: BenchProps) => {
     </div>
   );
 };
+
+const ImageCropperBench = (props: BenchProps) => (
+  <CoverPhoto key={`${props.settings.square}-${props.settings.frame}`} {...props} />
+);
 
 export { ImageCropperBench };
