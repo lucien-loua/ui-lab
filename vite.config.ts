@@ -30,7 +30,7 @@ export default defineConfig({
   lint: {
     env: core.env,
     extends: [core, react, tanstack, vitest, exactBooleans],
-    ignorePatterns: core.ignorePatterns,
+    ignorePatterns: [...core.ignorePatterns, "apps/site/src/components/primitives/dither/**"],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",

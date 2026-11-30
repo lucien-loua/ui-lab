@@ -7,7 +7,7 @@ import { AgentDemo } from "@/components/home/agent-demo";
 import { ComponentPalette } from "@/components/component-palette";
 import { Hint } from "@/components/hint";
 import { ConnectAgent } from "@/components/home/connect-agent";
-import { DotField } from "@/components/primitives/dot-field";
+import { DitherField } from "@/components/primitives/dither";
 import { HeroTitle } from "@/components/home/hero-title";
 import { Notes } from "@/components/home/notes";
 import { SiteHeader, useHiddenOnScroll } from "@/components/home/header";
@@ -99,7 +99,7 @@ const Home = () => {
                     aria-label="Connect an agent"
                     className="relative -mx-6 -mt-8 -mb-12 flex min-h-0 min-w-0 flex-1 flex-col justify-end px-6 pt-8 pb-12 lg:-mx-12 lg:-mb-16 lg:px-12 lg:pb-12"
                   >
-                    <DotField className="absolute inset-0 hidden lg:block" />
+                    <DitherField className="absolute inset-0 hidden lg:block" />
                     <div className="relative flex min-h-0 flex-col bg-background">
                       <ConnectAgent url={`${getOrigin()}/mcp`} />
                     </div>
