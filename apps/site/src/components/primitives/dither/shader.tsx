@@ -238,26 +238,33 @@ export const readDitherCell = (el?: Element | null): number => {
 };
 
 const themeListeners = new Set<() => void>();
-let themeObserver: MutationObserver | null = null;
+let stopWatchingTheme: (() => void) | null = null;
 
 export const subscribeToTheme = (listener: () => void): (() => void) => {
   themeListeners.add(listener);
-  if (!themeObserver) {
-    themeObserver = new MutationObserver(() => {
+  if (!stopWatchingTheme) {
+    const notifyAll = () => {
       for (const notify of themeListeners) {
         notify();
       }
-    });
-    themeObserver.observe(document.documentElement, {
-      attributeFilter: ["class", "style", "data-theme"],
+    };
+    const observer = new MutationObserver(notifyAll);
+    observer.observe(document.documentElement, {
+      attributeFilter: ["class", "style", "data-theme", "data-color-scheme"],
       attributes: true,
     });
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    system.addEventListener("change", notifyAll);
+    stopWatchingTheme = () => {
+      observer.disconnect();
+      system.removeEventListener("change", notifyAll);
+    };
   }
   return () => {
     themeListeners.delete(listener);
     if (themeListeners.size === 0) {
-      themeObserver?.disconnect();
-      themeObserver = null;
+      stopWatchingTheme?.();
+      stopWatchingTheme = null;
     }
   };
 };

@@ -11,15 +11,6 @@ const fileBlocks = (files: { path: string; code: string }[]) =>
     .map(({ path, code }) => `### ${path}\n\n${block(path.split(".").at(-1) ?? "", code)}`)
     .join("\n\n");
 
-const themeScript = `<script>
-  {
-    const dark = matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => document.documentElement.classList.toggle("dark", dark.matches);
-    apply();
-    dark.addEventListener("change", apply);
-  }
-</script>`;
-
 const fromTheDocs = list([
   'Their layout attributes, like `data-slot="stack"`, `"row"`, `"hint"`, `"grip"` and `"scroll"`, are styled by the docs site alone, and their `data-variant="solid"` and `"destructive"` by `@ui-sdk/core/web.css`, which this lab doesn\'t use. Here both render unstyled: lay out with Tailwind classes instead, like `flex flex-col gap-2` for a stack, `flex justify-end gap-2` for a row, and `min-h-0 flex-1 overflow-y-auto` for a scroll area. A decorative grip is an `aria-hidden` div with DrawerHandle\'s classes: `mx-auto h-1 w-24 shrink-0 rounded-full bg-muted`.',
   'For a button variant, render the lab\'s Button in the part, like `<DialogClose render={<Button variant="outline" />}>`. Get it with get_component `{"id":"button"}`.',
@@ -74,10 +65,8 @@ ${list([
   "The same goes for a starter page the app hasn't changed, like Vite's `App.tsx` and its demo: the component can take the demo's place. A page the app changed is the person's: add to it.",
   "In an app with a stylesheet of its own, merge the two into one and import Tailwind once. Keep `@layer ui-sdk;` above that import. The app's tokens and base rules may clash with these: ask the person which to keep.",
   "It sets Geist as the font. To keep the app's fonts, remove the two `@fontsource-variable` imports and their packages, and set `--font-sans` and `--font-mono` in `@theme inline`.",
-  "Dark mode applies under a `.dark` class on an ancestor; the styles don't read `prefers-color-scheme`. When the app followed the system theme, as Vite's starter stylesheet does, keep that with a script in `index.html`'s `<head>`, which runs before the first paint:",
-])}
-
-${block("html", themeScript)}`;
+  'Dark mode applies under a `.dark` class or `data-color-scheme`, which takes `system`, `light` or `dark`. When the app followed the system theme, as Vite\'s starter stylesheet does, keep that with `<html data-color-scheme="system">`: it needs no script. To let a person choose, get the `preferences` component and pass it `createColorScheme({ global: true, storage: createLocalStorage("theme") })`, from `@ui-sdk/core`.',
+])}`;
 };
 
 const componentDocument = (

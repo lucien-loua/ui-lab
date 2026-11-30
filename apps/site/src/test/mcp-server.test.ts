@@ -235,7 +235,7 @@ describe("MCP tools", () => {
       'import tailwindcss from "@tailwindcss/vite";',
       "only run at build time",
       "starter page",
-      'matchMedia("(prefers-color-scheme: dark)")',
+      '<html data-color-scheme="system">',
     ]) {
       expect(text).toContain(part);
     }

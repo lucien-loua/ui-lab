@@ -1,16 +1,11 @@
-import { createIsomorphicFn } from "@tanstack/react-start";
-import { getRequestHeader } from "@tanstack/react-start/server";
 import { createCookieStorage } from "@ui-sdk/core";
 import { resizableStorageKey } from "@ui-sdk/core/resizable";
 import type { ResizableStorage } from "@ui-sdk/react/resizable";
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
+import { requestCookie } from "@/lib/site/request-cookie";
 
 const layouts = z.record(z.string(), z.array(z.number()));
-
-const requestCookie = createIsomorphicFn()
-  .server((): string | null | undefined => getRequestHeader("cookie") ?? null)
-  .client((): string | null | undefined => undefined);
 
 const layoutStorage: ResizableStorage = {
   getItem: (key) => createCookieStorage(key, { cookie: requestCookie() }).get(),

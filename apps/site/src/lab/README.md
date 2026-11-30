@@ -27,7 +27,7 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
 | State                                                         | Place                           | Why                              |
 | ------------------------------------------------------------- | ------------------------------- | -------------------------------- |
 | What someone else should see: settings, width, tabs, policy   | The link (`lib/search.ts`)      | Survives a reload, can be shared |
-| What a person prefers: theme, panel sizes                     | Storage or a cookie             | Theirs, on every page            |
+| What a person prefers: theme, coding agent, panel sizes       | Storage or a cookie             | Theirs, on every page            |
 | What a person did: past runs                                  | `localStorage`, per experiment  | Too long for a link              |
 | What is happening now: a run, a question, the journal, drafts | Memory, in one explicit machine | Means nothing after a reload     |
 

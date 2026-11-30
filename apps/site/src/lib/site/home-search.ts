@@ -19,5 +19,5 @@ const readHomeSearch = (search: Record<string, unknown>): HomeSearch => ({
   client: clients.safeParse(search.client).data,
 });
 
-export { defaultHome, isClient, readHomeSearch };
+export { clients, defaultHome, isClient, readHomeSearch };
 export type { ClientId, HomeSearch };

@@ -3,12 +3,15 @@ import { prepareAnnouncements } from "@ui-sdk/core";
 import { useEffect } from "react";
 
 import { SiteError } from "@/components/site-fallback";
+import { Preferences } from "@/components/ui/preferences";
+import { colorScheme } from "@/lib/site/color-scheme";
 import { focusTitle } from "@/lib/site/focus-title";
 import { highlightCss } from "@/lib/site/highlight";
 import { platformScript } from "@/lib/site/platform";
 import { siteName } from "@/lib/site/seo";
-import { themeScript } from "@/lib/site/theme";
 import appCss from "@/styles/global.css?url";
+
+const sitePreferences = [colorScheme];
 
 const RootDocument = ({ children }: { children: React.ReactNode }) => {
   useFocusTitleOnNavigation();
@@ -16,14 +19,14 @@ const RootDocument = ({ children }: { children: React.ReactNode }) => {
     prepareAnnouncements(document);
   }, []);
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-color-scheme={colorScheme.initialState.value} suppressHydrationWarning>
       <head>
         <HeadContent />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
       </head>
       <body>
-        {children}
+        <Preferences preferences={sitePreferences}>{children}</Preferences>
         <Scripts />
       </body>
     </html>
@@ -49,7 +52,7 @@ export const Route = createRootRoute({
       },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
     ],
-    scripts: [{ children: themeScript }, { children: platformScript }],
+    scripts: [{ children: platformScript }],
     styles: [{ children: highlightCss }],
   }),
   shellComponent: RootDocument,

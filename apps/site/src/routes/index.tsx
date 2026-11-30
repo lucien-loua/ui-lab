@@ -1,4 +1,6 @@
 import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
+import { usePreference } from "@ui-sdk/react/preferences";
+import { useMemo } from "react";
 import { AgentDemo } from "@/components/home/agent-demo";
 import { ComponentPalette } from "@/components/component-palette";
 import { ConnectAgent } from "@/components/home/connect-agent";
@@ -8,8 +10,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { experiments } from "@/lab/experiments";
+import { createCodingAgent } from "@/lib/site/coding-agent";
 import { defaultHome, readHomeSearch } from "@/lib/site/home-search";
 import type { HomeSearch } from "@/lib/site/home-search";
+import { requestCookie } from "@/lib/site/request-cookie";
 import { getOrigin, seo, siteName } from "@/lib/site/seo";
 import { useWide } from "@/lib/site/use-wide";
 
@@ -18,7 +22,10 @@ const homeDescription =
   "See how each ui-sdk component behaves for you and for an AI agent, then add it to your app, by hand or through your coding agent over MCP.";
 
 const Home = () => {
-  const { component = defaultHome.component, client = defaultHome.client } = Route.useSearch();
+  const codingAgent = useMemo(() => createCodingAgent(requestCookie()), []);
+  const saved = usePreference(codingAgent);
+  const { component = defaultHome.component, client: linked } = Route.useSearch();
+  const client = linked ?? saved.value;
   const navigate = Route.useNavigate();
   const change = (changes: HomeSearch) => {
     void navigate({
@@ -83,6 +90,7 @@ const Home = () => {
                 url={`${getOrigin()}/mcp`}
                 client={client}
                 onClientChange={(id) => {
+                  codingAgent.set(id);
                   change({ client: id });
                 }}
               />
@@ -101,7 +109,7 @@ const Home = () => {
 
 export const Route = createFileRoute("/")({
   validateSearch: readHomeSearch,
-  search: { middlewares: [stripSearchParams(defaultHome)] },
+  search: { middlewares: [stripSearchParams({ component: defaultHome.component })] },
   head: () => {
     const head = seo({ title: homeTitle, description: homeDescription, path: "/" });
     return {
