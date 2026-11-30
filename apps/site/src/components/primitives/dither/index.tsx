@@ -7,6 +7,7 @@ import { wordShader, wordUniforms } from "@/components/primitives/dither/word";
 import type { Word } from "@/components/primitives/dither/word";
 
 interface DitherFieldOptions {
+  interactive?: boolean;
   reach?: number;
 }
 
@@ -196,9 +197,10 @@ const follow = (
 
 const ditherField = definePrimitive({
   name: "dither-field",
-  options: { reach: "number" },
+  options: { interactive: "boolean", reach: "number" },
   state: (_options: DitherFieldOptions) => ({ ...away }),
   api: (context) => ({
+    interactive: () => context.options().interactive ?? true,
     leave: () => {
       context.store.set(away);
     },
@@ -213,7 +215,7 @@ const ditherField = definePrimitive({
       attrs: () => ({ "aria-hidden": "true" }),
       state: (pointer) => ({ ...pointer }),
       bind: (element, part) =>
-        matchMedia("(prefers-reduced-motion: reduce)").matches
+        !part.api.interactive() || matchMedia("(prefers-reduced-motion: reduce)").matches
           ? undefined
           : follow(element, part.api),
     }),
@@ -224,14 +226,17 @@ const { Root } = createParts(ditherField, { root: "div" });
 
 const DitherField = ({
   className,
+  interactive,
   reach,
   word,
 }: {
   className?: string;
+  interactive?: boolean;
   reach?: number;
   word?: Word;
 }) => (
   <Root
+    interactive={interactive}
     reach={reach}
     className={cn(
       "pointer-events-none",

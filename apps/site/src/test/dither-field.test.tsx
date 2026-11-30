@@ -27,4 +27,17 @@ describe(DitherField, () => {
     expect(root?.getAttribute("aria-hidden")).toBe("true");
     expect(root?.querySelector("[data-state]")).not.toBeNull();
   });
+
+  it.each([
+    [undefined, true],
+    [false, false],
+  ])("with interactive %s, follows the pointer: %s", (interactive, follows) => {
+    const listen = vi.spyOn(window, "addEventListener");
+    const { unmount } = render(<DitherField interactive={interactive} />);
+    const types = new Set(listen.mock.calls.map(([type]) => type));
+    expect(types.has("pointermove")).toBe(follows);
+    expect(types.has("pointerdown")).toBe(follows);
+    unmount();
+    listen.mockRestore();
+  });
 });

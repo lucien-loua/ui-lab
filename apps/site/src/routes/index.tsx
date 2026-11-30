@@ -77,7 +77,7 @@ const Home = () => {
             aria-label="Connect an agent"
             className="relative -mx-6 -mt-6 -mb-8 flex min-h-0 min-w-0 flex-1 flex-col px-6 pt-6 pb-8 lg:-mx-12 lg:-mt-8 lg:-mb-16 lg:justify-end lg:px-12 lg:pt-8 lg:pb-12"
           >
-            <DitherField className="absolute inset-0" />
+            <DitherField className="absolute inset-0" interactive={false} />
             <div className="relative flex min-h-0 flex-col bg-background">
               <ConnectAgent
                 url={`${getOrigin()}/mcp`}
