@@ -2,6 +2,7 @@ import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/react/primitive";
 import { cn } from "cn";
 import { DitherShader } from "@/components/primitives/dither/shader";
+import { wordShader, wordUniforms } from "@/components/primitives/dither/word";
 
 interface DitherFieldOptions {
   reach?: number;
@@ -28,7 +29,7 @@ const away: Pointer = {
   y: 0.5,
 };
 
-const field = `
+const helpers = `
 float fieldSquare(vec2 a, vec2 b) {
   vec2 d = abs(a - b);
   return max(d.x, d.y);
@@ -49,6 +50,9 @@ float fieldBlastTone(vec2 p, float aspect, vec3 blast) {
   return glow * pow(1.0 - life, 2.0) * 0.5;
 }
 
+`;
+
+const field = `${helpers}
 float field(vec2 uv, vec2 res, float t) {
   float aspect = res.x / res.y;
   vec2 block = (floor(floor(uv * res) / 2.0) + 0.5) * 2.0 / res;
@@ -61,6 +65,31 @@ float field(vec2 uv, vec2 res, float t) {
   float d = fieldSquare(p, vec2(fieldPointer.x * aspect, fieldPointer.y)) / fieldReach;
   float near = fieldStep(pow(clamp(1.0 - d, 0.0, 1.0), 1.5), 4.0) * fieldPower;
   float tone = (0.05 + wave * 0.45) * rise + near * (0.2 + wave * 0.4);
+  tone += fieldBlastTone(p, aspect, fieldBlast0)
+    + fieldBlastTone(p, aspect, fieldBlast1)
+    + fieldBlastTone(p, aspect, fieldBlast2)
+    + fieldBlastTone(p, aspect, fieldBlast3);
+  return clamp(tone, 0.0, 1.0);
+}
+`;
+
+const wordField = `${helpers}${wordShader}
+float field(vec2 uv, vec2 res, float t) {
+  float aspect = res.x / res.y;
+  vec2 cell = floor(uv * res);
+  vec2 block = (floor(cell / 2.0) + 0.5) * 2.0 / res;
+  vec2 p = vec2(block.x * aspect, block.y);
+  float sum = sin(p.x * 9.0 + t * 0.7)
+    + sin(p.y * 13.0 - t * 0.5)
+    + sin((p.x + p.y) * 5.5 + t * 0.32);
+  float wave = fieldStep(pow((sum + 3.0) / 6.0, 3.0), 6.0);
+  float rise = 1.0 - smoothstep(0.0, 0.75, block.y);
+  float d = fieldSquare(p, vec2(fieldPointer.x * aspect, fieldPointer.y)) / fieldReach;
+  float near = fieldStep(pow(clamp(1.0 - d, 0.0, 1.0), 1.5), 4.0) * fieldPower;
+  float ground = (0.03 + wave * 0.28) * rise + near * 0.22;
+  float full = wordPixel(res) < 3.0 ? 1.0 : 0.62 + wave * 0.5;
+  ground *= 1.0 - wordEdge(cell, res, t);
+  float tone = mix(ground, full - near * 0.5, wordInk(cell, res, t));
   tone += fieldBlastTone(p, aspect, fieldBlast0)
     + fieldBlastTone(p, aspect, fieldBlast1)
     + fieldBlastTone(p, aspect, fieldBlast2)
@@ -193,11 +222,22 @@ const ditherField = definePrimitive({
 
 const { Root } = createParts(ditherField, { root: "div" });
 
-const DitherField = ({ className, reach }: { className?: string; reach?: number }) => (
+const DitherField = ({
+  className,
+  reach,
+  word,
+  torn = false,
+}: {
+  className?: string;
+  reach?: number;
+  word?: string;
+  torn?: boolean;
+}) => (
   <Root
     reach={reach}
     className={cn(
-      "pointer-events-none mask-[linear-gradient(to_top,black_35%,transparent)]",
+      "pointer-events-none",
+      word === undefined && "mask-[linear-gradient(to_top,black_35%,transparent)]",
       className,
     )}
   >
@@ -205,7 +245,7 @@ const DitherField = ({ className, reach }: { className?: string; reach?: number 
       <DitherShader
         className="absolute inset-0"
         cell={5}
-        field={field}
+        field={word === undefined ? field : wordField}
         matrix="bayer4"
         palette={palette}
         stillTime={5}
@@ -217,6 +257,7 @@ const DitherField = ({ className, reach }: { className?: string; reach?: number 
           fieldBlast3: state.blasts[3],
           fieldPower: state.power,
           fieldReach: state.span,
+          ...(word !== undefined && { ...wordUniforms(word), wordTorn: torn ? 1 : 0 }),
         }}
       />
     )}

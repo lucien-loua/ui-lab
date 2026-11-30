@@ -2,6 +2,7 @@ import { HeadContent, Scripts, createRootRoute, useRouter } from "@tanstack/reac
 import { prepareAnnouncements } from "@ui-sdk/core";
 import { useEffect } from "react";
 
+import { SiteError, SiteNotFound } from "@/components/site-fallback";
 import { focusTitle } from "@/lib/site/focus-title";
 import { highlightCss } from "@/lib/site/highlight";
 import { platformScript } from "@/lib/site/platform";
@@ -53,6 +54,8 @@ export const Route = createRootRoute({
     styles: [{ children: highlightCss }],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: SiteNotFound,
+  errorComponent: SiteError,
 });
 
 const useFocusTitleOnNavigation = () => {

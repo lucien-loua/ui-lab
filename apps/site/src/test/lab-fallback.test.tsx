@@ -6,7 +6,7 @@ import {
   createRouter,
 } from "@tanstack/react-router";
 import { render, screen } from "@testing-library/react";
-import { beforeAll, describe, expect, it } from "vite-plus/test";
+import { beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import { LabError, LabNotFound } from "@/lab/elements/fallback";
 
 const show = async (id: string, page: React.ReactElement) => {
@@ -24,8 +24,13 @@ const show = async (id: string, page: React.ReactElement) => {
   return await screen.findByRole("heading", { level: 1 });
 };
 
+const Observer = function Observer() {
+  return { disconnect: () => {}, observe: () => {}, unobserve: () => {} };
+};
+
 describe("The lab's fallback pages", () => {
   beforeAll(() => {
+    vi.stubGlobal("IntersectionObserver", Observer);
     globalThis.matchMedia = (media) =>
       Object.assign(new EventTarget(), {
         media,
@@ -42,6 +47,13 @@ describe("The lab's fallback pages", () => {
     expect(screen.getByRole("navigation", { name: "Experiments" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Back to home" }).getAttribute("href")).toBe("/");
     expect(screen.queryByRole("link", { current: "page" })).toBeNull();
+  });
+
+  it("suggests the closest experiments to what was typed", async () => {
+    await show("selct", <LabNotFound id="selct" />);
+    expect(screen.getByRole("link", { name: "Open Select" }).getAttribute("href")).toBe(
+      "/lab/select",
+    );
   });
 
   it("shows the error page in the sidebar layout, focused on its title", async () => {
