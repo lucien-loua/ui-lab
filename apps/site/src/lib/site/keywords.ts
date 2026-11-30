@@ -8,6 +8,7 @@ const keywords: Record<string, string[]> = {
   dialog: ["modal", "popup", "overlay"],
   drawer: ["sheet", "panel", "slide", "bottom sheet"],
   "color-picker": ["color", "colour", "hex", "swatch", "accent"],
+  preferences: ["theme", "settings", "storage", "dark mode", "density"],
 };
 
 export { keywords };
