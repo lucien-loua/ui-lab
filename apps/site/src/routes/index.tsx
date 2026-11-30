@@ -17,8 +17,6 @@ import { Button } from "@/components/ui/button";
 import {
   ScrollArea,
   ScrollAreaContent,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
   ScrollAreaViewport,
   createScrollAreaController,
 } from "@/components/ui/scroll-area";
@@ -52,7 +50,7 @@ const Home = () => {
         <ScrollAreaViewport
           ref={scroller}
           tabIndex={-1}
-          className="focus-visible:inset-ring-0 focus-visible:ring-0"
+          className="scrollbar-none focus-visible:inset-ring-0 focus-visible:ring-0"
           data-scroll-restoration-id="home"
           aria-label="Home"
           onScroll={(event) => {
@@ -114,7 +112,7 @@ const Home = () => {
                 data-agent-hidden
                 id="notes"
                 aria-labelledby="notes-title"
-                className={section}
+                className={cn(section, "lg:min-h-[min(calc(100dvh-3.5rem-1px),56.25rem)]")}
               >
                 <div className={`${intro} items-start`}>
                   <h2 id="notes-title" className={title}>
@@ -160,9 +158,6 @@ const Home = () => {
             </main>
           </ScrollAreaContent>
         </ScrollAreaViewport>
-        <ScrollAreaScrollbar orientation="vertical">
-          <ScrollAreaThumb />
-        </ScrollAreaScrollbar>
         <Hint label="Back to top">
           <Button
             data-agent-hidden
