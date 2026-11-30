@@ -2,13 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/logo";
 import { Sidebar, SidebarHeader } from "@/components/sidebar";
 import { Button } from "@/components/ui/button";
-import {
-  ScrollArea,
-  ScrollAreaContent,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-  ScrollAreaViewport,
-} from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollAreaContent, ScrollAreaViewport } from "@/components/ui/scroll-area";
 import { experiments } from "@/lab/experiments";
 
 const Explorer = ({ current }: { current: string }) => (
@@ -23,7 +17,11 @@ const Explorer = ({ current }: { current: string }) => (
       </Link>
     </SidebarHeader>
     <ScrollArea className="min-h-0 flex-1">
-      <ScrollAreaViewport render={<nav />} aria-label="Experiments" className="scroll-fade-y">
+      <ScrollAreaViewport
+        render={<nav />}
+        aria-label="Experiments"
+        className="scrollbar-none scroll-fade-y"
+      >
         <ScrollAreaContent className="flex flex-col gap-1 p-3">
           {experiments.map((item) => (
             <Button
@@ -43,9 +41,6 @@ const Explorer = ({ current }: { current: string }) => (
           ))}
         </ScrollAreaContent>
       </ScrollAreaViewport>
-      <ScrollAreaScrollbar orientation="vertical">
-        <ScrollAreaThumb />
-      </ScrollAreaScrollbar>
     </ScrollArea>
   </Sidebar>
 );
