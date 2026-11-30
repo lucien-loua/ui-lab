@@ -1,47 +1,31 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { CodeBlock } from "@/components/code/code-block";
-import { Button } from "@/components/ui/button";
-import { getAgent, setAllow } from "@/lab/agent/bridge";
+import { AgentChat } from "@/components/home/agent-chat";
+import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@/components/ui/scroll-area";
+import {
+  Resizable,
+  ResizableHandle,
+  ResizablePanel,
+  createResizableController,
+} from "@/components/ui/resizable";
+import { setAllow } from "@/lab/agent/bridge";
 import type { Example, Experiment } from "@/lab/types";
-
-interface Outcome {
-  call: string;
-  ok: boolean;
-  message: string;
-  result: unknown;
-}
 
 const picks = (examples: Example[]) => [
   ...examples.filter((example) => "steps" in example).slice(0, 3),
   ...examples.filter((example) => "query" in example).slice(0, 1),
 ];
 
-const run = async (example: Example): Promise<Outcome> => {
-  if ("steps" in example) {
-    const result = await getAgent().act({ steps: example.steps });
-    return {
-      call: `act(${JSON.stringify({ steps: example.steps })})`,
-      ok: result.ok,
-      message: result.error
-        ? `The agent’s step failed: ${result.error.message}`
-        : "The agent’s change was applied.",
-      result,
-    };
-  }
-  const result = await getAgent().query(example.query);
-  const failed = "error" in result;
-  return {
-    call: `query(${JSON.stringify(example.query)})`,
-    ok: !failed,
-    message: failed ? result.error : "The agent read the component.",
-    result,
-  };
-};
-
 const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [session, setSession] = useState(0);
   const { Bench } = experiment;
+  const rows = useMemo(() => createResizableController(), []);
 
   useEffect(() => {
     setAllow(() => true);
@@ -51,54 +35,42 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
   }, []);
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-col">
-      <div className="relative flex min-h-64 flex-1 flex-col overflow-auto lg:min-h-52 lg:flex-2 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] p-3 sm:p-4">
-        <div className="m-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
-          <Bench settings={{}} onChange={() => true} />
-        </div>
-      </div>
-      <div
+    <Resizable
+      orientation="vertical"
+      controller={rows}
+      className="h-176 min-h-0 min-w-0 rounded-none border-0 inset-ring-0 lg:h-full"
+    >
+      <ResizablePanel id="home-bench" defaultSize={60} minSize="240px" className="overflow-hidden">
+        <ScrollArea className="size-full bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem]">
+          <ScrollAreaViewport aria-label="Component" render={<section />}>
+            <ScrollAreaContent className="flex min-h-full flex-col p-3 sm:p-4">
+              <div className="m-auto *:h-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
+                <Bench key={session} settings={{}} onChange={() => true} />
+              </div>
+            </ScrollAreaContent>
+          </ScrollAreaViewport>
+          <ScrollAreaScrollbar orientation="vertical" className="inset-e-3">
+            <ScrollAreaThumb />
+          </ScrollAreaScrollbar>
+        </ScrollArea>
+      </ResizablePanel>
+      <ResizableHandle
+        aria-label="Resize the chat"
         data-agent-hidden
-        className="flex flex-col gap-3 border-t bg-background p-4 lg:min-h-0 lg:flex-3"
-      >
-        <fieldset className="flex min-w-0 flex-wrap gap-2">
-          <legend className="sr-only">Run as an agent</legend>
-          {picks(experiment.examples).map((example) => (
-            <Button
-              key={example.label}
-              variant="outline"
-              onClick={async () => {
-                setOutcome(await run(example));
-              }}
-            >
-              {example.label}
-            </Button>
-          ))}
-        </fieldset>
-        <output
-          className={outcome?.ok === false ? "block text-sm text-destructive" : "block text-sm"}
-        >
-          {outcome?.message ?? "Use the component yourself, or pick a call for the agent to make."}
-        </output>
-        <div className="flex h-96 flex-col overflow-hidden rounded-lg border border-transparent inset-ring bg-clip-padding inset-ring-border bg-muted/40 lg:h-auto lg:min-h-0 lg:flex-1">
-          {outcome ? (
-            <>
-              <p className="border-b px-3 py-2 font-mono text-xs wrap-anywhere">{outcome.call}</p>
-              <CodeBlock
-                aria-label="What the agent gets back"
-                code={JSON.stringify(outcome.result, null, 2)}
-                lang="json"
-                wrap
-              />
-            </>
-          ) : (
-            <p className="m-auto text-xs text-muted-foreground">
-              What the agent gets back shows here.
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
+        onDoubleClick={() => {
+          rows.setLayout([60, 40]);
+        }}
+        className="relative before:absolute before:inset-x-0 before:-top-1.5 before:h-3"
+      />
+      <ResizablePanel id="home-chat" defaultSize={40} minSize="280px" className="overflow-hidden">
+        <AgentChat
+          examples={picks(experiment.examples)}
+          onNewChat={() => {
+            setSession((count) => count + 1);
+          }}
+        />
+      </ResizablePanel>
+    </Resizable>
   );
 };
 

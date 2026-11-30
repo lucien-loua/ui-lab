@@ -1,0 +1,118 @@
+import { RobotIcon } from "@phosphor-icons/react";
+import { useMemo, useRef, useState } from "react";
+import { ask } from "@/components/home/agent-chat/ask";
+import type { Outcome } from "@/components/home/agent-chat/ask";
+import { AgentMessage, UserMessage } from "@/components/home/agent-chat/messages";
+import { Button } from "@/components/ui/button";
+import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+  createScrollAreaController,
+} from "@/components/ui/scroll-area";
+import { wait } from "@/lab/lib/wait";
+import type { Example } from "@/lab/types";
+
+interface Turn {
+  id: number;
+  request: string;
+  outcome: Outcome | null;
+}
+
+const AgentChat = ({ examples, onNewChat }: { examples: Example[]; onNewChat: () => void }) => {
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const next = useRef(0);
+  const log = useMemo(() => createScrollAreaController(), []);
+  const busy = turns.some((turn) => turn.outcome === null);
+
+  const send = async (example: Example) => {
+    if (busy) {
+      return;
+    }
+    const id = next.current;
+    next.current += 1;
+    setTurns((all) => [...all, { id, request: example.label, outcome: null }]);
+    log.scrollToEnd({ behavior: "smooth" });
+    const [outcome] = await Promise.all([ask(example), wait(650)]);
+    setTurns((all) => all.map((turn) => (turn.id === id ? { ...turn, outcome } : turn)));
+  };
+
+  return (
+    <section
+      data-agent-hidden
+      aria-label="Agent chat"
+      className="flex size-full min-h-0 flex-col bg-background"
+    >
+      <header className="flex h-11 shrink-0 items-center justify-between gap-2 border-b px-4">
+        <h2 className="font-mono text-xs text-muted-foreground">Agent</h2>
+        <Button
+          variant="ghost"
+          className="aria-disabled:opacity-50"
+          aria-disabled={turns.length === 0 || undefined}
+          onClick={() => {
+            if (turns.length === 0) {
+              return;
+            }
+            setTurns([]);
+            onNewChat();
+          }}
+        >
+          New chat
+        </Button>
+      </header>
+      <ScrollArea stickToEnd controller={log} className="min-h-0 flex-1">
+        <ScrollAreaViewport
+          role="log"
+          aria-label="Conversation"
+          aria-live="polite"
+          className="scroll-fade-y"
+        >
+          <ScrollAreaContent className="flex min-h-full flex-col gap-4 p-4">
+            {turns.length === 0 ? (
+              <div className="m-auto flex max-w-xs flex-col items-center gap-2 text-center">
+                <RobotIcon aria-hidden className="size-6 text-muted-foreground" />
+                <p className="text-sm font-medium">Ask the agent to use the component</p>
+                <p className="text-xs text-muted-foreground">
+                  It acts on the component above through ui-sdk, the way an AI agent does. You can
+                  also use the component yourself.
+                </p>
+              </div>
+            ) : (
+              turns.map((turn) => (
+                <div key={turn.id} className="flex flex-col gap-4">
+                  <UserMessage text={turn.request} />
+                  <AgentMessage outcome={turn.outcome} />
+                </div>
+              ))
+            )}
+          </ScrollAreaContent>
+        </ScrollAreaViewport>
+        <ScrollAreaScrollbar orientation="vertical" className="inset-e-3">
+          <ScrollAreaThumb />
+        </ScrollAreaScrollbar>
+      </ScrollArea>
+      <footer className="shrink-0 border-t p-3">
+        <fieldset className="flex min-w-0 flex-wrap gap-2">
+          <legend className="sr-only">Ask the agent</legend>
+          {examples.map((example) => (
+            <Button
+              key={example.label}
+              variant="outline"
+              className="aria-disabled:opacity-50"
+              aria-disabled={busy || undefined}
+              onClick={async () => {
+                await send(example);
+              }}
+            >
+              {example.label}
+            </Button>
+          ))}
+        </fieldset>
+      </footer>
+    </section>
+  );
+};
+
+export { AgentChat };
