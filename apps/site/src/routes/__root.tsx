@@ -2,7 +2,7 @@ import { HeadContent, Scripts, createRootRoute, useRouter } from "@tanstack/reac
 import { prepareAnnouncements } from "@ui-sdk/core";
 import { useEffect } from "react";
 
-import { SiteError, SiteNotFound } from "@/components/site-fallback";
+import { SiteError } from "@/components/site-fallback";
 import { focusTitle } from "@/lib/site/focus-title";
 import { highlightCss } from "@/lib/site/highlight";
 import { platformScript } from "@/lib/site/platform";
@@ -31,7 +31,7 @@ const RootDocument = ({ children }: { children: React.ReactNode }) => {
 };
 
 export const Route = createRootRoute({
-  head: ({ matches }) => ({
+  head: () => ({
     meta: [
       {
         charSet: "utf-8",
@@ -40,9 +40,7 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      ...(matches.length === 1
-        ? [{ title: `Page not found · ${siteName}` }, { name: "robots", content: "noindex" }]
-        : [{ title: siteName }]),
+      { title: siteName },
     ],
     links: [
       {
@@ -55,7 +53,6 @@ export const Route = createRootRoute({
     styles: [{ children: highlightCss }],
   }),
   shellComponent: RootDocument,
-  notFoundComponent: SiteNotFound,
   errorComponent: SiteError,
 });
 
