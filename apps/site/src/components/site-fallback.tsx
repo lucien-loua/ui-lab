@@ -38,20 +38,17 @@ const SiteFallback = (props: React.ComponentProps<typeof Message>) => {
   );
 };
 
-const SiteNotFound = () => {
-  usePageTitle("Page not found");
-  return (
-    <SiteFallback
-      word="404"
-      title="Page not found"
-      description="Check the address, choose a component, or go back to the home page."
-    >
-      <Button variant="outline" render={<Link to="/" />}>
-        Back to home
-      </Button>
-    </SiteFallback>
-  );
-};
+const SiteNotFound = () => (
+  <SiteFallback
+    word="404"
+    title="Page not found"
+    description="Check the address, choose a component, or go back to the home page."
+  >
+    <Button variant="outline" render={<Link to="/" />}>
+      Back to home
+    </Button>
+  </SiteFallback>
+);
 
 const SiteError = () => {
   const router = useRouter();

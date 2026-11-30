@@ -6,6 +6,7 @@ import { SiteError, SiteNotFound } from "@/components/site-fallback";
 import { focusTitle } from "@/lib/site/focus-title";
 import { highlightCss } from "@/lib/site/highlight";
 import { platformScript } from "@/lib/site/platform";
+import { siteName } from "@/lib/site/seo";
 import { themeScript } from "@/lib/site/theme";
 import appCss from "@/styles/global.css?url";
 
@@ -30,7 +31,7 @@ const RootDocument = ({ children }: { children: React.ReactNode }) => {
 };
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       {
         charSet: "utf-8",
@@ -39,9 +40,9 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      {
-        title: "UI Lab",
-      },
+      ...(matches.length === 1
+        ? [{ title: `Page not found · ${siteName}` }, { name: "robots", content: "noindex" }]
+        : [{ title: siteName }]),
     ],
     links: [
       {
