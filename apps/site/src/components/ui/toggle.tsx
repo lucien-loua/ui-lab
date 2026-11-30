@@ -43,7 +43,6 @@ const Toggle = ({
   />
 );
 
-// Left alone, ui-sdk lets an agent empty a group that keeps one pressed: vercel-labs/ui#1553.
 const canBePressed = (
   next: unknown[],
   toggles: HTMLElement[],

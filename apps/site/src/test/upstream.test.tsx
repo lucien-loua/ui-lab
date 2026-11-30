@@ -207,12 +207,6 @@ describe(ToggleGroup, () => {
     await step("Formats", action, action === "toggle" ? "a" : ["a"]);
     expect(attribute(screen.getByRole("button"), "aria-pressed")).toBe("false");
   });
-
-  it.fails("keeps one pressed with deselectable false (vercel-labs/ui#1553)", async () => {
-    const controller = renderGroup({ defaultValue: ["a"], deselectable: false });
-    await step("Formats", "setValue", []);
-    expect(controller.getValue()).toStrictEqual(["a"]);
-  });
 });
 
 describe("text and numbers", () => {
@@ -247,16 +241,6 @@ describe("other components", () => {
     await step("Channels", "setValue", ["a", "a"]);
     expect(changed).toHaveBeenCalledWith(["a"]);
   });
-
-  it.fails.each(["setExpanded", "setChecked"])(
-    "a Tree's %s refuses a name no item has (vercel-labs/ui#1617)",
-    async (action) => {
-      const changed = vi.fn<(values: unknown) => void>();
-      renderSource(changed);
-      await step("Files", action, ["nope"]);
-      expect(changed).not.toHaveBeenCalled();
-    },
-  );
 
   it.fails("a disabled Tooltip stays closed for an agent, as it does for a person", async () => {
     const changed = vi.fn<(open: boolean) => void>();
@@ -395,6 +379,22 @@ describe("other components", () => {
 });
 
 describe("not promised by the docs", () => {
+  it.fails("a ToggleGroup that keeps one pressed refuses an agent's empty list", async () => {
+    const controller = renderGroup({ defaultValue: ["a"], deselectable: false });
+    await step("Formats", "setValue", []);
+    expect(controller.getValue()).toStrictEqual(["a"]);
+  });
+
+  it.fails.each(["setExpanded", "setChecked"])(
+    "a Tree's %s refuses a name no item has (vercel-labs/ui#1617)",
+    async (action) => {
+      const changed = vi.fn<(values: unknown) => void>();
+      renderSource(changed);
+      await step("Files", action, ["nope"]);
+      expect(changed).not.toHaveBeenCalled();
+    },
+  );
+
   it.fails("a read-only PasswordInput lets an agent show it, as it does a person", async () => {
     render(
       <PasswordInput readOnly defaultValue="hunter2">
