@@ -404,10 +404,9 @@ describe("other components", () => {
   });
 
   it.fails.each([
-    ["expand", "a file", " (vercel-labs/ui#1618)", "readme.md"],
-    ["expand", "a list", " (vercel-labs/ui#1618)", ["docs"]],
-    ["setExpanded", "a text", "", "docs"],
-  ] as const)("a Tree's %s refuses %s%s", async (action, _, __, value) => {
+    ["a file", "readme.md"],
+    ["a list", ["docs"]],
+  ] as const)("a Tree's expand refuses %s (vercel-labs/ui#1618)", async (_, value) => {
     const changed = vi.fn<(expanded: unknown) => void>();
     render(
       <Tree
@@ -429,8 +428,15 @@ describe("other components", () => {
         </TreeItem>
       </Tree>,
     );
-    await step("Files", action, value);
+    await step("Files", "expand", value);
     expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("a Tree's setExpanded takes a text as a list of one (vercel-labs/ui#1601)", async () => {
+    const changed = vi.fn<(values: unknown) => void>();
+    renderSource(changed);
+    await step("Files", "setExpanded", "src");
+    expect(changed).toHaveBeenCalledWith(["src"]);
   });
 
   it.fails.each(["setExpanded", "setChecked"])(
@@ -663,7 +669,7 @@ describe("other components", () => {
     await expect(step("Billing", "press")).resolves.toBe(true);
   });
 
-  it.fails("press follows a NavigationMenu's top-level link (vercel-labs/ui#1599)", async () => {
+  it.fails("press follows a NavigationMenu's top-level link (vercel-labs/ui#1467)", async () => {
     const followed = vi.fn<() => void>();
     render(
       <NavigationMenu aria-label="Main">
@@ -726,7 +732,7 @@ describe("other components", () => {
           details.cancel();
         }}
       >
-        <ResizablePanel defaultSize={30} collapsible>
+        <ResizablePanel defaultSize={30} minSize={20} collapsible>
           Files
         </ResizablePanel>
         <ResizableHandle aria-label="Resize files" />
