@@ -8,6 +8,8 @@ import { experiments } from "@/lab/experiments";
 import { focusTitle } from "@/lib/site/focus-title";
 import { Explorer } from "@/lab/elements/explorer";
 
+const leftSide: ["left"] = ["left"];
+
 const LabFallback = ({
   id,
   title,
@@ -21,7 +23,7 @@ const LabFallback = ({
 }) => {
   const navigate = useNavigate();
   return (
-    <SidebarProvider>
+    <SidebarProvider sides={leftSide}>
       <Explorer current={id} />
       <SidebarInset>
         <SidebarHeader data-agent-hidden className="justify-between px-3">

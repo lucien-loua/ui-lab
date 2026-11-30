@@ -1,22 +1,33 @@
+import { useMemo } from "react";
 import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
 import { RunnerProvider } from "@/lab/elements/console/runner/context";
 import { Controls } from "@/lab/elements/console/runner/controls";
 import { Editor } from "@/lab/elements/console/runner/editor";
 import { Output } from "@/lab/elements/console/runner/output";
+import { layoutStorage, readSavedLayout } from "@/lib/site/saved-layout";
 import { useWide } from "@/lib/site/use-wide";
 
 const Runner = () => {
   const wide = useWide();
+  const savedSteps = useMemo(
+    () => readSavedLayout("lab-console", ["console-steps", "console-result"])?.[0],
+    [],
+  );
   return (
     <RunnerProvider>
       <div className="flex h-full flex-col">
         <Resizable
           orientation={wide ? "horizontal" : "vertical"}
           autoSaveId="lab-console"
+          storage={layoutStorage}
           snapPoints={[25, 50, 75]}
           className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
         >
-          <ResizablePanel id="console-steps" defaultSize={45} minSize={wide ? "280px" : 20}>
+          <ResizablePanel
+            id="console-steps"
+            defaultSize={savedSteps ?? 45}
+            minSize={wide ? "280px" : 20}
+          >
             <Editor />
           </ResizablePanel>
           <ResizableHandle aria-label="Resize result" />

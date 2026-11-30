@@ -1,6 +1,7 @@
 import { useShortcut } from "@ui-sdk/react/shortcuts";
 import { createContext, use, useCallback, useEffect, useMemo, useState } from "react";
 import { createResizableController } from "@/components/ui/resizable";
+import { readSavedLayout } from "@/lib/site/saved-layout";
 import { useBridge } from "@/lab/agent/use-bridge";
 import type { Bridge, Entry, Pending, Policy } from "@/lab/agent/use-bridge";
 import type { Experiment, Settings } from "@/lab/types";
@@ -68,7 +69,9 @@ const LabProvider = ({
 }) => {
   const bridge = useBridge();
   const rows = useMemo(() => createResizableController(), []);
-  const [panelOpen, setPanelOpen] = useState(true);
+  const [panelOpen, setPanelOpen] = useState(
+    () => readSavedLayout("lab-rows", ["lab-main", "lab-panel"])?.[1] !== 0,
+  );
   const [preview, setPreview] = useState<number | null>(null);
   const [previewOver, setPreviewOver] = useState(savedWidth);
   if (previewOver !== savedWidth) {

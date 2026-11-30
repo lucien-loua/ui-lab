@@ -20,12 +20,14 @@ import {
   ResizablePanel,
   createResizableController,
 } from "@/components/ui/resizable";
+import { layoutStorage, readSavedLayout, useFirstSize } from "@/lib/site/saved-layout";
 import { useWide } from "@/lib/site/use-wide";
 
 type Side = "left" | "right";
 
 interface SidebarState {
   desktop: boolean;
+  saved: Partial<Record<Side, number>>;
   open: Record<Side, boolean>;
   drawer: Side | null;
   setDrawer: (side: Side | null) => void;
@@ -33,6 +35,22 @@ interface SidebarState {
 }
 
 const panelId = (side: Side) => `sidebar-${side}`;
+
+const columns = "sidebar-columns";
+const bothSides: Side[] = ["left", "right"];
+
+const readSaved = (sides: Side[]): Partial<Record<Side, number>> => {
+  const panels = [
+    ...(sides.includes("left") ? [panelId("left")] : []),
+    "sidebar-inset",
+    ...(sides.includes("right") ? [panelId("right")] : []),
+  ];
+  const layout = readSavedLayout(columns, panels);
+  return {
+    left: layout?.[panels.indexOf(panelId("left"))],
+    right: layout?.[panels.indexOf(panelId("right"))],
+  };
+};
 
 const SidebarContext = createContext<SidebarState | null>(null);
 
@@ -45,12 +63,14 @@ const useSidebar = () => {
 };
 
 const SidebarProvider = ({
+  sides = bothSides,
   className,
   ...props
-}: Omit<React.ComponentProps<typeof Resizable>, "controller">) => {
+}: Omit<React.ComponentProps<typeof Resizable>, "controller"> & { sides?: Side[] }) => {
   const desktop = useWide();
   const controller = useMemo(() => createResizableController(), []);
-  const [open, setOpen] = useState({ left: true, right: true });
+  const saved = useMemo(() => readSaved(sides), [sides]);
+  const [open, setOpen] = useState({ left: saved.left !== 0, right: saved.right !== 0 });
   const [drawer, setDrawer] = useState<Side | null>(null);
 
   const read = useCallback(() => {
@@ -97,15 +117,16 @@ const SidebarProvider = ({
   );
 
   const value = useMemo(
-    () => ({ desktop, open, drawer, setDrawer, toggle }),
-    [desktop, open, drawer, toggle],
+    () => ({ desktop, saved, open, drawer, setDrawer, toggle }),
+    [desktop, saved, open, drawer, toggle],
   );
 
   return (
     <SidebarContext value={value}>
       <Resizable
         controller={controller}
-        autoSaveId="sidebar-columns"
+        autoSaveId={columns}
+        storage={layoutStorage}
         onLayoutCommit={read}
         data-slot="sidebar-provider"
         className={cx("relative h-svh rounded-none border-0 inset-ring-0", className)}
@@ -122,7 +143,8 @@ const Sidebar = ({
   children,
   ...props
 }: Omit<React.ComponentProps<"aside">, "ref"> & { side?: Side; title: string }) => {
-  const { desktop, drawer, setDrawer } = useSidebar();
+  const { desktop, saved, drawer, setDrawer } = useSidebar();
+  const firstSize = useFirstSize(saved[side], side === "left" ? "224px" : "360px");
   if (!desktop) {
     return (
       <Drawer
@@ -151,7 +173,7 @@ const Sidebar = ({
       {side === "right" && handle}
       <ResizablePanel
         id={panelId(side)}
-        defaultSize={side === "left" ? "224px" : "360px"}
+        defaultSize={firstSize}
         minSize={side === "left" ? "176px" : "280px"}
         maxSize={side === "left" ? "400px" : "640px"}
         collapsible
