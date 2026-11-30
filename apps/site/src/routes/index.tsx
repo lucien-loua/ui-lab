@@ -8,6 +8,7 @@ import { ComponentPalette } from "@/components/home/component-palette";
 import { ConnectAgent } from "@/components/home/connect-agent";
 import { DotField } from "@/components/home/hero-dots";
 import { HeroTitle } from "@/components/home/hero-title";
+import { Notes } from "@/components/home/notes";
 import { SiteHeader } from "@/components/home/site-header";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Logo } from "@/components/logo";
@@ -211,33 +212,6 @@ export const Route = createFileRoute("/")({
   },
   component: Home,
 });
-
-// Notes mark code with backticks.
-const Note = ({ text }: { text: string }) =>
-  text.split("`").map((part, index) =>
-    index % 2 ? (
-      <code key={index} dir="ltr" className="font-mono text-xs text-foreground">
-        {part}
-      </code>
-    ) : (
-      part
-    ),
-  );
-
-const Notes = ({ notes }: { notes: string[] }) => (
-  <ul className="flex flex-1 flex-col divide-y min-[1920px]:flex-none min-[1920px]:border-b">
-    {notes.map((note) => (
-      <li
-        key={note}
-        className="flex flex-1 items-center px-6 py-5 text-sm text-muted-foreground lg:px-12"
-      >
-        <p className="max-w-prose">
-          <Note text={note} />
-        </p>
-      </li>
-    ))}
-  </ul>
-);
 
 // The scroll margin keeps a linked title clear of the sticky header.
 const section = "grid scroll-mt-14 border-b lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]";
