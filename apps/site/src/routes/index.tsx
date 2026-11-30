@@ -29,7 +29,7 @@ const homeDescription =
   "See how each ui-sdk component behaves for you and for an AI agent, then add it to your app, by hand or through your coding agent over MCP.";
 
 const Home = () => {
-  const [pickedId, setPickedId] = useState("select");
+  const [pickedId, setPickedId] = useState("color-picker");
   const experiment = experiments.find((item) => item.id === pickedId) ?? experiments[0];
   const header = useHiddenOnScroll();
   const scroller = useRef<HTMLDivElement>(null);
