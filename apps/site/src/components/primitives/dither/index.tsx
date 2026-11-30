@@ -17,7 +17,7 @@ interface Pointer {
   y: number;
 }
 
-const lifetime = 1.4;
+const lifetime = 0.8;
 const idle: Blast = [0.5, 0.5, -1];
 
 const away: Pointer = {
@@ -42,14 +42,11 @@ float fieldBlastTone(vec2 p, float aspect, vec3 blast) {
   if (blast.z < 0.0) {
     return 0.0;
   }
-  float life = clamp(blast.z / 1.4, 0.0, 1.0);
-  float b = fieldSquare(p, vec2(blast.x * aspect, blast.y)) / fieldReach;
-  float radius = (1.0 - pow(1.0 - life, 3.0)) * 5.0;
-  float width = 0.3 + life * 0.5;
-  float ring = fieldStep(1.0 - abs(b - radius) / width, 3.0);
-  float flash = fieldStep(1.0 - b * 2.0, 3.0) * pow(1.0 - life, 3.0);
-  float grain = 0.6 + 0.4 * fbm(p * 14.0 + blast.z);
-  return (ring * pow(1.0 - life, 1.5) * grain + flash) * 0.95;
+  float life = clamp(blast.z / ${lifetime.toFixed(1)}, 0.0, 1.0);
+  float d = length(p - vec2(blast.x * aspect, blast.y)) / fieldReach;
+  float radius = mix(0.35, 1.0, 1.0 - pow(1.0 - life, 4.0));
+  float glow = 1.0 - smoothstep(0.0, radius, d);
+  return glow * pow(1.0 - life, 2.0) * 0.5;
 }
 
 float field(vec2 uv, vec2 res, float t) {
