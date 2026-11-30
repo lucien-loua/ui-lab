@@ -56,8 +56,8 @@ float wordInk(vec2 cell, vec2 res, float t) {
   vec2 origin = floor((res - box * size) * 0.5);
   float band = floor((cell.y - origin.y) / size);
   float beat = floor(t * 0.8);
-  float pulled = step(0.5, hash21(vec2(band + 31.0, beat + 7.0)));
-  float pull = (hash21(vec2(band + 3.0, beat + 19.0)) - 0.5) * 3.0 * size;
+  float pulled = step(0.65, hash21(vec2(band + 31.0, beat + 7.0)));
+  float pull = (hash21(vec2(band + 3.0, beat + 19.0)) - 0.5) * 1.6 * size;
   cell.x += floor(pull * pulled * wordTorn);
   vec2 at = floor((cell - origin) / size);
   if (at.x < 0.0 || at.y < 0.0 || at.x >= box.x || at.y >= box.y) {
