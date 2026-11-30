@@ -81,6 +81,8 @@ const ScrollAreaScrollToEnd = ({
   />
 );
 
+export { createScrollAreaController } from "@ui-sdk/react/scroll-area";
+
 export {
   ScrollArea,
   ScrollAreaViewport,
