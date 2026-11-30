@@ -40,7 +40,6 @@ const SiteFallback = (props: React.ComponentProps<typeof Message>) => {
 const SiteNotFound = () => (
   <SiteFallback
     word="404"
-    otherwise="404"
     title="Page not found"
     description="Check the address, choose a component, or go back to the home page."
   >
@@ -56,8 +55,6 @@ const SiteError = () => {
   return (
     <SiteFallback
       word="error"
-      otherwise="error"
-      torn
       title="Unable to show this page"
       description="Try again, or choose a component."
     >

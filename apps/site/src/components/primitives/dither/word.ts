@@ -1,47 +1,15 @@
 import type { DitherUniforms } from "@/components/primitives/dither/shader";
 
+type Word = "404" | "error";
+
 type Four = readonly [number, number, number, number];
 
-const longest = 12;
-
 const glyphs: Record<string, string> = {
-  "-": "000v000",
   "0": "ehjlphe",
-  "1": "4c4444e",
-  "2": "eh1248v",
-  "3": "v2421he",
   "4": "26aiv22",
-  "5": "vgu11he",
-  "6": "68guhhe",
-  "7": "v124888",
-  "8": "ehhehhe",
-  "9": "ehhf12c",
-  a: "ehhvhhh",
-  b: "uhhuhhu",
-  c: "ehggghe",
-  d: "sihhhis",
   e: "vgguggv",
-  f: "vgguggg",
-  g: "ehgnhhf",
-  h: "hhhvhhh",
-  i: "e44444e",
-  j: "72222ic",
-  k: "hikokih",
-  l: "ggggggv",
-  m: "hrllhhh",
-  n: "hhpljhh",
   o: "ehhhhhe",
-  p: "uhhuggg",
-  q: "ehhhlid",
   r: "uhhukih",
-  s: "fgge11u",
-  t: "v444444",
-  u: "hhhhhhe",
-  v: "hhhhha4",
-  w: "hhhllla",
-  x: "hha4ahh",
-  y: "hhha444",
-  z: "v1248gv",
 };
 
 const rows = (bits: string) =>
@@ -57,19 +25,14 @@ const pair = (letters: string[], at: number): Four => [
   ...pack(letters[at + 1]),
 ];
 
-const canDraw = (word: string) =>
-  word !== "" && word.length <= longest && [...word].every((letter) => letter in glyphs);
-
-const wordUniforms = (word: string): DitherUniforms => {
+const wordUniforms = (word: Word): DitherUniforms => {
   const letters = [...word];
   return {
     word0: pair(letters, 0),
     word1: pair(letters, 2),
     word2: pair(letters, 4),
-    word3: pair(letters, 6),
-    word4: pair(letters, 8),
-    word5: pair(letters, 10),
     wordLength: letters.length,
+    wordTorn: word === "error" ? 1 : 0,
   };
 };
 
@@ -79,14 +42,7 @@ vec2 wordGlyph(float index) {
   if (index < 1.5) return word0.zw;
   if (index < 2.5) return word1.xy;
   if (index < 3.5) return word1.zw;
-  if (index < 4.5) return word2.xy;
-  if (index < 5.5) return word2.zw;
-  if (index < 6.5) return word3.xy;
-  if (index < 7.5) return word3.zw;
-  if (index < 8.5) return word4.xy;
-  if (index < 9.5) return word4.zw;
-  if (index < 10.5) return word5.xy;
-  return word5.zw;
+  return word2.xy;
 }
 
 float wordPixel(vec2 res) {
@@ -129,4 +85,5 @@ float wordEdge(vec2 cell, vec2 res, float t) {
 }
 `;
 
-export { canDraw, wordShader, wordUniforms };
+export { wordShader, wordUniforms };
+export type { Word };

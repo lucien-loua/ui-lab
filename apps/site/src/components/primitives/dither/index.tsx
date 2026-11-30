@@ -3,6 +3,7 @@ import { createParts } from "@ui-sdk/react/primitive";
 import { cn } from "cn";
 import { DitherShader } from "@/components/primitives/dither/shader";
 import { wordShader, wordUniforms } from "@/components/primitives/dither/word";
+import type { Word } from "@/components/primitives/dither/word";
 
 interface DitherFieldOptions {
   reach?: number;
@@ -226,12 +227,10 @@ const DitherField = ({
   className,
   reach,
   word,
-  torn = false,
 }: {
   className?: string;
   reach?: number;
-  word?: string;
-  torn?: boolean;
+  word?: Word;
 }) => (
   <Root
     reach={reach}
@@ -257,7 +256,7 @@ const DitherField = ({
           fieldBlast3: state.blasts[3],
           fieldPower: state.power,
           fieldReach: state.span,
-          ...(word !== undefined && { ...wordUniforms(word), wordTorn: torn ? 1 : 0 }),
+          ...(word !== undefined && wordUniforms(word)),
         }}
       />
     )}

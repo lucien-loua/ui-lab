@@ -44,8 +44,7 @@ const LabNotFound = ({ id }: { id: string }) => {
   return (
     <LabFallback
       id={id}
-      word={id.toLowerCase()}
-      otherwise="404"
+      word="404"
       title={
         <>
           No experiment called “<bdi>{id}</bdi>”
@@ -84,9 +83,7 @@ const LabError = ({ id, changed }: { id: string; changed: boolean }) => {
   return (
     <LabFallback
       id={id}
-      word={id}
-      otherwise="error"
-      torn
+      word="error"
       title={`Unable to show ${name}`}
       description={
         changed
