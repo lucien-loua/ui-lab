@@ -42,7 +42,7 @@ const Home = () => {
   return (
     <div className="relative flex h-dvh flex-col">
       <SiteHeader hidden={header.hidden}>
-        <div className="mx-auto flex h-14 w-full max-w-480 items-center justify-between gap-4 px-3 lg:px-12">
+        <div className="flex h-14 items-center justify-between gap-4 px-3">
           <Logo className="h-5 w-auto" />
           <div className="flex items-center gap-3">
             <ComponentPalette experiment={experiment} onPick={setPickedId} />
