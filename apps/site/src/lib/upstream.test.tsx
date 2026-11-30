@@ -75,8 +75,9 @@ import { createToggleGroupController, Toggle, ToggleGroup } from "@ui-sdk/react/
 import { Waterfall } from "@ui-sdk/react/waterfall";
 import { describe, expect, it, vi } from "vite-plus/test";
 
-// ui-sdk alone, without the lab's wrappers. Each test states what ui-sdk should do and is marked
-// `fails` while it doesn't: when one starts passing, its protection in components/ui can go.
+// ui-sdk alone, without the lab's wrappers. Each test states what the lab expects of ui-sdk and is
+// marked `fails` while it doesn't: when one starts passing, the lab's workaround or note about it
+// can go. Most are defects; those under "not promised by the docs" ask for more than its docs say.
 // jsdom can't judge what is hidden, so only state and callbacks are asserted here.
 const agent = createAgent();
 
@@ -268,14 +269,14 @@ describe(ToggleGroup, () => {
 
 describe("a single choice stays checked", () => {
   const choices = [
-    ["RadioGroup", RadioGroup, Radio, ["b"], "#1547"],
-    ["RadioGroup", RadioGroup, Radio, "", "#1554"],
-    ["SegmentedControl", SegmentedControl, SegmentedControlItem, ["b"], "#1554"],
-    ["SegmentedControl", SegmentedControl, SegmentedControlItem, "", "#1554"],
+    ["RadioGroup", ["b"], "#1547", RadioGroup, Radio],
+    ["RadioGroup", "", "#1554", RadioGroup, Radio],
+    ["SegmentedControl", ["b"], "#1554", SegmentedControl, SegmentedControlItem],
+    ["SegmentedControl", "", "#1554", SegmentedControl, SegmentedControlItem],
   ] as const;
 
-  it.fails.each(choices)("%s refuses %j (%s)", async (...row) => {
-    const [, Component, Option, value] = row;
+  it.fails.each(choices)("%s refuses %j (vercel-labs/ui%s)", async (...row) => {
+    const [, value, , Component, Option] = row;
     const Group = Component as React.FC<
       React.PropsWithChildren<{ "aria-label": string; defaultValue: string }>
     >;
@@ -356,16 +357,6 @@ describe("other components", () => {
     expect(changed).toHaveBeenCalledWith(["a"]);
   });
 
-  it.fails("a read-only PasswordInput lets an agent show it, as it does a person", async () => {
-    render(
-      <PasswordInput readOnly defaultValue="hunter2">
-        <PasswordInputControl aria-label="Password" />
-        <PasswordInputToggle aria-label="Show password" />
-      </PasswordInput>,
-    );
-    await expect(step("Password", "setVisible", true)).resolves.toBe(true);
-  });
-
   it.fails("a single Listbox refuses a list", async () => {
     const changed = vi.fn<(value: unknown) => void>();
     render(
@@ -385,10 +376,10 @@ describe("other components", () => {
   });
 
   it.fails.each([
-    ["a file", "readme.md"],
-    ["a list", ["docs"]],
-    ["a text", "docs"],
-  ] as const)("a Tree refuses to expand %s", async (_, value) => {
+    ["expand", "a file", "readme.md"],
+    ["expand", "a list", ["docs"]],
+    ["setExpanded", "a text", "docs"],
+  ] as const)("a Tree's %s refuses %s", async (action, _, value) => {
     const changed = vi.fn<(expanded: unknown) => void>();
     render(
       <Tree
@@ -410,7 +401,7 @@ describe("other components", () => {
         </TreeItem>
       </Tree>,
     );
-    await step("Files", "expand", value);
+    await step("Files", action, value);
     expect(changed).not.toHaveBeenCalled();
   });
 
@@ -519,44 +510,6 @@ describe("other components", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it.fails("a Command refuses to run what its query hides", async () => {
-    const ran = vi.fn<(value: string) => void>();
-    render(
-      <Command
-        defaultQuery="share"
-        onAction={(value) => {
-          ran(value);
-        }}
-      >
-        <CommandInput aria-label="Commands" />
-        <CommandList>
-          <CommandItem value="share">Share</CommandItem>
-          <CommandItem value="delete">Delete</CommandItem>
-        </CommandList>
-      </Command>,
-    );
-    await step("Commands", "run", "delete");
-    expect(ran).not.toHaveBeenCalled();
-  });
-
-  it.fails("a Command refuses a page it doesn't have", async () => {
-    const changed = vi.fn<(pages: string[]) => void>();
-    render(
-      <Command
-        onPagesChange={(pages) => {
-          changed(pages);
-        }}
-      >
-        <CommandInput aria-label="Commands" />
-        <CommandList>
-          <CommandItem value="share">Share</CommandItem>
-        </CommandList>
-      </Command>,
-    );
-    await step("Commands", "setPages", ["nope"]);
-    expect(changed).not.toHaveBeenCalled();
-  });
-
   it.fails.each([
     ["a text", "theme"],
     ["a number", 3],
@@ -581,45 +534,6 @@ describe("other components", () => {
       expect(changed.mock.calls.flat().every(Array.isArray)).toBe(true);
     },
   );
-
-  it.fails("expect reads a Pagination's page, as the snapshot does", async () => {
-    render(<Pagination aria-label="Results" pageCount={20} defaultPage={5} />);
-    const snapshot = agent.snapshot().find((item) => item.label === "Results");
-    expect(snapshot?.page).toBe(5);
-    await expect(step("Results", "expect", 5)).resolves.toBe(true);
-  });
-
-  it.fails("a Calendar refuses a month past its maximum, as Next does", async () => {
-    const changed = vi.fn<(month: string) => void>();
-    render(
-      <Calendar
-        aria-label="Booking"
-        today="2026-10-16"
-        max="2026-11-20"
-        onMonthChange={(month) => {
-          changed(month);
-        }}
-      />,
-    );
-    await step("Booking", "setMonth", "2027-01");
-    expect(changed).not.toHaveBeenCalled();
-  });
-
-  it.fails("a read-only Calendar lets an agent turn its months, as it does a person", async () => {
-    render(<Calendar aria-label="Booking" today="2026-10-16" readOnly />);
-    await expect(step("Booking", "next")).resolves.toBe(true);
-  });
-
-  it.fails("expect reads a Carousel's page, as the snapshot does", async () => {
-    render(
-      <Carousel aria-label="Featured">
-        <CarouselViewport />
-      </Carousel>,
-    );
-    const snapshot = agent.snapshot().find((item) => item.label === "Featured");
-    expect(snapshot?.page).toBe(1);
-    await expect(step("Featured", "expect", 1)).resolves.toBe(true);
-  });
 
   it.fails("TokenInput refuses a part that is neither text nor a token (vercel-labs/ui#1598)", async () => {
     const changed = vi.fn<() => void>();
@@ -649,16 +563,6 @@ describe("other components", () => {
       </TokenInput>,
     );
     await expect(step("Message", "setValue", "x")).resolves.toBe(false);
-  });
-
-  it.fails("expect on a File Input tells its files apart", async () => {
-    render(<FileInput aria-label="Documents" defaultValue={[new File(["a"], "a.pdf")]} />);
-    await expect(step("Documents", "expect", [{}])).resolves.toBe(false);
-  });
-
-  it.fails("open on a File Input refuses a file it doesn't hold", async () => {
-    render(<FileInput aria-label="Documents" defaultValue={[new File(["a"], "a.pdf")]} />);
-    await expect(step("Documents", "open", "nope.pdf")).resolves.toBe(false);
   });
 
   it.fails("TriggerMenu leaves a read-only field as it is", async () => {
@@ -766,19 +670,6 @@ describe("other components", () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it.fails("Resizable refuses sizes that aren't numbers", async () => {
-    render(
-      <Resizable aria-label="Workspace">
-        <ResizablePanel defaultSize={30} collapsible>
-          Files
-        </ResizablePanel>
-        <ResizableHandle aria-label="Resize files" />
-        <ResizablePanel>Editor</ResizablePanel>
-      </Resizable>,
-    );
-    await expect(step("Workspace", "setLayout", ["wide", "narrow"])).resolves.toBe(false);
-  });
-
   it.fails("a canceled Resizable collapse fails (vercel-labs/ui#1600)", async () => {
     render(
       <Resizable
@@ -797,19 +688,6 @@ describe("other components", () => {
     await expect(step("Workspace", "collapse", 0)).resolves.toBe(false);
   });
 
-  it.fails("expect reads a Resizable's layout, as the snapshot does", async () => {
-    render(
-      <Resizable aria-label="Workspace">
-        <ResizablePanel defaultSize={30} collapsible>
-          Files
-        </ResizablePanel>
-        <ResizableHandle aria-label="Resize files" />
-        <ResizablePanel>Editor</ResizablePanel>
-      </Resizable>,
-    );
-    await expect(step("Workspace", "expect", [30, 70])).resolves.toBe(true);
-  });
-
   it.fails("a disabled HoverCard stays closed for an agent, as it does for a person", async () => {
     const changed = vi.fn<(open: boolean) => void>();
     render(
@@ -825,15 +703,6 @@ describe("other components", () => {
     );
     await step("Claude", "setOpen", true);
     expect(changed).not.toHaveBeenCalled();
-  });
-
-  it.fails("an agent can write in a ToolbarInput", async () => {
-    render(
-      <Toolbar aria-label="Text">
-        <ToolbarInput aria-label="Find" />
-      </Toolbar>,
-    );
-    await expect(step("Find", "setValue", "title")).resolves.toBe(true);
   });
 
   it.fails("an agent can press a ToolbarLink (vercel-labs/ui#1467)", async () => {
@@ -863,12 +732,6 @@ describe("other components", () => {
     await expect(step("Cover", "rotate")).resolves.toBe(false);
   });
 
-  it.fails("an agent reads how long a Waterfall's span lasts", () => {
-    render(<Waterfall aria-label="Trace" items={spans} />);
-    const snapshot = agent.snapshot().find((item) => item.label === "Trace");
-    expect(JSON.stringify(snapshot?.items)).toContain("240");
-  });
-
   it.fails("Waterfall refuses to select a span it doesn't have (vercel-labs/ui#1606)", async () => {
     render(<Waterfall aria-label="Trace" items={spans} />);
     await expect(step("Trace", "setValue", "lint")).resolves.toBe(false);
@@ -890,6 +753,169 @@ describe("other components", () => {
       />,
     );
     await expect(step("Trace", "expand", "build")).resolves.toBe(false);
+  });
+
+  it.fails("an agent tells two buttons apart by the labelled region each sits in (vercel-labs/ui#1603)", () => {
+    render(
+      <>
+        <section aria-label="Draft">
+          <button type="button">Keep</button>
+          <Toggle>Pin</Toggle>
+        </section>
+        <section aria-label="Account">
+          <Toggle>Pin</Toggle>
+        </section>
+      </>,
+    );
+    const pins = agent.snapshot().filter((item) => item.offPage !== true && item.label === "Pin");
+    expect(pins.map((item) => item.section)).toStrictEqual(["Draft", "Account"]);
+  });
+
+  it.fails("Accordion fails a canceled open (vercel-labs/ui#1600)", async () => {
+    renderAccordion((_, details) => {
+      details.cancel();
+    });
+    await expect(step("Account", "open", "a")).resolves.toBe(false);
+  });
+});
+
+describe("not promised by the docs", () => {
+  it.fails("a read-only PasswordInput lets an agent show it, as it does a person", async () => {
+    render(
+      <PasswordInput readOnly defaultValue="hunter2">
+        <PasswordInputControl aria-label="Password" />
+        <PasswordInputToggle aria-label="Show password" />
+      </PasswordInput>,
+    );
+    await expect(step("Password", "setVisible", true)).resolves.toBe(true);
+  });
+
+  it.fails("a Command refuses to run what its query hides", async () => {
+    const ran = vi.fn<(value: string) => void>();
+    render(
+      <Command
+        defaultQuery="share"
+        onAction={(value) => {
+          ran(value);
+        }}
+      >
+        <CommandInput aria-label="Commands" />
+        <CommandList>
+          <CommandItem value="share">Share</CommandItem>
+          <CommandItem value="delete">Delete</CommandItem>
+        </CommandList>
+      </Command>,
+    );
+    await step("Commands", "run", "delete");
+    expect(ran).not.toHaveBeenCalled();
+  });
+
+  it.fails("a Command refuses a page it doesn't have", async () => {
+    const changed = vi.fn<(pages: string[]) => void>();
+    render(
+      <Command
+        onPagesChange={(pages) => {
+          changed(pages);
+        }}
+      >
+        <CommandInput aria-label="Commands" />
+        <CommandList>
+          <CommandItem value="share">Share</CommandItem>
+        </CommandList>
+      </Command>,
+    );
+    await step("Commands", "setPages", ["nope"]);
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("expect reads a Pagination's page, as the snapshot does", async () => {
+    render(<Pagination aria-label="Results" pageCount={20} defaultPage={5} />);
+    const snapshot = agent.snapshot().find((item) => item.label === "Results");
+    expect(snapshot?.page).toBe(5);
+    await expect(step("Results", "expect", 5)).resolves.toBe(true);
+  });
+
+  it.fails("a Calendar refuses a month past its maximum, as Next does", async () => {
+    const changed = vi.fn<(month: string) => void>();
+    render(
+      <Calendar
+        aria-label="Booking"
+        today="2026-10-16"
+        max="2026-11-20"
+        onMonthChange={(month) => {
+          changed(month);
+        }}
+      />,
+    );
+    await step("Booking", "setMonth", "2027-01");
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it.fails("a read-only Calendar lets an agent turn its months, as it does a person", async () => {
+    render(<Calendar aria-label="Booking" today="2026-10-16" readOnly />);
+    await expect(step("Booking", "next")).resolves.toBe(true);
+  });
+
+  it.fails("expect reads a Carousel's page, as the snapshot does", async () => {
+    render(
+      <Carousel aria-label="Featured">
+        <CarouselViewport />
+      </Carousel>,
+    );
+    const snapshot = agent.snapshot().find((item) => item.label === "Featured");
+    expect(snapshot?.page).toBe(1);
+    await expect(step("Featured", "expect", 1)).resolves.toBe(true);
+  });
+
+  it.fails("expect on a File Input tells its files apart", async () => {
+    render(<FileInput aria-label="Documents" defaultValue={[new File(["a"], "a.pdf")]} />);
+    await expect(step("Documents", "expect", [{}])).resolves.toBe(false);
+  });
+
+  it.fails("open on a File Input refuses a file it doesn't hold", async () => {
+    render(<FileInput aria-label="Documents" defaultValue={[new File(["a"], "a.pdf")]} />);
+    await expect(step("Documents", "open", "nope.pdf")).resolves.toBe(false);
+  });
+
+  it.fails("Resizable refuses sizes that aren't numbers", async () => {
+    render(
+      <Resizable aria-label="Workspace">
+        <ResizablePanel defaultSize={30} collapsible>
+          Files
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files" />
+        <ResizablePanel>Editor</ResizablePanel>
+      </Resizable>,
+    );
+    await expect(step("Workspace", "setLayout", ["wide", "narrow"])).resolves.toBe(false);
+  });
+
+  it.fails("expect reads a Resizable's layout, as the snapshot does", async () => {
+    render(
+      <Resizable aria-label="Workspace">
+        <ResizablePanel defaultSize={30} collapsible>
+          Files
+        </ResizablePanel>
+        <ResizableHandle aria-label="Resize files" />
+        <ResizablePanel>Editor</ResizablePanel>
+      </Resizable>,
+    );
+    await expect(step("Workspace", "expect", [30, 70])).resolves.toBe(true);
+  });
+
+  it.fails("an agent can write in a ToolbarInput", async () => {
+    render(
+      <Toolbar aria-label="Text">
+        <ToolbarInput aria-label="Find" />
+      </Toolbar>,
+    );
+    await expect(step("Find", "setValue", "title")).resolves.toBe(true);
+  });
+
+  it.fails("an agent reads how long a Waterfall's span lasts", () => {
+    render(<Waterfall aria-label="Trace" items={spans} />);
+    const snapshot = agent.snapshot().find((item) => item.label === "Trace");
+    expect(JSON.stringify(snapshot?.items)).toContain("240");
   });
 
   it.fails("an agent can reach a ScrollAreaScrollToEnd", () => {
@@ -926,28 +952,5 @@ describe("other components", () => {
       await Promise.resolve();
     });
     expect(JSON.stringify(agent.snapshot())).toContain("error");
-  });
-
-  it.fails("an agent tells two buttons apart by the labelled region each sits in (vercel-labs/ui#1603)", () => {
-    render(
-      <>
-        <section aria-label="Draft">
-          <button type="button">Keep</button>
-          <Toggle>Pin</Toggle>
-        </section>
-        <section aria-label="Account">
-          <Toggle>Pin</Toggle>
-        </section>
-      </>,
-    );
-    const pins = agent.snapshot().filter((item) => item.offPage !== true && item.label === "Pin");
-    expect(pins.map((item) => item.section)).toStrictEqual(["Draft", "Account"]);
-  });
-
-  it.fails("Accordion fails a canceled open (vercel-labs/ui#1600)", async () => {
-    renderAccordion((_, details) => {
-      details.cancel();
-    });
-    await expect(step("Account", "open", "a")).resolves.toBe(false);
   });
 });
