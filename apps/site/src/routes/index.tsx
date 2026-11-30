@@ -40,7 +40,7 @@ const Home = () => {
   return (
     <div className="flex min-h-dvh flex-col">
       <header data-agent-hidden className="sticky top-0 z-10 shrink-0 border-b bg-background">
-        <div className="flex h-14 items-center justify-between gap-4 px-3">
+        <div className="mx-auto flex h-14 w-full max-w-480 items-center justify-between gap-4 px-6 min-[1921px]:border-x lg:ps-12 lg:pe-3">
           <Logo className="h-5 w-auto" />
           <div className="flex items-center gap-3">
             <ComponentPalette
