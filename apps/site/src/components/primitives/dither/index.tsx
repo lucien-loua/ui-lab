@@ -1,6 +1,7 @@
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/react/primitive";
 import { cn } from "cn";
+import { blastLife, blastShader } from "@/components/primitives/dither/blast";
 import { DitherShader } from "@/components/primitives/dither/shader";
 import { wordShader, wordUniforms } from "@/components/primitives/dither/word";
 import type { Word } from "@/components/primitives/dither/word";
@@ -19,7 +20,6 @@ interface Pointer {
   y: number;
 }
 
-const lifetime = 0.8;
 const idle: Blast = [0.5, 0.5, -1];
 
 const away: Pointer = {
@@ -30,7 +30,7 @@ const away: Pointer = {
   y: 0.5,
 };
 
-const helpers = `
+const shared = `
 float fieldSquare(vec2 a, vec2 b) {
   vec2 d = abs(a - b);
   return max(d.x, d.y);
@@ -40,61 +40,60 @@ float fieldStep(float x, float steps) {
   return floor(clamp(x, 0.0, 1.0) * steps + 0.5) / steps;
 }
 
-float fieldBlastTone(vec2 p, float aspect, vec3 blast) {
-  if (blast.z < 0.0) {
-    return 0.0;
-  }
-  float life = clamp(blast.z / ${lifetime.toFixed(1)}, 0.0, 1.0);
-  float d = length(p - vec2(blast.x * aspect, blast.y)) / fieldReach;
-  float radius = mix(0.35, 1.0, 1.0 - pow(1.0 - life, 4.0));
-  float glow = 1.0 - smoothstep(0.0, radius, d);
-  return glow * pow(1.0 - life, 2.0) * 0.5;
-}
-
-`;
-
-const field = `${helpers}
-float field(vec2 uv, vec2 res, float t) {
-  float aspect = res.x / res.y;
-  vec2 block = (floor(floor(uv * res) / 2.0) + 0.5) * 2.0 / res;
-  vec2 p = vec2(block.x * aspect, block.y);
+float fieldWave(vec2 p, float t) {
   float sum = sin(p.x * 9.0 + t * 0.7)
     + sin(p.y * 13.0 - t * 0.5)
     + sin((p.x + p.y) * 5.5 + t * 0.32);
-  float wave = fieldStep(pow((sum + 3.0) / 6.0, 3.0), 6.0);
-  float rise = 1.0 - smoothstep(0.0, 0.75, block.y);
+  return fieldStep(pow((sum + 3.0) / 6.0, 3.0), 6.0);
+}
+
+float fieldNear(vec2 p, float aspect) {
   float d = fieldSquare(p, vec2(fieldPointer.x * aspect, fieldPointer.y)) / fieldReach;
-  float near = fieldStep(pow(clamp(1.0 - d, 0.0, 1.0), 1.5), 4.0) * fieldPower;
+  return fieldStep(pow(clamp(1.0 - d, 0.0, 1.0), 1.5), 4.0) * fieldPower;
+}
+${blastShader}
+vec2 fieldBlock(vec2 uv, vec2 res, float aspect) {
+  return (floor(floor(uv * res) / 2.0) + 0.5) * 2.0 / res * vec2(aspect, 1.0);
+}
+
+vec3 fieldShock(vec2 p, float aspect) {
+  return blastWave(p, aspect, fieldBlast0)
+    + blastWave(p, aspect, fieldBlast1)
+    + blastWave(p, aspect, fieldBlast2)
+    + blastWave(p, aspect, fieldBlast3);
+}
+`;
+
+const field = `${shared}
+float field(vec2 uv, vec2 res, float t) {
+  float aspect = res.x / res.y;
+  vec2 here = fieldBlock(uv, res, aspect);
+  vec3 shock = fieldShock(here, aspect);
+  vec2 source = floor((uv - shock.xy / vec2(aspect, 1.0)) * res);
+  vec2 block = (floor(source / 2.0) + 0.5) * 2.0 / res;
+  float wave = fieldWave(vec2(block.x * aspect, block.y), t);
+  float rise = 1.0 - smoothstep(0.0, 0.75, block.y);
+  float near = fieldNear(here, aspect);
   float tone = (0.05 + wave * 0.45) * rise + near * (0.2 + wave * 0.4);
-  tone += fieldBlastTone(p, aspect, fieldBlast0)
-    + fieldBlastTone(p, aspect, fieldBlast1)
-    + fieldBlastTone(p, aspect, fieldBlast2)
-    + fieldBlastTone(p, aspect, fieldBlast3);
-  return clamp(tone, 0.0, 1.0);
+  return clamp(tone + shock.z * 0.5, 0.0, 1.0);
 }
 `;
 
-const wordField = `${helpers}${wordShader}
+const wordField = `${shared}${wordShader}
 float field(vec2 uv, vec2 res, float t) {
   float aspect = res.x / res.y;
-  vec2 cell = floor(uv * res);
-  vec2 block = (floor(cell / 2.0) + 0.5) * 2.0 / res;
-  vec2 p = vec2(block.x * aspect, block.y);
-  float sum = sin(p.x * 9.0 + t * 0.7)
-    + sin(p.y * 13.0 - t * 0.5)
-    + sin((p.x + p.y) * 5.5 + t * 0.32);
-  float wave = fieldStep(pow((sum + 3.0) / 6.0, 3.0), 6.0);
+  vec2 here = fieldBlock(uv, res, aspect);
+  vec3 shock = fieldShock(here, aspect);
+  vec2 source = floor((uv - shock.xy / vec2(aspect, 1.0)) * res);
+  vec2 block = (floor(source / 2.0) + 0.5) * 2.0 / res;
+  float wave = fieldWave(vec2(block.x * aspect, block.y), t);
   float rise = 1.0 - smoothstep(0.0, 0.75, block.y);
-  float d = fieldSquare(p, vec2(fieldPointer.x * aspect, fieldPointer.y)) / fieldReach;
-  float near = fieldStep(pow(clamp(1.0 - d, 0.0, 1.0), 1.5), 4.0) * fieldPower;
+  float near = fieldNear(here, aspect);
   float ground = (0.03 + wave * 0.28) * rise + near * 0.22;
   float full = wordPixel(res) < 3.0 ? 1.0 : 0.62 + wave * 0.5;
-  ground *= 1.0 - wordEdge(cell, res, t);
-  float tone = mix(ground, full - near * 0.5, wordInk(cell, res, t));
-  tone += fieldBlastTone(p, aspect, fieldBlast0)
-    + fieldBlastTone(p, aspect, fieldBlast1)
-    + fieldBlastTone(p, aspect, fieldBlast2)
-    + fieldBlastTone(p, aspect, fieldBlast3);
+  ground += shock.z * 0.4;
+  ground *= 1.0 - wordEdge(source, res, t);
+  float tone = mix(ground, full - near * 0.5 - shock.z * 0.4, wordInk(source, res, t));
   return clamp(tone, 0.0, 1.0);
 }
 `;
@@ -123,7 +122,7 @@ const follow = (
 
   const blastAt = (index: number, now: number): Blast => {
     const age = starts[index] < 0 ? -1 : (now - starts[index]) / 1000;
-    if (age > lifetime) {
+    if (age > blastLife) {
       starts[index] = -1;
       return idle;
     }
@@ -244,6 +243,7 @@ const DitherField = ({
       <DitherShader
         className="absolute inset-0"
         cell={5}
+        fps={60}
         field={word === undefined ? field : wordField}
         matrix="bayer4"
         palette={palette}
