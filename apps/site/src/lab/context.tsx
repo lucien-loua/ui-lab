@@ -4,7 +4,7 @@ import { createResizableController } from "@/components/ui/resizable";
 import { useBridge } from "@/lab/agent/use-bridge";
 import type { Bridge, Entry, Pending, Policy } from "@/lab/agent/use-bridge";
 import type { Experiment, Settings } from "@/lab/types";
-import { outsideTypeahead } from "@/lib/outside-typeahead";
+import { outsideTypeahead } from "@/lib/site/outside-typeahead";
 
 interface Setup {
   settings: Settings;
@@ -25,10 +25,10 @@ type LabActions = Pick<
   "act" | "query" | "log" | "refresh" | "setPolicy" | "clearJournal"
 > & {
   setSetup: (setup: Setup) => void;
+  previewWidth: (width: number) => void;
   resetSetup: () => void;
   togglePanel: () => void;
   closePanel: () => void;
-  // The panel group calls it once a resize ends, to keep `panelOpen` true to the layout.
   syncPanel: () => void;
 };
 
@@ -37,7 +37,6 @@ interface LabMeta {
   rows: ReturnType<typeof createResizableController>;
 }
 
-// What the parts of the lab rely on. Only the provider knows where any of it lives.
 interface LabValue {
   state: LabState;
   actions: LabActions;
@@ -59,7 +58,7 @@ const useLab = () => {
 const LabProvider = ({
   experiment,
   settings,
-  width,
+  width: savedWidth,
   onSetupChange,
   children,
 }: Setup & {
@@ -70,6 +69,13 @@ const LabProvider = ({
   const bridge = useBridge();
   const rows = useMemo(() => createResizableController(), []);
   const [panelOpen, setPanelOpen] = useState(true);
+  const [preview, setPreview] = useState<number | null>(null);
+  const [previewOver, setPreviewOver] = useState(savedWidth);
+  if (previewOver !== savedWidth) {
+    setPreviewOver(savedWidth);
+    setPreview(null);
+  }
+  const width = preview ?? savedWidth;
 
   const syncPanel = useCallback(() => {
     setPanelOpen(!rows.isCollapsed(panel));
@@ -88,7 +94,6 @@ const LabProvider = ({
     onSetupChange({ settings: {}, width: null });
   }, [onSetupChange]);
 
-  // A saved layout is restored without a change event.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       setPanelOpen(!rows.isCollapsed(panel));
@@ -97,7 +102,6 @@ const LabProvider = ({
       cancelAnimationFrame(frame);
     };
   }, [rows]);
-  // Bound here: the parts that offer these actions can be closed.
   useShortcut("shift+r", resetSetup, { description: "Reset settings", when: outsideTypeahead });
   useShortcut("mod+j", togglePanel, { description: "Toggle panel" });
 
@@ -115,6 +119,7 @@ const LabProvider = ({
         setPolicy,
         clearJournal,
         setSetup: onSetupChange,
+        previewWidth: setPreview,
         resetSetup,
         togglePanel,
         closePanel,
@@ -138,6 +143,7 @@ const LabProvider = ({
       setPolicy,
       clearJournal,
       onSetupChange,
+      setPreview,
       resetSetup,
       togglePanel,
       closePanel,

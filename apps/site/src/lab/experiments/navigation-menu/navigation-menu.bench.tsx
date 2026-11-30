@@ -8,7 +8,7 @@ import {
   NavigationMenuTrigger,
   NavigationMenuViewport,
 } from "@/components/ui/navigation-menu";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const sections = [
@@ -33,7 +33,6 @@ const sections = [
 const NavigationMenuBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [open, setOpen] = useState<string | null>(null);
   const [page, setPage] = useState({ label: "Home", href: "" });
-  // The bench stays on the lab: a link only says which page it would load.
   const visit = (link: { label: string; href: string }) => ({
     href: link.href,
     current: page.href === link.href,

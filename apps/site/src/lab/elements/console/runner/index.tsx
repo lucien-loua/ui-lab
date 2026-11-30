@@ -1,0 +1,37 @@
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
+import { RunnerProvider } from "@/lab/elements/console/runner/context";
+import { Controls } from "@/lab/elements/console/runner/controls";
+import { Editor } from "@/lab/elements/console/runner/editor";
+import { Output } from "@/lab/elements/console/runner/output";
+import { useWide } from "@/lib/site/use-wide";
+
+const Runner = () => {
+  const wide = useWide();
+  return (
+    <RunnerProvider>
+      <div className="flex h-full flex-col">
+        <Resizable
+          orientation={wide ? "horizontal" : "vertical"}
+          autoSaveId="lab-console"
+          snapPoints={[25, 50, 75]}
+          className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
+        >
+          <ResizablePanel id="console-steps" defaultSize={45} minSize={wide ? "280px" : 20}>
+            <Editor />
+          </ResizablePanel>
+          <ResizableHandle aria-label="Resize result" />
+          <ResizablePanel
+            id="console-result"
+            minSize={wide ? "340px" : 20}
+            className="overflow-hidden"
+          >
+            <Output />
+          </ResizablePanel>
+        </Resizable>
+        <Controls />
+      </div>
+    </RunnerProvider>
+  );
+};
+
+export { Runner };

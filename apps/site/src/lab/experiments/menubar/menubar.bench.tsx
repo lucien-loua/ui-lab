@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import { Menubar } from "@/components/ui/menubar";
 import {
   Menu,

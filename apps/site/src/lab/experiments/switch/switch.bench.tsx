@@ -1,17 +1,15 @@
 import { announce } from "@ui-sdk/core";
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Switch, SwitchThumb } from "@/components/ui/switch";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 const saveDelay = 300;
 const slowDelay = 2000;
 
-const cannotCancel = () => {
-  // The app refuses a save by throwing, so there is nothing to cancel.
-};
+const cannotCancel = () => {};
 
 const Setting = ({
   label,

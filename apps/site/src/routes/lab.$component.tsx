@@ -1,9 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { experiments } from "@/lab/experiments";
 import { LabProvider } from "@/lab/context";
-import { LabLayout } from "@/lab/layout";
-import { readWidth } from "@/lab/inspector/width";
-import { seo } from "@/lib/seo";
+import { LabShell } from "@/lab/elements/shell";
+import { readWidth } from "@/lab/lib/width";
+import { seo } from "@/lib/site/seo";
 
 const Experiment = () => {
   const { component } = Route.useParams();
@@ -32,7 +32,7 @@ const Experiment = () => {
         });
       }}
     >
-      <LabLayout />
+      <LabShell />
     </LabProvider>
   );
 };

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { pagination } from "@/lab/experiments/pagination";
 import { PaginationBench } from "@/lab/experiments/pagination/pagination.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

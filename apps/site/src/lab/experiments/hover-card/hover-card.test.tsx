@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { hoverCard } from "@/lab/experiments/hover-card";
 import { HoverCardBench } from "@/lab/experiments/hover-card/hover-card.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

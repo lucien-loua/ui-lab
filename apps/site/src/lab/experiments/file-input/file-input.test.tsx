@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { fileInput } from "@/lab/experiments/file-input";
 import { draft, FileInputBench } from "@/lab/experiments/file-input/file-input.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

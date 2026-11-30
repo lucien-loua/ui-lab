@@ -11,7 +11,7 @@ import {
   CarouselPrevious,
   CarouselViewport,
 } from "@/components/ui/carousel";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const slides = ["Lamp", "Chair", "Desk", "Shelf", "Rug"];

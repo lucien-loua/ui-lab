@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { toastExperiment } from "@/lab/experiments/toast";
 import { ToastBench } from "@/lab/experiments/toast/toast.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

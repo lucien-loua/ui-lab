@@ -1,7 +1,7 @@
 import { DotsThreeIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import {
   Menu,
   MenuCheckboxItem,
@@ -16,7 +16,7 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from "@/components/ui/menu";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 const saveDelay = 600;
 
@@ -26,7 +26,6 @@ const MenuBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [sort, setSort] = useState("name");
 
   return (
-    // A sheet covers the window from its own viewport, which the lab's panels would paint over.
     <div className="flex w-72 flex-col items-start gap-6 **:data-[slot=menu-viewport]:z-50">
       <Menu
         onOpenChange={(_, details) => {

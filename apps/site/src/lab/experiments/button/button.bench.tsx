@@ -1,15 +1,13 @@
 import { UploadSimpleIcon } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import type { BenchProps } from "@/lab/types";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
-const cannotCancel = () => {
-  // The app refuses a click by returning early, so there is nothing to cancel.
-};
+const cannotCancel = () => {};
 
 const publishDelay = 1200;
 

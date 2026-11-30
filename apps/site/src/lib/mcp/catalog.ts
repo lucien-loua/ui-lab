@@ -1,11 +1,10 @@
 import manifest from "../../../package.json";
 import { experiments } from "@/lab/experiments";
-import { guards } from "@/lab/guards";
+import { guards } from "@/lab/lib/guards";
 import type { Control, Experiment } from "@/lab/types";
 
-// The real files, inlined at build time: a Worker has no file system to read them from.
 const modules = import.meta.glob<string>(
-  ["/src/components/**/*.tsx", "/src/lib/*.ts", "/src/styles/*.css"],
+  ["/src/components/ui/*.tsx", "/src/lib/*.ts", "/src/styles/*.css"],
   { query: "?raw", import: "default", eager: true },
 );
 
@@ -17,16 +16,9 @@ interface Component {
   docs?: string;
   experiment?: Experiment;
   settings: Control[];
-  // Files it is used with but doesn't import.
   uses: string[];
 }
 
-// The lab's own pieces, built from other components. ui-sdk has no component of that name, so
-// the lab doesn't offer them.
-const internal = new Set(["sidebar"]);
-
-// A date picker's popup is built from the calendar's parts, which the app imports from the calendar,
-// and its field is an input group.
 const usedWith: Record<string, string[]> = {
   "date-picker": ["src/components/ui/calendar.tsx", "src/components/ui/input.tsx"],
 };
@@ -35,7 +27,6 @@ const rtl = { key: "rtl", label: 'dir="rtl"', description: "Reads right to left.
 
 const components: Component[] = [...sources.keys()]
   .flatMap((path) => /^src\/components\/ui\/(?<id>.+)\.tsx$/u.exec(path)?.groups?.id ?? [])
-  .filter((id) => !internal.has(id))
   .toSorted()
   .map((id) => {
     const experiment = experiments.find((candidate) => candidate.id === id);
@@ -73,7 +64,6 @@ const collect = (entries: string[], extraPackages: string[] = []) => {
   const paths = new Set(entries);
   const packages = new Set(extraPackages);
   const files: { path: string; code: string }[] = [];
-  // A Set's iteration also visits what is added during it.
   for (const path of paths) {
     const code = sources.get(path);
     if (code === undefined) {

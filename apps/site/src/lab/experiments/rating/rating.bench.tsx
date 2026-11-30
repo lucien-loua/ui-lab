@@ -2,7 +2,7 @@ import { StarIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Rating, RatingItem } from "@/components/ui/rating";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const RatingBench = ({ settings, confirm, onChange }: BenchProps) => {

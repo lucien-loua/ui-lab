@@ -2,7 +2,7 @@ import { registerTools } from "@ui-sdk/react/agent";
 import type { AgentAction, AgentComponent, AgentStep } from "@ui-sdk/react/agent";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getAgent, setAllow } from "@/lab/agent/bridge";
-import type { Query } from "@/lab/console/runs";
+import type { Query } from "@/lab/types";
 
 type Policy = "allow" | "ask" | "refuse";
 
@@ -17,7 +17,6 @@ interface Change {
   reason: string;
 }
 
-// A component's change, or a message about what the agent was allowed or failed to do.
 interface Entry {
   id: number;
   time: string;
@@ -33,9 +32,7 @@ interface Pending {
 
 const show = (value: unknown) => JSON.stringify(value) ?? "undefined";
 
-const unchanged = () => {
-  // A browser has WebMCP or it doesn't: nothing to follow.
-};
+const unchanged = () => {};
 const subscribeNothing = () => unchanged;
 const hasModelContext = () => "modelContext" in document;
 const unknownOnServer = () => null;
@@ -53,8 +50,6 @@ const refresh = () => {
   }
 };
 
-// The snapshot follows the bench: its components change with the settings, the width or what an
-// agent does, and the agent's registry catches up a moment after the bench renders.
 const subscribeSnapshot = (onChange: () => void) => {
   snapshotListeners.add(onChange);
   const bench = document.querySelector('main[aria-label="Bench"]');
@@ -112,7 +107,6 @@ const useBridge = () => {
         log("lab", `Refused ${name}`);
         return false;
       }
-      // A marked step needs a person even when the policy allows everything else.
       if (policy === "allow" && (step.confirm === undefined || step.confirm === "")) {
         return true;
       }
@@ -136,7 +130,6 @@ const useBridge = () => {
 
   useEffect(() => {
     const agent = getAgent();
-    // The bridge's own allow already asks the person, so WebMCP doesn't ask twice.
     const unregister = registerTools(agent, { allow: () => true });
     const unsubscribe = agent.subscribe((change) => {
       add(change.source, {
@@ -148,7 +141,6 @@ const useBridge = () => {
           reason: change.reason,
         },
       });
-      // The listener runs before the component has rendered the change.
       setTimeout(refresh, 0);
     });
     return () => {

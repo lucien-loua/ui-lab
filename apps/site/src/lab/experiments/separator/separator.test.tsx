@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { separator } from "@/lab/experiments/separator";
 import { SeparatorBench } from "@/lab/experiments/separator/separator.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
@@ -39,7 +39,6 @@ const bench = async (settings: Settings = {}) => {
   await settle();
 };
 
-// The bridge keeps listing what an earlier test left, marked as off the page.
 const listed = () => agent.snapshot().filter((item) => item.offPage !== true);
 const deleted = () => screen.getByRole<HTMLInputElement>("textbox", { name: "Deleted" }).value;
 const done = { ok: true };

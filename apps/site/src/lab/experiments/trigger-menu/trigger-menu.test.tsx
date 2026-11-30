@@ -5,7 +5,7 @@ import { TriggerMenu, TriggerMenuInput } from "@/components/ui/trigger-menu";
 import { triggerMenu } from "@/lab/experiments/trigger-menu";
 import { TriggerMenuBench } from "@/lab/experiments/trigger-menu/trigger-menu.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

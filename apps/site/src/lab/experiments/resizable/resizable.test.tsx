@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import { resizable } from "@/lab/experiments/resizable";
 import { ResizableBench } from "@/lab/experiments/resizable/resizable.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
@@ -50,7 +50,6 @@ const done = { ok: true };
 const nothing = { ok: true, steps: [expect.objectContaining({ result: false })] };
 
 describe("Resizable, as an agent sees it", () => {
-  // jsdom lays nothing out, and a size in pixels needs one: two panels share 384 px.
   beforeEach(() => {
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
       DOMRect.fromRect({ width: 192, height: 79 }),

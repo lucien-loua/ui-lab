@@ -10,7 +10,7 @@ import {
   FileInputList,
   FileInputTrigger,
 } from "@/components/ui/file-input";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const draft = () => [

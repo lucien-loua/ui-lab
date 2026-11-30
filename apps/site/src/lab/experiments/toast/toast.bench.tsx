@@ -1,7 +1,7 @@
 import { createToaster } from "@ui-sdk/react/toast";
 import { useEffect, useMemo, useState } from "react";
 import type { BenchProps } from "@/lab/types";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import { Button } from "@/components/ui/button";
 import {
   Toast,
@@ -10,9 +10,8 @@ import {
   ToastRegion,
   ToastTitle,
 } from "@/components/ui/toast";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
-// The region is fixed to the window. The lab confines it to the bench, so its panels stay visible.
 const benchEdges =
   "data-[side=bottom]:bottom-[var(--bench-bottom,0px)] data-[side=top]:top-[var(--bench-top,0px)] data-[align=center]:left-[calc((var(--bench-left,0px)+100vw-var(--bench-right,0px))/2)] data-[align=end]:right-[var(--bench-right,0px)] rtl:data-[align=end]:right-auto rtl:data-[align=end]:left-[var(--bench-left,0px)]";
 

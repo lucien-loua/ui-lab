@@ -1,6 +1,6 @@
 import { ScrollArea, ScrollAreaViewport } from "@/components/ui/scroll-area";
 import { cx } from "@/lib/cx";
-import { highlighter } from "@/lib/highlight";
+import { highlighter } from "@/lib/site/highlight";
 
 type Language = "json" | "tsx";
 

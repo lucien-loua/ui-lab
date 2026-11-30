@@ -1,8 +1,8 @@
 import { cn } from "cn";
 import { useState } from "react";
 import type { BenchProps, Settings } from "@/lab/types";
-import { labChrome } from "@/lab/chrome";
-import { Result } from "@/lab/result";
+import { labControls } from "@/lab/lib/stays-usable";
+import { Result } from "@/lab/experiments/result";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -21,20 +21,12 @@ import { Input } from "@/components/ui/input";
 import { NumberInput, NumberInputControl, NumberInputGroup } from "@/components/ui/number-input";
 import { cx } from "@/lib/cx";
 
-// The first point is a length that holds the whole form: as a fraction, a short window left the
-// lifted footer over the field.
 const firstPoint = "19rem" as const;
 const snapPoints = [firstPoint, 1];
-// A snap point can't be larger than the sheet, so the sheet nearly fills the height.
-// Below its largest point the sheet's bottom is off screen, so the footer rises by the
-// hidden part. --drawer-progress doesn't inherit: the sheet turns it into --footer-lift.
 const snapSize =
   "h-[calc(var(--bench-height,100dvh)-3rem)] data-[side=bottom]:max-h-none [--footer-lift:calc((var(--drawer-progress)-1)*(var(--bench-height,100dvh)-3rem))]";
-// The lab confines the drawer to the bench, so its console and panels stay visible.
 const backdropEdges =
   "top-[var(--bench-top,0px)] right-[var(--bench-right,0px)] bottom-[var(--bench-bottom,0px)] left-[var(--bench-left,0px)]";
-// The viewport sets its inset and overflow inline, so only important classes win. Clipped, a sheet
-// that slides in or rests below the bench edge no longer covers the lab's panels.
 const viewportEdges =
   "**:data-[slot=drawer-viewport]:top-[var(--bench-top,0px)]! **:data-[slot=drawer-viewport]:right-[var(--bench-right,0px)]! **:data-[slot=drawer-viewport]:bottom-[calc(var(--bench-bottom,0px)+var(--keyboard-inset,0px))]! **:data-[slot=drawer-viewport]:left-[var(--bench-left,0px)]! **:data-[slot=drawer-viewport]:overflow-hidden!";
 const liftedFooter = "translate-y-(--footer-lift)";
@@ -70,7 +62,7 @@ const DrawerBench = ({ settings, confirm, onChange }: BenchProps) => {
         <Drawer
           {...props}
           open={open}
-          persistentElements={labChrome}
+          persistentElements={labControls}
           onOpenChange={(next, details) => {
             if (!onChange(details)) {
               return;
@@ -84,7 +76,6 @@ const DrawerBench = ({ settings, confirm, onChange }: BenchProps) => {
           }}
         >
           <DrawerTrigger data-agent-confirm={confirm}>Filters</DrawerTrigger>
-          {/* The drawer covers the window: let presses reach the lab's panels under it. */}
           <DrawerBackdrop className={cx("pointer-events-none", backdropEdges)} />
           <DrawerContent className={props.snapPoints ? snapSize : undefined}>
             {props.snapPoints && <DrawerHandle aria-label="Resize filters" />}

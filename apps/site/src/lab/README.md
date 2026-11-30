@@ -4,15 +4,19 @@ One experiment per ui-sdk component, at `/lab/<id>`.
 
 ## Folders
 
-| Folder         | Holds                                             |
-| -------------- | ------------------------------------------------- |
-| `agent/`       | The bridge, its permissions and what it reports   |
-| `console/`     | `act()` and `query()`, their examples and history |
-| `inspector/`   | The right sidebar: settings, snapshot and code    |
-| `panel/`       | The bottom panel and its journal                  |
-| `experiments/` | One folder per component                          |
+| Folder                | Holds                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| `elements/`           | The shell, which assembles the zones, and the header                                           |
+| `elements/bench/`     | The component under test, and the agent's question over it                                     |
+| `elements/console/`   | The bottom panel: `act()` and `query()` with their history, and the journal                    |
+| `elements/explorer/`  | The left sidebar: the experiments                                                              |
+| `elements/inspector/` | The right sidebar: settings, snapshot and code                                                 |
+| `lib/`                | `wait`, the settings every experiment has, the width's limits, what stays usable under a modal |
+| `agent/`              | The bridge, its permissions and what it reports                                                |
+| `experiments/`        | One folder per component                                                                       |
 
-The page itself is `layout.tsx`, with the left sidebar, header and bench beside it.
+In `console/` and `inspector/`, each view has a folder with an `index.tsx`, its parts sit beside it, and
+`shared/` holds what several views of that module use. The runner's own state is in `console/runner/context.tsx`.
 
 `context.tsx` holds the lab's state. `LabProvider` is the only place that knows where it
 comes from (the URL, the bridge); every part reads `state`, `actions` and `meta` with
@@ -25,7 +29,7 @@ comes from (the URL, the bridge); every part reads `state`, `actions` and `meta`
      its change callback.
    - `<id>.code.ts`: a function of the settings that returns the component as an app would
      write it.
-   - `index.tsx`: the `Experiment` (see `types.ts`), with its `controls`, which arrive as
+   - `index.tsx`: the `Experiment` (see `types/`), with its `controls`, which arrive as
      `settings` and each take a one-line `description`, and its `examples` for the console
      menu: a `description`, with `steps` for `act()` or `query` for `query()`. Its `notes`
      state what its tests verify, and `browserNotes` what you checked by hand in a browser
@@ -58,10 +62,11 @@ Run from `apps/site`:
 
 `mod` is ⌘ on Apple platforms and Ctrl elsewhere. A key without `mod` does nothing while someone
 types in a field, or in an open list or menu, where a letter picks an option
-(`lib/outside-typeahead.ts`).
+(`lib/site/outside-typeahead.ts`).
 
 | Keys        | Does                      |
 | ----------- | ------------------------- |
+| `mod+k`     | Opens the command palette |
 | `mod+b`     | Toggles the left sidebar  |
 | `o`         | Toggles the right sidebar |
 | `mod+j`     | Toggles the bottom panel  |
@@ -70,4 +75,4 @@ types in a field, or in an open list or menu, where a letter picks an option
 | `shift+r`   | Turns every switch off    |
 
 Every action button shows its tooltip, with its keys when it has some: wrap it in `Hint`
-(`components/layout/hint.tsx`) and bind the keys with `useShortcut`.
+(`components/hint.tsx`) and bind the keys with `useShortcut`.

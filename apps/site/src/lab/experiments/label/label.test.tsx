@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { label } from "@/lab/experiments/label";
 import { LabelBench } from "@/lab/experiments/label/label.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
@@ -46,7 +46,6 @@ const bench = async (settings: Settings = {}) => {
   await settle();
 };
 
-// The bridge keeps listing what an earlier test left, marked as off the page.
 const listed = () => agent.snapshot().filter((item) => item.offPage !== true);
 const names = () => listed().map((item) => item.label);
 const done = { ok: true };
@@ -92,7 +91,6 @@ describe("Label, as an agent sees it", () => {
 
   it("takes a hint written in the label into the name", async () => {
     await bench({ hintInside: true });
-    // jsdom glues the two spans together, where Chrome keeps a space: only the hint is checked.
     expect(names().join(",")).toContain("we never share it");
   });
 

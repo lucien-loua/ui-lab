@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { autocomplete } from "@/lab/experiments/autocomplete";
 import { AutocompleteBench } from "@/lab/experiments/autocomplete/autocomplete.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

@@ -9,4 +9,4 @@ description: Propose a ui-sdk issue found in the lab. Use when a component does 
 2. Follow the ui-sdk skill's report steps: a minimal reproduction in an isolated folder, a search for duplicates (`gh issue list`, `gh search issues`), then the text.
 3. Show the person you work for the whole text and wait for an explicit yes. Then `gh issue create`.
 4. Anything that lets an agent get around a disabled or protected control is a security matter, not a public issue: say so and stop.
-5. In the lab, put the issue link beside the workaround in the wrapper, and a `test.fails` in `apps/site/src/lib/upstream.test.tsx` that starts to pass when the library fixes it.
+5. In the lab, put the issue link beside the workaround in the wrapper, and a `test.fails` in `apps/site/src/test/upstream.test.tsx` that starts to pass when the library fixes it.

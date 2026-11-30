@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const initial = [35, 65];
@@ -26,7 +26,6 @@ const ResizableBench = ({ settings, confirm, onChange }: BenchProps) => {
         >
           <ResizablePanel
             id="files"
-            // In pixels, so the button is never cut: its width side by side, its height stacked.
             minSize={settings.vertical ? "56px" : "112px"}
             maxSize={50}
             collapsible

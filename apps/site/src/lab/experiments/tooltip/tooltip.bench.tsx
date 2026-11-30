@@ -1,6 +1,6 @@
 import { BookmarkSimpleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@/components/ui/tooltip";
 import type { BenchProps } from "@/lab/types";
 

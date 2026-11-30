@@ -8,12 +8,11 @@ import {
   ScrollAreaThumb,
   ScrollAreaViewport,
 } from "@/components/ui/scroll-area";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const notes = Array.from({ length: 20 }, (_, index) => `Release ${20 - index}: fixes and polish.`);
 
-// Watched rather than read off scroll events, which a restored or too short area never sends.
 const watchEnd = (end: Element, reached: () => void) => {
   if (typeof IntersectionObserver === "undefined") {
     return () => null;

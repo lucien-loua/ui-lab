@@ -1,6 +1,6 @@
 import { FileIcon, FolderIcon, FolderOpenIcon } from "@phosphor-icons/react";
 import { useState } from "react";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import {
   Tree,
   TreeGroup,

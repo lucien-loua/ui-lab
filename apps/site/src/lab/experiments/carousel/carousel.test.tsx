@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { carousel } from "@/lab/experiments/carousel";
 import { CarouselBench } from "@/lab/experiments/carousel/carousel.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
@@ -24,7 +24,6 @@ const step = (action: string, value?: unknown) => ({
   args: value === undefined ? [] : [value],
 });
 
-// jsdom lays nothing out, so a carousel has one page here: paging is checked in Chrome.
 const bench = async (settings: Settings = {}, source: string[] = []) => {
   render(
     <CarouselBench

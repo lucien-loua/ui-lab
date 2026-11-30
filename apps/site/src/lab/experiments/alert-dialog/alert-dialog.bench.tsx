@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
-import { labChrome } from "@/lab/chrome";
-import { Result } from "@/lab/result";
+import { labControls } from "@/lab/lib/stays-usable";
+import { Result } from "@/lab/experiments/result";
 import {
   AlertDialog,
   AlertDialogBackdrop,
@@ -14,7 +14,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 const AlertDialogBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [open, setOpen] = useState(false);
@@ -26,7 +26,7 @@ const AlertDialogBench = ({ settings, confirm, onChange }: BenchProps) => {
         <AlertDialog
           open={open}
           dismissible={!settings.locked}
-          persistentElements={labChrome}
+          persistentElements={labControls}
           pendingAnnouncement="Deleting project"
           onOpenChange={(next, details) => {
             if (!onChange(details)) {

@@ -3,7 +3,7 @@ import type { BenchProps } from "@/lab/types";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 
 const Errors = ({ settings }: Pick<BenchProps, "settings">) => {
   if (settings.invalid) {

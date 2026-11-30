@@ -13,11 +13,21 @@ Vite+ (`vp`) and Bun workspaces. Use `bun` and `vp`, never `npm`, `npx` or `pnpm
 ```
 apps/site/src/
 ├── routes/            # index.tsx (home), lab.$component.tsx (/lab/<id>), mcp.ts
-├── components/ui/     # the components the lab delivers, copied by the MCP server
-├── components/home/   # command palette, "Connect an agent"
-├── lab/               # the lab: one experiment per component (read lab/README.md)
-└── lib/               # mcp/ (read its README), trigger-guard.ts, use-merged-ref.ts, cx.ts, upstream.test.tsx
+├── components/
+│   ├── ui/            # the components the lab delivers, copied by the MCP server: flat, their name is their id
+│   ├── primitives/    # the site's own ui-sdk primitives (`definePrimitive`): dot field, text rotator
+│   ├── home/          # the home page: its header and sections
+│   ├── code/          # what shows code: block, editor, copy
+│   └── *.tsx          # generic, for the whole site: command palette, sidebar, logo, theme toggle, hint
+├── lab/               # the lab, a module built on components/: elements/, agent/, lib/ and experiments/ (read lab/README.md)
+├── lib/
+│   ├── *.ts           # the helpers components/ui imports, copied with them by the MCP server: flat
+│   ├── site/          # what only the site uses: theme, SEO, highlighting, keyboard and width hooks
+│   └── mcp/           # the MCP server (read its README)
+└── test/              # the tests that don't belong to one experiment, like upstream.test.tsx
 ```
+
+Components are grouped by what they do, two levels deep at most. In `components/`, no `shared`, `common` or `misc` folder: a generic component sits at the root of `components/`. Keep the site's own components out of `components/ui`. No test in `components/`: they are in `test/`.
 
 ## Commands
 
@@ -60,7 +70,7 @@ What the lint enforces, and how the code is written. Write it this way the first
 
 **Async**
 
-- `await` in an `async` function, with `try/catch` around the one call that can fail. No `.then(a, b)`, no floating promise, no `new Promise`: use `Promise.withResolvers()` (see `lib/wait.ts`).
+- `await` in an `async` function, with `try/catch` around the one call that can fail. No `.then(a, b)`, no floating promise, no `new Promise`: use `Promise.withResolvers()` (see `lab/lib/wait.ts`).
 - An event handler that runs a promise is `async () => { await run(); }`.
 
 **Code style**
@@ -87,7 +97,7 @@ What the lint enforces, and how the code is written. Write it this way the first
 5. Never wrap agent calls in React's `act()` to probe a menu: it blocks rendering.
 6. Protect defects in the wrapper: cancel an agent's change by filtering on `details.source === "agent"`, not on the reason `imperative`. Put the issue link next to the workaround.
 7. `notes` are what the jsdom tests verify. `browserNotes` are what was verified by hand in a browser. Write nothing that was not measured or seen.
-8. An `Example` has a `settings` field: the example must work on its own. Anything the agent must verify goes in a named field (`lab/result.tsx`). `BenchProps.confirm` is `data-agent-confirm` on the one control the agent changes.
+8. An `Example` has a `settings` field: the example must work on its own. Anything the agent must verify goes in a named field (`lab/experiments/result.tsx`). `BenchProps.confirm` is `data-agent-confirm` on the one control the agent changes.
 
 ## Style
 
@@ -99,7 +109,7 @@ What the lint enforces, and how the code is written. Write it this way the first
 - Default sizes everywhere; neighbours share one height.
 - A new behaviour goes inside the existing component as an optional prop, never in a separate component. Say what the ui-sdk docs offer first.
 - A component name is searched by whole words: avoid overlapping labels.
-- No comment unless it records a browser quirk or a trade-off. Keep `components/ui` free of tests.
+- No comment in the code. The one exception is the issue link beside a workaround. Keep `components/ui` free of tests.
 
 ## Verify in the browser
 

@@ -1,8 +1,8 @@
 import { XIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { BenchProps, Settings } from "@/lab/types";
-import { labChrome } from "@/lab/chrome";
-import { Result } from "@/lab/result";
+import { labControls } from "@/lab/lib/stays-usable";
+import { Result } from "@/lab/experiments/result";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -31,7 +31,6 @@ const DialogBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [draft, setDraft] = useState(name);
   const modal = getModal(settings);
   return (
-    // A sheet covers the window from its own viewport, which the lab's panels would paint over.
     <div className="flex w-72 flex-col gap-6 **:data-[slot=dialog-viewport]:z-50">
       <Field>
         <FieldLabel>Team</FieldLabel>
@@ -43,7 +42,7 @@ const DialogBench = ({ settings, confirm, onChange }: BenchProps) => {
           open={open}
           modal={modal}
           dismissible={!settings.locked}
-          persistentElements={labChrome}
+          persistentElements={labControls}
           onOpenChange={(next, details) => {
             if (!onChange(details)) {
               return;
@@ -57,7 +56,6 @@ const DialogBench = ({ settings, confirm, onChange }: BenchProps) => {
           }}
         >
           <DialogTrigger data-agent-confirm={confirm}>Edit profile</DialogTrigger>
-          {/* The lab and the home page position the frame around a bench, to keep it there. */}
           {modal === true && <DialogBackdrop className="absolute" />}
           <DialogContent inline className="absolute">
             <DialogHeader className="pe-8">

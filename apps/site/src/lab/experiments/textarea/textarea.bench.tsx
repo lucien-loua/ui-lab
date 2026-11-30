@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";

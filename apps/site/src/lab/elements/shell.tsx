@@ -1,0 +1,47 @@
+import { SidebarInset, SidebarProvider } from "@/components/sidebar";
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
+import { useLab } from "@/lab/context";
+import { BenchView } from "@/lab/elements/bench";
+import { Console } from "@/lab/elements/console";
+import { Explorer } from "@/lab/elements/explorer";
+import { LabHeader } from "@/lab/elements/header";
+import { Inspector } from "@/lab/elements/inspector";
+
+const LabShell = () => {
+  const { actions, meta } = useLab();
+  return (
+    <SidebarProvider>
+      <Explorer />
+      <SidebarInset>
+        <LabHeader />
+        <Resizable
+          orientation="vertical"
+          controller={meta.rows}
+          autoSaveId="lab-rows"
+          snapPoints={[25, 50, 75]}
+          onLayoutCommit={() => {
+            actions.syncPanel();
+          }}
+          className="min-h-0 flex-1 rounded-none border-0 inset-ring-0"
+        >
+          <ResizablePanel id="lab-main" minSize="160px">
+            <BenchView />
+          </ResizablePanel>
+          <ResizableHandle aria-label="Resize panel" data-agent-hidden />
+          <ResizablePanel
+            id="lab-panel"
+            defaultSize="320px"
+            minSize="120px"
+            collapsible
+            className="overflow-hidden"
+          >
+            <Console />
+          </ResizablePanel>
+        </Resizable>
+      </SidebarInset>
+      <Inspector />
+    </SidebarProvider>
+  );
+};
+
+export { LabShell };

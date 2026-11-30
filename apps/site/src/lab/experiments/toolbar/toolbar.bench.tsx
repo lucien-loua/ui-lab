@@ -8,7 +8,7 @@ import {
   ToolbarLink,
   ToolbarSeparator,
 } from "@/components/ui/toolbar";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const ToolbarBench = ({ settings, confirm, onChange }: BenchProps) => {
@@ -16,7 +16,6 @@ const ToolbarBench = ({ settings, confirm, onChange }: BenchProps) => {
   const report = (action: string) => {
     setLast(action);
   };
-  // A press can't be canceled; a change of value can.
   const change = (action: string, details: Parameters<BenchProps["onChange"]>[0]) => {
     if (onChange(details)) {
       setLast(action);
@@ -76,7 +75,6 @@ const ToolbarBench = ({ settings, confirm, onChange }: BenchProps) => {
         />
         <ToolbarLink
           href="#help"
-          // The bench stays on the lab: the link only says it was followed.
           onClick={(event) => {
             event.preventDefault();
             report("Help");

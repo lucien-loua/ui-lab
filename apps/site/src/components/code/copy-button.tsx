@@ -1,4 +1,4 @@
-import { Hint } from "@/components/layout/hint";
+import { Hint } from "@/components/hint";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { announce } from "@ui-sdk/core";
 import { useEffect, useState } from "react";
@@ -24,7 +24,6 @@ const CopyButton = ({
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
-    // A failure stays: it says what to do instead.
     const timer =
       state === "copied"
         ? setTimeout(() => {

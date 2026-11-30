@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const HoverCardBench = ({ settings, confirm, onChange }: BenchProps) => {
@@ -25,7 +25,6 @@ const HoverCardBench = ({ settings, confirm, onChange }: BenchProps) => {
             href="#claude"
             className="font-medium"
             data-agent-confirm={confirm}
-            // The bench stays on the lab: the link only says which page it would load.
             onClick={(event) => {
               event.preventDefault();
               setPage("Profile");

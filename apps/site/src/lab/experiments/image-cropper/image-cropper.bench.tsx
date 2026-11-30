@@ -12,7 +12,7 @@ import {
   ImageCropperZoom,
 } from "@/components/ui/image-cropper";
 import { photo } from "@/lab/experiments/image-cropper/photo";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const corners = ["nw", "ne", "se", "sw"] as const;

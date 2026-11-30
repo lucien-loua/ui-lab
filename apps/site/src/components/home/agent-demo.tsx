@@ -3,8 +3,7 @@ import { useEffect, useState } from "react";
 import { CodeBlock } from "@/components/code/code-block";
 import { Button } from "@/components/ui/button";
 import { getAgent, setAllow } from "@/lab/agent/bridge";
-import type { Example } from "@/lab/console/runs";
-import type { Experiment } from "@/lab/types";
+import type { Example, Experiment } from "@/lab/types";
 
 interface Outcome {
   call: string;
@@ -13,7 +12,6 @@ interface Outcome {
   result: unknown;
 }
 
-// A few calls that show an agent succeeding, being refused and reading.
 const picks = (examples: Example[]) => [
   ...examples.filter((example) => "steps" in example).slice(0, 3),
   ...examples.filter((example) => "query" in example).slice(0, 1),
@@ -46,7 +44,6 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
   const { Bench } = experiment;
 
   useEffect(() => {
-    // Only the buttons below call the agent here, so the person has already agreed.
     setAllow(() => true);
     return () => {
       setAllow(() => false);
@@ -56,7 +53,6 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
   return (
     <div className="flex min-h-0 min-w-0 flex-col">
       <div className="relative flex min-h-64 flex-1 flex-col overflow-auto lg:min-h-52 lg:flex-2 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] p-3 sm:p-4">
-        {/* m-auto centres the component and still lets a large one scroll. */}
         <div className="m-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
           <Bench settings={{}} onChange={() => true} />
         </div>

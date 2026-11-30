@@ -1,7 +1,7 @@
 import { BellIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { BenchProps } from "@/lab/types";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -20,7 +20,6 @@ const PopoverBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [draft, setDraft] = useState("");
 
   return (
-    // A sheet covers the window from its own viewport, which the lab's panels would paint over.
     <div className="flex w-72 flex-col items-start gap-6 **:data-[slot=popover-viewport]:z-50">
       <Popover
         open={open}

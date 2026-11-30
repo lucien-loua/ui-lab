@@ -1,16 +1,8 @@
-import { createParts } from "@ui-sdk/react/primitive";
 import { cn } from "cn";
-import { textRotator } from "@/components/home/text-rotator";
-
-const { Root: TextRotator, Item: TextRotatorItem } = createParts(textRotator, {
-  root: "div",
-  item: "span",
-});
+import { TextRotator, TextRotatorItem } from "@/components/primitives/text-rotator";
 
 const phrases = ["Try it for yourself.", "Watch an agent use it.", "Make it yours."];
 
-// The arriving words follow each other 30 ms apart, once the leaving phrase has had its 150 ms
-// to disappear: sooner, the two overlap.
 const arrivals = [
   "group-data-[phase=active]/phrase:delay-150",
   "group-data-[phase=active]/phrase:delay-180",
@@ -22,12 +14,9 @@ const arrivals = [
 const type =
   "font-heading text-5xl leading-[1.08] font-medium tracking-[-0.045em] text-balance min-[1920px]:text-[4rem]";
 
-// Screen readers get the whole title once, and so does anyone who asked for less motion. There
-// is no pause button by choice: hovering or touching the phrases holds them.
 const HeroTitle = () => (
   <>
     <h1 className={`${type} sr-only motion-reduce:not-sr-only`}>{phrases.join(" ")}</h1>
-    {/* The phrases share one cell, so it is as tall as the longest and nothing below moves. */}
     <TextRotator aria-hidden count={phrases.length} className={`${type} grid motion-reduce:hidden`}>
       {phrases.map((phrase, index) => (
         <TextRotatorItem key={phrase} index={index} className="group/phrase [grid-area:1/1]">

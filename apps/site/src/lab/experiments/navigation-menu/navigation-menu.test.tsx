@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { navigationMenu } from "@/lab/experiments/navigation-menu";
 import { NavigationMenuBench } from "@/lab/experiments/navigation-menu/navigation-menu.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

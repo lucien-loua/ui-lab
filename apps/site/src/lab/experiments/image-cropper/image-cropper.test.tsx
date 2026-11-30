@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import { imageCropper } from "@/lab/experiments/image-cropper";
 import { ImageCropperBench } from "@/lab/experiments/image-cropper/image-cropper.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];
@@ -55,7 +55,6 @@ const nothing = { ok: true, steps: [expect.objectContaining({ result: false })] 
 const start = "512 × 336 at 64, 42";
 
 describe("Image Cropper, as an agent sees it", () => {
-  // jsdom loads no image: the drawing's size is given to it.
   beforeEach(() => {
     vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get").mockReturnValue(640);
     vi.spyOn(HTMLImageElement.prototype, "naturalHeight", "get").mockReturnValue(420);

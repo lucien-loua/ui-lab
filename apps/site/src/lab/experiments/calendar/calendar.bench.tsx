@@ -10,7 +10,7 @@ import {
   CalendarWeekdays,
   CalendarWeeks,
 } from "@/components/ui/calendar";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const today = "2026-10-16";

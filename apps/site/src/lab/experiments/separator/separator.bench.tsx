@@ -2,15 +2,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "cn";
-import { Result } from "@/lab/result";
+import { Result } from "@/lab/experiments/result";
 import type { BenchProps } from "@/lab/types";
 
 const SeparatorBench = ({ settings, confirm }: BenchProps) => {
   const [deleted, setDeleted] = useState("Nothing");
   const group = (name: string) => (
-    // The line says nothing to an agent: the group's name tells two `Delete` buttons apart, and a
-    // `<fieldset>` or a labelled `<section>` doesn't.
-    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
     <div
       {...(settings.unnamed ? {} : { role: "group", "aria-label": name })}
       className="flex flex-col items-start gap-2"

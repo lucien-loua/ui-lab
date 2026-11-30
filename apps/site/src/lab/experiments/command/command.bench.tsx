@@ -9,8 +9,8 @@ import {
   CommandList,
   CommandPage,
 } from "@/components/ui/command";
-import { Result } from "@/lab/result";
-import { wait } from "@/lib/wait";
+import { Result } from "@/lab/experiments/result";
+import { wait } from "@/lab/lib/wait";
 import type { BenchProps } from "@/lab/types";
 import { createCommandController } from "@ui-sdk/react/command";
 

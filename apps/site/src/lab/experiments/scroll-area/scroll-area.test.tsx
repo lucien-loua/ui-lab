@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { scrollArea } from "@/lab/experiments/scroll-area";
 import { ScrollAreaBench } from "@/lab/experiments/scroll-area/scroll-area.bench";
 import type { Settings } from "@/lab/types";
-import { wait } from "@/lib/wait";
+import { wait } from "@/lab/lib/wait";
 
 let approve = false;
 const asked: (string | undefined)[] = [];

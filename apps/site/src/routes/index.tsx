@@ -4,18 +4,18 @@ import { cn } from "cn";
 import { useState } from "react";
 
 import { AgentDemo } from "@/components/home/agent-demo";
-import { ComponentPalette } from "@/components/home/component-palette";
+import { ComponentPalette } from "@/components/component-palette";
 import { ConnectAgent } from "@/components/home/connect-agent";
-import { DotField } from "@/components/home/hero-dots";
+import { DotField } from "@/components/primitives/dot-field";
 import { HeroTitle } from "@/components/home/hero-title";
 import { Notes } from "@/components/home/notes";
-import { SiteHeader } from "@/components/home/site-header";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { SiteHeader } from "@/components/home/header";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { experiments } from "@/lab/experiments";
 import { getMcpOverview } from "@/lib/mcp/overview";
-import { getOrigin, seo, siteName } from "@/lib/seo";
+import { getOrigin, seo, siteName } from "@/lib/site/seo";
 
 const homeTitle = "UI Lab · An open-source playground for ui-sdk";
 const homeDescription =
@@ -36,14 +36,11 @@ const Home = () => {
           </div>
         </div>
       </SiteHeader>
-      {/* Past 1920 px the columns stop widening, between two rules. */}
       <main className="mx-auto w-full max-w-480 min-[1921px]:border-x">
-        {/* One screen tall on wide viewports, down to a height where the demo still works. */}
         <div
           className={`${section} lg:h-[calc(100dvh-3.5rem)] lg:max-h-225 lg:min-h-144 lg:grid-rows-1`}
         >
           <div data-agent-hidden className={`${intro} gap-8 lg:pt-12`}>
-            {/* The title and what it announces read as one block. */}
             <div className="flex flex-col gap-4">
               <HeroTitle />
               <p className={`${lead} text-lg min-[1920px]:text-xl`}>
@@ -100,7 +97,6 @@ const Home = () => {
               Open {experiment.name} in the lab
             </Button>
           </div>
-          {/* Side by side once there is room for two lines of reading. */}
           <div
             className={cn(
               "flex flex-col divide-y",
@@ -213,9 +209,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// The scroll margin keeps a linked title clear of the sticky header.
 const section = "grid scroll-mt-14 border-b lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]";
-// The rule sits under the cell while the columns are stacked, and beside it once they aren't.
 const intro = "flex flex-col gap-4 border-b px-6 py-12 lg:border-e lg:border-b-0 lg:px-12 lg:py-16";
 const title =
   "font-heading text-3xl leading-[1.15] font-medium tracking-[-0.03em] text-balance xl:text-4xl";
