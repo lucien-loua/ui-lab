@@ -8,8 +8,6 @@ import {
   ScrollAreaThumb,
   ScrollAreaViewport,
 } from "@/components/ui/scroll-area";
-import { isPolicy } from "@/lab/agent/use-bridge";
-import type { Policy } from "@/lab/agent/use-bridge";
 import { useLab } from "@/lab/context";
 import { ChoiceRow } from "@/lab/elements/inspector/settings/choice-row";
 import { Section } from "@/lab/elements/inspector/settings/section";
@@ -17,6 +15,8 @@ import { SwitchRow } from "@/lab/elements/inspector/settings/switch-row";
 import { WidthRow } from "@/lab/elements/inspector/settings/width-row";
 import { PaneHeader } from "@/lab/elements/inspector/shared/pane-header";
 import { guards } from "@/lab/lib/guards";
+import { isPolicy } from "@/lab/lib/search";
+import type { Policy } from "@/lab/lib/search";
 import type { Control } from "@/lab/types";
 
 const policies: { value: Policy; label: string }[] = [
@@ -34,7 +34,7 @@ const Settings = () => {
   const environment = Number(settings.rtl ?? false) + Number(width !== null);
   const active = count([...controls, ...guards]) + environment;
   const set = (key: string, on: boolean) => {
-    actions.setSetup({ settings: { ...settings, [key]: on }, width });
+    actions.setSettings({ [key]: on });
     if (on && controls.some((control) => control.key === key && control.needsHeight === true)) {
       actions.closePanel();
     }
@@ -93,7 +93,7 @@ const Settings = () => {
                 <WidthRow
                   width={width}
                   onWidthChange={(next) => {
-                    actions.setSetup({ settings, width: next });
+                    actions.setWidth(next);
                   }}
                   onWidthPreview={(next) => {
                     actions.previewWidth(next);
@@ -107,7 +107,7 @@ const Settings = () => {
                   options={policies}
                   onValueChange={(value) => {
                     if (isPolicy(value)) {
-                      actions.setPolicy(value);
+                      actions.setView({ policy: value });
                     }
                   }}
                 />

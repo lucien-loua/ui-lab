@@ -1,4 +1,4 @@
-import type { Mode } from "@/lab/elements/console/shared/runs";
+import type { Mode } from "@/lab/lib/search";
 import type { Example } from "@/lab/types";
 
 const format = (example: Example) =>

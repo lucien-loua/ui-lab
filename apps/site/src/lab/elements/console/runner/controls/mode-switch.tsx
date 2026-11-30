@@ -4,7 +4,7 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
 import { useRunner } from "@/lab/elements/console/runner/context";
-import { isMode } from "@/lab/elements/console/shared/runs";
+import { isMode } from "@/lab/lib/search";
 
 const ModeSwitch = () => {
   const { state, actions } = useRunner();

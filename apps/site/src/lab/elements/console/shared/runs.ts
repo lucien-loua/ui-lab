@@ -1,9 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { z } from "zod";
-
-type Mode = "act" | "query";
-
-const isMode = (value: unknown): value is Mode => value === "act" || value === "query";
+import type { Mode } from "@/lab/lib/search";
 
 interface Run {
   id: string;
@@ -103,5 +100,5 @@ const useRuns = (experiment: string) => {
   };
 };
 
-export { isMode, useRuns };
-export type { Mode, Run };
+export { useRuns };
+export type { Run };

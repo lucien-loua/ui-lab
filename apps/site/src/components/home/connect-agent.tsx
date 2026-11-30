@@ -12,6 +12,8 @@ import {
   ScrollAreaViewport,
 } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+import { isClient } from "@/lib/site/home-search";
+import type { ClientId } from "@/lib/site/home-search";
 
 const PromptIcon = ({ className }: { className?: string }) => (
   <SparkleIcon aria-hidden weight="fill" className={className} />
@@ -21,7 +23,7 @@ const json = (value: unknown) =>
   JSON.stringify(value, null, 2).replaceAll(/\[\s+(?<item>"[^"]*")\s+\]/gu, "[$<item>]");
 
 interface Client {
-  id: string;
+  id: ClientId;
   name: string;
   Icon: React.ComponentType<{ className?: string }>;
   step?: string;
@@ -87,11 +89,24 @@ const clients = (url: string): Client[] => [
   },
 ];
 
-const ConnectAgent = ({ url }: { url: string }) => {
+const ConnectAgent = ({
+  url,
+  client: current,
+  onClientChange,
+}: {
+  url: string;
+  client: ClientId;
+  onClientChange: (client: ClientId) => void;
+}) => {
   const list = clients(url);
   return (
     <Tabs
-      defaultValue={list[0].id}
+      value={current}
+      onValueChange={(value) => {
+        if (isClient(value)) {
+          onClientChange(value);
+        }
+      }}
       className="relative min-h-0 min-w-0 gap-0 border border-transparent after:pointer-events-none after:absolute after:-inset-px after:inset-ring after:inset-ring-border"
     >
       <TabsList

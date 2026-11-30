@@ -1,37 +1,38 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  notFound,
+  retainSearchParams,
+  stripSearchParams,
+} from "@tanstack/react-router";
+import { useCallback } from "react";
 import { experiments } from "@/lab/experiments";
 import { LabProvider } from "@/lab/context";
 import { LabError, LabNotFound } from "@/lab/elements/fallback";
 import { LabShell } from "@/lab/elements/shell";
-import { readWidth } from "@/lab/lib/width";
+import { defaultView, readSearch } from "@/lab/lib/search";
+import type { LabSearch } from "@/lab/lib/search";
 import { seo } from "@/lib/site/seo";
 
 const Experiment = () => {
   const { component } = Route.useParams();
-  const { on, width } = Route.useSearch();
+  const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const experiment = experiments.find((item) => item.id === component);
+  const onSearchChange = useCallback(
+    (change: (current: LabSearch) => LabSearch) => {
+      void navigate({ search: change, replace: true, resetScroll: false });
+    },
+    [navigate],
+  );
   if (!experiment) {
     return null;
   }
-  const settings = Object.fromEntries((on?.split(",") ?? []).map((key) => [key, true]));
   return (
     <LabProvider
       key={experiment.id}
       experiment={experiment}
-      settings={settings}
-      width={width ?? null}
-      onSetupChange={({ settings: next, width: nextWidth }) => {
-        const enabled = Object.keys(next).filter((key) => next[key]);
-        void navigate({
-          search: {
-            ...(enabled.length > 0 && { on: enabled.join(",") }),
-            ...(nextWidth !== null && { width: nextWidth }),
-          },
-          replace: true,
-          resetScroll: false,
-        });
-      }}
+      search={search}
+      onSearchChange={onSearchChange}
     >
       <LabShell />
     </LabProvider>
@@ -50,10 +51,12 @@ const Failed = () => {
 };
 
 export const Route = createFileRoute("/lab/$component")({
-  validateSearch: (search: Record<string, unknown>): { on?: string; width?: number } => {
-    const on = typeof search.on === "string" && search.on ? search.on : undefined;
-    const width = readWidth(search.width) ?? undefined;
-    return { ...(on !== undefined && { on }), ...(width !== undefined && { width }) };
+  validateSearch: readSearch,
+  search: {
+    middlewares: [
+      stripSearchParams(defaultView),
+      retainSearchParams(["tab", "panel", "mode", "policy"]),
+    ],
   },
   loader: ({ params }) => {
     if (!experiments.some((item) => item.id === params.component)) {

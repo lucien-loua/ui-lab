@@ -1,6 +1,6 @@
 import type { AgentStep } from "@ui-sdk/react/agent";
 import { z } from "zod";
-import type { Mode } from "@/lab/elements/console/shared/runs";
+import type { Mode } from "@/lab/lib/search";
 import type { Query } from "@/lab/types";
 
 type Request = { kind: "act"; steps: AgentStep[] } | { kind: "query"; query: Query };

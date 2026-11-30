@@ -3,29 +3,26 @@ import { createContext, use, useCallback, useEffect, useMemo, useState } from "r
 import { createResizableController } from "@/components/ui/resizable";
 import { readSavedLayout } from "@/lib/site/saved-layout";
 import { useBridge } from "@/lab/agent/use-bridge";
-import type { Bridge, Entry, Pending, Policy } from "@/lab/agent/use-bridge";
+import type { Bridge, Entry } from "@/lab/agent/use-bridge";
+import { changeSettings, readSettings, readView, resetSetup } from "@/lab/lib/search";
+import type { LabSearch, View } from "@/lab/lib/search";
 import type { Experiment, Settings } from "@/lab/types";
 import { outsideTypeahead } from "@/lib/site/outside-typeahead";
 
-interface Setup {
+type LabState = View & {
   settings: Settings;
   width: number | null;
-}
-
-type LabState = Setup & {
-  policy: Policy;
-  pending: Pending | null;
+  pending: Bridge["pending"];
   snapshot: Bridge["snapshot"];
   journal: Entry[];
   webmcp: boolean | null;
   panelOpen: boolean;
 };
 
-type LabActions = Pick<
-  Bridge,
-  "act" | "query" | "log" | "refresh" | "setPolicy" | "clearJournal"
-> & {
-  setSetup: (setup: Setup) => void;
+type LabActions = Pick<Bridge, "act" | "query" | "log" | "refresh" | "clearJournal"> & {
+  setView: (changes: Partial<View>) => void;
+  setSettings: (changes: Settings) => void;
+  setWidth: (width: number | null) => void;
   previewWidth: (width: number) => void;
   resetSetup: () => void;
   togglePanel: () => void;
@@ -58,16 +55,20 @@ const useLab = () => {
 
 const LabProvider = ({
   experiment,
-  settings,
-  width: savedWidth,
-  onSetupChange,
+  search,
+  onSearchChange,
   children,
-}: Setup & {
+}: {
   experiment: Experiment;
-  onSetupChange: (setup: Setup) => void;
+  search: LabSearch;
+  onSearchChange: (change: (current: LabSearch) => LabSearch) => void;
   children: React.ReactNode;
 }) => {
-  const bridge = useBridge();
+  const { tab, panel: panelTab, mode, policy } = readView(search);
+  const { on } = search;
+  const settings = useMemo(() => readSettings(on), [on]);
+  const savedWidth = search.width ?? null;
+  const bridge = useBridge(policy);
   const rows = useMemo(() => createResizableController(), []);
   const [panelOpen, setPanelOpen] = useState(
     () => readSavedLayout("lab-rows", ["lab-main", "lab-panel"])?.[1] !== 0,
@@ -93,9 +94,27 @@ const LabProvider = ({
   const closePanel = useCallback(() => {
     rows.collapse(panel);
   }, [rows]);
-  const resetSetup = useCallback(() => {
-    onSetupChange({ settings: {}, width: null });
-  }, [onSetupChange]);
+  const setView = useCallback(
+    (changes: Partial<View>) => {
+      onSearchChange((current) => ({ ...current, ...changes }));
+    },
+    [onSearchChange],
+  );
+  const setSettings = useCallback(
+    (changes: Settings) => {
+      onSearchChange((current) => changeSettings(current, changes));
+    },
+    [onSearchChange],
+  );
+  const setWidth = useCallback(
+    (next: number | null) => {
+      onSearchChange((current) => ({ ...current, width: next ?? undefined }));
+    },
+    [onSearchChange],
+  );
+  const reset = useCallback(() => {
+    onSearchChange(resetSetup);
+  }, [onSearchChange]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -105,25 +124,38 @@ const LabProvider = ({
       cancelAnimationFrame(frame);
     };
   }, [rows]);
-  useShortcut("shift+r", resetSetup, { description: "Reset settings", when: outsideTypeahead });
+  useShortcut("shift+r", reset, { description: "Reset settings", when: outsideTypeahead });
   useShortcut("mod+j", togglePanel, { description: "Toggle panel" });
 
-  const { snapshot, journal, policy, pending, webmcp } = bridge;
-  const { act, query, log, refresh, setPolicy, clearJournal } = bridge;
+  const { snapshot, journal, pending, webmcp } = bridge;
+  const { act, query, log, refresh, clearJournal } = bridge;
 
   const value = useMemo<LabValue>(
     () => ({
-      state: { settings, width, snapshot, journal, policy, pending, webmcp, panelOpen },
+      state: {
+        settings,
+        width,
+        tab,
+        panel: panelTab,
+        mode,
+        policy,
+        snapshot,
+        journal,
+        pending,
+        webmcp,
+        panelOpen,
+      },
       actions: {
         act,
         query,
         log,
         refresh,
-        setPolicy,
         clearJournal,
-        setSetup: onSetupChange,
+        setView,
+        setSettings,
+        setWidth,
         previewWidth: setPreview,
-        resetSetup,
+        resetSetup: reset,
         togglePanel,
         closePanel,
         syncPanel,
@@ -133,9 +165,12 @@ const LabProvider = ({
     [
       settings,
       width,
+      tab,
+      panelTab,
+      mode,
+      policy,
       snapshot,
       journal,
-      policy,
       pending,
       webmcp,
       panelOpen,
@@ -143,11 +178,12 @@ const LabProvider = ({
       query,
       log,
       refresh,
-      setPolicy,
       clearJournal,
-      onSetupChange,
+      setView,
+      setSettings,
+      setWidth,
       setPreview,
-      resetSetup,
+      reset,
       togglePanel,
       closePanel,
       syncPanel,
@@ -160,4 +196,3 @@ const LabProvider = ({
 };
 
 export { LabProvider, useLab };
-export type { Setup };

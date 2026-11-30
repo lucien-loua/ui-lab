@@ -22,6 +22,27 @@ In `console/` and `inspector/`, each view has a folder with an `index.tsx`, its 
 comes from (the URL, the bridge); every part reads `state`, `actions` and `meta` with
 `useLab()` instead of receiving them as props.
 
+## Where state lives
+
+| State                                                         | Place                          | Why                              |
+| ------------------------------------------------------------- | ------------------------------ | -------------------------------- |
+| What someone else should see: settings, width, tabs, policy   | The link (`lib/search.ts`)     | Survives a reload, can be shared |
+| What a person prefers: theme, panel sizes                     | Storage or a cookie            | Theirs, on every page            |
+| What a person did: past runs                                  | `localStorage`, per experiment | Too long for a link              |
+| What is happening now: a run, a question, the journal, drafts | Memory                         | Means nothing after a reload     |
+
+| In the link | Values                                | On the way to another component |
+| ----------- | ------------------------------------- | ------------------------------- |
+| `on`        | Control keys, separated by commas     | Dropped                         |
+| `width`     | 120 to 960                            | Dropped                         |
+| `tab`       | `settings` (default), `agent`, `code` | Kept                            |
+| `panel`     | `console` (default), `journal`        | Kept                            |
+| `mode`      | `act` (default), `query`              | Kept                            |
+| `policy`    | `allow` (default), `ask`, `refuse`    | Kept                            |
+
+A default is left out of the link, and an unknown value reads as the default. `readSearch` returns
+every key, since TanStack Router hands the page the raw value of a key it omits.
+
 ## Add an experiment
 
 1. Create `experiments/<id>/` with:

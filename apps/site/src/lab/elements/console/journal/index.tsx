@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { CopyButton } from "@/components/code/copy-button";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
@@ -18,12 +17,17 @@ import {
 import type { Entry } from "@/lab/agent/use-bridge";
 import { useLab } from "@/lab/context";
 
-const filters = [
+type Filter = "all" | "person" | "agent" | "app";
+
+const filters: { value: Filter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "person", label: "Person" },
   { value: "agent", label: "Agent" },
   { value: "app", label: "App" },
 ];
+
+const isFilter = (value: unknown): value is Filter =>
+  filters.some((filter) => filter.value === value);
 
 const actor = (source: string) => {
   if (source === "agent") {
@@ -73,10 +77,15 @@ const Row = ({ entry }: { entry: Entry }) => {
   );
 };
 
-const Journal = () => {
+const Journal = ({
+  filter,
+  onFilterChange,
+}: {
+  filter: Filter;
+  onFilterChange: (filter: Filter) => void;
+}) => {
   const { state, actions } = useLab();
   const { journal } = state;
-  const [filter, setFilter] = useState("all");
   const shown = journal.filter((entry) => filter === "all" || actor(entry.source) === filter);
 
   return (
@@ -123,8 +132,8 @@ const Journal = () => {
           aria-label="Show changes from"
           value={filter}
           onValueChange={(value) => {
-            if (value !== null && value !== "") {
-              setFilter(value);
+            if (isFilter(value)) {
+              onFilterChange(value);
             }
           }}
         >
@@ -156,3 +165,4 @@ const Journal = () => {
 };
 
 export { Journal };
+export type { Filter };

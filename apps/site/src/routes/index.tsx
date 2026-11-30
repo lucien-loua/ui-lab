@@ -1,7 +1,7 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { ArrowUpIcon, CaretDownIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 
 import { AgentDemo } from "@/components/home/agent-demo";
 import { ComponentPalette } from "@/components/component-palette";
@@ -21,6 +21,8 @@ import {
   createScrollAreaController,
 } from "@/components/ui/scroll-area";
 import { experiments } from "@/lab/experiments";
+import { defaultHome, readHomeSearch } from "@/lib/site/home-search";
+import type { HomeSearch } from "@/lib/site/home-search";
 import { useKeyboardScroll } from "@/lib/site/use-keyboard-scroll";
 import { getOrigin, seo, siteName } from "@/lib/site/seo";
 
@@ -29,8 +31,16 @@ const homeDescription =
   "See how each ui-sdk component behaves for you and for an AI agent, then add it to your app, by hand or through your coding agent over MCP.";
 
 const Home = () => {
-  const [pickedId, setPickedId] = useState("color-picker");
-  const experiment = experiments.find((item) => item.id === pickedId) ?? experiments[0];
+  const { component = defaultHome.component, client = defaultHome.client } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const change = (changes: HomeSearch) => {
+    void navigate({
+      search: (current) => ({ ...current, ...changes }),
+      replace: true,
+      resetScroll: false,
+    });
+  };
+  const experiment = experiments.find((item) => item.id === component) ?? experiments[0];
   const header = useHiddenOnScroll();
   const scroller = useRef<HTMLDivElement>(null);
   const scroll = useMemo(() => createScrollAreaController(), []);
@@ -41,7 +51,12 @@ const Home = () => {
         <div className="flex h-14 items-center justify-between gap-4 px-3">
           <Logo className="h-5 w-auto" />
           <div className="flex items-center gap-3">
-            <ComponentPalette experiment={experiment} onPick={setPickedId} />
+            <ComponentPalette
+              experiment={experiment}
+              onPick={(id) => {
+                change({ component: id });
+              }}
+            />
             <ThemeToggle />
           </div>
         </div>
@@ -103,7 +118,13 @@ const Home = () => {
                   >
                     <DitherField className="absolute inset-0 hidden lg:block" />
                     <div className="relative flex min-h-0 flex-col bg-background">
-                      <ConnectAgent url={`${getOrigin()}/mcp`} />
+                      <ConnectAgent
+                        url={`${getOrigin()}/mcp`}
+                        client={client}
+                        onClientChange={(id) => {
+                          change({ client: id });
+                        }}
+                      />
                     </div>
                   </section>
                 </div>
@@ -180,6 +201,8 @@ const Home = () => {
 };
 
 export const Route = createFileRoute("/")({
+  validateSearch: readHomeSearch,
+  search: { middlewares: [stripSearchParams(defaultHome)] },
   head: () => {
     const head = seo({ title: homeTitle, description: homeDescription, path: "/" });
     return {

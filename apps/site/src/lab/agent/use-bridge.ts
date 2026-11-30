@@ -2,12 +2,8 @@ import { registerTools } from "@ui-sdk/react/agent";
 import type { AgentAction, AgentComponent, AgentStep } from "@ui-sdk/react/agent";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getAgent, setAllow } from "@/lab/agent/bridge";
+import type { Policy } from "@/lab/lib/search";
 import type { Query } from "@/lab/types";
-
-type Policy = "allow" | "ask" | "refuse";
-
-const isPolicy = (value: unknown): value is Policy =>
-  value === "allow" || value === "ask" || value === "refuse";
 
 interface Change {
   component: string;
@@ -78,10 +74,9 @@ const subscribeSnapshot = (onChange: () => void) => {
 const readSnapshot = () => components;
 const emptySnapshot = () => noComponents;
 
-const useBridge = () => {
+const useBridge = (policy: Policy) => {
   const snapshot = useSyncExternalStore(subscribeSnapshot, readSnapshot, emptySnapshot);
   const [journal, setJournal] = useState<Entry[]>([]);
-  const [policy, setPolicy] = useState<Policy>("allow");
   const [pending, setPending] = useState<Pending | null>(null);
   const webmcp = useSyncExternalStore(subscribeNothing, hasModelContext, unknownOnServer);
   const nextId = useRef(0);
@@ -184,8 +179,6 @@ const useBridge = () => {
     refresh,
     act,
     query,
-    policy,
-    setPolicy,
     pending,
     webmcp,
   };
@@ -193,5 +186,5 @@ const useBridge = () => {
 
 type Bridge = ReturnType<typeof useBridge>;
 
-export { isPolicy, useBridge };
-export type { Bridge, Entry, Pending, Policy };
+export { useBridge };
+export type { Bridge, Entry };

@@ -5,7 +5,8 @@ import { firstSource } from "@/lab/elements/console/shared/examples";
 import { readRequest } from "@/lab/elements/console/shared/request";
 import type { Request } from "@/lab/elements/console/shared/request";
 import { useRuns } from "@/lab/elements/console/shared/runs";
-import type { Mode, Run } from "@/lab/elements/console/shared/runs";
+import type { Run } from "@/lab/elements/console/shared/runs";
+import type { Mode } from "@/lab/lib/search";
 
 interface RunnerState {
   mode: Mode;
@@ -43,10 +44,10 @@ const useRunner = () => {
 };
 
 const useRunnerState = (): RunnerValue => {
-  const { actions, meta } = useLab();
+  const { state: lab, actions, meta } = useLab();
+  const { mode } = lab;
   const { id, examples } = meta.experiment;
   const history = useRuns(id);
-  const [mode, setMode] = useState<Mode>("act");
   const [drafts, setDrafts] = useState(() => ({
     act: firstSource(examples, "act"),
     query: firstSource(examples, "query"),
@@ -56,6 +57,10 @@ const useRunnerState = (): RunnerValue => {
   const [problem, setProblem] = useState("");
   const [running, setRunning] = useState(false);
   const busy = useRef(false);
+
+  const setMode = (next: Mode) => {
+    actions.setView({ mode: next });
+  };
 
   const edit = (next: Mode, text: string) => {
     setMode(next);

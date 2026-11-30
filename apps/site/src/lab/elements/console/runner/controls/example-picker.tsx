@@ -35,10 +35,7 @@ const ExamplePicker = () => {
           return;
         }
         if (example.settings) {
-          lab.actions.setSetup({
-            settings: { ...lab.state.settings, ...example.settings },
-            width: lab.state.width,
-          });
+          lab.actions.setSettings(example.settings);
         }
         actions.edit(state.mode, format(example));
       }}

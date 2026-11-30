@@ -1,16 +1,25 @@
 import { ListBulletsIcon, TerminalWindowIcon, XIcon } from "@phosphor-icons/react";
+import { useState } from "react";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab, TabsTabIcon } from "@/components/ui/tabs";
 import { useLab } from "@/lab/context";
 import { Journal } from "@/lab/elements/console/journal";
+import type { Filter } from "@/lab/elements/console/journal";
 import { Runner } from "@/lab/elements/console/runner";
+import { isPanel } from "@/lab/lib/search";
 
 const Console = () => {
   const { state, actions } = useLab();
+  const [filter, setFilter] = useState<Filter>("all");
   return (
     <Tabs
-      defaultValue="console"
+      value={state.panel}
+      onValueChange={(value) => {
+        if (isPanel(value)) {
+          actions.setView({ panel: value });
+        }
+      }}
       render={<section />}
       aria-label="Panel"
       data-agent-hidden
@@ -48,7 +57,7 @@ const Console = () => {
         <Runner />
       </TabsPanel>
       <TabsPanel value="journal" className="min-h-0 overflow-hidden">
-        <Journal />
+        <Journal filter={filter} onFilterChange={setFilter} />
       </TabsPanel>
     </Tabs>
   );
