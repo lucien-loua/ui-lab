@@ -117,7 +117,7 @@ Look at the screenshot, not only the numbers. 1438x749, including mid-animation;
 
 ## ui-sdk issues
 
-An issue needs a minimal reproduction in an isolated folder, a search for duplicates, and the full text shown to the person you work for. Never file or comment without their explicit yes. A way around a disabled or protected control goes to the maintainers privately, not into a public issue. The `report-ui-sdk-issue` skill has the steps.
+An issue needs a minimal reproduction in an isolated folder, a search for duplicates, and the full text shown to the person you work for. Never file or comment without their explicit yes. Only a way around `allow`, `data-agent-confirm`, `data-agent-secret` or `data-agent-hidden` goes to the maintainers privately, by email to responsible.disclosure@vercel.com. An agent changing a disabled or read-only control is a public issue, like vercel-labs/ui#469. The `report-ui-sdk-issue` skill has the steps.
 
 ## Working guidelines
 
