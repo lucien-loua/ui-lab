@@ -2,7 +2,7 @@
 
 UI Lab is an open-source playground for [ui-sdk](https://ui-sdk.dev). It shows how each component behaves for you and for an AI agent, and gives those components to your coding agent over MCP.
 
-Each experiment ends in a component you can ship, with the best UX and agent practices built in. Try it in the browser, watch an agent use it, then add it to your app. Everything is open: use it, question it, improve it.
+Each experiment ends in a component you can ship, with the best UX and agent practices built in. [Try it in the browser](https://ui-lab.lucien-loua.workers.dev), watch an agent use it, then add it to your app. Everything is open: use it, question it, improve it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lab-dark.png">
@@ -18,10 +18,10 @@ vp install
 vp run site#dev     # http://localhost:4000
 ```
 
-Want your coding agent to add components for you? With the lab running, in your app's folder:
+Want your coding agent to add components for you? In your app's folder:
 
 ```sh
-claude mcp add --transport http ui-lab http://localhost:4000/mcp
+claude mcp add --transport http ui-lab https://ui-lab.lucien-loua.workers.dev/mcp
 ```
 
 Then ask it: “Add the dialog from UI Lab to this app.” Using another agent? [Pick your setup](#connect-your-coding-agent).
@@ -34,7 +34,7 @@ Then ask it: “Add the dialog from UI Lab to this app.” Using another agent? 
 
 ## Connect your coding agent
 
-The lab's MCP server is at `http://localhost:4000/mcp` while the dev server runs. It speaks Streamable HTTP, needs no sign-in and is read-only. The home page has the same setups, with a copy button.
+The lab's MCP server is at `https://ui-lab.lucien-loua.workers.dev/mcp`, or at `http://localhost:4000/mcp` while the dev server runs. It speaks Streamable HTTP, needs no sign-in and is read-only. The home page has the same setups, with a copy button.
 
 **Any agent.** Paste this into your coding agent, in your app:
 
@@ -42,7 +42,7 @@ The lab's MCP server is at `http://localhost:4000/mcp` while the dev server runs
 Connect this project to UI Lab, an MCP server that shares ui-sdk components.
 
 Name: ui-lab
-URL: http://localhost:4000/mcp
+URL: https://ui-lab.lucien-loua.workers.dev/mcp
 Transport: Streamable HTTP, no sign-in
 
 1. Add it to this project's MCP configuration, the way your coding agent does it. Keep the servers already there.
@@ -53,20 +53,26 @@ Transport: Streamable HTTP, no sign-in
 **Claude Code.** Run in your app's folder:
 
 ```sh
-claude mcp add --transport http ui-lab http://localhost:4000/mcp
+claude mcp add --transport http ui-lab https://ui-lab.lucien-loua.workers.dev/mcp
 ```
 
 **Cursor.** Add to `.cursor/mcp.json` in your app:
 
 ```json
-{ "mcpServers": { "ui-lab": { "url": "http://localhost:4000/mcp" } } }
+{ "mcpServers": { "ui-lab": { "url": "https://ui-lab.lucien-loua.workers.dev/mcp" } } }
 ```
 
 **VS Code.** Add to `.mcp.json` at your app's root:
 
 ```json
 {
-  "mcpServers": { "ui-lab": { "type": "http", "url": "http://localhost:4000/mcp", "tools": ["*"] } }
+  "mcpServers": {
+    "ui-lab": {
+      "type": "http",
+      "url": "https://ui-lab.lucien-loua.workers.dev/mcp",
+      "tools": ["*"]
+    }
+  }
 }
 ```
 
@@ -74,7 +80,7 @@ claude mcp add --transport http ui-lab http://localhost:4000/mcp
 
 ```toml
 [mcp_servers.ui-lab]
-url = "http://localhost:4000/mcp"
+url = "https://ui-lab.lucien-loua.workers.dev/mcp"
 ```
 
 **Others.** Add a Streamable HTTP server with the URL above.
