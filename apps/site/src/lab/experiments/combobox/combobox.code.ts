@@ -1,5 +1,13 @@
 import type { Settings } from "@/lab/types";
-import { frameworks } from "@/lab/experiments/combobox/combobox.bench";
+
+const frameworks = [
+  { value: "astro", label: "Astro" },
+  { value: "next", label: "Next.js" },
+  { value: "nuxt", label: "Nuxt" },
+  { value: "remix", label: "Remix" },
+  { value: "sveltekit", label: "SvelteKit" },
+  { value: "gatsby", label: "Gatsby", disabled: true },
+];
 
 const indent = (text: string, spaces: number) => text.replaceAll(/^(?=.)/gmu, " ".repeat(spaces));
 
@@ -106,4 +114,4 @@ export { FrameworkCombobox };
 `;
 };
 
-export { comboboxCode };
+export { comboboxCode, frameworks };

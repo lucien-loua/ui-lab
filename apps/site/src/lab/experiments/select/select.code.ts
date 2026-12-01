@@ -1,5 +1,11 @@
 import type { Settings } from "@/lab/types";
-import { roles } from "@/lab/experiments/select/select.bench";
+
+const roles = [
+  { value: "viewer", label: "Viewer" },
+  { value: "editor", label: "Editor" },
+  { value: "admin", label: "Admin" },
+  { value: "owner", label: "Owner", disabled: true },
+];
 
 const literal = (role: (typeof roles)[number]) =>
   `  { value: "${role.value}", label: "${role.label}"${role.disabled === true ? ", disabled: true" : ""} },`;
@@ -74,4 +80,4 @@ export { RoleSelect };
 `;
 };
 
-export { selectCode };
+export { selectCode, roles };

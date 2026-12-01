@@ -1,5 +1,16 @@
 import type { Settings } from "@/lab/types";
-import { fruits } from "@/lab/experiments/autocomplete/autocomplete.bench";
+
+const fruits = [
+  "Apple",
+  "Apricot",
+  "Banana",
+  "Blueberry",
+  "Cherry",
+  "Mango",
+  "Orange",
+  "Peach",
+  "Pineapple",
+];
 
 const indent = (text: string, spaces: number) => text.replaceAll(/^(?=.)/gmu, " ".repeat(spaces));
 
@@ -79,4 +90,4 @@ export { FavoriteFruit };
 `;
 };
 
-export { autocompleteCode };
+export { autocompleteCode, fruits };

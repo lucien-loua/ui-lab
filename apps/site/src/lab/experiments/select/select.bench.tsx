@@ -8,13 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-const roles = [
-  { value: "viewer", label: "Viewer" },
-  { value: "editor", label: "Editor" },
-  { value: "admin", label: "Admin" },
-  { value: "owner", label: "Owner", disabled: true },
-];
+import { roles } from "@/lab/experiments/select/select.code";
 
 const SelectBench = ({ settings, confirm, onChange }: BenchProps) => {
   const shared = {
@@ -59,4 +53,4 @@ const SelectBench = ({ settings, confirm, onChange }: BenchProps) => {
   );
 };
 
-export { SelectBench, roles };
+export { SelectBench };

@@ -2,11 +2,7 @@ import type { BenchProps } from "@/lab/types";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Radio, RadioGroup, RadioIndicator } from "@/components/ui/radio";
 
-const periods = [
-  { value: "monthly", label: "Monthly", description: "Cancel at any time." },
-  { value: "yearly", label: "Yearly", description: "Two months free." },
-  { value: "lifetime", label: "Lifetime", description: "Pay once." },
-];
+import { periods } from "@/lab/experiments/radio/radio.code";
 
 const RadioBench = ({ settings, confirm, onChange }: BenchProps) => (
   <Field className="w-72">
@@ -38,4 +34,4 @@ const RadioBench = ({ settings, confirm, onChange }: BenchProps) => (
   </Field>
 );
 
-export { RadioBench, periods };
+export { RadioBench };

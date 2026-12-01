@@ -1,5 +1,16 @@
 import type { Settings } from "@/lab/types";
-import { densities, views } from "@/lab/experiments/segmented-control/segmented-control.bench";
+
+const densities = [
+  { value: "compact", label: "Compact" },
+  { value: "regular", label: "Regular" },
+  { value: "roomy", label: "Roomy" },
+];
+
+const views = [
+  { value: "list", label: "List" },
+  { value: "grid", label: "Grid" },
+  { value: "board", label: "Board" },
+];
 
 const icons: Record<string, string> = {
   list: "ListIcon",
@@ -86,4 +97,4 @@ export { ViewOptions };
 `;
 };
 
-export { segmentedControlCode };
+export { segmentedControlCode, densities, views };

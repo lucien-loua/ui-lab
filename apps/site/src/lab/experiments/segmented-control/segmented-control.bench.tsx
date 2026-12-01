@@ -7,18 +7,15 @@ import {
   SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
+import { densities, views } from "@/lab/experiments/segmented-control/segmented-control.code";
 
-const views = [
-  { value: "list", label: "List", icon: ListIcon },
-  { value: "grid", label: "Grid", icon: SquaresFourIcon },
-  { value: "board", label: "Board", icon: KanbanIcon },
-];
+const icons = new Map([
+  ["list", ListIcon],
+  ["grid", SquaresFourIcon],
+  ["board", KanbanIcon],
+]);
 
-const densities = [
-  { value: "compact", label: "Compact" },
-  { value: "regular", label: "Regular" },
-  { value: "roomy", label: "Roomy" },
-];
+const items = views.map((view) => ({ ...view, icon: icons.get(view.value) ?? ListIcon }));
 
 const SegmentedControlBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [view, setView] = useState<string | null>("list");
@@ -39,7 +36,7 @@ const SegmentedControlBench = ({ settings, confirm, onChange }: BenchProps) => {
           }}
         >
           <SegmentedControlIndicator followHover={settings.followHover} />
-          {views.map((item) => (
+          {items.map((item) => (
             <SegmentedControlItem
               key={item.value}
               value={item.value}
@@ -73,4 +70,4 @@ const SegmentedControlBench = ({ settings, confirm, onChange }: BenchProps) => {
   );
 };
 
-export { SegmentedControlBench, densities, views };
+export { SegmentedControlBench };

@@ -10,19 +10,8 @@ import {
   AutocompleteList,
   AutocompleteTrigger,
 } from "@/components/ui/autocomplete";
+import { fruits } from "@/lab/experiments/autocomplete/autocomplete.code";
 import type { BenchProps } from "@/lab/types";
-
-const fruits = [
-  "Apple",
-  "Apricot",
-  "Banana",
-  "Blueberry",
-  "Cherry",
-  "Mango",
-  "Orange",
-  "Peach",
-  "Pineapple",
-];
 
 const AutocompleteBench = ({ settings, confirm, onChange }: BenchProps) => (
   <div className="flex w-64 flex-col items-stretch gap-2 in-data-sized:w-full">
@@ -69,4 +58,4 @@ const AutocompleteBench = ({ settings, confirm, onChange }: BenchProps) => (
   </div>
 );
 
-export { AutocompleteBench, fruits };
+export { AutocompleteBench };

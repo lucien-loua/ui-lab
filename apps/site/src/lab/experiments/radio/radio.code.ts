@@ -1,5 +1,10 @@
 import type { Settings } from "@/lab/types";
-import { periods } from "@/lab/experiments/radio/radio.bench";
+
+const periods = [
+  { value: "monthly", label: "Monthly", description: "Cancel at any time." },
+  { value: "yearly", label: "Yearly", description: "Two months free." },
+  { value: "lifetime", label: "Lifetime", description: "Pay once." },
+];
 
 const radioCode = (settings: Settings) => {
   const group = [
@@ -52,4 +57,4 @@ export { BillingPeriod };
 `;
 };
 
-export { radioCode };
+export { radioCode, periods };

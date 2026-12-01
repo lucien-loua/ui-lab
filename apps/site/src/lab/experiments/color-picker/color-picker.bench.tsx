@@ -3,7 +3,7 @@ import type { BenchProps } from "@/lab/types";
 import { ColorPickerPanel } from "@/components/ui/color-picker";
 import { Field, FieldLabel } from "@/components/ui/field";
 
-const initial = "#0ea5e9";
+import { initial } from "@/lab/experiments/color-picker/color-picker.code";
 
 const ColorPickerBench = ({ settings, confirm, onChange }: BenchProps) => {
   const [value, setValue] = useState(initial);
@@ -30,4 +30,4 @@ const ColorPickerBench = ({ settings, confirm, onChange }: BenchProps) => {
   );
 };
 
-export { ColorPickerBench, initial };
+export { ColorPickerBench };

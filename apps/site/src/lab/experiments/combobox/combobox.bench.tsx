@@ -17,16 +17,8 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from "@/components/ui/combobox";
+import { frameworks } from "@/lab/experiments/combobox/combobox.code";
 import type { BenchProps } from "@/lab/types";
-
-const frameworks = [
-  { value: "astro", label: "Astro" },
-  { value: "next", label: "Next.js" },
-  { value: "nuxt", label: "Nuxt" },
-  { value: "remix", label: "Remix" },
-  { value: "sveltekit", label: "SvelteKit" },
-  { value: "gatsby", label: "Gatsby", disabled: true },
-];
 
 const labelOf = (value: string) =>
   frameworks.find((framework) => framework.value === value)?.label ?? value;
@@ -119,4 +111,4 @@ const ComboboxBench = ({ settings, confirm, onChange }: BenchProps) => {
   );
 };
 
-export { ComboboxBench, frameworks, labelOf };
+export { ComboboxBench, labelOf };

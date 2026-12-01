@@ -1,5 +1,6 @@
 import type { Settings } from "@/lab/types";
-import { initial } from "@/lab/experiments/color-picker/color-picker.bench";
+
+const initial = "#0ea5e9";
 
 const colorPickerCode = (settings: Settings) => {
   const props = [
@@ -41,4 +42,4 @@ export { AccentColor };
 `;
 };
 
-export { colorPickerCode };
+export { colorPickerCode, initial };
