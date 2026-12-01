@@ -74,6 +74,8 @@ export const Route = createFileRoute("/lab/$component")({
       title: `${experiment.name} · ui-sdk experiment · UI Lab`,
       description: `How ui-sdk's ${experiment.name} behaves for a person and an AI agent: its settings, agent examples and the code to copy.`,
       path: `/lab/${experiment.id}`,
+      image: experiment.id,
+      imageAlt: `UI Lab: ${experiment.name}, how it behaves for you and for an AI agent.`,
     });
   },
   component: Experiment,

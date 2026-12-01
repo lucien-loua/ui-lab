@@ -113,7 +113,13 @@ export const Route = createFileRoute("/")({
   validateSearch: readHomeSearch,
   search: { middlewares: [stripSearchParams({ component: defaultHome.component })] },
   head: () => {
-    const head = seo({ title: homeTitle, description: homeDescription, path: "/" });
+    const head = seo({
+      title: homeTitle,
+      description: homeDescription,
+      path: "/",
+      image: "home",
+      imageAlt: "UI Lab: see how each component behaves for you and for an AI agent.",
+    });
     return {
       ...head,
       scripts: [
