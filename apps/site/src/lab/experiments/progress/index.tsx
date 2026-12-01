@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ProgressBench } from "@/lab/experiments/progress/progress.bench";
 import { progressCode } from "@/lab/experiments/progress/progress.code";
 
 const ref = "Exporting video";
@@ -66,7 +66,10 @@ const progress: Experiment = {
     "Not checked: the light theme, a touch screen, and a screen reader's announcement while the value rises.",
   ],
   code: progressCode,
-  Bench: ProgressBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/progress/progress.bench");
+    return { default: bench.ProgressBench };
+  }),
 };
 
 export { progress };

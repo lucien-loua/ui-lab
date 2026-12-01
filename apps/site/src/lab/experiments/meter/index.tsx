@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { MeterBench } from "@/lab/experiments/meter/meter.bench";
 import { meterCode } from "@/lab/experiments/meter/meter.code";
 
 const ref = "Storage used";
@@ -72,7 +72,10 @@ const meter: Experiment = {
     "Not checked: the light theme, a touch screen, and a screen reader's announcement.",
   ],
   code: meterCode,
-  Bench: MeterBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/meter/meter.bench");
+    return { default: bench.MeterBench };
+  }),
 };
 
 export { meter };

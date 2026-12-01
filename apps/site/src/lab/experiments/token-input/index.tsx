@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { TokenInputBench } from "@/lab/experiments/token-input/token-input.bench";
 import { tokenInputCode } from "@/lab/experiments/token-input/token-input.code";
 
 const ref = "Message";
@@ -68,7 +68,10 @@ const tokenInput: Experiment = {
     "Not checked: touch, a screen reader, undo of a removed token, and a long list of tokens.",
   ],
   code: tokenInputCode,
-  Bench: TokenInputBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/token-input/token-input.bench");
+    return { default: bench.TokenInputBench };
+  }),
 };
 
 export { tokenInput };

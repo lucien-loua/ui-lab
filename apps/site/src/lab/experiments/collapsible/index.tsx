@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { CollapsibleBench } from "@/lab/experiments/collapsible/collapsible.bench";
 import { collapsibleCode } from "@/lab/experiments/collapsible/collapsible.code";
 
 const ref = "Delivery options";
@@ -73,7 +73,10 @@ const collapsible: Experiment = {
     "In right to left the caret and the text swap sides by themselves. Enter and Space toggle it, and focus stays on the trigger.",
   ],
   code: collapsibleCode,
-  Bench: CollapsibleBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/collapsible/collapsible.bench");
+    return { default: bench.CollapsibleBench };
+  }),
 };
 
 export { collapsible };

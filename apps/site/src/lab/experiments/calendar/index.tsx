@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { CalendarBench } from "@/lab/experiments/calendar/calendar.bench";
 import { calendarCode } from "@/lab/experiments/calendar/calendar.code";
 
 const ref = "Booking date";
@@ -95,7 +95,10 @@ const calendar: Experiment = {
     "Not checked: the light theme, a touch screen, two months, and the month and year selects.",
   ],
   code: calendarCode,
-  Bench: CalendarBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/calendar/calendar.bench");
+    return { default: bench.CalendarBench };
+  }),
 };
 
 export { calendar };

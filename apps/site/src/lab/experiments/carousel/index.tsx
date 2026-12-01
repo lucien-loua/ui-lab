@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { CarouselBench } from "@/lab/experiments/carousel/carousel.bench";
 import { carouselCode } from "@/lab/experiments/carousel/carousel.code";
 
 const ref = "Featured products";
@@ -67,7 +67,10 @@ const carousel: Experiment = {
     "Not checked: the light theme, a touch swipe or a mouse drag, and the pause on hover.",
   ],
   code: carouselCode,
-  Bench: CarouselBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/carousel/carousel.bench");
+    return { default: bench.CarouselBench };
+  }),
 };
 
 export { carousel };

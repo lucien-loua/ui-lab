@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { DialogBench } from "@/lab/experiments/dialog/dialog.bench";
 import { dialogCode } from "@/lab/experiments/dialog/dialog.code";
 
 const dialogRef = "Edit profile";
@@ -76,7 +76,10 @@ const dialog: Experiment = {
     "`persistentElements` keeps parts of the page usable under the modal, and presses on them don't close it. The lab passes its own panels, so a person can answer the agent while the dialog is open.",
   ],
   code: dialogCode,
-  Bench: DialogBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/dialog/dialog.bench");
+    return { default: bench.DialogBench };
+  }),
 };
 
 export { dialog };

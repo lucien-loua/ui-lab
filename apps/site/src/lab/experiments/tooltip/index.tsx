@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { TooltipBench } from "@/lab/experiments/tooltip/tooltip.bench";
 import { tooltipCode } from "@/lab/experiments/tooltip/tooltip.code";
 
 const add = "Add to library";
@@ -85,7 +85,10 @@ const tooltip: Experiment = {
     "Not checked: the dark theme, a touch screen (where a tap only presses the button), and the shortcut's keys running the action.",
   ],
   code: tooltipCode,
-  Bench: TooltipBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/tooltip/tooltip.bench");
+    return { default: bench.TooltipBench };
+  }),
 };
 
 export { tooltip };

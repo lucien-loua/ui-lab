@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ToastBench } from "@/lab/experiments/toast/toast.bench";
 import { toastCode } from "@/lab/experiments/toast/toast.code";
 
 const ref = "Archive message";
@@ -80,7 +80,10 @@ const toastExperiment: Experiment = {
     "In right to left the button moves to the start side and the text aligns right; the full stop of the English description lands at the left end. Light and dark were checked.",
   ],
   code: toastCode,
-  Bench: ToastBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/toast/toast.bench");
+    return { default: bench.ToastBench };
+  }),
 };
 
 export { toastExperiment };

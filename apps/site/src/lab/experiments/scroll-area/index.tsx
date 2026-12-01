@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ScrollAreaBench } from "@/lab/experiments/scroll-area/scroll-area.bench";
 import { scrollAreaCode } from "@/lab/experiments/scroll-area/scroll-area.code";
 
 const ref = "Release notes";
@@ -60,7 +60,10 @@ const scrollArea: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where nothing scrolls sideways. Not checked: touch, a screen reader, a horizontal area and `stickToEnd`.",
   ],
   code: scrollAreaCode,
-  Bench: ScrollAreaBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/scroll-area/scroll-area.bench");
+    return { default: bench.ScrollAreaBench };
+  }),
 };
 
 export { scrollArea };

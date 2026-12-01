@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { SwitchBench } from "@/lab/experiments/switch/switch.bench";
 import { switchCode } from "@/lab/experiments/switch/switch.code";
 
 const working = { disabled: false, readOnly: false, fails: false, slow: false };
@@ -63,7 +63,10 @@ const switchExperiment: Experiment = {
     "With keyboard focus, a line of the page color shows inside the track: a change of 3.15:1 off and 17.93:1 on in light, 4.36:1 and 15.72:1 in dark.",
   ],
   code: switchCode,
-  Bench: SwitchBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/switch/switch.bench");
+    return { default: bench.SwitchBench };
+  }),
 };
 
 export { switchExperiment };

@@ -1,4 +1,4 @@
-import { PreferencesBench } from "@/lab/experiments/preferences/preferences.bench";
+import { lazy } from "react";
 import { preferencesCode } from "@/lab/experiments/preferences/preferences.code";
 import type { Experiment } from "@/lab/types";
 
@@ -58,7 +58,10 @@ const preferences: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where nothing scrolls sideways. Not checked: a screen reader, and a browser that blocks storage.",
   ],
   code: preferencesCode,
-  Bench: PreferencesBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/preferences/preferences.bench");
+    return { default: bench.PreferencesBench };
+  }),
 };
 
 export { preferences };

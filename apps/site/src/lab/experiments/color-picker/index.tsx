@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ColorPickerBench } from "@/lab/experiments/color-picker/color-picker.bench";
 import { colorPickerCode } from "@/lab/experiments/color-picker/color-picker.code";
 
 const set = (value: string) => [{ ref: "Accent color", action: "setValue", args: [value] }];
@@ -77,7 +77,10 @@ const colorPicker: Experiment = {
     "The eyedropper shows in Chromium, which can pick from the screen. Elsewhere ui-sdk marks it `data-unsupported`, and the panel hides it with `data-unsupported:hidden`.",
   ],
   code: colorPickerCode,
-  Bench: ColorPickerBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/color-picker/color-picker.bench");
+    return { default: bench.ColorPickerBench };
+  }),
 };
 
 export { colorPicker };

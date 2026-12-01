@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { TabsBench } from "@/lab/experiments/tabs/tabs.bench";
 import { tabsCode } from "@/lab/experiments/tabs/tabs.code";
 
 const tabs: Experiment = {
@@ -74,7 +74,10 @@ const tabs: Experiment = {
     "With `keepMounted={false}`, `query` with `closed: true` reads behind the tabs and puts the selection back; its entries carry `offPage: true` and the tab as `section`.",
   ],
   code: tabsCode,
-  Bench: TabsBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/tabs/tabs.bench");
+    return { default: bench.TabsBench };
+  }),
 };
 
 export { tabs };

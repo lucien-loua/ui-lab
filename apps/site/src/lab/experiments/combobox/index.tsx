@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ComboboxBench } from "@/lab/experiments/combobox/combobox.bench";
 import { comboboxCode } from "@/lab/experiments/combobox/combobox.code";
 
 const setFramework = (value: string) => ({
@@ -108,7 +108,10 @@ const combobox: Experiment = {
     "The `Combobox` presents as `auto`: on a small touch screen the list is a bottom sheet with the input in its header, a steady height while filtering and 44 px options. Checked with touch emulation at 390 px.",
   ],
   code: comboboxCode,
-  Bench: ComboboxBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/combobox/combobox.bench");
+    return { default: bench.ComboboxBench };
+  }),
 };
 
 export { combobox };

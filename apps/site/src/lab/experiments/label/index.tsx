@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { LabelBench } from "@/lab/experiments/label/label.bench";
 import { labelCode } from "@/lab/experiments/label/label.code";
 
 const label: Experiment = {
@@ -60,7 +60,10 @@ const label: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where nothing scrolls sideways. Not checked: a screen reader and touch.",
   ],
   code: labelCode,
-  Bench: LabelBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/label/label.bench");
+    return { default: bench.LabelBench };
+  }),
 };
 
 export { label };

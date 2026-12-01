@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { RadioBench } from "@/lab/experiments/radio/radio.bench";
 import { radioCode } from "@/lab/experiments/radio/radio.code";
 
 const working = { readOnly: false, groupDisabled: false, disabled: false };
@@ -58,7 +58,10 @@ const radio: Experiment = {
     "With keyboard focus, the line inside the edge turns to the text color on an empty radio (6.28:1 change in light, 4:1 in dark) and to the page color inside a checked one (17.93:1 and 15.72:1).",
   ],
   code: radioCode,
-  Bench: RadioBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/radio/radio.bench");
+    return { default: bench.RadioBench };
+  }),
 };
 
 export { radio };

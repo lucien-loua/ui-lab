@@ -43,8 +43,10 @@ const cases = experiments.flatMap((experiment) =>
 );
 
 describe("a bench whose setting turns on while it is shown", () => {
-  beforeAll(() => {
+  beforeAll(async () => {
     vi.stubGlobal("IntersectionObserver", Observer);
+    const benches = import.meta.glob("/src/lab/experiments/*/*.bench.tsx");
+    await Promise.all(Object.values(benches).map(async (load) => await load()));
   });
 
   afterEach(() => {

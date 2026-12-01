@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { AvatarBench } from "@/lab/experiments/avatar/avatar.bench";
 import { avatarCode } from "@/lab/experiments/avatar/avatar.code";
 
 const avatar: Experiment = {
@@ -53,7 +53,10 @@ const avatar: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where nothing scrolls sideways. Not checked: a screen reader, a slow image and the fallback's `delay`.",
   ],
   code: avatarCode,
-  Bench: AvatarBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/avatar/avatar.bench");
+    return { default: bench.AvatarBench };
+  }),
 };
 
 export { avatar };

@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { AccordionBench } from "@/lab/experiments/accordion/accordion.bench";
 import { accordionCode } from "@/lab/experiments/accordion/accordion.code";
 
 const accordion: Experiment = {
@@ -98,7 +98,10 @@ const accordion: Experiment = {
     "In right to left the chevrons move to the other side by themselves. At 390 px nothing scrolls sideways.",
   ],
   code: accordionCode,
-  Bench: AccordionBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/accordion/accordion.bench");
+    return { default: bench.AccordionBench };
+  }),
 };
 
 export { accordion };

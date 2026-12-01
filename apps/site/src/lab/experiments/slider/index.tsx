@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { SliderBench } from "@/lab/experiments/slider/slider.bench";
 import { sliderCode } from "@/lab/experiments/slider/slider.code";
 
 const working = { disabled: false, readOnly: false, step: false };
@@ -69,7 +69,10 @@ const slider: Experiment = {
     "In right to left the sliders fill from the right. The values keep their own order. At 390 px nothing scrolls sideways.",
   ],
   code: sliderCode,
-  Bench: SliderBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/slider/slider.bench");
+    return { default: bench.SliderBench };
+  }),
 };
 
 export { slider };

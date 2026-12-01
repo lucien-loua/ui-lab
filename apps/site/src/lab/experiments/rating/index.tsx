@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { RatingBench } from "@/lab/experiments/rating/rating.bench";
 import { ratingCode } from "@/lab/experiments/rating/rating.code";
 
 const ref = "How was your stay?";
@@ -84,7 +84,10 @@ const rating: Experiment = {
     "Not checked: the light theme, a touch screen, and the pointer preview over the stars.",
   ],
   code: ratingCode,
-  Bench: RatingBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/rating/rating.bench");
+    return { default: bench.RatingBench };
+  }),
 };
 
 export { rating };

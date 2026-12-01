@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { TriggerMenuBench } from "@/lab/experiments/trigger-menu/trigger-menu.bench";
 import { triggerMenuCode } from "@/lab/experiments/trigger-menu/trigger-menu.code";
 
 const ref = "Message";
@@ -63,7 +63,10 @@ const triggerMenu: Experiment = {
     "Not checked: touch, a screen reader, a loader, arguments, and a list near the edge of the window.",
   ],
   code: triggerMenuCode,
-  Bench: TriggerMenuBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/trigger-menu/trigger-menu.bench");
+    return { default: bench.TriggerMenuBench };
+  }),
 };
 
 export { triggerMenu };

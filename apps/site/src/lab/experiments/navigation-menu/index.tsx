@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { NavigationMenuBench } from "@/lab/experiments/navigation-menu/navigation-menu.bench";
 import { navigationMenuCode } from "@/lab/experiments/navigation-menu/navigation-menu.code";
 
 const ref = "Main";
@@ -67,7 +67,10 @@ const navigationMenu: Experiment = {
     "Not checked: touch, a screen reader, a router's link, an indicator, and the animation between panels.",
   ],
   code: navigationMenuCode,
-  Bench: NavigationMenuBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/navigation-menu/navigation-menu.bench");
+    return { default: bench.NavigationMenuBench };
+  }),
 };
 
 export { navigationMenu };

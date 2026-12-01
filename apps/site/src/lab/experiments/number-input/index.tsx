@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { NumberInputBench } from "@/lab/experiments/number-input/number-input.bench";
 import { numberInputCode } from "@/lab/experiments/number-input/number-input.code";
 
 const set = (value: unknown) => [{ ref: "Seats", action: "setValue", args: [value] }];
@@ -43,7 +43,10 @@ const numberInput: Experiment = {
     "The scrub area, a drag with the pointer, isn't part of this experiment: an agent can't use it, so the lab hasn't tried it.",
   ],
   code: numberInputCode,
-  Bench: NumberInputBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/number-input/number-input.bench");
+    return { default: bench.NumberInputBench };
+  }),
 };
 
 export { numberInput };

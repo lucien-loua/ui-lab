@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { MenubarBench } from "@/lab/experiments/menubar/menubar.bench";
 import { menubarCode } from "@/lab/experiments/menubar/menubar.code";
 
 const press = (menu: string, item: string) => ({ ref: menu, action: "press", args: [item] });
@@ -87,7 +87,10 @@ const menubar: Experiment = {
     "Not checked: the dark theme, a touch screen, and hovering from one trigger to another while a menu is open.",
   ],
   code: menubarCode,
-  Bench: MenubarBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/menubar/menubar.bench");
+    return { default: bench.MenubarBench };
+  }),
 };
 
 export { menubar };

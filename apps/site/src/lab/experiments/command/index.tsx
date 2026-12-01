@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { CommandBench } from "@/lab/experiments/command/command.bench";
 import { commandCode } from "@/lab/experiments/command/command.code";
 
 const ref = "Search commands";
@@ -86,7 +86,10 @@ const command: Experiment = {
     "Not checked: the light theme, a touch screen, and a list long enough to scroll.",
   ],
   code: commandCode,
-  Bench: CommandBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/command/command.bench");
+    return { default: bench.CommandBench };
+  }),
 };
 
 export { command };

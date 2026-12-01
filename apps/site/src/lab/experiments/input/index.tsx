@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { InputBench } from "@/lab/experiments/input/input.bench";
 import { inputCode } from "@/lab/experiments/input/input.code";
 
 const input: Experiment = {
@@ -45,7 +45,10 @@ const input: Experiment = {
     'In right to left, a URL\'s `https://` reads backwards, so the group is `dir="ltr"` and only the label and description follow the page. At 390 px nothing scrolls sideways.',
   ],
   code: inputCode,
-  Bench: InputBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/input/input.bench");
+    return { default: bench.InputBench };
+  }),
 };
 
 export { input };

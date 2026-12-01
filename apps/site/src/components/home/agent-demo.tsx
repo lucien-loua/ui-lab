@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 
 import { AgentChat } from "@/components/home/agent-chat";
 import {
@@ -45,11 +45,13 @@ const AgentDemo = ({ experiment }: { experiment: Experiment }) => {
         <div className="size-full overflow-auto bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] scrollbar-thin scrollbar-thumb-foreground/45 scrollbar-track-transparent">
           <div className="flex min-h-full flex-col p-3 sm:p-4">
             <div className="m-auto *:h-auto rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-6 dark:ring-foreground/10">
-              <Bench
-                key={`${session} ${enabled(settings).join(" ")}`}
-                settings={settings}
-                onChange={() => true}
-              />
+              <Suspense>
+                <Bench
+                  key={`${session} ${enabled(settings).join(" ")}`}
+                  settings={settings}
+                  onChange={() => true}
+                />
+              </Suspense>
             </div>
           </div>
         </div>

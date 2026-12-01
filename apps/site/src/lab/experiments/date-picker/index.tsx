@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { DatePickerBench } from "@/lab/experiments/date-picker/date-picker.bench";
 import { datePickerCode } from "@/lab/experiments/date-picker/date-picker.code";
 
 const ref = "Due date";
@@ -124,7 +124,10 @@ const datePicker: Experiment = {
     "Not checked: the light theme, the keyboard through the calendar's grid, and the `presentation` sheet on a touch screen.",
   ],
   code: datePickerCode,
-  Bench: DatePickerBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/date-picker/date-picker.bench");
+    return { default: bench.DatePickerBench };
+  }),
 };
 
 export { datePicker };

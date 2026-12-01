@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ButtonBench } from "@/lab/experiments/button/button.bench";
 import { buttonCode } from "@/lab/experiments/button/button.code";
 
 const button: Experiment = {
@@ -64,7 +64,10 @@ const button: Experiment = {
     "At 390 px the bench fits with no horizontal scroll.",
   ],
   code: buttonCode,
-  Bench: ButtonBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/button/button.bench");
+    return { default: bench.ButtonBench };
+  }),
 };
 
 export { button };

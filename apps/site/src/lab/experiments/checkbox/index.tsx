@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { CheckboxBench } from "@/lab/experiments/checkbox/checkbox.bench";
 import { checkboxCode } from "@/lab/experiments/checkbox/checkbox.code";
 
 const editable = { readOnly: false, disabled: false };
@@ -64,7 +64,10 @@ const checkbox: Experiment = {
     "With keyboard focus, the line inside the edge turns to the text color on an empty box (6.28:1 change in light, 4:1 in dark) and to the page color inside a checked one (17.93:1 and 15.72:1).",
   ],
   code: checkboxCode,
-  Bench: CheckboxBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/checkbox/checkbox.bench");
+    return { default: bench.CheckboxBench };
+  }),
 };
 
 export { checkbox };

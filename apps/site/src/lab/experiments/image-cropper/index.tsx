@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ImageCropperBench } from "@/lab/experiments/image-cropper/image-cropper.bench";
 import { imageCropperCode } from "@/lab/experiments/image-cropper/image-cropper.code";
 
 const ref = "Cover photo";
@@ -68,7 +68,10 @@ const imageCropper: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where nothing scrolls sideways. Not checked: a pinch, the wheel, touch, a screen reader, a photo loaded from a file, and a round shape.",
   ],
   code: imageCropperCode,
-  Bench: ImageCropperBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/image-cropper/image-cropper.bench");
+    return { default: bench.ImageCropperBench };
+  }),
 };
 
 export { imageCropper };

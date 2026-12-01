@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { SegmentedControlBench } from "@/lab/experiments/segmented-control/segmented-control.bench";
 import { segmentedControlCode } from "@/lab/experiments/segmented-control/segmented-control.code";
 
 const working = { readOnly: false, groupDisabled: false, disabled: false };
@@ -69,7 +69,10 @@ const segmentedControl: Experiment = {
     "In right to left the options mirror. At 390 px nothing scrolls sideways.",
   ],
   code: segmentedControlCode,
-  Bench: SegmentedControlBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/segmented-control/segmented-control.bench");
+    return { default: bench.SegmentedControlBench };
+  }),
 };
 
 export { segmentedControl };

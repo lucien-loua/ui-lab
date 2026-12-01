@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { HoverCardBench } from "@/lab/experiments/hover-card/hover-card.bench";
 import { hoverCardCode } from "@/lab/experiments/hover-card/hover-card.code";
 
 const ref = "@claude";
@@ -63,7 +63,10 @@ const hoverCard: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where the card stays inside the window. Not checked: touch, a screen reader, one card for many links, and the animation.",
   ],
   code: hoverCardCode,
-  Bench: HoverCardBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/hover-card/hover-card.bench");
+    return { default: bench.HoverCardBench };
+  }),
 };
 
 export { hoverCard };

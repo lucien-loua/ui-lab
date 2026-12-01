@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { PaginationBench } from "@/lab/experiments/pagination/pagination.bench";
 import { paginationCode } from "@/lab/experiments/pagination/pagination.code";
 
 const ref = "Results pages";
@@ -71,7 +71,10 @@ const pagination: Experiment = {
     "Not checked: the light theme, a touch screen, and opening a page link in a new tab.",
   ],
   code: paginationCode,
-  Bench: PaginationBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/pagination/pagination.bench");
+    return { default: bench.PaginationBench };
+  }),
 };
 
 export { pagination };

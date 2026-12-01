@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { DateInputBench } from "@/lab/experiments/date-input/date-input.bench";
 import { dateInputCode } from "@/lab/experiments/date-input/date-input.code";
 
 const ref = "Check-in";
@@ -96,7 +96,10 @@ const dateInput: Experiment = {
     "Not checked: the dark theme, a touch screen, stepping a part with the arrow keys, and typing P or A for AM and PM.",
   ],
   code: dateInputCode,
-  Bench: DateInputBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/date-input/date-input.bench");
+    return { default: bench.DateInputBench };
+  }),
 };
 
 export { dateInput };

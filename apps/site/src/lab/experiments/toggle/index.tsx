@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ToggleBench } from "@/lab/experiments/toggle/toggle.bench";
 import { toggleCode } from "@/lab/experiments/toggle/toggle.code";
 
 const working = { groupDisabled: false, disabled: false };
@@ -72,7 +72,10 @@ const toggle: Experiment = {
     "In right to left the groups mirror and the start and end icons flip. At 390 px nothing scrolls sideways.",
   ],
   code: toggleCode,
-  Bench: ToggleBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/toggle/toggle.bench");
+    return { default: bench.ToggleBench };
+  }),
 };
 
 export { toggle };

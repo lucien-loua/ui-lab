@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ListboxBench } from "@/lab/experiments/listbox/listbox.bench";
 import { listboxCode } from "@/lab/experiments/listbox/listbox.code";
 
 const ref = "Email me about";
@@ -91,7 +91,10 @@ const listbox: Experiment = {
     "Not checked: the light theme, a list long enough to scroll, and touch.",
   ],
   code: listboxCode,
-  Bench: ListboxBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/listbox/listbox.bench");
+    return { default: bench.ListboxBench };
+  }),
 };
 
 export { listbox };

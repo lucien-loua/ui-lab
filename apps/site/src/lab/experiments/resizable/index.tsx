@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ResizableBench } from "@/lab/experiments/resizable/resizable.bench";
 import { resizableCode } from "@/lab/experiments/resizable/resizable.code";
 
 const ref = "Workspace";
@@ -77,7 +77,10 @@ const resizable: Experiment = {
     "The handle at rest is a 1 px line in the border colour, faint in both themes. With `grip`, a 4 by 24 px bar in `foreground/45` sits in its middle, turns to the text colour on hover and while dragging, and goes away when the handle is disabled. Not checked: touch, a screen reader, saved layouts and nested groups.",
   ],
   code: resizableCode,
-  Bench: ResizableBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/resizable/resizable.bench");
+    return { default: bench.ResizableBench };
+  }),
 };
 
 export { resizable };

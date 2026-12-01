@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { TreeBench } from "@/lab/experiments/tree/tree.bench";
 import { treeCode } from "@/lab/experiments/tree/tree.code";
 
 const ref = "Project files";
@@ -109,7 +109,10 @@ const tree: Experiment = {
     "Not checked: the dark theme, and children loaded from a server.",
   ],
   code: treeCode,
-  Bench: TreeBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/tree/tree.bench");
+    return { default: bench.TreeBench };
+  }),
 };
 
 export { tree };

@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { MenuBench } from "@/lab/experiments/menu/menu.bench";
 import { menuCode } from "@/lab/experiments/menu/menu.code";
 
 const working = { disabled: false, archived: false, fails: false };
@@ -75,7 +75,10 @@ const menu: Experiment = {
     "On a small touch screen it's a bottom sheet with 44 px items, and a submenu opens in its place. Checked with touch emulation at 390 px. The bench raises the sheet over the lab panels, which an app has no need to do.",
   ],
   code: menuCode,
-  Bench: MenuBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/menu/menu.bench");
+    return { default: bench.MenuBench };
+  }),
 };
 
 export { menu };

@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { TimelineBench } from "@/lab/experiments/timeline/timeline.bench";
 import { timelineCode } from "@/lab/experiments/timeline/timeline.code";
 
 const ref = "Order status";
@@ -69,7 +69,10 @@ const timeline: Experiment = {
     "Not checked: the light theme, a touch screen, and `loop`.",
   ],
   code: timelineCode,
-  Bench: TimelineBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/timeline/timeline.bench");
+    return { default: bench.TimelineBench };
+  }),
 };
 
 export { timeline };

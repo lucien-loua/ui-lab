@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { FieldBench } from "@/lab/experiments/field/field.bench";
 import { fieldCode } from "@/lab/experiments/field/field.code";
 
 const field: Experiment = {
@@ -58,7 +58,10 @@ const field: Experiment = {
     "The field's `errors` holds the messages it shows.",
   ],
   code: fieldCode,
-  Bench: FieldBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/field/field.bench");
+    return { default: bench.FieldBench };
+  }),
 };
 
 export { field };

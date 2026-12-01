@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { DrawerBench } from "@/lab/experiments/drawer/drawer.bench";
 import { drawerCode } from "@/lab/experiments/drawer/drawer.code";
 
 const drawerRef = "Filters";
@@ -102,7 +102,10 @@ const drawer: Experiment = {
     "The lab also lets presses through its backdrop and passes its panels to `persistentElements`.",
   ],
   code: drawerCode,
-  Bench: DrawerBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/drawer/drawer.bench");
+    return { default: bench.DrawerBench };
+  }),
 };
 
 export { drawer };

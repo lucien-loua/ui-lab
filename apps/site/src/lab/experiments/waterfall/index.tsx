@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { WaterfallBench } from "@/lab/experiments/waterfall/waterfall.bench";
 import { waterfallCode } from "@/lab/experiments/waterfall/waterfall.code";
 
 const ref = "Build steps";
@@ -61,7 +61,10 @@ const waterfall: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where nothing scrolls sideways. Not checked: touch, a screen reader, zoom, marks and a long virtualized trace.",
   ],
   code: waterfallCode,
-  Bench: WaterfallBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/waterfall/waterfall.bench");
+    return { default: bench.WaterfallBench };
+  }),
 };
 
 export { waterfall };

@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { ToolbarBench } from "@/lab/experiments/toolbar/toolbar.bench";
 import { toolbarCode } from "@/lab/experiments/toolbar/toolbar.code";
 
 const press = (ref: string) => ({ ref, action: "press" });
@@ -73,7 +73,10 @@ const toolbar: Experiment = {
     "Checked in dark, light, right to left and at 390 px, where the bar wraps onto two lines and nothing scrolls sideways. Not checked: touch, a screen reader, a menu or select inside the bar.",
   ],
   code: toolbarCode,
-  Bench: ToolbarBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/toolbar/toolbar.bench");
+    return { default: bench.ToolbarBench };
+  }),
 };
 
 export { toolbar };

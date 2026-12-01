@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { PasswordInputBench } from "@/lab/experiments/password-input/password-input.bench";
 import { passwordInputCode } from "@/lab/experiments/password-input/password-input.code";
 
 const ref = "Password";
@@ -76,7 +76,10 @@ const passwordInput: Experiment = {
     "Not checked: the light theme, and a password manager's fill.",
   ],
   code: passwordInputCode,
-  Bench: PasswordInputBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/password-input/password-input.bench");
+    return { default: bench.PasswordInputBench };
+  }),
 };
 
 export { passwordInput };

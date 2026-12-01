@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { FileInputBench } from "@/lab/experiments/file-input/file-input.bench";
 import { fileInputCode } from "@/lab/experiments/file-input/file-input.code";
 
 const ref = "Documents";
@@ -67,7 +67,10 @@ const fileInput: Experiment = {
     "Not checked: a real drag from the desktop, paste, touch, a screen reader, a folder or the camera.",
   ],
   code: fileInputCode,
-  Bench: FileInputBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/file-input/file-input.bench");
+    return { default: bench.FileInputBench };
+  }),
 };
 
 export { fileInput };

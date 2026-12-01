@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { OtpInputBench } from "@/lab/experiments/otp-input/otp-input.bench";
 import { otpInputCode } from "@/lab/experiments/otp-input/otp-input.code";
 
 const set = (value: string) => [{ ref: "Verification code", action: "setValue", args: [value] }];
@@ -40,7 +40,10 @@ const otpInput: Experiment = {
     "Disabled or read-only, it takes no action.",
   ],
   code: otpInputCode,
-  Bench: OtpInputBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/otp-input/otp-input.bench");
+    return { default: bench.OtpInputBench };
+  }),
 };
 
 export { otpInput };

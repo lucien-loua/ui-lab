@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { PopoverBench } from "@/lab/experiments/popover/popover.bench";
 import { popoverCode } from "@/lab/experiments/popover/popover.code";
 
 const working = { disabled: false, locked: false };
@@ -71,7 +71,10 @@ const popover: Experiment = {
     "A popover has no `persistentElements`, unlike a Dialog, so the lab leaves `modal` out: the console would be unusable behind it.",
   ],
   code: popoverCode,
-  Bench: PopoverBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/popover/popover.bench");
+    return { default: bench.PopoverBench };
+  }),
 };
 
 export { popover };

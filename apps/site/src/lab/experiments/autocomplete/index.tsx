@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { AutocompleteBench } from "@/lab/experiments/autocomplete/autocomplete.bench";
 import { autocompleteCode } from "@/lab/experiments/autocomplete/autocomplete.code";
 
 const ref = "Favorite fruit";
@@ -89,7 +89,10 @@ const autocomplete: Experiment = {
     "Not checked: the `presentation` sheet on a touch screen, and the light theme.",
   ],
   code: autocompleteCode,
-  Bench: AutocompleteBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/autocomplete/autocomplete.bench");
+    return { default: bench.AutocompleteBench };
+  }),
 };
 
 export { autocomplete };

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { useLab } from "@/lab/context";
 import { Approval } from "@/lab/elements/bench/approval";
 import { observeBounds } from "@/lab/elements/bench/observe-bounds";
@@ -26,18 +26,20 @@ const BenchView = () => {
               className="outline-offset-4 data-sized:outline-1 data-sized:outline-border data-sized:outline-dashed"
               data-agent-secret={settings.secret ? "" : undefined}
             >
-              <Bench
-                settings={settings}
-                confirm={settings.confirm ? meta.experiment.confirm : undefined}
-                onChange={(details) => {
-                  if (!settings.cancel || details.source !== "agent") {
-                    return true;
-                  }
-                  details.cancel();
-                  actions.log("app", "Cancelled the agent's change in onValueChange");
-                  return false;
-                }}
-              />
+              <Suspense>
+                <Bench
+                  settings={settings}
+                  confirm={settings.confirm ? meta.experiment.confirm : undefined}
+                  onChange={(details) => {
+                    if (!settings.cancel || details.source !== "agent") {
+                      return true;
+                    }
+                    details.cancel();
+                    actions.log("app", "Cancelled the agent's change in onValueChange");
+                    return false;
+                  }}
+                />
+              </Suspense>
             </div>
           </div>
         </div>

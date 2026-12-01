@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { TextareaBench } from "@/lab/experiments/textarea/textarea.bench";
 import { textareaCode } from "@/lab/experiments/textarea/textarea.code";
 
 const working = { disabled: false, readOnly: false };
@@ -55,7 +55,10 @@ const textarea: Experiment = {
     "At 390 px nothing scrolls sideways, in right to left too.",
   ],
   code: textareaCode,
-  Bench: TextareaBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/textarea/textarea.bench");
+    return { default: bench.TextareaBench };
+  }),
 };
 
 export { textarea };

@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { SelectBench } from "@/lab/experiments/select/select.bench";
 import { selectCode } from "@/lab/experiments/select/select.code";
 
 const select: Experiment = {
@@ -111,7 +111,10 @@ const select: Experiment = {
     "The `Select` presents as `auto`: a popover on a desktop, a bottom sheet on a small touch screen, with 44 px options. Checked with touch emulation at 390 px, where tapping an option selects it and closes the sheet.",
   ],
   code: selectCode,
-  Bench: SelectBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/select/select.bench");
+    return { default: bench.SelectBench };
+  }),
 };
 
 export { select };

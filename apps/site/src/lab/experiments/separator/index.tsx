@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { SeparatorBench } from "@/lab/experiments/separator/separator.bench";
 import { separatorCode } from "@/lab/experiments/separator/separator.code";
 
 const press = (ref: string) => ({ ref, action: "press" });
@@ -53,7 +53,10 @@ const separator: Experiment = {
     "Checked in dark, light, right to left, vertical and at 390 px, where nothing scrolls sideways. Not checked: a screen reader.",
   ],
   code: separatorCode,
-  Bench: SeparatorBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/separator/separator.bench");
+    return { default: bench.SeparatorBench };
+  }),
 };
 
 export { separator };

@@ -1,5 +1,5 @@
+import { lazy } from "react";
 import type { Experiment } from "@/lab/types";
-import { AlertDialogBench } from "@/lab/experiments/alert-dialog/alert-dialog.bench";
 import { alertDialogCode } from "@/lab/experiments/alert-dialog/alert-dialog.code";
 
 const ref = "Delete project";
@@ -73,7 +73,10 @@ const alertDialog: Experiment = {
     "In right to left the two buttons swap sides and nothing scrolls sideways. Light and dark were checked.",
   ],
   code: alertDialogCode,
-  Bench: AlertDialogBench,
+  Bench: lazy(async () => {
+    const bench = await import("@/lab/experiments/alert-dialog/alert-dialog.bench");
+    return { default: bench.AlertDialogBench };
+  }),
 };
 
 export { alertDialog };
